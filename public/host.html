@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#46178f">
-<title>Kahootique — Animer une partie</title>
+<title>Kahootique - Animer une partie</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2346178f%22/%3E%3Cpath d=%22M16 6 L26 24 L6 24 Z%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/css/app.css">
 </head>
@@ -281,7 +281,7 @@
       const pod = (r, cls, medal) => {
         const x = p[r - 1];
         return h('div.pod.' + cls, null,
-          h('div.who', null, x ? K.avatar(st.pin, x, r === 1 ? 110 : 84) : null, x ? x.name : '—', x && K.grade(r, x.score) ? h('span.grade', null, K.grade(r, x.score)) : null),
+          h('div.who', null, x ? K.avatar(st.pin, x, r === 1 ? 110 : 84) : null, x ? x.name : '-', x && K.grade(r, x.score) ? h('span.grade', null, K.grade(r, x.score)) : null),
           h('div.block', null, h('div.medal', null, medal), x ? h('div', null, fmt(x.score) + ' pts') : null));
       };
       const p1 = pod(1, 'p1', '🥇'), p2 = pod(2, 'p2', '🥈'), p3 = pod(3, 'p3', '🥉');
@@ -301,7 +301,7 @@
       const full = h('div.lb.hidden', { style: { marginTop: '1rem' } }, p.map(x => h('div.lbrow', null,
         h('span', { style: { display: 'flex', alignItems: 'center', gap: '.6rem' } }, x.rank + '.', K.avatar(st.pin, x, 32), x.name), h('span', null, fmt(x.score)))));
       return h('div', { style: { display: 'flex', flexDirection: 'column', flex: 1 } },
-        h('h2', { style: { textAlign: 'center', fontSize: '2.4rem', margin: '.5rem 0' } }, K.t('podium') + ' — ' + st.title),
+        h('h2', { style: { textAlign: 'center', fontSize: '2.4rem', margin: '.5rem 0' } }, K.t('podium') + ' - ' + st.title),
         drum, h('div.podium', null, p2, p1, p3),
         h('div', { style: { textAlign: 'center', marginTop: '1rem' } }, h('button.btn.ghost', { onclick: e => { full.classList.toggle('hidden'); e.target.textContent = full.classList.contains('hidden') ? 'Voir le classement complet' : 'Masquer le classement'; } }, 'Voir le classement complet')),
         full);

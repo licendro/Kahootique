@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#46178f">
-<title>Kahootique — En jeu</title>
+<title>Kahootique - En jeu</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2346178f%22/%3E%3Cpath d=%22M16 6 L26 24 L6 24 Z%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/css/app.css">
 </head>
@@ -29,7 +29,7 @@
   socket.on('connect', async () => {
     const r = await K.emit(socket, 'player:rejoin', session);
     if (r.error === 'Session expirée') { store.del('session'); showEnd('La partie n\'existe plus.'); }
-    else if (r.error) K.toast(r.error + ' — nouvelle tentative…', 3000), setTimeout(() => socket.connected && socket.emit('player:rejoin', session, x => { if (x && x.error === 'Session expirée') { store.del('session'); showEnd('La partie n\'existe plus.'); } }), 2500);
+    else if (r.error) K.toast(r.error + ' - nouvelle tentative…', 3000), setTimeout(() => socket.connected && socket.emit('player:rejoin', session, x => { if (x && x.error === 'Session expirée') { store.del('session'); showEnd('La partie n\'existe plus.'); } }), 2500);
   });
   socket.on('disconnect', () => { if (!kicked) K.toast('Connexion perdue… reconnexion', 4000); });
   socket.on('state', s => { K.sync(s.serverNow); if (s.theme && s.theme !== K.theme) { K.setTheme(s.theme); lastKey = ''; } st = s; render(); });
@@ -149,7 +149,7 @@
     const sub = !r || r.choice == null ? K.t('noneSub') : ok ? K.t('okSub') : K.t('koSub');
     if (ok && st.me.streak >= 2) kids.push(h('div.pill', null, K.t('streak', st.me.streak)));
     kids.push(h('div.pill', null, ok ? `+ ${r.points.toLocaleString('fr-FR')}` : sub));
-    if (r && r.choice != null && r.ms != null) kids.push(h('p.speed', null, `⏱ Répondu en ${(r.ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s` + (ok ? ' — plus tu es rapide, plus tu marques !' : '')));
+    if (r && r.choice != null && r.ms != null) kids.push(h('p.speed', null, `⏱ Répondu en ${(r.ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s` + (ok ? ' - plus tu es rapide, plus tu marques !' : '')));
     if (ok && sub) kids.push(h('p.muted', null, sub));
     if (!ok && st.question && st.question.answers) {
       const good = st.question.answers.filter(a => a.correct && a.text).map(a => a.text);

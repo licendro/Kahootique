@@ -1,4 +1,4 @@
-/* Kahootique — outils partagés */
+/* Kahootique - outils partagés */
 (function () {
   const SHAPES = [
     '<svg class="shape" viewBox="0 0 32 32"><path d="M16 4 L29 27 L3 27 Z"/></svg>',
@@ -10,7 +10,7 @@
     SHAPES,
     $: s => document.querySelector(s),
     $$: s => [...document.querySelectorAll(s)],
-    /** crée un élément : K.h('div.cls#id', {attrs}, enfants...) — le texte est toujours échappé */
+    /** crée un élément : K.h('div.cls#id', {attrs}, enfants...) - le texte est toujours échappé */
     h(tag, attrs, ...kids) {
       const m = tag.match(/^([a-z0-9]+)?((?:[.#][\w-]+)*)$/i) || [];
       const el = document.createElement(m[1] || 'div');
@@ -107,7 +107,7 @@
       pause: 'Pause café ☕ (réglementaire)',
       ok: 'Procédure validée', ko: 'PV dressé !', none: 'Délit de fuite !',
       okSub: 'Bon pour une citation à l\'ordre de la brigade', koSub: 'Outrage à la bonne réponse', noneSub: 'Pas de réponse = refus d\'obtempérer',
-      streak: n => `🔥 Série de ${n} — avancement en vue`,
+      streak: n => `🔥 Série de ${n} - avancement en vue`,
       top5: '🎖️ Inscrit au tableau d\'avancement (top 5)',
       podiumWin: 'Médaille de la défense… du quiz', podiumOther: 'Rompez ! La prochaine sera la bonne 💪',
       stay: 'Reste en position : si l\'animateur relance, tu rempiles automatiquement.',

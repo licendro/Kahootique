@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Kahootique — Créer un quiz</title>
+<title>Kahootique - Créer un quiz</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2346178f%22/%3E%3Cpath d=%22M16 6 L26 24 L6 24 Z%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/css/app.css">
 </head>
@@ -169,7 +169,7 @@
           quiz.questions = empty ? r.questions : quiz.questions.concat(r.questions);
           if (!quiz.title.trim()) quiz.title = r.title;
           saveDraft(); modal.remove(); draw();
-          K.toast(`${r.questions.length} questions ajoutées — relis-les avant d'enregistrer`);
+          K.toast(`${r.questions.length} questions ajoutées - relis-les avant d'enregistrer`);
         } catch (e2) { err.textContent = e2.message; go.disabled = false; go.textContent = 'Générer'; }
       } },
         h('h3', { style: { marginTop: 0 } }, '🤖 Générer avec l\'IA'),

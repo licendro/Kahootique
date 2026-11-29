@@ -1,7 +1,7 @@
 {
   "name": "kahootique",
   "version": "1.0.0",
-  "description": "Kahootique — quiz multijoueur en temps réel façon Kahoot",
+  "description": "Kahootique - quiz multijoueur en temps réel façon Kahoot",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

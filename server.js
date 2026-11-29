@@ -1,6 +1,6 @@
 'use strict';
 /*
- * Kahootique — serveur de quiz multijoueur en temps réel
+ * Kahootique - serveur de quiz multijoueur en temps réel
  * Node + Express + Socket.IO. Les parties vivent en mémoire, les quiz dans data/quizzes.json.
  */
 try { require('dotenv').config({ quiet: true }); } catch { /* dotenv absent : on lit les variables du système */ }
@@ -97,6 +97,7 @@ function loadQuizzes() {
     quizzes = {};
   }
   if (!Object.keys(quizzes).length) seedDemo();
+  if (quizzes.demo && /[\u2013\u2014]/.test(quizzes.demo.title)) { quizzes.demo.title = quizzes.demo.title.replace(/\s*[\u2013\u2014]\s*/g, ' - '); saveQuizzes(); }
   loadSeeds();
 }
 /** Quiz fournis avec le site (dossier seeds/) : ajoutés ou mis à jour à chaque démarrage. */
@@ -143,7 +144,7 @@ function seedDemo() {
   quizzes[id] = {
     id, editKey: rid(), createdAt: Date.now(), updatedAt: Date.now(),
     ...sanitizeQuiz({
-      title: 'Quiz de démo — Culture générale',
+      title: 'Quiz de démo - Culture générale',
       description: 'Pour tester Kahootique',
       author: 'Kahootique',
       questions: [

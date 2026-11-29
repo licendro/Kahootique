@@ -43,7 +43,7 @@ function waitFor(getter, pred, ms = 5000, label = '') {
     const iv = setInterval(() => {
       const v = getter();
       if (v && pred(v)) { clearInterval(iv); res(v); }
-      else if (Date.now() - t0 > ms) { clearInterval(iv); rej(new Error('timeout ' + label + ' — dernier état : ' + JSON.stringify(v && { phase: v.phase, q: v.qIndex }))); }
+      else if (Date.now() - t0 > ms) { clearInterval(iv); rej(new Error('timeout ' + label + ' - dernier état : ' + JSON.stringify(v && { phase: v.phase, q: v.qIndex }))); }
     }, 20);
   });
 }
