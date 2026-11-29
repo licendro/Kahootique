@@ -243,3 +243,9 @@ body.theme-gend .sbrow.first { background: linear-gradient(90deg, #c9a227, #e9c7
 .home-btn.host { background: var(--bleu); }
 body.theme-gend .home-btn.host { background: #c9a227; color: #0b1f4b; }
 #step-choice .btn.ghost { color: #fff; }
+.home-btn.solo { background: var(--violet-3); }
+
+.disclaimer { max-width: 380px; text-align: center; font-size: .78rem; font-weight: 600; opacity: .85; line-height: 1.4; margin-top: .5rem; }
+.disclaimer p { margin: .4rem 0; }
+.ai-warn { font-size: .8rem; font-weight: 600; opacity: .8; margin: .2rem 0 0; }
+.card .ai-warn { color: #555; }

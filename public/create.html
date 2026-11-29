@@ -56,7 +56,15 @@
   /* -------------------- rendu -------------------- */
   function draw() {
     const head = h('div.qcard', null,
-      readOnly ? h('p', { style: { background: '#fff3cd', padding: '.6rem', borderRadius: '6px', fontWeight: 600, margin: '0 0 .6rem' } },
+      readOnly ? h('div', { style: { background: '#fff3cd', padding: '.6rem', borderRadius: '6px', fontWeight: 600, margin: '0 0 .6rem' } },
+        'Ce quiz a été créé par quelqu\'un d\'autre. Tout le monde peut le jouer ; pour le modifier, fais-en ta copie : ',
+        h('button.btn.violet.small', { onclick: async () => {
+          try {
+            const r = await K.api('/api/quizzes/' + encodeURIComponent(id) + '/copy', { method: 'POST', body: { author: store.get('lastName', '') } });
+            keys[r.id] = r.editKey; store.set('editKeys', keys); location.href = '/create?id=' + encodeURIComponent(r.id);
+          } catch (e) { K.toast(e.message); }
+        } }, '⧉ Dupliquer pour modifier')) : null,
+      false ? h('p', { style: { background: '#fff3cd', padding: '.6rem', borderRadius: '6px', fontWeight: 600, margin: '0 0 .6rem' } },
         quiz.hidden ? 'Ce quiz a été créé sur un autre appareil : les bonnes réponses sont cachées (anti-triche). Pour en faire une copie à toi, recoche les bonnes réponses ✔ puis enregistre.' : 'Ce quiz a été créé sur un autre appareil : en enregistrant, tu en feras une copie à toi.') : null,
       h('label.lbl', null, 'Titre du quiz'),
       h('input.input.left', { value: quiz.title, maxlength: 80, placeholder: 'Ex. : Quiz de la chambrée', oninput: e => { quiz.title = e.target.value; saveDraft(); } }),
@@ -165,7 +173,7 @@
         } catch (e2) { err.textContent = e2.message; go.disabled = false; go.textContent = 'Générer'; }
       } },
         h('h3', { style: { marginTop: 0 } }, '🤖 Générer avec l\'IA'),
-        h('div.stack', { style: { maxWidth: 'none' } }, theme, aud, h('div.row', null, count, diff, h('label.row', null, tf, 'Vrai/Faux aussi'))),
+        h('div.stack', { style: { maxWidth: 'none' } }, theme, aud, h('div.row', null, count, diff, h('label.row', null, tf, 'Vrai/Faux aussi')), h('p.ai-warn', null, K.AI_WARN)),
         err, h('div.row', { style: { justifyContent: 'flex-end', marginTop: '.6rem' } }, h('button.btn.ghost', { type: 'button', onclick: () => modal.remove() }, 'Annuler'), go)));
     document.body.append(modal);
     setTimeout(() => theme.focus(), 50);
@@ -218,6 +226,7 @@
     return out;
   }
   async function save() {
+    if (readOnly && quiz.hidden) { alert('Ce quiz appartient à quelqu\'un d\'autre : clique sur « Dupliquer pour modifier » en haut de la page.'); return; }
     const errs = problems();
     if (errs.length) { alert('À corriger :\n• ' + errs.join('\n• ')); return; }
     const btns = [$('#save'), ...K.$$('.btn.green.big')];
@@ -257,6 +266,8 @@
       h('div.card', { style: { textAlign: 'center' } }, h('div.big-emoji', null, '🎉'), h('h3', null, 'Quiz enregistré !'),
         h('div.stack', { style: { margin: '0 auto' } },
           h('a.btn.green.big', { href: '/host?quiz=' + encodeURIComponent(id) }, '▶ Lancer une partie maintenant'),
+          h('a.btn.violet', { href: '/solo?quiz=' + encodeURIComponent(id) }, '🎯 Le tester en solo'),
+          h('p.muted', { style: { fontSize: '.85rem', margin: 0 } }, 'Ton quiz est visible et jouable par tout le monde.'),
           h('button.btn.ghost', { onclick: () => modal.remove() }, 'Continuer à modifier'))));
     document.body.append(modal);
   }

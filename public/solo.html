@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1f4b">
+<title>Kahootique — Entraînement solo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2346178f%22/%3E%3Cpath d=%22M16 6 L26 24 L6 24 Z%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  .solo { max-width: 760px; margin: 0 auto; padding: 1rem 1rem 2rem; min-height: 100dvh; display: flex; flex-direction: column; gap: .8rem; }
+  .shead { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+  .sq { background: #fff; color: var(--texte); border-radius: 8px; padding: 1rem; text-align: center; font-size: clamp(1.15rem, 4.5vw, 1.8rem); }
+  .smid { display: flex; justify-content: space-between; align-items: center; }
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; flex: 1; min-height: 46vh; }
+  .sgrid .pans { font-size: clamp(.95rem, 3.6vw, 1.3rem); min-height: 6.5rem; }
+  .sgrid .pans.right { outline: 5px solid #fff; }
+  .sgrid .pans.fade { opacity: .25; }
+  .fb { border-radius: 8px; padding: 1rem; text-align: center; animation: pop .35s; }
+  .fb h2 { margin: .2rem 0; font-size: 1.8rem; }
+  .bar2 { height: 8px; background: rgba(255,255,255,.2); border-radius: 4px; overflow: hidden; }
+  .bar2 div { height: 100%; background: #fff; transition: width .3s; }
+  .count3 { font-size: 7rem; text-align: center; animation: pop .5s; margin: auto; }
+  .rev { background: #fff; color: var(--texte); border-radius: 8px; padding: .7rem .9rem; font-size: .95rem; }
+  .rev b { display: block; margin-bottom: .2rem; }
+  .search { margin-bottom: .6rem; }
+</style>
+</head>
+<body>
+<div class="bg-shapes"><i></i><i></i></div>
+<main class="solo" id="app"></main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  const { $, h, store } = K;
+  const app = $('#app');
+  const params = new URLSearchParams(location.search);
+  let cfg = { ai: false };
+  const fmt = n => (n || 0).toLocaleString('fr-FR');
+  K.setTheme(store.get('soloTheme', 'gendarmerie'));
+
+  init();
+  async function init() {
+    try { cfg = await K.api('/api/config'); } catch {}
+    if (params.get('quiz')) return startFromServer(params.get('quiz'));
+    pick();
+  }
+
+  /* -------------------- choix du quiz -------------------- */
+  async function pick() {
+    const list = h('div.qlist', null, h('p.muted', null, 'Chargement…'));
+    const search = h('input.input.left.search', { placeholder: '🔎 Chercher un quiz (titre, auteur)…' });
+    const aiTheme = h('input.input.left', { placeholder: 'Thème : ex. code de la route, procédure pénale…', maxlength: 200 });
+    const aiCount = h('select.sel', null, [5, 10, 15, 20].map(v => h('option', { value: v, selected: v === 10 || null }, v + ' questions')));
+    const aiDiff = h('select.sel', null, ['facile', 'moyen', 'difficile'].map(v => h('option', { value: v, selected: v === 'moyen' || null }, v)));
+    const aiBtn = h('button.btn.violet', { onclick: async () => {
+      if (!aiTheme.value.trim()) return K.toast('Donne un thème');
+      aiBtn.disabled = true; aiBtn.textContent = 'L\'IA prépare tes questions…';
+      try {
+        const q = await K.api('/api/ai/generate', { method: 'POST', body: { theme: aiTheme.value, count: +aiCount.value, difficulty: aiDiff.value, tf: true } });
+        play({ id: null, title: q.title, questions: q.questions, local: true });
+      } catch (e) { K.toast(e.message); aiBtn.disabled = false; aiBtn.textContent = '⚡ Générer et jouer'; }
+    } }, '⚡ Générer et jouer');
+    app.replaceChildren(...[
+      h('div.shead', null, h('a.btn.ghost.small', { href: '/' }, '← Accueil'),
+        h('select.sel', { onchange: e => { store.set('soloTheme', e.target.value); K.setTheme(e.target.value); pick(); } },
+          [['gendarmerie', '🚓 Gendarmerie'], ['classique', '🎉 Classique']].map(([v, l]) => h('option', { value: v, selected: K.theme === v || null }, l)))),
+      h('div', { style: { textAlign: 'center' } }, h('div.badge-gend', null, '🎯'), h('h1.logo', null, 'Ka', h('span', null, 'hoot'), 'ique', h('small', null, 'Entraînement solo'))),
+      cfg.ai ? h('div.card', null, h('h3', { style: { marginTop: 0 } }, '⚡ Un quiz sur mesure avec l\'IA'),
+        h('div.stack', { style: { maxWidth: 'none' } }, aiTheme, h('div.row', null, aiCount, aiDiff), aiBtn, h('p.ai-warn', null, K.AI_WARN))) : null,
+      h('h2', { style: { margin: '.6rem 0 0' } }, 'Ou choisis un quiz de la communauté'),
+      search, list].filter(Boolean));
+    let all = [];
+    const draw = () => {
+      const q = search.value.trim().toLocaleLowerCase('fr');
+      const f = all.filter(x => !q || (x.title + ' ' + (x.author || '')).toLocaleLowerCase('fr').includes(q));
+      list.replaceChildren(...(f.length ? f.map(x => {
+        const best = store.get('best:' + x.id, null);
+        return h('div.qtile', null, h('div.cover', null, x.title),
+          h('div.meta', null, `${x.count} question${x.count > 1 ? 's' : ''}${x.author ? ' · par ' + x.author : ''}`, best ? h('div', null, `🏅 Ton record : ${fmt(best.score)} pts (${best.good}/${best.total})`) : null),
+          h('div.acts', null, h('button.btn.green.small', { onclick: () => startFromServer(x.id) }, '▶ Jouer en solo')));
+      }) : [h('p.muted', null, 'Aucun quiz ne correspond.')]));
+    };
+    search.addEventListener('input', draw);
+    try { all = await K.api('/api/quizzes'); draw(); } catch (e) { list.replaceChildren(h('p.err', null, e.message)); }
+  }
+
+  async function startFromServer(id) {
+    try {
+      const q = await K.api('/api/quizzes/' + encodeURIComponent(id), { headers: { 'x-edit-key': (store.get('editKeys', {})[id]) || '' } });
+      play({ id, title: q.title, questions: q.questions, local: false });
+    } catch (e) { K.toast(e.message); pick(); }
+  }
+
+  /* -------------------- partie -------------------- */
+  function play(quiz) {
+    history.replaceState(null, '', quiz.id ? '/solo?quiz=' + encodeURIComponent(quiz.id) : '/solo');
+    const S = { i: 0, score: 0, streak: 0, good: 0, review: [] };
+    let timer = null;
+
+    // compte à rebours 3-2-1
+    let n = 3;
+    const cd = () => {
+      if (n === 0) return question();
+      app.replaceChildren(h('div', { style: { margin: 'auto', textAlign: 'center' } },
+        h('div.pill', null, quiz.title), h('div.count3', null, n)));
+      K.beep(n === 1 ? 880 : 660, .12, 'triangle', .06); n--; setTimeout(cd, 800);
+    };
+    cd();
+
+    function head() {
+      const bar = h('div.bar2', null, h('div', { style: { width: (S.i / quiz.questions.length * 100) + '%' } }));
+      return [h('div.shead', null, h('button.btn.ghost.small', { onclick: () => { if (confirm('Abandonner la partie ?')) { clearInterval(timer); pick(); } } }, '✕'),
+        h('div.pill', null, `${S.i + 1} / ${quiz.questions.length}`), h('div.pill', null, `${fmt(S.score)} pts`)), bar];
+    }
+
+    function question() {
+      const q = quiz.questions[S.i];
+      const T = (q.time || 20) * 1000;
+      const t0 = performance.now();
+      let done = false;
+      const tEl = h('div.timer', null, Math.ceil(T / 1000));
+      const btns = q.answers.map((a, k) => {
+        const ci = q.type === 'vf' ? (k === 0 ? 1 : 0) : k;
+        return h('button.pans.c' + ci, { onclick: () => answer(k) }, K.shape(ci), h('span', null, a.text));
+      });
+      app.replaceChildren(...head(), h('div.sq', null, q.text),
+        h('div.smid', null, tEl, q.points === 'double' ? h('div.pill', null, K.t('double')) : h('span'), h('div.pill', null, S.streak >= 2 ? '🔥 ' + S.streak : '')),
+        h('div.sgrid' + (q.answers.length === 2 ? '.vf' : ''), null, btns));
+      let last = -1;
+      timer = setInterval(() => {
+        const rem = Math.max(0, T - (performance.now() - t0)), s = Math.ceil(rem / 1000);
+        if (s !== last) { tEl.textContent = s; tEl.classList.toggle('low', s <= 5); if (s <= 5 && s > 0 && last !== -1) K.beep(s <= 3 ? 990 : 740, .06); last = s; }
+        if (rem <= 0) answer(null);
+      }, 100);
+
+      async function answer(k) {
+        if (done) return; done = true; clearInterval(timer);
+        const ms = performance.now() - t0;
+        btns.forEach(b => b.disabled = true);
+        let correct = false, good = [];
+        if (quiz.local) { good = q.answers.map((a, i) => a.correct ? i : -1).filter(i => i >= 0); correct = k != null && good.includes(k); }
+        else {
+          try { const r = await K.api(`/api/quizzes/${encodeURIComponent(quiz.id)}/check?i=${S.i}&c=${k == null ? -1 : k}`); correct = r.correct; good = r.good; }
+          catch (e) { K.toast(e.message); }
+        }
+        const mult = q.points === 'double' ? 2 : q.points === 'none' ? 0 : 1;
+        let pts = 0;
+        if (correct) {
+          S.streak++; S.good++;
+          pts = Math.round((1 - Math.min(1, ms / T) / 2) * 1000) * mult;
+          if (mult && S.streak >= 2) pts += Math.min(S.streak - 1, 5) * 100;
+          K.beep(880, .12, 'triangle', .08); K.vibrate(60);
+        } else {
+          S.streak = 0; K.vibrate([80, 60, 80]);
+          S.review.push({ q: q.text, mine: k == null ? '(pas de réponse)' : q.answers[k].text, good: good.map(i => q.answers[i].text).join(' / ') });
+        }
+        S.score += pts;
+        btns.forEach((b, i) => { if (good.includes(i)) b.classList.add('right'); else b.classList.add('fade'); });
+        const fb = h('div.fb.' + (correct ? 'result-ok' : 'result-ko'), null,
+          h('h2', null, k == null ? K.t('none') : correct ? K.t('ok') : K.t('ko')),
+          correct ? h('div', null, `+ ${fmt(pts)} pts · ⏱ ${(ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s` + (S.streak >= 2 ? ` · ${K.t('streak', S.streak)}` : ''))
+            : h('div', null, 'Bonne réponse : ' + good.map(i => q.answers[i].text).join(' / ')),
+          h('button.btn.white', { style: { marginTop: '.7rem' }, onclick: nextQ }, S.i + 1 < quiz.questions.length ? 'Question suivante ▶' : 'Voir mon résultat 🏆'));
+        app.querySelector('.smid').replaceWith(fb);
+        fb.querySelector('button').focus();
+      }
+    }
+    function nextQ() { S.i++; if (S.i < quiz.questions.length) question(); else end(); }
+
+    function end() {
+      const total = quiz.questions.length, pct = S.good / total;
+      const grades = ['Général 👑', 'Colonel', 'Capitaine', 'Adjudant', 'Gendarme', 'Gendarme adjoint 2e classe'];
+      const g = pct >= .95 ? 0 : pct >= .8 ? 1 : pct >= .65 ? 2 : pct >= .5 ? 3 : pct >= .3 ? 4 : 5;
+      let record = false;
+      if (quiz.id) {
+        const best = store.get('best:' + quiz.id, null);
+        if (!best || S.score > best.score) { store.set('best:' + quiz.id, { score: S.score, good: S.good, total }); record = !!best || true; }
+      }
+      if (pct >= .8) K.confetti(5000);
+      if (K.theme === 'gendarmerie' && pct >= .8) K.siren(2);
+      app.replaceChildren(
+        h('div', { style: { textAlign: 'center', marginTop: '1rem' } },
+          h('div.big-emoji.pop', null, pct >= .8 ? '🏆' : pct >= .5 ? '👍' : '📚'),
+          h('h2', null, `${S.good} / ${total} bonnes réponses`),
+          h('div.pill', { style: { display: 'inline-block', fontSize: '1.6rem' } }, fmt(S.score) + ' pts'),
+          record && quiz.id ? h('p', null, '🏅 Nouveau record perso !') : null,
+          K.theme === 'gendarmerie' ? h('p', null, h('span.grade', null, 'Grade obtenu : ' + grades[g])) : null,
+          h('p.muted', null, pct >= .8 ? 'Excellent, tu es prêt pour l\'éval 💪' : pct >= .5 ? 'Pas mal ! Revois les erreurs ci-dessous.' : 'Révise les réponses ci-dessous et retente ta chance.')),
+        S.review.length ? h('h3', null, `À revoir (${S.review.length})`) : h('p', { style: { textAlign: 'center' } }, 'Aucune erreur, sans faute ! 🎯'),
+        ...S.review.map(r => h('div.rev', null, h('b', null, r.q), h('div', { style: { color: '#c00' } }, '✖ Ta réponse : ' + r.mine), h('div', { style: { color: '#1a7f1a' } }, '✔ Bonne réponse : ' + r.good))),
+        h('div.stack', { style: { maxWidth: 'none', marginTop: '.8rem' } },
+          h('button.btn.green.big', { onclick: () => play(quiz) }, '🔁 Rejouer ce quiz'),
+          quiz.id ? h('a.btn.white', { href: '/host?quiz=' + encodeURIComponent(quiz.id), style: { textAlign: 'center', textDecoration: 'none' } }, '🖥️ Le lancer en multijoueur') : null,
+          h('button.btn.ghost', { onclick: pick }, 'Choisir un autre quiz')));
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -321,6 +321,29 @@ app.get('/api/quizzes/:id', (req, res) => {
   }
   res.json(pq);
 });
+// Mode solo : vérifie une réponse sans jamais envoyer toutes les bonnes réponses d'un coup
+app.get('/api/quizzes/:id/check', (req, res) => {
+  const q = Object.hasOwn(quizzes, req.params.id) && quizzes[req.params.id];
+  if (!q) return res.status(404).json({ error: 'Quiz introuvable' });
+  const qu = q.questions[clampInt(req.query.i, 0, q.questions.length - 1, -1)];
+  if (!qu) return res.status(400).json({ error: 'Question invalide' });
+  const c = clampInt(req.query.c, -1, qu.answers.length - 1, -1);
+  res.json({ correct: c >= 0 && !!qu.answers[c].correct, good: qu.answers.map((a, i) => a.correct ? i : -1).filter(i => i >= 0) });
+});
+// Dupliquer le quiz de quelqu'un d'autre pour le modifier (copie complète côté serveur)
+app.post('/api/quizzes/:id/copy', wrap(async (req, res) => {
+  const src = Object.hasOwn(quizzes, req.params.id) && quizzes[req.params.id];
+  if (!src) return res.status(404).json({ error: 'Quiz introuvable' });
+  if (!hit(quizHits, ipKey(req.ip), 30, 3600000)) return res.status(429).json({ error: 'Trop de quiz créés, réessaie dans un moment.' });
+  const id = rid(6), editKey = rid();
+  quizzes[id] = {
+    id, editKey, createdAt: Date.now(), updatedAt: Date.now(),
+    title: str((src.title + ' (copie)'), LIMITS.title), description: src.description,
+    author: str(req.body.author, 30) || src.author, questions: JSON.parse(JSON.stringify(src.questions)),
+  };
+  saveQuizzes();
+  res.json({ id, editKey });
+}));
 app.post('/api/quizzes', wrap(async (req, res) => {
   if (!hit(quizHits, ipKey(req.ip), 30, 3600000)) return res.status(429).json({ error: 'Trop de quiz créés, réessaie dans un moment.' });
   if (Object.keys(quizzes).length > 5000) return res.status(507).json({ error: 'Trop de quiz enregistrés' });

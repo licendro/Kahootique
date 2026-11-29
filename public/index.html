@@ -15,6 +15,7 @@
   <div class="stack" id="step-choice">
     <button class="btn big home-btn join" id="b-join" type="button"><span class="ic">📱</span><span><b>Rejoindre une partie</b><small>J'ai un code PIN</small></span></button>
     <a class="btn big home-btn host" href="/host"><span class="ic">🖥️</span><span><b>Héberger une partie</b><small>Écran principal : quiz prêts, IA, QR code</small></span></a>
+ <a class="btn big home-btn solo" href="/solo"><span class="ic">🎯</span><span><b>Jouer en solo</b><small>S'entraîner seul sur n'importe quel quiz</small></span></a>
     <a class="btn ghost" href="/create" style="text-align:center;text-decoration:none">✏️ Créer ou modifier un quiz</a>
   </div>
   <form class="card stack hidden" id="f" autocomplete="off">
@@ -33,6 +34,11 @@
     <p class="err" id="err"></p>
     <button class="btn ghost small" type="button" id="back">← Retour</button>
   </form>
+  <footer class="disclaimer">
+    <p>© Propriété intellectuelle de <b>Julien Merceron</b>. Site réservé aux GAV de la <b>CI4</b> — et surtout au <b>P3, les meilleurs</b> 💪</p>
+    <p>🤖 <b>L'IA, avec modération</b> : chaque quiz généré est payé de la poche de Julien. Un quiz IA, c'est un kebab en moins pour lui 🥙.
+    Abus constaté = outrage à l'autorité financière du P3, passible d'une corvée de chambre 😄</p>
+  </footer>
 </main>
 
 <script src="/socket.io/socket.io.js"></script>

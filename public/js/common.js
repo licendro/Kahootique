@@ -88,6 +88,7 @@
     } catch {}
   };
   ['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, unlock, { capture: true, passive: true }));
+  K.AI_WARN = '⚠️ Chaque génération IA coûte de vrais euros à Julien : un kebab en moins à chaque clic 🥙. Utilise les quiz existants quand tu peux !';
   window.K = K;
 })();
 

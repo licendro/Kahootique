@@ -87,7 +87,7 @@
       h('div.card', { style: { marginBottom: '1rem' } },
         h('h3', { style: { marginTop: 0 } }, '⚡ Partie rapide avec l\'IA'),
         cfg.ai ? h('div.stack', { style: { maxWidth: 'none' } }, aiTheme,
-          h('div.row', null, aiCount, aiDiff, h('label.row', null, aiTf, 'Ajouter des Vrai/Faux')), aiBtn, aiErr)
+          h('div.row', null, aiCount, aiDiff, h('label.row', null, aiTf, 'Ajouter des Vrai/Faux')), aiBtn, aiErr, h('p.ai-warn', null, K.AI_WARN))
           : h('p.muted', null, 'IA non configurée sur le serveur (clé ANTHROPIC_API_KEY manquante dans .env).')),
       h('div.card', { style: { marginBottom: '1rem' } },
         h('h3', { style: { marginTop: 0 } }, '⚙️ Réglages de la partie'),
@@ -100,7 +100,7 @@
         chk('allowAvatars', 'Les joueurs peuvent mettre une photo de profil'),
         chk('autoNext', 'Enchaîner automatiquement (sans cliquer sur Suivant)')),
       h('div.row', { style: { justifyContent: 'space-between', margin: '1.2rem 0 .6rem' } },
-        h('h2', { style: { margin: 0 } }, 'Choisis un quiz'), h('a.btn.white.small', { href: '/create' }, '➕ Créer un quiz')),
+        h('h2', { style: { margin: 0 } }, 'Tous les quiz (créés par tout le monde)'), h('a.btn.white.small', { href: '/create' }, '➕ Créer un quiz')),
       list));
 
     async function quickAI() {
@@ -114,6 +114,13 @@
       aiBtn.disabled = false; aiBtn.textContent = '⚡ Générer et lancer';
     }
 
+    async function duplicate(id) {
+      try {
+        const r = await K.api('/api/quizzes/' + encodeURIComponent(id) + '/copy', { method: 'POST', body: { author: store.get('lastName', '') } });
+        const keys = store.get('editKeys', {}); keys[r.id] = r.editKey; store.set('editKeys', keys);
+        location.href = '/create?id=' + encodeURIComponent(r.id);
+      } catch (e) { K.toast(e.message); }
+    }
     async function start(payload) {
       const r = await K.emit(socket, 'host:create', { ...payload, settings: opts });
       if (r.error) { K.toast(r.error); return; }
@@ -123,13 +130,24 @@
 
     try {
       const qs = await K.api('/api/quizzes');
-      list.replaceChildren(...qs.map(q => h('div.qtile', null,
-        h('div.cover', null, q.title),
-        h('div.meta', null, `${q.count} question${q.count > 1 ? 's' : ''}${q.author ? ' · par ' + q.author : ''}`),
-        h('div.acts', null,
-          h('button.btn.green.small', { onclick: () => start({ quizId: q.id }) }, '▶ Lancer'),
-          h('a.btn.ghost.small', { href: '/create?id=' + encodeURIComponent(q.id) }, 'Modifier')))));
-      if (!qs.length) list.replaceChildren(h('p.muted', null, 'Aucun quiz pour l\'instant, crée le premier !'));
+      const mine = store.get('editKeys', {});
+      const search = h('input.input.left', { placeholder: '🔎 Chercher un quiz (titre, auteur)…', style: { marginBottom: '.7rem' } });
+      const grid = h('div.qlist');
+      const draw = () => {
+        const f = search.value.trim().toLocaleLowerCase('fr');
+        const shown = qs.filter(q => !f || (q.title + ' ' + (q.author || '')).toLocaleLowerCase('fr').includes(f));
+        grid.replaceChildren(...shown.map(q => h('div.qtile', null,
+          h('div.cover', null, q.title),
+          h('div.meta', null, `${q.count} question${q.count > 1 ? 's' : ''}${q.author ? ' · par ' + q.author : ''}`, mine[q.id] ? ' · ✏️ à toi' : ''),
+          h('div.acts', null,
+            h('button.btn.green.small', { onclick: () => start({ quizId: q.id }) }, '▶ Lancer'),
+            h('a.btn.ghost.small', { href: '/solo?quiz=' + encodeURIComponent(q.id) }, '🎯 Solo'),
+            mine[q.id] ? h('a.btn.ghost.small', { href: '/create?id=' + encodeURIComponent(q.id) }, 'Modifier')
+              : h('button.btn.ghost.small', { title: 'Créer ta propre copie modifiable', onclick: () => duplicate(q.id) }, '⧉ Dupliquer')))));
+        if (!shown.length) grid.replaceChildren(h('p.muted', null, qs.length ? 'Aucun quiz ne correspond.' : 'Aucun quiz pour l\'instant, crée le premier !'));
+      };
+      search.addEventListener('input', draw);
+      list.replaceWith(h('div', null, search, grid)); draw();
       if (preset && qs.some(q => q.id === preset)) start({ quizId: preset });
     } catch (e) { list.replaceChildren(h('p.err', null, e.message)); }
   }
