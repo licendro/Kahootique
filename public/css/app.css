@@ -299,3 +299,26 @@ body:has(.ptbar.show) .pqtext { top: calc(3rem + 26px); }
 
 .expl-box { background: #fff8d6; color: #4a3b00; border-radius: 8px; padding: .8rem 1rem; margin-top: .8rem; font-size: clamp(1rem, 2.6vh, 1.8rem); font-weight: 600; text-align: center; }
 .pexpl { background: #fff8d6; color: #4a3b00; border-radius: 8px; padding: .7rem; font-size: .95rem; font-weight: 600; max-width: 92vw; }
+
+/* ---------- écran hôte sur téléphone : compact et lisible ---------- */
+.hmain { padding-bottom: calc(var(--hbar, 5rem) + .8rem); }
+.hans { cursor: default; user-select: none; -webkit-user-select: none; }
+@media (max-width: 700px) {
+  .hmain { padding: .6rem .6rem calc(var(--hbar, 5rem) + .6rem); }
+  .hq-text { font-size: 1.15rem; padding: .7rem; }
+  .hq-mid { padding: .5rem 0; gap: .5rem; }
+  .timer { width: 64px; height: 64px; font-size: 1.8rem; }
+  .answered-box { font-size: 1.6rem; }
+  .answered-box small { font-size: .85rem; }
+  .hgrid { gap: .4rem; }
+  .hans { font-size: .95rem; min-height: 3rem; padding: .55rem .6rem; gap: .5rem; word-break: normal; overflow-wrap: anywhere; hyphens: auto; box-shadow: none; }
+  .hans .shape { width: 1.2em; height: 1.2em; }
+  .hbar { padding: .35rem; gap: .3rem; }
+  .hbar .btn { padding: .45rem .6rem; font-size: .82rem; }
+  .hbar .btn.white { font-size: 1rem; padding: .5rem 1rem; }
+  .reveal-stat { font-size: 1rem; } .reveal-stat b { font-size: 1.8rem; }
+  .chart { height: 24vh; gap: .6rem; }
+  .bar .lab { font-size: 1rem; }
+  .pin-corner { display: none; }
+  .expl-box { font-size: 1rem; }
+}

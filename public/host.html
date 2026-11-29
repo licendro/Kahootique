@@ -21,6 +21,8 @@
 (function () {
   const { $, h, store } = K;
   const main = $('#main'), bar = $('#bar'), drawer = $('#drawer');
+  // la barre de boutons du bas ne doit jamais cacher les réponses (elle fait 1 à 4 lignes selon l'écran)
+  try { new ResizeObserver(() => document.body.style.setProperty('--hbar', (bar.classList.contains('hidden') ? 0 : bar.offsetHeight) + 'px')).observe(bar); } catch {}
   const socket = io();
   let st = null, lastKey = '', tick = null, drawerKind = null, cfg = { ai: false };
   K.muted = store.get('muted', false);

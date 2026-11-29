@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 /*
  * Test de charge : des joueurs IA rejoignent une vraie partie et répondent.
- * Usage (sur le VPS) :  node tests/bots.js PIN [nombre=50] [url=http://127.0.0.1:3020]
+ * Usage (sur le VPS) :  node tests/bots.js PIN [nombre=50] [url=PUBLIC_URL du .env]
  * Chaque bot répond au hasard après un délai variable (certains sont rapides, d'autres lents,
  * quelques-uns ne répondent pas). Ctrl+C pour tout arrêter.
  */
 const { io } = require('socket.io-client');
+try { require('dotenv').config({ path: require('path').join(__dirname, '..', '.env'), quiet: true }); } catch { /* sans .env */ }
 
 const PIN = String(process.argv[2] || '').replace(/\D/g, '');
 const N = Math.min(200, Math.max(1, +process.argv[3] || 50));
-const URL = process.argv[4] || `http://127.0.0.1:${process.env.PORT || 3020}`;
+const URL = process.argv[4] || process.env.PUBLIC_URL || `http://127.0.0.1:${process.env.PORT || 3020}`;
 if (PIN.length !== 6) { console.log('Usage : node tests/bots.js PIN [nombre=50] [url]'); process.exit(1); }
 
 const NOMS = ['Pandore', 'Gendarmette', 'Brigadier', 'Képi', 'Sirène', 'Gyro', 'Matricule', 'Planton', 'Rondier', 'Motard',
