@@ -12,20 +12,29 @@
 <div class="bg-shapes"><i></i><i></i></div>
 <main class="center">
   <div style="text-align:center"><div class="badge-gend">🫡</div><h1 class="logo">Ka<span>hoot</span>ique<small id="tagline"></small></h1></div>
-  <form class="card stack" id="f" autocomplete="off">
+  <div class="stack" id="step-choice">
+    <button class="btn big home-btn join" id="b-join" type="button"><span class="ic">📱</span><span><b>Rejoindre une partie</b><small>J'ai un code PIN</small></span></button>
+    <a class="btn big home-btn host" href="/host"><span class="ic">🖥️</span><span><b>Héberger une partie</b><small>Écran principal : quiz prêts, IA, QR code</small></span></a>
+    <a class="btn ghost" href="/create" style="text-align:center;text-decoration:none">✏️ Créer ou modifier un quiz</a>
+  </div>
+  <form class="card stack hidden" id="f" autocomplete="off">
     <div id="step-pin">
       <input class="input" id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Code PIN" aria-label="Code PIN">
     </div>
     <div id="step-name" class="hidden">
       <input class="input" id="name" maxlength="16" placeholder="Pseudo" aria-label="Pseudo" autocapitalize="words">
+      <div class="photo-pick" style="margin-top:.7rem">
+        <span id="av-prev"></span>
+        <label class="btn ghost small">📷 Photo de profil (facultatif)<input type="file" accept="image/*" id="photo" hidden></label>
+        <button type="button" class="btn ghost small hidden" id="av-del" aria-label="Retirer la photo">✕</button>
+      </div>
     </div>
     <button class="btn big" id="go" type="submit">Entrer</button>
     <p class="err" id="err"></p>
+    <button class="btn ghost small" type="button" id="back">← Retour</button>
   </form>
 </main>
-<div class="foot">
-  <a href="/host">Lancer une partie</a> · <a href="/create">Créer un quiz</a>
-</div>
+
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/common.js"></script>
 <script>
@@ -38,14 +47,36 @@
   $('#tagline').textContent = K.t('tagline');
   $('#pin').placeholder = K.t('pin'); $('#name').placeholder = K.t('name'); $('#go').textContent = K.t('enter');
 
+  let avatar = store.get('lastAvatar', null);
+  function drawAvatar() {
+    const name = $('#name').value.trim() || '?';
+    $('#av-prev').replaceChildren(avatar ? K.h('span.avatar', { style: { width: '52px', height: '52px' } }, K.h('img', { src: avatar, alt: '' })) : K.avatar(null, { name }, 52));
+    $('#av-del').classList.toggle('hidden', !avatar);
+  }
+  $('#photo').addEventListener('change', async e => {
+    try { avatar = await K.photoToDataUrl(e.target.files[0]); store.set('lastAvatar', avatar); drawAvatar(); }
+    catch (x) { err(x.message); }
+    e.target.value = '';
+  });
+  $('#av-del').addEventListener('click', () => { avatar = null; store.del('lastAvatar'); drawAvatar(); });
+  $('#name').addEventListener('input', () => { if (!avatar) drawAvatar(); });
   function showName() {
     $('#step-pin').classList.add('hidden');
     $('#step-name').classList.remove('hidden');
     $('#go').textContent = K.t('go');
     $('#name').value = store.get('lastName', '');
+    drawAvatar();
     setTimeout(() => $('#name').focus(), 50);
   }
-  if (pin) { $('#pin').value = pin; showName(); } else setTimeout(() => $('#pin').focus(), 50);
+  function showJoin() { $('#step-choice').classList.add('hidden'); $('#f').classList.remove('hidden'); }
+  $('#b-join').addEventListener('click', () => { showJoin(); setTimeout(() => $('#pin').focus(), 50); });
+  $('#back').addEventListener('click', () => {
+    history.replaceState(null, '', '/'); pin = ''; err();
+    $('#f').classList.add('hidden'); $('#step-choice').classList.remove('hidden');
+    $('#step-name').classList.add('hidden'); $('#step-pin').classList.remove('hidden'); $('#go').textContent = K.t('enter');
+  });
+  // arrivée par le QR code : on va directement au choix du pseudo
+  if (pin) { showJoin(); $('#pin').value = pin; showName(); }
 
   $('#f').addEventListener('submit', async e => {
     e.preventDefault(); err();
@@ -58,7 +89,7 @@
     const name = $('#name').value.trim();
     if (name.length < 2) return err('Choisis un pseudo (2 caractères min.)');
     $('#go').disabled = true;
-    const r = await K.emit(socket, 'player:join', { pin, name });
+    const r = await K.emit(socket, 'player:join', { pin, name, avatar });
     $('#go').disabled = false;
     if (r.error) {
       err(r.error);

@@ -138,11 +138,65 @@
     document.body.classList.toggle('theme-gend', K.theme === 'gendarmerie');
   };
   K.t = (key, ...a) => { const v = TXT[K.theme][key]; return typeof v === 'function' ? v(...a) : v; };
-  K.grade = rank => { const g = TXT[K.theme].grades; return g && rank ? g[Math.min(rank, g.length) - 1] : null; };
+  K.grade = (rank, score) => { const g = TXT[K.theme].grades; if (!g || !rank) return null; return score === 0 ? g[g.length - 1] : g[Math.min(rank, g.length) - 1]; };
   /* sirène deux tons « pin-pon » */
   K.siren = (times = 2) => {
     if (K.muted) return;
     for (let i = 0; i < times * 2; i++) setTimeout(() => K.beep(i % 2 ? 488 : 435, .38, 'triangle', .06), i * 400);
   };
   if (document.body) K.setTheme('gendarmerie'); else document.addEventListener('DOMContentLoaded', () => K.setTheme(K.theme));
+})();
+
+/* ---------- Avatars ---------- */
+(function () {
+  const COLORS = ['#e21b3c', '#1368ce', '#d89e00', '#26890c', '#864cbf', '#0aa3a3', '#e2631b', '#c2185b'];
+  const hash = s => { let x = 0; for (const c of s) x = (x * 31 + c.charCodeAt(0)) | 0; return Math.abs(x); };
+  /** Pastille ronde : la photo si le joueur en a une, sinon ses initiales sur une couleur. */
+  K.avatar = (pin, p, size = 40) => {
+    const box = K.h('span.avatar', { style: { width: size + 'px', height: size + 'px', fontSize: Math.round(size * 0.42) + 'px' } });
+    if (p && p.av) {
+      const img = K.h('img', { src: `/api/avatar/${pin}/${encodeURIComponent(p.id)}?v=${p.av}`, alt: '' });
+      img.onerror = () => { img.remove(); box.textContent = initials(p.name); box.style.background = COLORS[hash(p.name || '?') % COLORS.length]; };
+      box.append(img);
+    } else {
+      box.textContent = initials(p && p.name);
+      box.style.background = COLORS[hash((p && p.name) || '?') % COLORS.length];
+    }
+    return box;
+  };
+  const initials = n => (n || '?').trim().split(/\s+/).slice(0, 2).map(w => [...w][0]).join('').toUpperCase();
+  /** Lit une photo choisie par l'utilisateur, la recadre en carré 128 px et la compresse en JPEG. */
+  K.photoToDataUrl = file => new Promise((res, rej) => {
+    if (!file || !/^image\//.test(file.type)) return rej(new Error('Choisis une image'));
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const S = 128, c = document.createElement('canvas'); c.width = c.height = S;
+      const s = Math.min(img.naturalWidth, img.naturalHeight);
+      c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, S, S);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.75));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Image illisible')); };
+    img.src = url;
+  });
+  /** Confettis (canvas plein écran, se nettoie tout seul). */
+  K.confetti = (ms = 4000) => {
+    const c = K.h('canvas', { style: { position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 40 } });
+    document.body.append(c);
+    const ctx = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+    const cols = ['#e21b3c', '#1368ce', '#d89e00', '#26890c', '#ffffff', '#c9a227'];
+    const parts = Array.from({ length: 160 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, w: 6 + Math.random() * 6, col: cols[Math.floor(Math.random() * cols.length)] }));
+    const t0 = performance.now();
+    (function frame(t) {
+      ctx.clearRect(0, 0, c.width, c.height);
+      for (const p of parts) { p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); ctx.restore(); }
+      if (t - t0 < ms) requestAnimationFrame(frame); else c.remove();
+    })(t0);
+  };
+  /** Compteur qui défile d'une valeur à l'autre. */
+  K.countUp = (el, from, to, ms = 900) => {
+    const t0 = performance.now();
+    (function f(t) { const k = Math.min(1, (t - t0) / ms); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))).toLocaleString('fr-FR'); if (k < 1) requestAnimationFrame(f); })(t0);
+  };
 })();

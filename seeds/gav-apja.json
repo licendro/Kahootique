@@ -127,7 +127,7 @@
   {
    "type": "qcm",
    "text": "Combien existe-t-il de classes de contraventions ?",
-   "time": 10,
+   "time": 20,
    "answers": [
     {
      "text": "5",
@@ -167,7 +167,7 @@
   {
    "type": "qcm",
    "text": "Un crime ou délit flagrant, c'est une infraction qui…",
-   "time": 25,
+   "time": 20,
    "answers": [
     {
      "text": "Se commet actuellement ou vient de se commettre",
@@ -208,12 +208,12 @@
    "type": "vf",
    "text": "Un APJA peut décider seul de placer une personne en garde à vue.",
    "correct": false,
-   "time": 15
+   "time": 20
   },
   {
    "type": "qcm",
    "text": "Durée initiale maximale d'une garde à vue (droit commun) ?",
-   "time": 10,
+   "time": 20,
    "answers": [
     {
      "text": "12 heures"
@@ -253,7 +253,7 @@
   {
    "type": "qcm",
    "text": "Durée maximale d'une vérification d'identité ?",
-   "time": 10,
+   "time": 20,
    "answers": [
     {
      "text": "24 heures"
@@ -273,7 +273,7 @@
   {
    "type": "qcm",
    "text": "Délai de prescription de l'action publique pour un délit ?",
-   "time": 15,
+   "time": 20,
    "answers": [
     {
      "text": "6 ans",
@@ -293,7 +293,7 @@
   {
    "type": "qcm",
    "text": "Délai de prescription de l'action publique pour un crime (droit commun) ?",
-   "time": 15,
+   "time": 20,
    "answers": [
     {
      "text": "20 ans",
@@ -314,7 +314,7 @@
    "type": "vf",
    "text": "Les APJA doivent rendre compte à leurs chefs des crimes, délits et contraventions dont ils ont connaissance.",
    "correct": true,
-   "time": 15
+   "time": 20
   },
   {
    "type": "qcm",

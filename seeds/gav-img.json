@@ -67,7 +67,7 @@
   {
    "type": "qcm",
    "text": "En quelle année la maréchaussée devient-elle gendarmerie nationale ?",
-   "time": 15,
+   "time": 20,
    "answers": [
     {
      "text": "1789"
@@ -108,7 +108,7 @@
    "type": "vf",
    "text": "Depuis son rattachement au ministère de l'Intérieur, la gendarmerie a perdu son statut militaire.",
    "correct": false,
-   "time": 15
+   "time": 20
   },
   {
    "type": "qcm",
@@ -314,13 +314,13 @@
    "type": "vf",
    "text": "Un militaire peut adhérer à un syndicat professionnel.",
    "correct": false,
-   "time": 15
+   "time": 20
   },
   {
    "type": "vf",
    "text": "Les militaires ont le droit de grève.",
    "correct": false,
-   "time": 15
+   "time": 20
   }
  ]
 }

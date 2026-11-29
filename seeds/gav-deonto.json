@@ -27,7 +27,7 @@
   {
    "type": "qcm",
    "text": "Depuis quand ce code commun est-il en vigueur ?",
-   "time": 15,
+   "time": 20,
    "answers": [
     {
      "text": "1er janvier 2014",
@@ -87,7 +87,7 @@
   {
    "type": "qcm",
    "text": "Face à un ordre manifestement illégal et compromettant gravement un intérêt public, le gendarme…",
-   "time": 25,
+   "time": 20,
    "answers": [
     {
      "text": "Doit l'exécuter puis rendre compte"
@@ -108,7 +108,7 @@
    "type": "vf",
    "text": "Toute personne appréhendée est placée sous la protection des forces de l'ordre et préservée de toute violence.",
    "correct": true,
-   "time": 15
+   "time": 20
   },
   {
    "type": "qcm",
@@ -134,7 +134,7 @@
    "type": "vf",
    "text": "Sans signalement précis, un contrôle d'identité peut se fonder sur l'apparence physique de la personne.",
    "correct": false,
-   "time": 15
+   "time": 20
   },
   {
    "type": "qcm",
@@ -160,7 +160,7 @@
    "type": "vf",
    "text": "Le code de déontologie prévoit l'usage du vouvoiement envers la population.",
    "correct": true,
-   "time": 15
+   "time": 20
   },
   {
    "type": "qcm",
@@ -205,7 +205,7 @@
   {
    "type": "qcm",
    "text": "Quelle inspection contrôle les gendarmes ?",
-   "time": 15,
+   "time": 20,
    "answers": [
     {
      "text": "L'IGA"
@@ -246,7 +246,7 @@
    "type": "vf",
    "text": "Le secret professionnel ne s'applique plus une fois le service terminé.",
    "correct": false,
-   "time": 15
+   "time": 20
   },
   {
    "type": "qcm",

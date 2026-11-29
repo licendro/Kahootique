@@ -69,6 +69,21 @@ function sanitizeQuiz(input) {
   return { title, description, author, questions };
 }
 
+/** Photo de profil : data URL JPEG/PNG/WebP, 40 Ko max. Renvoie { buf, type } ou null. */
+function parseAvatar(v) {
+  if (typeof v !== 'string' || v.length > 60000) return null;
+  const m = v.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+  if (!m) return null;
+  const buf = Buffer.from(m[2], 'base64');
+  if (buf.length < 100 || buf.length > 40000) return null;
+  // vérifie la signature du fichier (pas de faux contenu déguisé en image)
+  const sig = buf.subarray(0, 12);
+  const ok = (m[1] === 'image/jpeg' && sig[0] === 0xff && sig[1] === 0xd8)
+    || (m[1] === 'image/png' && sig[0] === 0x89 && sig[1] === 0x50)
+    || (m[1] === 'image/webp' && sig.toString('ascii', 8, 12) === 'WEBP');
+  return ok ? { buf, type: m[1] } : null;
+}
+
 /* ------------------------------------------------------------------ */
 /* Stockage des quiz                                                   */
 /* ------------------------------------------------------------------ */
@@ -358,6 +373,12 @@ app.post('/api/ai/complete', wrap(async (req, res) => {
   res.json({ wrong: await aiWrongAnswers(text, correct, existing, n) });
 }));
 
+app.get('/api/avatar/:pin/:id', (req, res) => {
+  const g = games.get(String(req.params.pin));
+  const p = g && g.players.get(String(req.params.id));
+  if (!p || !p.avatar) return res.status(404).end();
+  res.type(p.avatar.type).set('Cache-Control', 'private, max-age=3600').send(p.avatar.buf);
+});
 app.get('/api/qr.svg', wrap(async (req, res) => {
   const pin = String(req.query.pin || '').replace(/\D/g, '').slice(0, 8);
   if (!pin) return res.status(400).send('PIN manquant');
@@ -411,6 +432,7 @@ function createGame(quiz, settings, hostSocket) {
       shuffle: !!(settings && settings.shuffle),
       allowProposals: settings && settings.allowProposals !== undefined ? !!settings.allowProposals : true,
       autoNext: !!(settings && settings.autoNext),
+      allowAvatars: settings && settings.allowAvatars !== undefined ? !!settings.allowAvatars : true,
       timeOverride: TIMES.includes(+(settings && settings.timeOverride)) ? +settings.timeOverride : 0,
     },
     createdAt: Date.now(),
@@ -675,7 +697,7 @@ function hostView(g) {
     connected: [...g.players.values()].filter(p => p.connected).length,
     distribution: showDist ? distribution(g) : null,
     players: rk.map(({ p, rank }) => ({
-      id: p.id, name: p.name, score: p.score, rank, streak: p.streak, connected: p.connected,
+      id: p.id, name: p.name, av: p.av || 0, score: p.score, rank, streak: p.streak, connected: p.connected,
       answered: g.answers.has(p.id), prevRank: p.prevRank || 0,
       last: p.results[g.qIndex] ? { correct: p.results[g.qIndex].correct, points: p.results[g.qIndex].points } : null,
     })),
@@ -685,7 +707,7 @@ function hostView(g) {
 function playerView(g, p) {
   const r = g.qIndex >= 0 ? p.results[g.qIndex] : null;
   const a = g.answers.get(p.id);
-  const rk = (g.phase === 'podium') ? ranking(g).slice(0, 3).map(({ p: x, rank }) => ({ name: x.name, score: x.score, rank })) : null;
+  const rk = (g.phase === 'podium') ? ranking(g).slice(0, 3).map(({ p: x, rank }) => ({ id: x.id, av: x.av || 0, name: x.name, score: x.score, rank })) : null;
   let ahead = null;
   if (g.phase === 'reveal' || g.phase === 'leaderboard' || g.phase === 'podium') {
     const list = ranking(g);
@@ -698,7 +720,7 @@ function playerView(g, p) {
     question: questionPublic(g, currentQ(g), false),
     endsAt: g.endsAt, duration: g.duration, paused: g.paused, remaining: g.remaining, serverNow: now(),
     me: {
-      id: p.id, name: p.name, score: p.score, rank: p.rank || 0, streak: p.streak,
+      id: p.id, name: p.name, av: p.av || 0, score: p.score, rank: p.rank || 0, streak: p.streak,
       answered: !!a, choice: a ? a.choice : (r ? r.choice : null),
       result: (g.phase === 'reveal' || g.phase === 'leaderboard' || g.phase === 'podium') && r ? r : null,
     },
@@ -821,8 +843,16 @@ io.on('connection', socket => {
     if (d.showOnPhone !== undefined) g.settings.showOnPhone = !!d.showOnPhone;
     if (d.allowProposals !== undefined) g.settings.allowProposals = !!d.allowProposals;
     if (d.autoNext !== undefined) g.settings.autoNext = !!d.autoNext;
+    if (d.allowAvatars !== undefined) {
+      g.settings.allowAvatars = !!d.allowAvatars;
+      if (!g.settings.allowAvatars) for (const p of g.players.values()) { p.avatar = null; p.av = 0; }
+    }
     if (d.theme !== undefined) g.settings.theme = d.theme === 'classique' ? 'classique' : 'gendarmerie';
     broadcast(g);
+  });
+  onHost('host:removeAvatar', (g, d) => {
+    const p = g.players.get(d.id);
+    if (p) { p.avatar = null; p.av = 0; broadcast(g); }
   });
   onHost('host:kick', (g, d) => {
     const p = g.players.get(d.id);
@@ -873,7 +903,9 @@ io.on('connection', socket => {
     const p = {
       id: rid(6), token: rid(), name, score: 0, streak: 0, results: {}, rank: 0, prevRank: 0,
       socketId: socket.id, connected: true, joinedAt: now(),
+      avatar: g.settings.allowAvatars ? parseAvatar(data && data.avatar) : null, av: 0,
     };
+    if (p.avatar) p.av = 1;
     g.players.set(p.id, p);
     socket.data.player = { pin: g.pin, id: p.id };
     ack(cb, { pin: g.pin, playerId: p.id, token: p.token, name });
@@ -914,6 +946,22 @@ io.on('connection', socket => {
     socket.emit('state', playerView(g, p));
     hostLight(g);
     checkAllAnswered(g);
+  });
+
+  socket.on('player:avatar', (data, cb) => {
+    if (limited()) return ack(cb, { error: 'Doucement !' });
+    const ref = socket.data.player;
+    const g = ref && games.get(ref.pin);
+    const p = g && g.players.get(ref.id);
+    if (!p) return ack(cb, { error: 'Pas dans une partie' });
+    if (!g.settings.allowAvatars) return ack(cb, { error: 'Photos désactivées par l\'animateur' });
+    if (data.avatar === null) { p.avatar = null; p.av = 0; }
+    else {
+      const a = parseAvatar(data.avatar);
+      if (!a) return ack(cb, { error: 'Photo invalide ou trop lourde' });
+      p.avatar = a; p.av = (p.av || 0) + 1;
+    }
+    ack(cb, { ok: true }); broadcast(g);
   });
 
   socket.on('player:propose', (data, cb) => {

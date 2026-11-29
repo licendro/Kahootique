@@ -13,7 +13,7 @@
 <div class="gyro hidden" id="gyro"></div>
 <div class="ptop"><span id="t-left">PIN</span><span id="t-right"></span></div>
 <div id="view"></div>
-<div class="pbot"><span id="b-name"></span><span class="score" id="b-score">0</span></div>
+<div class="pbot"><span id="b-name" style="display:flex;align-items:center;gap:.5rem"></span><span class="score" id="b-score">0</span></div>
 
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/common.js"></script>
@@ -44,7 +44,8 @@
 
   function bars() {
     $('#t-left').textContent = 'PIN : ' + st.pin;
-    $('#b-name').textContent = st.me.name;
+    const avKey = st.me.name + ':' + st.me.av;
+    if ($('#b-name').dataset.k !== avKey) { $('#b-name').dataset.k = avKey; $('#b-name').replaceChildren(K.avatar(st.pin, st.me, 30), st.me.name); }
     $('#b-score').textContent = st.me.score.toLocaleString('fr-FR');
     let right = '';
     if (st.qIndex >= 0 && st.phase !== 'podium') right = `${st.qIndex + 1} / ${st.qCount}`;
@@ -55,7 +56,7 @@
     if (!st || kicked) return;
     bars();
     // on ne reconstruit l'écran que s'il a vraiment changé (évite de casser un clic en cours)
-    const key = [st.phase, st.qIndex, st.phase === 'lobby' ? st.playerCount : '', st.me.answered, st.paused, st.me.result && st.me.result.points, st.allowProposals, st.me.rank, st.question && st.question.time].join('|');
+    const key = [st.phase, st.qIndex, st.me.av, st.phase === 'lobby' ? st.playerCount : '', st.me.answered, st.paused, st.me.result && st.me.result.points, st.allowProposals, st.me.rank, st.question && st.question.time].join('|');
     if (key === lastKey) return;
     lastKey = key;
     clearInterval(tick);
@@ -74,6 +75,12 @@
         h('div.pill', null, st.title),
         h('p.muted', null, `👤 ${st.playerCount} joueur${st.playerCount > 1 ? 's' : ''} dans la partie`),
       ];
+      kids.unshift(K.avatar(st.pin, st.me, 84));
+      const file = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async e => {
+        try { const a = await K.photoToDataUrl(e.target.files[0]); const r = await K.emit(socket, 'player:avatar', { avatar: a }); if (r.error) K.toast(r.error); else { store.set('lastAvatar', a); K.toast('Photo mise à jour 📸'); } }
+        catch (x) { K.toast(x.message); }
+      } });
+      kids.push(h('label.btn.ghost', null, st.me.av ? '📷 Changer de photo' : '📷 Ajouter une photo', file));
       if (st.allowProposals) kids.push(h('button.btn.white', { onclick: openPropose }, K.t('propose')));
       return h('div.pscreen', null, kids);
     },
@@ -119,11 +126,12 @@
     podium() {
       const r = st.me.rank;
       const medal = r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : '🎉';
+      if (r && r <= 3) setTimeout(() => K.confetti(5000), 600);
       return h('div.pscreen', null,
-        h('div.big-emoji.pop', null, medal),
+        h('div.pop', { style: { position: 'relative' } }, K.avatar(st.pin, st.me, 110), h('div', { style: { position: 'absolute', right: '-14px', bottom: '-10px', fontSize: '3rem' } }, medal)),
         h('h2', null, r ? `Tu termines ${r === 1 ? '1er' : r + 'e'} !` : 'Partie terminée'),
         h('div.pill', null, st.me.score.toLocaleString('fr-FR') + ' points'),
-        K.grade(r) ? h('div.grade', null, 'Grade final : ' + K.grade(r)) : null,
+        K.grade(r, st.me.score) ? h('div.grade', null, 'Grade final : ' + K.grade(r, st.me.score)) : null,
         r > 3 ? h('p.muted', null, K.t('podiumOther')) : h('p.muted', null, K.t('podiumWin')),
         h('p.muted', null, K.t('stay')));
     },
@@ -141,13 +149,14 @@
     const sub = !r || r.choice == null ? K.t('noneSub') : ok ? K.t('okSub') : K.t('koSub');
     if (ok && st.me.streak >= 2) kids.push(h('div.pill', null, K.t('streak', st.me.streak)));
     kids.push(h('div.pill', null, ok ? `+ ${r.points.toLocaleString('fr-FR')}` : sub));
+    if (r && r.choice != null && r.ms != null) kids.push(h('p.speed', null, `⏱ Répondu en ${(r.ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s` + (ok ? ' — plus tu es rapide, plus tu marques !' : '')));
     if (ok && sub) kids.push(h('p.muted', null, sub));
     if (!ok && st.question && st.question.answers) {
       const good = st.question.answers.filter(a => a.correct && a.text).map(a => a.text);
       if (good.length) kids.push(h('p', null, 'Bonne réponse : ' + good.join(' / ')));
     }
-    if (lb && st.me.rank && st.me.rank <= 5) kids.push(h('div.pill', null, K.t('top5')));
-    if (K.grade(st.me.rank)) kids.push(h('div.grade', null, 'Grade : ' + K.grade(st.me.rank)));
+    if (lb && st.me.rank && st.me.rank <= 5 && st.me.score > 0) kids.push(h('div.pill', null, K.t('top5')));
+    if (K.grade(st.me.rank, st.me.score)) kids.push(h('div.grade', null, 'Grade : ' + K.grade(st.me.rank, st.me.score)));
     if (st.me.rank) kids.push(h('p', null, `Tu es ${st.me.rank === 1 ? '1er 👑' : st.me.rank + 'e'}`));
     if (st.ahead) kids.push(h('p.muted', null, st.ahead.gap > 0 ? `à ${st.ahead.gap.toLocaleString('fr-FR')} pts de ${st.ahead.name}` : `à égalité avec ${st.ahead.name}`));
     return h('div.pscreen', null, kids);

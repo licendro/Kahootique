@@ -27,7 +27,7 @@
   {
    "type": "qcm",
    "text": "Quelles sont les deux conditions cumulatives d'usage de l'arme (L435-1) ?",
-   "time": 25,
+   "time": 20,
    "answers": [
     {
      "text": "Uniforme et présence d'un OPJ"
@@ -47,7 +47,7 @@
   {
    "type": "qcm",
    "text": "Combien de cas d'usage des armes l'article L435-1 prévoit-il ?",
-   "time": 10,
+   "time": 20,
    "answers": [
     {
      "text": "3"
@@ -68,7 +68,7 @@
    "type": "vf",
    "text": "Pour utiliser son arme au titre de L435-1, le gendarme doit être en uniforme ou porter des insignes apparents.",
    "correct": true,
-   "time": 15
+   "time": 20
   },
   {
    "type": "qcm",
@@ -93,7 +93,7 @@
   {
    "type": "qcm",
    "text": "Pour la légitime défense, la riposte doit être…",
-   "time": 25,
+   "time": 20,
    "answers": [
     {
      "text": "Nécessaire, simultanée et proportionnée",
@@ -173,7 +173,7 @@
   {
    "type": "qcm",
    "text": "Quelle est l'arme de poing individuelle du gendarme ?",
-   "time": 15,
+   "time": 20,
    "answers": [
     {
      "text": "Le HK416"
@@ -193,7 +193,7 @@
   {
    "type": "qcm",
    "text": "Selon l'article 803 du CPP, une personne peut être menottée si elle est…",
-   "time": 25,
+   "time": 20,
    "answers": [
     {
      "text": "Interpellée, dans tous les cas"
@@ -234,7 +234,7 @@
    "type": "vf",
    "text": "La fouille d'une personne est une palpation de sécurité que tout APJA peut faire librement.",
    "correct": false,
-   "time": 15
+   "time": 20
   },
   {
    "type": "qcm",
@@ -259,7 +259,7 @@
   {
    "type": "qcm",
    "text": "Avant de disperser par la force un attroupement, combien de sommations faut-il ?",
-   "time": 10,
+   "time": 20,
    "answers": [
     {
      "text": "3"
@@ -280,7 +280,7 @@
    "type": "vf",
    "text": "Le refus d'obtempérer est une simple contravention.",
    "correct": false,
-   "time": 15
+   "time": 20
   }
  ]
 }

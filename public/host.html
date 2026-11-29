@@ -62,16 +62,16 @@
     bar.classList.add('hidden'); closeDrawer();
     try { cfg = await K.api('/api/config'); } catch {}
     const preset = new URLSearchParams(location.search).get('quiz');
-    const opts = Object.assign({ theme: 'gendarmerie' }, store.get('hostOpts', { introSeconds: 4, showOnPhone: true, shuffle: false, autoNext: false, allowProposals: true, timeOverride: 0 }));
+    const opts = Object.assign({ theme: 'gendarmerie' }, store.get('hostOpts2', { introSeconds: 4, showOnPhone: true, shuffle: false, autoNext: false, allowProposals: true, timeOverride: 20, allowAvatars: true }));
     K.setTheme(opts.theme);
-    const themeSel = h('select.sel', { onchange: e => { opts.theme = e.target.value; store.set('hostOpts', opts); K.setTheme(opts.theme); setup(); } },
+    const themeSel = h('select.sel', { onchange: e => { opts.theme = e.target.value; store.set('hostOpts2', opts); K.setTheme(opts.theme); setup(); } },
       [['gendarmerie', '🚓 Gendarmerie'], ['classique', '🎉 Classique']].map(([v, l]) => h('option', { value: v, selected: opts.theme === v || null }, l)));
     const list = h('div.qlist', null, h('p.muted', null, 'Chargement…'));
     const chk = (k, label) => h('label.switch', null, h('span', null, label),
-      h('input', { type: 'checkbox', checked: opts[k] || null, onchange: e => { opts[k] = e.target.checked; store.set('hostOpts', opts); } }));
-    const intro = h('select.sel', { onchange: e => { opts.introSeconds = +e.target.value; store.set('hostOpts', opts); } },
+      h('input', { type: 'checkbox', checked: opts[k] || null, onchange: e => { opts[k] = e.target.checked; store.set('hostOpts2', opts); } }));
+    const intro = h('select.sel', { onchange: e => { opts.introSeconds = +e.target.value; store.set('hostOpts2', opts); } },
       [0, 2, 4, 6, 8].map(v => h('option', { value: v, selected: opts.introSeconds === v || null }, v ? v + ' s' : 'Aucune')));
-    const tov = h('select.sel', { onchange: e => { opts.timeOverride = +e.target.value; store.set('hostOpts', opts); } },
+    const tov = h('select.sel', { onchange: e => { opts.timeOverride = +e.target.value; store.set('hostOpts2', opts); } },
       [0, 5, 10, 20, 30, 60, 90, 120].map(v => h('option', { value: v, selected: opts.timeOverride === v || null }, v ? v + ' s' : 'Celui du quiz')));
 
     const aiTheme = h('input.input.left', { placeholder: 'Ex. : Les capitales d\'Europe, le code de la route…', maxlength: 200 });
@@ -97,6 +97,7 @@
         chk('showOnPhone', 'Afficher la question et les réponses sur les téléphones'),
         chk('shuffle', 'Mélanger l\'ordre des questions'),
         chk('allowProposals', 'Les joueurs peuvent proposer des questions dans la salle d\'attente'),
+        chk('allowAvatars', 'Les joueurs peuvent mettre une photo de profil'),
         chk('autoNext', 'Enchaîner automatiquement (sans cliquer sur Suivant)')),
       h('div.row', { style: { justifyContent: 'space-between', margin: '1.2rem 0 .6rem' } },
         h('h2', { style: { margin: 0 } }, 'Choisis un quiz'), h('a.btn.white.small', { href: '/create' }, '➕ Créer un quiz')),
@@ -139,7 +140,7 @@
     renderBar();
     if (drawerKind) openDrawer(drawerKind);
     const key = [st.pin, st.phase, st.qIndex, st.paused, st.locked, st.qCount,
-      st.phase === 'lobby' ? st.players.map(p => p.id + p.connected).join(',') : '',
+      st.phase === 'lobby' ? st.players.map(p => p.id + p.connected + p.av).join(',') : '',
       st.question && st.question.time, st.duration].join('|');
     if (key === lastKey) { updateLive(); return; }
     lastKey = key;
@@ -158,7 +159,7 @@
       const base = cfg.publicUrl || location.origin;
       const url = base + '/?pin=' + st.pin;
       const names = h('div.names', null, st.players.length
-        ? st.players.map(p => h('div.name' + (p.connected ? '' : '.off'), { title: 'Cliquer pour retirer', onclick: () => kick(p) }, p.name))
+        ? st.players.map(p => h('div.name' + (p.connected ? '' : '.off'), { title: 'Cliquer pour retirer', onclick: () => kick(p) }, K.avatar(st.pin, p, 34), p.name))
         : h('p.muted', { style: { fontSize: '1.3rem' } }, K.t('hostWait')));
       return h('div', { style: { display: 'flex', flexDirection: 'column', flex: 1 } },
         h('div.lobby-top', null,
@@ -223,24 +224,69 @@
         chart, h('div', { style: { height: '1rem' } }), answersGrid(q, true));
     },
     leaderboard() {
-      const top = st.players.slice(0, 5);
-      return h('div.lb', null, h('h2', null, K.t('leaderboard')),
-        top.length ? top.map(p => h('div.lbrow', null,
-          h('span', null, p.rank + '. ' + p.name, p.prevRank && p.rank < p.prevRank ? h('span.up', null, '▲' + (p.prevRank - p.rank)) : null,
-            p.streak >= 2 ? h('span', { style: { marginLeft: '.5rem' } }, '🔥' + p.streak) : null),
-          h('span', null, K.grade(p.rank) ? h('span.grade', { style: { marginRight: '.6rem' } }, K.grade(p.rank)) : null, fmt(p.score)))) : h('p.muted', { style: { textAlign: 'center' } }, 'Aucun joueur'));
+      // Kahoot : on part de l'ancien classement puis chacun glisse à sa nouvelle place
+      const ROW = 74, N = 5;
+      const list = st.players;
+      if (!list.length) return h('div.lb', null, h('h2', null, K.t('leaderboard')), h('p.muted', { style: { textAlign: 'center' } }, 'Aucun joueur'));
+      const before = list.map(p => ({ p, old: p.score - ((p.last && p.last.points) || 0) }))
+        .sort((x, y) => y.old - x.old || (x.p.prevRank || 99) - (y.p.prevRank || 99));
+      const oldPos = new Map(before.map((x, i) => [x.p.id, i]));
+      const shown = list.slice(0, N);
+      const box = h('div.sb', { style: { height: (Math.min(N, list.length) * ROW) + 'px' } });
+      const rows = shown.map(p => {
+        const op = oldPos.get(p.id), gain = (p.last && p.last.points) || 0;
+        const sc = h('span.sc', null, fmt(p.score - gain));
+        const moved = op - (p.rank - 1);
+        const row = h('div.sbrow' + (p.rank === 1 ? '.first' : ''), { style: { top: Math.min(op, N) * ROW + 'px', opacity: op >= N ? 0 : 1 } },
+          h('span.rk', null, p.rank), K.avatar(st.pin, p, 44),
+          h('span.nm', null, p.name, p.streak >= 2 ? '  🔥' + p.streak : ''),
+          h('span.mv', null, moved > 0 ? '▲' + moved : ''),
+          gain ? h('span.gain', null, '+' + fmt(gain)) : null,
+          K.grade(p.rank, p.score) ? h('span.grade', null, K.grade(p.rank, p.score)) : null, sc);
+        return { row, p, sc, gain };
+      });
+      box.append(...rows.map(r => r.row));
+      setTimeout(() => {
+        rows.forEach(({ row, p, sc, gain }) => {
+          row.style.top = (p.rank - 1) * ROW + 'px'; row.style.opacity = 1; row.classList.add('show-gain');
+          if (gain) K.countUp(sc, p.score - gain, p.score, 1100);
+        });
+        K.beep(660, .08, 'triangle', .05); setTimeout(() => K.beep(880, .12, 'triangle', .05), 120);
+      }, 900);
+      const next = st.qIndex + 1 < st.qCount && st.hasMore ? `Question suivante : ${st.qIndex + 2} / ${st.qCount}` : 'Prochaine étape : le podium 🏆';
+      return h('div.lb', null, h('h2', null, K.t('leaderboard')), box, h('p.muted', { style: { textAlign: 'center', marginTop: '1.2rem' } }, next));
     },
     podium() {
+      // Révélation façon Kahoot : 3e, puis 2e, roulement de tambour, puis le 1er avec confettis
       const p = st.players;
+      const drum = h('div.drum', null, '');
       const pod = (r, cls, medal) => {
         const x = p[r - 1];
-        return h('div.pod.' + cls, null, h('div.who', null, x ? x.name : '—'),
-          h('div.block', null, h('div.medal', null, medal), x ? h('div', null, fmt(x.score)) : null));
+        return h('div.pod.' + cls, null,
+          h('div.who', null, x ? K.avatar(st.pin, x, r === 1 ? 110 : 84) : null, x ? x.name : '—', x && K.grade(r, x.score) ? h('span.grade', null, K.grade(r, x.score)) : null),
+          h('div.block', null, h('div.medal', null, medal), x ? h('div', null, fmt(x.score) + ' pts') : null));
       };
-      if (!K.muted) { setTimeout(() => K.beep(523, .15, 'triangle', .07), 2600); setTimeout(() => K.beep(659, .15, 'triangle', .07), 2800); setTimeout(() => K.beep(784, .4, 'triangle', .07), 3000); }
+      const p1 = pod(1, 'p1', '🥇'), p2 = pod(2, 'p2', '🥈'), p3 = pod(3, 'p3', '🥉');
+      const steps = [
+        [600, () => { drum.textContent = p.length >= 3 ? 'À la 3e place…' : ''; }],
+        [1600, () => { p3.classList.add('on'); K.beep(523, .25, 'triangle', .07); }],
+        [3200, () => { drum.textContent = p.length >= 2 ? 'À la 2e place…' : ''; }],
+        [4200, () => { p2.classList.add('on'); K.beep(659, .25, 'triangle', .07); }],
+        [5600, () => { drum.textContent = '🥁 Et le grand vainqueur est…'; for (let i = 0; i < 14; i++) setTimeout(() => K.beep(110 + (i % 2) * 20, .06, 'square', .04), i * 90); }],
+        [7200, () => {
+          p1.classList.add('on'); drum.textContent = p[0] ? `🎉 Bravo ${p[0].name} !` : '';
+          K.confetti(6000);
+          if (K.theme === 'gendarmerie') K.siren(2); else [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => K.beep(f, .3, 'triangle', .07), i * 150));
+        }],
+      ];
+      steps.forEach(([t, fn]) => setTimeout(() => { if (st && st.phase === 'podium') fn(); }, t));
+      const full = h('div.lb.hidden', { style: { marginTop: '1rem' } }, p.map(x => h('div.lbrow', null,
+        h('span', { style: { display: 'flex', alignItems: 'center', gap: '.6rem' } }, x.rank + '.', K.avatar(st.pin, x, 32), x.name), h('span', null, fmt(x.score)))));
       return h('div', { style: { display: 'flex', flexDirection: 'column', flex: 1 } },
         h('h2', { style: { textAlign: 'center', fontSize: '2.4rem', margin: '.5rem 0' } }, K.t('podium') + ' — ' + st.title),
-        h('div.podium', null, pod(2, 'p2', '🥈'), pod(1, 'p1', '🥇'), pod(3, 'p3', '🥉')));
+        drum, h('div.podium', null, p2, p1, p3),
+        h('div', { style: { textAlign: 'center', marginTop: '1rem' } }, h('button.btn.ghost', { onclick: e => { full.classList.toggle('hidden'); e.target.textContent = full.classList.contains('hidden') ? 'Voir le classement complet' : 'Masquer le classement'; } }, 'Voir le classement complet')),
+        full);
     },
   };
 
@@ -328,7 +374,8 @@
           h('button.btn.violet.small', { title: 'Aller à cette question', onclick: () => { if (q.status !== 'played' || confirm('Rejouer cette question ? Les points qu\'elle avait donnés seront retirés.')) send('host:goto', { index: i }); } }, '▶')))];
     } else if (kind === 'players') {
       body = [h('h3', null, `Joueurs (${st.players.length})`, close),
-        ...st.players.map(p => h('div.qitem', null, h('span.num', null, p.rank), h('span.t', null, p.name, p.connected ? '' : ' (déconnecté)'),
+        ...st.players.map(p => h('div.qitem', null, h('span.num', null, p.rank), K.avatar(st.pin, p, 30), h('span.t', null, p.name, p.connected ? '' : ' (déconnecté)'),
+          p.av ? h('button.btn.ghost.small', { title: 'Retirer sa photo', onclick: () => send('host:removeAvatar', { id: p.id }) }, '🚫📷') : null,
           st.phase === 'question' ? h('span', null, p.answered ? '✅' : '⏳') : null,
           h('span', null, fmt(p.score)), h('button.btn.red.small', { onclick: () => kick(p) }, '✕')))];
       if (!st.players.length) body.push(h('p.muted', null, 'Personne pour l\'instant.'));
@@ -359,6 +406,7 @@
           [['gendarmerie', '🚓 Gendarmerie'], ['classique', '🎉 Classique']].map(([v, l]) => h('option', { value: v, selected: s.theme === v || null }, l)))),
         sw('showOnPhone', 'Question et réponses visibles sur les téléphones'),
         sw('allowProposals', 'Propositions de questions par les joueurs'),
+        sw('allowAvatars', 'Photos de profil des joueurs'),
         sw('autoNext', 'Enchaînement automatique'),
         h('label.switch', null, h('span', null, 'Partie verrouillée (plus personne ne rejoint)'),
           h('input', { type: 'checkbox', checked: st.locked || null, onchange: e => send('host:lock', { locked: e.target.checked }) })),
