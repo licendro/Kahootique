@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1f4b">
+<meta name="robots" content="noindex">
+<title>Kahootique - Télécommande</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2346178f%22/%3E%3Cpath d=%22M16 6 L26 24 L6 24 Z%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  .rc { max-width: 560px; margin: 0 auto; padding: .8rem .8rem 1.5rem; display: flex; flex-direction: column; gap: .7rem; min-height: 100dvh; }
+  .rhead { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .9rem; }
+  .rq { background: #fff; color: var(--texte); border-radius: 8px; padding: .8rem; font-size: 1.05rem; }
+  .rq .ans { display: flex; align-items: center; gap: .5rem; margin-top: .4rem; padding: .45rem .6rem; border-radius: 6px; color: #fff; font-size: .95rem; }
+  .rq .ans.good { outline: 4px solid #66bf39; }
+  .rq .ans.bad { opacity: .45; }
+  .rq .ans .shape { width: 1.2rem; height: 1.2rem; }
+  .rbig { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .rbig .btn { padding: 1rem .5rem; font-size: 1.05rem; }
+  .rbig .main { grid-column: 1 / -1; font-size: 1.35rem; padding: 1.2rem; }
+  .rstat { display: flex; justify-content: space-around; text-align: center; }
+  .rstat b { display: block; font-size: 2rem; }
+  .rlist { background: rgba(0,0,0,.25); border-radius: 8px; padding: .6rem .8rem; font-size: .95rem; }
+  .rlist .who { display: inline-flex; align-items: center; gap: .3rem; margin: .2rem .5rem .2rem 0; }
+  .expl { background: #fff8d6; color: #4a3b00; border-radius: 8px; padding: .7rem; font-size: .95rem; }
+</style>
+</head>
+<body>
+<div class="bg-shapes"><i></i><i></i></div>
+<main class="rc" id="app"></main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  const { $, h, store } = K;
+  const app = $('#app');
+  const socket = io();
+  let code = store.get('remoteCode', ''), pin = store.get('remotePin', ''), st = null, tick = null;
+  const send = async (ev, data) => { K.vibrate(25); const r = await K.emit(socket, ev, data); if (r.error) K.toast(r.error); return r; };
+
+  socket.on('connect', async () => {
+    if (code && pin) { const r = await K.emit(socket, 'remote:attach', { code, pin }); if (!r.error) return; }
+    if (code) list(); else login();
+  });
+  socket.on('disconnect', () => K.toast('Connexion perdue… reconnexion', 3000));
+  socket.on('state', s => { K.sync(s.serverNow); if (s.settings) K.setTheme(s.settings.theme); st = s; render(); });
+  socket.on('answers', a => { if (!st) return; st.answered = a.answered; st.connected = a.connected; const ids = new Set(a.ids); st.players.forEach(p => p.answered = ids.has(p.id)); render(); });
+  socket.on('toast', d => K.toast(d.msg));
+
+  function login(msg) {
+    st = null; clearInterval(tick);
+    const inp = h('input.input', { type: 'password', placeholder: 'Code secret', autocomplete: 'current-password' });
+    app.replaceChildren(h('div.center', { style: { minHeight: '80dvh' } },
+      h('div', { style: { textAlign: 'center' } }, h('div.badge-gend', null, '📱'), h('h1.logo', null, 'Ka', h('span', null, 'hoot'), 'ique', h('small', null, 'Télécommande de l\'animateur'))),
+      h('form.card.stack', { onsubmit: async e => {
+        e.preventDefault();
+        const r = await K.emit(socket, 'remote:list', { code: inp.value });
+        if (r.error) { err.textContent = r.error; return; }
+        code = inp.value; store.set('remoteCode', code); list(r.games);
+      } }, inp, h('button.btn.big', { type: 'submit' }, 'Déverrouiller'), h('p.err', null, msg || '')),
+      h('p.muted', { style: { textAlign: 'center', fontSize: '.85rem' } }, 'Le code est celui de REMOTE_CODE dans le fichier .env du serveur. Il reste enregistré sur ce téléphone.')));
+    const err = app.querySelector('.err');
+  }
+
+  async function list(games) {
+    st = null; clearInterval(tick);
+    if (!games) {
+      const r = await K.emit(socket, 'remote:list', { code });
+      if (r.error) { store.del('remoteCode'); code = ''; return login(r.error); }
+      games = r.games;
+    }
+    app.replaceChildren(
+      h('div.rhead', null, h('b', null, '📱 Télécommande'), h('button.btn.ghost.small', { onclick: () => { store.del('remoteCode'); code = ''; login(); } }, '🔒 Verrouiller')),
+      h('h2', { style: { margin: '.3rem 0' } }, 'Quelle partie piloter ?'),
+      ...(games.length ? games.map(g => h('button.btn.white', { style: { textAlign: 'left' }, onclick: () => attach(g.pin) },
+        h('b', null, g.title), h('div', { style: { fontWeight: 600, fontSize: '.85rem' } }, `PIN ${g.pin} · ${g.players} joueur(s) · ${g.host ? 'écran animateur ouvert' : 'écran animateur fermé'}`)))
+        : [h('p.muted', null, 'Aucune partie en cours. Lance une partie sur l\'écran animateur (Héberger), puis actualise.')]),
+      h('button.btn.ghost', { onclick: () => list() }, '🔄 Actualiser'));
+  }
+  async function attach(p) {
+    const r = await K.emit(socket, 'remote:attach', { code, pin: p });
+    if (r.error) { K.toast(r.error); return list(); }
+    pin = p; store.set('remotePin', pin);
+  }
+
+  function render() {
+    if (!st) return;
+    clearInterval(tick);
+    const q = st.question, ph = st.phase, live = ph === 'question' || ph === 'intro';
+    const nextLabel = { lobby: '▶ Démarrer', intro: 'Afficher les réponses ▶', question: 'Terminer la question ▶', reveal: st.hasMore ? 'Classement ▶' : '🏆 Podium', leaderboard: st.hasMore ? 'Question suivante ▶' : '🏆 Podium', podium: '' }[ph];
+    const timer = h('b', null, '');
+    const kids = [
+      h('div.rhead', null, h('span', null, `📱 PIN ${st.pin} · ${st.players.length} joueur(s)`), h('button.btn.ghost.small', { onclick: () => { store.del('remotePin'); pin = ''; list(); } }, '↩ Parties')),
+    ];
+    if (ph === 'lobby') {
+      kids.push(h('div.rlist', null, h('b', null, `Salle d'attente : ${st.players.length} joueur(s)`), h('div', null, st.players.map(p => h('span.who', null, K.avatar(st.pin, p, 22), p.name)))));
+    }
+    if (q && ph !== 'lobby' && ph !== 'podium') {
+      kids.push(h('div.rq', null, h('div', { style: { fontSize: '.8rem', color: '#777' } }, `Question ${st.qIndex + 1} / ${st.qCount} · visible seulement sur ta télécommande`),
+        h('b', null, q.text),
+        ...q.answers.map((a, i) => { const ci = q.type === 'vf' ? (i === 0 ? 1 : 0) : i;
+          return h('div.ans.c' + ci + (a.correct ? '.good' : (ph === 'reveal' || ph === 'leaderboard' ? '.bad' : '')), null, K.shape(ci), a.text, a.correct ? ' ✔' : ''); })));
+    }
+    if (live) {
+      kids.push(h('div.rstat', null, h('div', null, timer, 'secondes'), h('div', null, h('b', null, st.answered), `réponses sur ${st.connected}`)));
+      const wait = st.players.filter(p => !p.answered);
+      if (ph === 'question') kids.push(h('div.rlist', null, h('b', null, wait.length ? `⏳ Pas encore répondu (${wait.length}) : ` : '✅ Tout le monde a répondu'), h('div', null, wait.map(p => h('span.who', null, K.avatar(st.pin, p, 22), p.name)))));
+      const upd = () => { timer.textContent = st.paused ? '⏸' : Math.ceil(K.remainingMs(st) / 1000); };
+      upd(); tick = setInterval(upd, 250);
+    }
+    if ((ph === 'reveal' || ph === 'leaderboard') && st.distribution) {
+      const good = st.players.filter(p => p.last && p.last.correct).length;
+      kids.push(h('div.rstat', null, h('div', null, h('b', null, (st.players.length ? Math.round(good / st.players.length * 100) : 0) + ' %'), 'de bonnes réponses')));
+      if (q.explanation) kids.push(h('div.expl', null, '💡 ', q.explanation));
+    }
+    if (ph === 'podium') {
+      kids.push(h('div.rlist', null, h('b', null, '🏆 Classement'), ...st.players.slice(0, 10).map(p => h('div', null, `${p.rank}. ${p.name} - ${p.score.toLocaleString('fr-FR')} pts`))));
+    }
+    const B = (label, ev, cls = 'ghost', data, extra) => h('button.btn.' + cls, { onclick: () => send(ev, data), ...(extra || {}) }, label);
+    const btns = [];
+    if (nextLabel) btns.push(h('button.btn.white.main', { onclick: () => send('host:next'), disabled: ph === 'lobby' && !st.players.length || null }, nextLabel));
+    if (live) btns.push(st.paused ? B('▶ Reprendre', 'host:unpause', 'green') : B('⏸ Pause', 'host:pause'));
+    if (ph === 'question') btns.push(B('+10 s', 'host:addTime', 'ghost', { seconds: 10 }));
+    if (live) btns.push(B('⏭ Passer', 'host:skip'));
+    if (ph === 'reveal' || ph === 'leaderboard') btns.push(h('button.btn.violet', { onclick: () => send('host:explain') }, st.explainShown ? '🙈 Masquer l\'explication' : '💡 Explication'));
+    if (ph !== 'lobby' && ph !== 'podium') btns.push(h('button.btn.ghost', { disabled: st.qIndex <= 0 || null, onclick: () => { if (confirm('Revenir à la question précédente ? Ses points seront retirés si elle a été jouée.')) send('host:prev'); } }, '⏮ Précédente'));
+    if (ph === 'lobby') btns.push(B(st.locked ? '🔓 Déverrouiller' : '🔒 Verrouiller', 'host:lock', 'ghost', { locked: !st.locked }));
+    if (ph !== 'podium' && ph !== 'lobby') btns.push(h('button.btn.red', { onclick: () => { if (confirm('Terminer la partie et afficher le podium ?')) send('host:podium'); } }, '🏁 Fin'));
+    if (ph === 'podium') btns.push(h('button.btn.green', { onclick: () => { if (confirm('Rejouer avec les mêmes joueurs ?')) send('host:restart'); } }, '🔁 Rejouer'));
+    kids.push(h('div.rbig', null, btns));
+    app.replaceChildren(...kids);
+  }
+})();
+</script>
+</body>
+</html>

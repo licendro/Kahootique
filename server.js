@@ -20,6 +20,9 @@ const AI_MODEL = process.env.AI_MODEL || 'claude-haiku-5-5';
 const AI_URL = (process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(/\/$/, '');
 const ADMIN_CODE = process.env.ADMIN_CODE || '';
 const MAX_PLAYERS = parseInt(process.env.MAX_PLAYERS || '200', 10);
+const REMOTE_CODE = process.env.REMOTE_CODE || '';   // code secret de la télécommande (téléphone de l'animateur)
+const MUSIC_URL = process.env.MUSIC_URL || '';       // musique d'attente par défaut (lien YouTube ou .mp3)
+const EXPL_FILE = path.join(DATA_DIR, 'explanations.json');
 
 const LIMITS = { title: 80, question: 160, answer: 75, name: 16, questions: 100 };
 const TIMES = [5, 10, 20, 30, 45, 60, 90, 120, 240];
@@ -57,7 +60,8 @@ function sanitizeQuestion(q) {
   }
   const time = TIMES.includes(+q.time) ? +q.time : clampInt(q.time, 5, 240, 20);
   const points = ['standard', 'double', 'none'].includes(q.points) ? q.points : 'standard';
-  return { id: str(q.id, 24) || rid(6), type, text, answers, time, points };
+  const explanation = str(q.explanation, 400);
+  return { id: str(q.id, 24) || rid(6), type, text, answers, time, points, ...(explanation ? { explanation } : {}) };
 }
 
 function sanitizeQuiz(input) {
@@ -248,6 +252,33 @@ Format : {"wrong":["..."]}`, 400);
   return (j.wrong || []).map(w => str(w, LIMITS.answer)).filter(Boolean).slice(0, count);
 }
 
+/* ---- explications : celles du quiz d'abord, sinon IA (mise en cache, payée une seule fois) ---- */
+let explCache = {};
+try { explCache = JSON.parse(fs.readFileSync(EXPL_FILE, 'utf8')) || {}; } catch { explCache = {}; }
+const explKey = q => crypto.createHash('sha1').update(q.text + '|' + q.answers.filter(a => a.correct).map(a => a.text).join('/')).digest('hex').slice(0, 16);
+let explSaveTimer = null;
+function saveExpl() {
+  clearTimeout(explSaveTimer);
+  explSaveTimer = setTimeout(() => fs.promises.writeFile(EXPL_FILE, JSON.stringify(explCache)).catch(() => {}), 500);
+}
+async function explain(q) {
+  if (q.explanation) return { text: q.explanation, ai: false };
+  const k = explKey(q);
+  if (explCache[k]) return { text: explCache[k], ai: true };
+  const good = q.answers.filter(a => a.correct).map(a => a.text).join(' / ');
+  const out = await askClaude(
+`Tu es formateur en gendarmerie. Explique en 1 à 2 phrases courtes (280 caractères maximum), en français simple,
+pourquoi la bonne réponse est correcte, pour un élève gendarme adjoint volontaire qui révise.
+Ne cite un numéro d'article que si tu en es certain. Réponds UNIQUEMENT en JSON : {"explanation":"..."}`,
+`Question : ${q.text}
+Réponses proposées : ${q.answers.map(a => a.text).join(' | ')}
+Bonne réponse : ${good}`, 300);
+  const text = str(extractJson(out).explanation, 400);
+  if (!text) throw Object.assign(new Error('Explication indisponible'), { status: 502 });
+  explCache[k] = text; saveExpl();
+  return { text, ai: true };
+}
+
 /** Complète une question (bonne réponse + éventuelles fausses) jusqu'à 4 réponses. */
 async function completeWithAI(q) {
   if (q.type !== 'qcm' || q.answers.length >= 4) return q;
@@ -306,7 +337,7 @@ const canEdit = (q, req) => {
 };
 
 app.get('/api/health', (req, res) => res.json({ ok: true, ai: !!AI_KEY, games: games.size }));
-app.get('/api/config', (req, res) => res.json({ ai: !!AI_KEY, times: TIMES, limits: LIMITS, publicUrl: (process.env.PUBLIC_URL || '').replace(/\/$/, '') }));
+app.get('/api/config', (req, res) => res.json({ ai: !!AI_KEY, remote: !!REMOTE_CODE, musicUrl: MUSIC_URL, times: TIMES, limits: LIMITS, publicUrl: (process.env.PUBLIC_URL || '').replace(/\/$/, '') }));
 
 app.get('/api/quizzes', (req, res) => {
   res.json(Object.values(quizzes).sort((a, b) => b.updatedAt - a.updatedAt).map(quizSummary));
@@ -318,7 +349,7 @@ app.get('/api/quizzes/:id', (req, res) => {
   // sans la clé de modification, on cache les bonnes réponses (sinon triche pendant une partie)
   if (!canEdit(q, req)) {
     pq.hidden = true;
-    pq.questions = q.questions.map(x => ({ ...x, answers: x.answers.map(a => ({ text: a.text, correct: false })) }));
+    pq.questions = q.questions.map(({ explanation, ...x }) => ({ ...x, hasExplanation: !!explanation, answers: x.answers.map(a => ({ text: a.text, correct: false })) }));
   }
   res.json(pq);
 });
@@ -407,6 +438,24 @@ app.get('/api/avatar/:pin/:id', (req, res) => {
   if (!p || !p.avatar) return res.status(404).end();
   res.type(p.avatar.type).set('Cache-Control', 'private, max-age=3600').send(p.avatar.buf);
 });
+// explication d'une question d'un quiz (solo) : jamais pendant une partie multi de ce quiz
+app.get('/api/quizzes/:id/explain', wrap(async (req, res) => {
+  const q = Object.hasOwn(quizzes, req.params.id) && quizzes[req.params.id];
+  if (!q) return res.status(404).json({ error: 'Quiz introuvable' });
+  if (liveGameOf(q.id)) return res.status(423).json({ error: 'Ce quiz est joué en ce moment en multijoueur.' });
+  const qu = q.questions[clampInt(req.query.i, 0, q.questions.length - 1, -1)];
+  if (!qu) return res.status(400).json({ error: 'Question invalide' });
+  if (!qu.explanation && !explCache[explKey(qu)] && !aiRateOk(req.ip)) return res.status(429).json({ error: 'Trop de demandes IA, réessaie plus tard.' });
+  res.json(await explain(qu));
+}));
+// explication à partir d'une question en cours d'écriture (éditeur)
+app.post('/api/ai/explain', wrap(async (req, res) => {
+  const q = sanitizeQuestion(req.body);
+  if (!q) return res.status(400).json({ error: 'Écris la question et coche la bonne réponse.' });
+  delete q.explanation;
+  if (!explCache[explKey(q)] && !aiRateOk(req.ip)) return res.status(429).json({ error: 'Trop de demandes IA, réessaie plus tard.' });
+  res.json(await explain(q));
+}));
 app.get('/api/qr.svg', wrap(async (req, res) => {
   const pin = String(req.query.pin || '').replace(/\D/g, '').slice(0, 8);
   if (!pin) return res.status(400).send('PIN manquant');
@@ -453,6 +502,8 @@ function createGame(quiz, settings, hostSocket) {
     skipped: new Set(),
     locked: false,
     proposals: [],
+    remotes: new Set(),
+    explainShown: new Set(),
     settings: {
       introSeconds: clampInt(settings && settings.introSeconds, 0, 10, 4),
       theme: settings && settings.theme === 'classique' ? 'classique' : 'gendarmerie',
@@ -520,6 +571,7 @@ function goToQuestion(g, i) {
   }
   g.skipped.delete(i);
   for (const p of g.players.values()) if (p.lockedQ === i) p.lockedQ = null;
+  g.explainShown.delete(i);
   g.qIndex = i;
   g.answers = new Map();
   g.paused = false;
@@ -701,8 +753,11 @@ function questionPublic(g, q, forHost) {
   if (!q) return null;
   const reveal = forHost || g.phase === 'reveal' || g.phase === 'leaderboard' || g.phase === 'podium';
   const showText = forHost || g.settings.showOnPhone;
+  const showExpl = reveal && g.phase !== 'question' && g.phase !== 'intro' && g.explainShown.has(g.qIndex);
   return {
     type: q.type, time: q.time, points: q.points,
+    explanation: showExpl ? (q.explanation || null) : null,
+    hasExplanation: !!q.explanation,
     text: showText || g.phase === 'intro' ? q.text : null,
     nAnswers: q.answers.length,
     answers: (g.phase === 'intro' && !forHost) ? null : q.answers.map(a => ({
@@ -737,7 +792,8 @@ function hostView(g) {
       answered: g.answers.has(p.id), prevRank: p.prevRank || 0,
       last: p.results[g.qIndex] ? { correct: p.results[g.qIndex].correct, points: p.results[g.qIndex].points } : null,
     })),
-    locked: g.locked, settings: g.settings, proposals: g.proposals, ai: !!AI_KEY,
+    locked: g.locked, settings: g.settings, proposals: g.proposals, ai: !!AI_KEY, remotes: g.remotes.size,
+    explainShown: g.explainShown.has(g.qIndex),
     report: g.phase === 'podium' ? {
       questions: g.questions.map((q, i) => {
         const res = [...g.players.values()].map(p => p.results[i]).filter(Boolean);
@@ -778,19 +834,22 @@ function playerView(g, p) {
 function broadcast(g) {
   if (games.get(g.pin) !== g) return; // partie fermée entre-temps
   g.lastActivity = now();
-  if (g.hostSocketId) io.to(g.hostSocketId).emit('state', hostView(g));
+  const hv = hostView(g);
+  if (g.hostSocketId) io.to(g.hostSocketId).emit('state', hv);
+  for (const id of g.remotes) io.to(id).emit('state', { ...hv, role: 'remote' });
   for (const p of g.players.values()) {
     if (p.socketId) io.to(p.socketId).emit('state', playerView(g, p));
   }
 }
 function hostLight(g) {
   // mise à jour légère pendant que les réponses arrivent
-  if (!g.hostSocketId) return;
-  io.to(g.hostSocketId).emit('answers', {
+  const payload = {
     answered: g.answers.size,
     connected: [...g.players.values()].filter(p => p.connected).length,
     ids: [...g.answers.keys()],
-  });
+  };
+  if (g.hostSocketId) io.to(g.hostSocketId).emit('answers', payload);
+  for (const id of g.remotes) io.to(id).emit('answers', payload);
 }
 
 /* ---------- sockets ---------- */
@@ -822,7 +881,9 @@ io.on('connection', socket => {
   };
   const hostGame = () => {
     const g = games.get(socket.data.hostPin);
-    return g && g.hostSocketId === socket.id ? g : null;
+    if (g && g.hostSocketId === socket.id) return g;
+    const r = games.get(socket.data.remotePin);
+    return r && r.remotes.has(socket.id) ? r : null;
   };
   const onHost = (ev, fn) => socket.on(ev, (data, cb) => {
     if (limited()) return ack(cb, { error: 'Doucement !' });
@@ -851,6 +912,34 @@ io.on('connection', socket => {
     broadcast(g);
   });
 
+  let remoteFails = 0;
+  const codeOk = c => {
+    if (!REMOTE_CODE || typeof c !== 'string') return false;
+    const a = Buffer.from(c), b = Buffer.from(REMOTE_CODE);
+    return a.length === b.length && crypto.timingSafeEqual(a, b);
+  };
+  socket.on('remote:list', (data, cb) => {
+    if (limited()) return ack(cb, { error: 'Doucement !' });
+    if (!REMOTE_CODE) return ack(cb, { error: 'Télécommande désactivée : ajoute REMOTE_CODE dans le fichier .env du serveur.' });
+    if (!codeOk(data.code)) {
+      if (++remoteFails >= 5) socket.disconnect(true);
+      return ack(cb, { error: 'Code incorrect' });
+    }
+    ack(cb, { games: [...games.values()].filter(g => g.phase !== 'podium' || g.hostSocketId)
+      .sort((a, b) => b.createdAt - a.createdAt)
+      .map(g => ({ pin: g.pin, title: g.title, players: g.players.size, phase: g.phase, host: !!g.hostSocketId })) });
+  });
+  socket.on('remote:attach', (data, cb) => {
+    if (limited()) return ack(cb, { error: 'Doucement !' });
+    if (!codeOk(data.code)) { if (++remoteFails >= 5) socket.disconnect(true); return ack(cb, { error: 'Code incorrect' }); }
+    const g = games.get(String(data.pin));
+    if (!g) return ack(cb, { error: 'Partie introuvable' });
+    const old = games.get(socket.data.remotePin); if (old) old.remotes.delete(socket.id);
+    g.remotes.add(socket.id); socket.data.remotePin = g.pin;
+    ack(cb, { ok: true, pin: g.pin });
+    broadcast(g);
+  });
+
   socket.on('host:resume', (data, cb) => {
     const g = games.get(String(data && data.pin));
     if (!g || g.hostToken !== (data && data.hostToken)) return ack(cb, { error: 'Partie terminée ou introuvable' });
@@ -862,6 +951,19 @@ io.on('connection', socket => {
   });
 
   onHost('host:next', g => next(g));
+  // explication de la question (après la révélation, avant la suivante)
+  onHost('host:explain', async g => {
+    if (!(g.phase === 'reveal' || g.phase === 'leaderboard')) return;
+    const q = currentQ(g), i = g.qIndex;
+    if (g.explainShown.has(i)) { g.explainShown.delete(i); broadcast(g); return; } // 2e clic = masquer
+    if (!q.explanation) {
+      try { q.explanation = (await explain(q)).text; }
+      catch (e) { const to = g.hostSocketId; if (to) io.to(to).emit('toast', { msg: e.message }); for (const id of g.remotes) io.to(id).emit('toast', { msg: e.message }); return; }
+    }
+    if (g.qIndex !== i) return;
+    g.explainShown.add(i);
+    broadcast(g);
+  });
   onHost('host:skip', g => skip(g));
   onHost('host:prev', g => { if (g.phase !== 'lobby' && g.phase !== 'podium' && g.qIndex > 0) goToQuestion(g, g.qIndex - 1); });
   onHost('host:goto', (g, d) => goToQuestion(g, clampInt(d.index, 0, g.questions.length - 1, 0)));
@@ -1080,6 +1182,8 @@ io.on('connection', socket => {
     }
     const hg = games.get(socket.data.hostPin);
     if (hg && hg.hostSocketId === socket.id) { hg.hostSocketId = null; }
+    const rg = games.get(socket.data.remotePin);
+    if (rg && rg.remotes.delete(socket.id)) broadcast(rg);
   });
 });
 

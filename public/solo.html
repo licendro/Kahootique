@@ -225,8 +225,21 @@
               : h('div', null, 'Bonne réponse : ' + good.map(i => q.answers[i].text).join(' / ')),
             h('button.btn.white', { style: { marginTop: '.7rem' }, onclick: nextQ }, S.i + 1 < qs.length ? 'Question suivante ▶' : 'Voir mon résultat 🏆'));
         }
+        if (!r.error) {
+          const known = quiz.local ? q.explanation : null;
+          const box = h('div.pexpl', { style: { marginTop: '.6rem' } });
+          const show = t => { box.textContent = '💡 ' + t; };
+          const load = async () => {
+            box.textContent = '…';
+            try { show((await K.api(`/api/quizzes/${encodeURIComponent(quiz.id)}/explain?i=${q._i}`)).text); }
+            catch (e) { box.textContent = e.message; }
+          };
+          if (known) { show(known); fb.insertBefore(box, fb.lastChild); }
+          else if (!quiz.local && q.hasExplanation) { fb.insertBefore(box, fb.lastChild); load(); }
+          else if (!quiz.local && cfg.ai) fb.insertBefore(h('button.btn.ghost.small', { style: { marginTop: '.6rem', display: 'block', marginInline: 'auto' }, onclick: e => { e.target.replaceWith(box); load(); } }, '💡 Explication (IA)'), fb.lastChild);
+        }
         app.querySelector('.smid').replaceWith(fb);
-        fb.querySelector('button').focus();
+        fb.querySelector('button.btn.white').focus();
         setKeys(e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextQ(); } });
       }
     }

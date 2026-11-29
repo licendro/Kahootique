@@ -13,6 +13,9 @@ Un quiz multijoueur en temps réel qui marche comme Kahoot. L'animateur affiche 
 - **Contrôles de l'animateur** : démarrer, suivant, pause/reprise, +10 s / −5 s, régler le temps restant, passer une question, revenir à la précédente, aller à n'importe quelle question (si tu rejoues une question, ses points sont recalculés, jamais comptés deux fois), changer le chrono d'une question ou de toutes les questions restantes, retirer un joueur, verrouiller la partie, enchaînement automatique, podium à tout moment, rejouer avec les mêmes joueurs.
   - Raccourcis clavier : Espace = suivant, P = pause, S = passer, Z = précédente.
 - **Propositions des joueurs** : dans la salle d'attente, un joueur peut proposer une question depuis son téléphone. Si tu l'acceptes, elle est ajoutée à la fin du quiz (l'IA complète les fausses réponses qui manquent).
+- **Télécommande** (`/remote`) : pilote la partie depuis ton téléphone avec le code `REMOTE_CODE` ; tu y vois la bonne réponse en privé et qui n'a pas encore répondu.
+- **Musique d'attente** : colle un lien YouTube (ou .mp3) dans les réglages de la partie.
+- **Explications** : champ facultatif par question dans l'éditeur ; sinon bouton « 💡 Explication (IA) », générée une seule fois puis gardée en mémoire.
 - **Points comme sur Kahoot** : jusqu'à 1000 points selon la rapidité, plus un bonus de série 🔥.
 - **Reprise après coupure** : si un joueur ou l'animateur recharge sa page ou perd le réseau, il revient dans la partie avec son score.
 
@@ -73,6 +76,8 @@ cd ~/kahootique && git pull && npm install --omit=dev && pm2 restart kahootique
 | `AI_MODEL` | modèle utilisé (`claude-haiku-5-5` par défaut, le moins cher) |
 | `ADMIN_CODE` | code qui permet de modifier ou supprimer n'importe quel quiz |
 | `PUBLIC_URL` | adresse du site utilisée dans le QR code (ex. `https://quiz.jdev-hub.fr`) |
+| `REMOTE_CODE` | code secret de la télécommande (`/remote` sur ton téléphone) ; vide = télécommande désactivée |
+| `MUSIC_URL` | musique d'attente par défaut (lien YouTube ou .mp3) |
 | `AI_DAILY_MAX` | nombre max d'appels IA par jour (300 par défaut) |
 | `MAX_PLAYERS` | joueurs max par partie (200 par défaut) |
 

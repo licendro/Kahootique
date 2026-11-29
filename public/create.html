@@ -114,6 +114,13 @@
           : h('input', { type: 'text', value: a.text, maxlength: 75, placeholder: k < 2 ? `Réponse ${k + 1}` : `Réponse ${k + 1} (facultatif)`, oninput: e => { a.text = e.target.value; saveDraft(); } }),
         chk));
     });
+    const expl = h('textarea', { maxlength: 400, rows: 2, placeholder: 'Explication (facultatif) : affichée après la réponse, ex. « Art. 21 CPP : les GAV sont APJA »', style: { fontWeight: 600, fontSize: '.9rem', textAlign: 'left', marginTop: '.6rem' }, oninput: e => { q.explanation = e.target.value; saveDraft(); } }, q.explanation || '');
+    const explBtn = cfg.ai && !readOnly ? h('button.btn.ghost.small', { type: 'button', onclick: async e => {
+      const b = e.target; b.disabled = true; b.textContent = '…';
+      try { const r = await K.api('/api/ai/explain', { method: 'POST', body: { ...q, answers: q.answers.filter(a => a.text.trim()) } }); q.explanation = r.text; expl.value = r.text; saveDraft(); }
+      catch (x) { K.toast(x.message); }
+      b.disabled = false; b.textContent = '🤖 Rédiger l\'explication';
+    } }, '🤖 Rédiger l\'explication') : null;
     return h('div.qcard', null,
       h('div.qhead', null, h('b', null, `Question ${i + 1}`),
         h('div.row', null, typeSel, timeSel, ptsSel,
@@ -126,7 +133,8 @@
       q.type === 'qcm' && cfg.ai && !readOnly ? h('div.row', { style: { marginTop: '.5rem', justifyContent: 'space-between' } },
         h('span.muted', { style: { fontSize: '.8rem' } }, 'Coche la bonne réponse ✔. Pas d\'idée pour les fausses ? L\'IA s\'en charge.'),
         h('button.btn.violet.small', { onclick: e => fillOne(q, e.target) }, '🤖 Fausses réponses')) :
-        q.type === 'qcm' ? h('p.muted', { style: { fontSize: '.8rem' } }, 'Coche la bonne réponse ✔ (plusieurs possibles).') : null);
+        q.type === 'qcm' ? h('p.muted', { style: { fontSize: '.8rem' } }, 'Coche la bonne réponse ✔ (plusieurs possibles).') : null,
+      expl, explBtn ? h('div.row', { style: { justifyContent: 'flex-end', marginTop: '.3rem' } }, explBtn) : null);
   }
   function move(i, d) { const qs = quiz.questions; [qs[i], qs[i + d]] = [qs[i + d], qs[i]]; saveDraft(); draw(); }
 

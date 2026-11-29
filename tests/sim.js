@@ -14,7 +14,8 @@ const mock = http.createServer((req, res) => {
     const body = JSON.parse(b);
     const prompt = body.messages[0].content;
     let text;
-    if (prompt.includes('Nombre de questions')) {
+    if (String(body.system).includes('Explique')) text = JSON.stringify({ explanation: 'Parce que c\'est écrit dans le cours.' });
+    else if (prompt.includes('Nombre de questions')) {
       text = JSON.stringify({ title: 'Quiz IA test', questions: [
         { type: 'qcm', text: 'Q IA 1 ?', correct: 'bon', wrong: ['a', 'b', 'c'], time: 10 },
         { type: 'vf', text: 'Le ciel est bleu', answer: true, time: 10 },
@@ -27,6 +28,7 @@ const mock = http.createServer((req, res) => {
 
 process.env.PORT = PORT;
 process.env.ANTHROPIC_API_KEY = 'test';
+process.env.REMOTE_CODE = 'code-secret-test';
 process.env.ANTHROPIC_BASE_URL = 'http://127.0.0.1:' + AIPORT;
 process.env.DATA_DIR = require('fs').mkdtempSync(require('os').tmpdir() + '/kq-');
 const { server } = require('../server.js');
@@ -180,6 +182,16 @@ function waitFor(getter, pred, ms = 5000, label = '') {
   const diff = bots[0].st.me.score - scoreAfterQ3;
   assert.ok(Math.abs(diff) < 400, 'pas de double comptage : diff ' + diff); pass('rejouer une question ne double pas les points');
 
+  // télécommande : mauvais code refusé, bon code = pilotage + bonne réponse visible
+  const rc = ioc(URL, { transports: ['websocket'], forceNew: true }); let rs = null; rc.on('state', s => rs = s);
+  assert.ok((await emit(rc, 'remote:list', { code: 'faux' })).error); pass('télécommande : mauvais code refusé');
+  const gl = await emit(rc, 'remote:list', { code: 'code-secret-test' }); assert.ok(gl.games.some(g => g.pin === c.pin)); pass('télécommande : liste des parties avec le bon code');
+  assert.ok((await emit(rc, 'remote:attach', { code: 'code-secret-test', pin: c.pin })).ok);
+  await waitFor(() => rs, s => s.role === 'remote' && s.question, 2000, 'remote state'); pass('télécommande reçoit l\'état de la partie');
+  assert.ok(rs.question.answers.some(a => a.correct)); pass('la télécommande voit la bonne réponse (en privé)');
+  await emit(rc, 'host:explain');
+  await waitFor(() => bots[0].st, s => s.question && s.question.explanation, 3000, 'explication joueurs'); pass('explication IA affichée sur les téléphones (demandée depuis la télécommande)');
+  await emit(rc, 'host:explain'); await waitFor(() => hs, s => !s.explainShown, 2000, 'masquer'); pass('explication masquée au 2e clic');
   // kick
   await emit(host, 'host:kick', { id: hs.players.find(p => p.name === 'Bot5').id });
   await waitFor(() => hs, s => !s.players.some(p => p.name === 'Bot5'), 2000, 'kick'); pass('joueur retiré par l\'hôte');

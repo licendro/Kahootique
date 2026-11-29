@@ -61,7 +61,7 @@
     if (!st || kicked) return;
     bars();
     // on ne reconstruit l'écran que s'il a vraiment changé (évite de casser un clic en cours)
-    const key = [st.phase, st.qIndex, st.me.av, st.me.locked, st.phase === 'lobby' ? st.playerCount : '', st.me.answered, st.paused, st.me.result && st.me.result.points, st.allowProposals, st.me.rank, st.question && st.question.time].join('|');
+    const key = [st.phase, st.qIndex, st.me.av, st.me.locked, st.question && st.question.explanation, st.phase === 'lobby' ? st.playerCount : '', st.me.answered, st.paused, st.me.result && st.me.result.points, st.allowProposals, st.me.rank, st.question && st.question.time].join('|');
     if (key === lastKey) return;
     lastKey = key;
     clearInterval(tick);
@@ -184,6 +184,7 @@
       const good = st.question.answers.filter(a => a.correct && a.text).map(a => a.text);
       if (good.length) kids.push(h('p', null, 'Bonne réponse : ' + good.join(' / ')));
     }
+    if (st.question && st.question.explanation) kids.push(h('div.pexpl.pop', null, '💡 ' + st.question.explanation));
     if (lb && st.me.rank && st.me.rank <= 5 && st.me.score > 0) kids.push(h('div.pill', null, K.t('top5')));
     if (K.grade(st.me.rank, st.me.score, st.playerCount)) kids.push(h('div.grade', null, 'Grade : ' + K.grade(st.me.rank, st.me.score, st.playerCount)));
     if (st.me.rank) kids.push(h('p', null, `Tu es ${st.me.rank === 1 ? '1er 👑' : st.me.rank + 'e'}`));

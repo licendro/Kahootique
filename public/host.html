@@ -25,6 +25,43 @@
   let st = null, lastKey = '', tick = null, drawerKind = null, cfg = { ai: false };
   K.muted = store.get('muted', false);
   K.api('/api/config').then(c => { cfg = c; if (st && st.phase === 'lobby') { lastKey = ''; render(); } }).catch(() => {});
+  /* ---------- musique d'attente : lien YouTube ou fichier mp3 ---------- */
+  const Music = {
+    url: '', yt: null, ytReady: false, audio: null, want: false,
+    vol: store.get('musicVol', 35),
+    ytId(u) { const m = String(u || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : null; },
+    set(u) {
+      u = (u || '').trim();
+      if (u === this.url) return;
+      this.stopAll(); this.url = u; if (!u) return;
+      const id = this.ytId(u);
+      if (id) {
+        const make = () => {
+          let box = document.getElementById('yt-box');
+          if (!box) { box = h('div#yt-box', { style: { position: 'fixed', width: '1px', height: '1px', left: '-10px', top: '-10px', overflow: 'hidden' } }, h('div#yt-player')); document.body.append(box); }
+          this.yt = new YT.Player('yt-player', { videoId: id, playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: id, playsinline: 1 },
+            events: { onReady: () => { this.ytReady = true; this.yt.setVolume(this.vol); if (this.want) this.yt.playVideo(); },
+                      onStateChange: e => { if (e.data === 0) { this.yt.seekTo(0); this.yt.playVideo(); } },
+                      onError: () => K.toast('Musique : cette vidéo YouTube ne peut pas être lue ici (intégration bloquée par son auteur). Essaie un autre lien.', 6000) } });
+        };
+        if (window.YT && window.YT.Player) make();
+        else { window.onYouTubeIframeAPIReady = make; if (!document.getElementById('yt-api')) document.head.append(h('script#yt-api', { src: 'https://www.youtube.com/iframe_api' })); }
+      } else {
+        this.audio = new Audio(u); this.audio.loop = true; this.audio.volume = this.vol / 100;
+        this.audio.onerror = () => K.toast('Musique : fichier illisible (il faut un lien YouTube ou un .mp3)', 5000);
+      }
+    },
+    play() { this.want = true; if (K.muted) return; if (this.yt && this.ytReady) this.yt.playVideo(); if (this.audio) this.audio.play().catch(() => {}); },
+    pause() { this.want = false; if (this.yt && this.ytReady) this.yt.pauseVideo(); if (this.audio) this.audio.pause(); },
+    setVol(v) { this.vol = v; store.set('musicVol', v); if (this.yt && this.ytReady) this.yt.setVolume(v); if (this.audio) this.audio.volume = v / 100; },
+    stopAll() { try { if (this.yt) this.yt.destroy(); } catch {} this.yt = null; this.ytReady = false; const b = document.getElementById('yt-box'); if (b) b.remove(); if (this.audio) { this.audio.pause(); this.audio = null; } },
+  };
+  function musicFor(phase) {
+    const o = store.get('hostOpts2', {});
+    Music.set(o.musicUrl === undefined ? (cfg.musicUrl || '') : o.musicUrl);
+    const on = phase === 'lobby' || phase === 'leaderboard' || ((phase === 'question' || phase === 'intro') && o.musicQuestions);
+    if (on) Music.play(); else Music.pause();
+  }
   const send = async (ev, data) => { const r = await K.emit(socket, ev, data); if (r.error) K.toast(r.error); return r; };
   const fmt = n => (n || 0).toLocaleString('fr-FR');
 
@@ -95,7 +132,8 @@
         chk('shuffle', 'Mélanger l\'ordre des questions'),
         chk('allowProposals', 'Les joueurs peuvent proposer des questions dans la salle d\'attente'),
         chk('allowAvatars', 'Les joueurs peuvent mettre une photo de profil'),
-        chk('autoNext', 'Enchaîner automatiquement (sans cliquer sur Suivant)')),
+        chk('autoNext', 'Enchaîner automatiquement (sans cliquer sur Suivant)'),
+        musicSettings(opts)),
       h('div.row', { style: { justifyContent: 'space-between', margin: '.6rem 0 .6rem' } },
         h('h2', { style: { margin: 0 } }, 'Choisis un quiz à lancer'), h('a.btn.white.small', { href: '/create' }, '➕ Créer un quiz')),
       list,
@@ -156,6 +194,22 @@
     } catch (e) { list.replaceChildren(h('p.err', null, e.message)); }
   }
 
+  function musicSettings(opts) {
+    const url = h('input.input.left', { value: opts.musicUrl === undefined ? (cfg.musicUrl || '') : opts.musicUrl, placeholder: 'Lien YouTube ou .mp3 (vide = pas de musique)',
+      onchange: e => { opts.musicUrl = e.target.value.trim(); store.set('hostOpts2', opts); Music.set(opts.musicUrl); } });
+    let testing = false;
+    const test = h('button.btn.ghost.small', { type: 'button', onclick: () => { Music.set(url.value.trim()); testing = !testing; if (testing) { Music.play(); test.textContent = '⏸ Stop'; } else { Music.pause(); test.textContent = '▶ Tester'; } } }, '▶ Tester');
+    const vol = h('input', { type: 'range', min: 0, max: 100, value: Music.vol, oninput: e => Music.setVol(+e.target.value) });
+    const dq = h('input', { type: 'checkbox', checked: opts.musicQuestions || null, onchange: e => { opts.musicQuestions = e.target.checked; store.set('hostOpts2', opts); } });
+    return h('div', { style: { borderTop: '1px solid #eee', paddingTop: '.6rem', marginTop: '.4rem' } },
+      h('b', null, '🎵 Musique d\'attente'),
+      h('div.row', { style: { margin: '.4rem 0' } }, url),
+      h('div.row', null, test, h('a.btn.ghost.small', { href: 'https://www.youtube.com/results?search_query=kyrie+des+gueux', target: '_blank', rel: 'noopener' }, '🔎 Trouver le Kyrie des gueux sur YouTube'),
+        h('label.row', null, '🔈', vol)),
+      h('label.switch', null, h('span', null, 'Musique aussi pendant les questions'), dq),
+      h('p.muted', { style: { fontSize: '.8rem', margin: '.2rem 0 0' } }, 'Sur YouTube, ouvre la vidéo, appuie sur « Partager » et colle le lien ici. Elle tourne en boucle dans la salle d\'attente et entre les questions.'));
+  }
+
   /* -------------------- rendu de la partie -------------------- */
   let lastPhase = null;
   function render() {
@@ -165,11 +219,12 @@
       if (st.phase !== 'podium') document.querySelectorAll('canvas').forEach(c => c.remove());
     }
     lastPhase = st.phase;
+    musicFor(st.phase);
     renderBar();
     if (drawerKind) openDrawer(drawerKind);
     const key = [st.pin, st.phase, st.qIndex, st.paused, st.locked, st.qCount,
       st.phase === 'lobby' ? st.players.map(p => p.id + p.connected + p.av).join(',') : '',
-      st.question && st.question.time, st.duration].join('|');
+      st.question && st.question.time, st.duration, st.explainShown, st.question && st.question.explanation].join('|');
     if (key === lastKey) { updateLive(); return; }
     lastKey = key;
     clearInterval(tick);
@@ -177,7 +232,7 @@
     let corner = document.getElementById('pin-corner');
     if (!corner) { corner = h('div#pin-corner.pin-corner'); document.body.append(corner); }
     corner.textContent = `${(cfg.publicUrl || location.origin).replace(/^https?:\/\//, '')} · PIN ${st.pin.replace(/(\d{3})(\d+)/, '$1 $2')}`;
-    corner.classList.toggle('hidden', st.phase === 'lobby' || st.phase === 'podium' || st.locked);
+    corner.classList.toggle('hidden', !(st.phase === 'question' || st.phase === 'intro') || st.locked);
     main.replaceChildren((views[st.phase] || views.lobby)());
     updateLive();
   }
@@ -254,9 +309,11 @@
         h('div.hq-head', null, h('div.hq-text', null, q.text)),
         h('div.reveal-stat', null, h('b', null, (st.players.length ? Math.round(correctN / st.players.length * 100) : 0) + ' %'),
           ` de bonnes réponses (${correctN} sur ${st.players.length})`),
-        chart, h('div', { style: { height: '1rem' } }), answersGrid(q, true));
+        chart, h('div', { style: { height: '1rem' } }), answersGrid(q, true),
+        q.explanation ? h('div.expl-box.pop', null, h('b', null, '💡 Explication : '), q.explanation) : null);
     },
     leaderboard() {
+      const q = st.question;
       // Kahoot : on part de l'ancien classement puis chacun glisse à sa nouvelle place
       const ROW = 74, N = 5;
       const list = st.players;
@@ -287,7 +344,8 @@
         K.beep(660, .08, 'triangle', .05); setTimeout(() => K.beep(880, .12, 'triangle', .05), 120);
       }, 900);
       const next = st.qIndex + 1 < st.qCount && st.hasMore ? `Question suivante : ${st.qIndex + 2} / ${st.qCount}` : 'Prochaine étape : le podium 🏆';
-      return h('div.lb', null, h('h2', null, K.t('leaderboard')), box, h('p.muted', { style: { textAlign: 'center', marginTop: '1.2rem' } }, next));
+      return h('div.lb', null, q && q.explanation ? h('div.expl-box', { style: { marginBottom: '1rem' } }, h('b', null, '💡 '), q.explanation) : null,
+        h('h2', null, K.t('leaderboard')), box, h('p.muted', { style: { textAlign: 'center', marginTop: '1.2rem' } }, next));
     },
     podium() {
       // Révélation façon Kahoot : 3e, puis 2e, roulement de tambour, puis le 1er avec confettis
@@ -351,13 +409,16 @@
     }
     if (live) kids.push(B('⏭ Passer', 'host:skip', 'ghost', null, { title: 'Passer cette question sans points (S)' }));
     if (ph === 'lobby') kids.push(h('button.btn.ghost', { onclick: () => send('host:lock', { locked: !st.locked }) }, st.locked ? '🔓 Déverrouiller' : '🔒 Verrouiller'));
+    if (ph === 'reveal' || ph === 'leaderboard') kids.push(h('button.btn.violet', { title: 'Afficher l\'explication pour toute la salle avant la question suivante (E)', onclick: () => send('host:explain') },
+      st.explainShown ? '🙈 Masquer l\'explication' : (st.question && st.question.hasExplanation ? '💡 Explication' : (st.ai ? '💡 Explication (IA)' : '💡 Explication'))));
     if (nextLabel) kids.push(h('button.btn.white', { onclick: () => send('host:next'), disabled: ph === 'lobby' && !st.players.length || null, title: 'Espace' }, nextLabel));
     kids.push(h('button.btn.ghost', { onclick: () => toggleDrawer('questions') }, '☰ Questions'));
     kids.push(h('button.btn.ghost', { onclick: () => toggleDrawer('players') }, '👤 ' + st.players.length));
     if (ph === 'lobby' || pc) kids.push(h('button.btn.ghost', { onclick: () => toggleDrawer('proposals') }, '💡 Propositions', pc ? h('span.badge', null, pc) : null));
     kids.push(h('button.btn.ghost', { onclick: () => toggleDrawer('settings') }, '⚙'));
     if (document.documentElement.requestFullscreen) kids.push(h('button.btn.ghost', { onclick: fullscreen, title: 'Plein écran (F)' }, '⛶'));
-    kids.push(h('button.btn.ghost', { onclick: () => { K.muted = !K.muted; store.set('muted', K.muted); renderBar(); } }, K.muted ? '🔇' : '🔊'));
+    kids.push(h('button.btn.ghost', { onclick: () => { K.muted = !K.muted; store.set('muted', K.muted); if (K.muted) Music.pause(); else musicFor(st.phase); renderBar(); } }, K.muted ? '🔇' : '🔊'));
+    if (st.remotes) kids.push(h('span.btn.ghost', { title: 'Télécommande connectée' }, '📱'));
     if (ph !== 'podium' && ph !== 'lobby') kids.push(h('button.btn.red', { onclick: () => { if (confirm('Terminer la partie et afficher le podium ?')) send('host:podium'); } }, '🏁 Fin'));
     if (ph === 'podium') {
       if (st.report) kids.push(h('button.btn.white', { onclick: exportCsv }, '📥 Résultats (Excel)'));
@@ -467,9 +528,10 @@
         sw('allowProposals', 'Propositions de questions par les joueurs'),
         sw('allowAvatars', 'Photos de profil des joueurs'),
         sw('autoNext', 'Enchaînement automatique'),
+        musicSettings(store.get('hostOpts2', {})),
         h('label.switch', null, h('span', null, 'Partie verrouillée (plus personne ne rejoint)'),
           h('input', { type: 'checkbox', checked: st.locked || null, onchange: e => send('host:lock', { locked: e.target.checked }) })),
-        h('p.muted', { style: { fontSize: '.85rem', marginTop: '1rem' } }, 'Raccourcis clavier : Espace = suivant · P = pause · S = passer · Z = précédente · F = plein écran'),
+        h('p.muted', { style: { fontSize: '.85rem', marginTop: '1rem' } }, 'Raccourcis clavier : Espace = suivant · P = pause · S = passer · Z = précédente · E = explication · F = plein écran'),
         h('button.btn.red', { style: { marginTop: '1rem' }, onclick: () => { if (confirm('Fermer la partie ? Les joueurs seront déconnectés.')) { send('host:close'); store.del('hostSession'); st = null; lastKey = ''; setup(); } } }, 'Fermer la partie')];
     }
     drawer.replaceChildren(...body);
@@ -484,6 +546,7 @@
     else if ((e.key === 's' || e.key === 'S') && (st.phase === 'intro' || st.phase === 'question')) send('host:skip');
     else if ((e.key === 'z' || e.key === 'Z') && st.phase !== 'podium' && st.phase !== 'lobby') goPrev();
     else if (e.key === 'f' || e.key === 'F') fullscreen();
+    else if ((e.key === 'e' || e.key === 'E') && (st.phase === 'reveal' || st.phase === 'leaderboard')) send('host:explain');
   });
 })();
 </script>
