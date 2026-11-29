@@ -1,0 +1,168 @@
+{
+ "id": "julien-deonto",
+ "title": "Quiz Déontologie - Révision",
+ "description": "Questionnaire de Julien",
+ "author": "Julien Merceron",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Qu'est-ce que la déontologie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une sanction disciplinaire"
+    },
+    {
+     "text": "L'ensemble des règles et devoirs régissant une profession",
+     "correct": true
+    },
+    {
+     "text": "Un code pénal"
+    },
+    {
+     "text": "Un règlement intérieur uniquement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le code de déontologie a :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Aucune valeur juridique"
+    },
+    {
+     "text": "Une valeur indicative"
+    },
+    {
+     "text": "Une valeur réglementaire",
+     "correct": true
+    },
+    {
+     "text": "Une valeur uniquement morale"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Les règles déontologiques s'appliquent :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement en uniforme"
+    },
+    {
+     "text": "En et hors service",
+     "correct": true
+    },
+    {
+     "text": "Uniquement en service"
+    },
+    {
+     "text": "Uniquement hors service"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Selon le cours, stéréotypes et préjugés sont :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Inévitables et acceptés"
+    },
+    {
+     "text": "Sans conséquence"
+    },
+    {
+     "text": "Utiles au service"
+    },
+    {
+     "text": "Des moteurs de discrimination",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "L'usage de la force doit respecter quels principes ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rapidité et fermeté"
+    },
+    {
+     "text": "Autorité et discipline"
+    },
+    {
+     "text": "Discrétion et réserve"
+    },
+    {
+     "text": "Nécessité et proportionnalité",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le gendarme est au service :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De sa hiérarchie uniquement"
+    },
+    {
+     "text": "De ses intérêts personnels"
+    },
+    {
+     "text": "De l'intérêt général",
+     "correct": true
+    },
+    {
+     "text": "De son unité"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel devoir empêche notamment d'insulter un responsable politique sur les réseaux sociaux ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le devoir d'obéissance"
+    },
+    {
+     "text": "Le devoir de réserve",
+     "correct": true
+    },
+    {
+     "text": "Le secret professionnel"
+    },
+    {
+     "text": "Le devoir de neutralité"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En cas de conflit entre intérêt personnel et intérêt général, le gendarme doit :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Privilégier son intérêt personnel"
+    },
+    {
+     "text": "Ignorer le problème"
+    },
+    {
+     "text": "Quitter immédiatement son poste"
+    },
+    {
+     "text": "Rendre compte et se conformer à la décision de son chef",
+     "correct": true
+    }
+   ]
+  }
+ ]
+}

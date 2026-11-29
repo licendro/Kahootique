@@ -1,0 +1,466 @@
+{
+ "id": "sol-deonto",
+ "title": "Déontologie (cours) - Solmeyeur",
+ "description": "Questionnaire qui accompagne le cours de Julien",
+ "author": "Solmeyeur",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "La déontologie, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La liste des sanctions"
+    },
+    {
+     "text": "Le règlement de la caserne"
+    },
+    {
+     "text": "Le code pénal appliqué aux gendarmes"
+    },
+    {
+     "text": "L'ensemble des règles et devoirs d'une profession",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle est la valeur juridique du code de déontologie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Aucune"
+    },
+    {
+     "text": "Réglementaire",
+     "correct": true
+    },
+    {
+     "text": "Indicative"
+    },
+    {
+     "text": "Purement morale"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Où le code de déontologie est-il codifié ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Dans le code civil"
+    },
+    {
+     "text": "Dans le code de la route"
+    },
+    {
+     "text": "Dans le règlement de l'école"
+    },
+    {
+     "text": "Dans le code de la sécurité intérieure",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Les règles de déontologie s'appliquent…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement en service"
+    },
+    {
+     "text": "Seulement pendant les missions judiciaires"
+    },
+    {
+     "text": "Seulement en uniforme"
+    },
+    {
+     "text": "En service et hors service",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un stéréotype, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un fait prouvé par une enquête"
+    },
+    {
+     "text": "Une idée toute faite qu'on plaque sur tout un groupe",
+     "correct": true
+    },
+    {
+     "text": "Une règle de procédure"
+    },
+    {
+     "text": "Une sanction disciplinaire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un préjugé, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un jugement porté sur quelqu'un avant de le connaître",
+     "correct": true
+    },
+    {
+     "text": "Un jugement rendu par un tribunal"
+    },
+    {
+     "text": "Une décision du supérieur"
+    },
+    {
+     "text": "Un avis d'expert"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une discrimination, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Refuser un ordre illégal"
+    },
+    {
+     "text": "Traiter quelqu'un moins bien en raison d'un critère interdit (origine, sexe…)",
+     "correct": true
+    },
+    {
+     "text": "Appliquer la même règle à tous"
+    },
+    {
+     "text": "Avoir une opinion différente"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Selon le cours, stéréotypes et préjugés peuvent conduire à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La discrimination",
+     "correct": true
+    },
+    {
+     "text": "La neutralité"
+    },
+    {
+     "text": "L'impartialité"
+    },
+    {
+     "text": "La proportionnalité"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Contrôler quelqu'un uniquement à cause de sa couleur de peau est une discrimination.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Les deux principes de l'usage de la force sont…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Surprise et efficacité"
+    },
+    {
+     "text": "Rapidité et fermeté"
+    },
+    {
+     "text": "Nécessité et proportionnalité",
+     "correct": true
+    },
+    {
+     "text": "Autorité et discipline"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une personne refuse de se lever mais ne menace personne : la réponse proportionnée est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La laisser partir sans rien dire"
+    },
+    {
+     "text": "Le pistolet à impulsion électrique immédiatement"
+    },
+    {
+     "text": "Un coup pour la faire réagir"
+    },
+    {
+     "text": "Le dialogue puis, si besoin, une contrainte mesurée",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le gendarme agit au service…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De l'intérêt général",
+     "correct": true
+    },
+    {
+     "text": "De ses amis"
+    },
+    {
+     "text": "De ses intérêts personnels"
+    },
+    {
+     "text": "De son seul chef"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Insulter un responsable politique sur les réseaux sociaux enfreint…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le droit de grève"
+    },
+    {
+     "text": "Le devoir d'obéissance"
+    },
+    {
+     "text": "Le devoir de réserve",
+     "correct": true
+    },
+    {
+     "text": "Le secret professionnel"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le devoir de réserve concerne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le stock de munitions"
+    },
+    {
+     "text": "Les congés"
+    },
+    {
+     "text": "La façon d'exprimer ses opinions en public",
+     "correct": true
+    },
+    {
+     "text": "Le secret des fichiers uniquement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Ton cousin est impliqué dans une affaire que traite ta brigade. Tu…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rends compte à ton chef et suis sa décision",
+     "correct": true
+    },
+    {
+     "text": "Le préviens discrètement"
+    },
+    {
+     "text": "Ne dis rien pour rester neutre"
+    },
+    {
+     "text": "Traites l'affaire toi-même"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Ce cas (affaire impliquant un proche) s'appelle…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un conflit d'intérêts",
+     "correct": true
+    },
+    {
+     "text": "Un outrage"
+    },
+    {
+     "text": "Un abus de confiance"
+    },
+    {
+     "text": "Une discrimination"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le secret professionnel interdit de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rendre compte à sa hiérarchie"
+    },
+    {
+     "text": "Révéler ce qu'on apprend en service",
+     "correct": true
+    },
+    {
+     "text": "Témoigner devant un juge"
+    },
+    {
+     "text": "Parler de son métier en général"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La neutralité impose en service de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ne pas porter l'uniforme"
+    },
+    {
+     "text": "Refuser de parler aux journalistes"
+    },
+    {
+     "text": "Ne jamais donner d'ordre"
+    },
+    {
+     "text": "Ne montrer aucune opinion politique ou religieuse",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "L'impartialité, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Favoriser les victimes connues"
+    },
+    {
+     "text": "Traiter chacun de la même façon",
+     "correct": true
+    },
+    {
+     "text": "Laisser filer les petites infractions"
+    },
+    {
+     "text": "Être plus sévère avec les récidivistes"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La probité impose de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Refuser tout avantage lié à ses fonctions",
+     "correct": true
+    },
+    {
+     "text": "Accepter les petits cadeaux"
+    },
+    {
+     "text": "Utiliser sa carte pour des réductions"
+    },
+    {
+     "text": "Faire sauter un PV à un ami"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "L'exemplarité attendue du gendarme vaut…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement devant les chefs"
+    },
+    {
+     "text": "Aussi dans sa vie privée",
+     "correct": true
+    },
+    {
+     "text": "Seulement en public"
+    },
+    {
+     "text": "Seulement pendant le service"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une personne interpellée est placée sous la protection du gendarme : il doit…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'humilier pour l'exemple"
+    },
+    {
+     "text": "La préserver de toute violence",
+     "correct": true
+    },
+    {
+     "text": "La laisser aux témoins"
+    },
+    {
+     "text": "La filmer pour les réseaux"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui contrôle de façon indépendante le respect de la déontologie, saisi par un citoyen ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le procureur de la République uniquement"
+    },
+    {
+     "text": "Le commandant de brigade"
+    },
+    {
+     "text": "Le Défenseur des droits",
+     "correct": true
+    },
+    {
+     "text": "Le maire"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Un manquement à la déontologie peut entraîner une sanction disciplinaire et des poursuites pénales.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "vf",
+   "text": "Le code de déontologie est commun à la police et à la gendarmerie.",
+   "correct": true,
+   "time": 20
+  }
+ ]
+}

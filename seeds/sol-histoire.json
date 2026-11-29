@@ -1,0 +1,806 @@
+{
+ "id": "sol-histoire",
+ "title": "Histoire, traditions, récompenses et sanctions - Solmeyeur",
+ "description": "Questionnaire qui accompagne le cours de Julien",
+ "author": "Solmeyeur",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "1373 correspond à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La maréchaussée devient gendarmerie"
+    },
+    {
+     "text": "La reconnaissance des compétences judiciaires"
+    },
+    {
+     "text": "La création des brigades"
+    },
+    {
+     "text": "La création de la maréchaussée",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "1536 correspond à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La création de la maréchaussée"
+    },
+    {
+     "text": "La création des brigades"
+    },
+    {
+     "text": "La reconnaissance des compétences judiciaires de la maréchaussée",
+     "correct": true
+    },
+    {
+     "text": "Le décret du 20 mai"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "1720 correspond à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le passage au ministère de la Défense"
+    },
+    {
+     "text": "La création de la maréchaussée"
+    },
+    {
+     "text": "La création des brigades",
+     "correct": true
+    },
+    {
+     "text": "La création des pelotons mobiles"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En quelle année la maréchaussée devient-elle « gendarmerie » ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1373"
+    },
+    {
+     "text": "1903"
+    },
+    {
+     "text": "1791",
+     "correct": true
+    },
+    {
+     "text": "1720"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel texte de 1903 organise la gendarmerie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La loi du 16 février 1903"
+    },
+    {
+     "text": "La charte du gendarme"
+    },
+    {
+     "text": "L'ordonnance du 14 juillet 1903"
+    },
+    {
+     "text": "Le décret du 20 mai 1903",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En 1918, tous les gendarmes obtiennent…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le statut militaire",
+     "correct": true
+    },
+    {
+     "text": "Le statut civil"
+    },
+    {
+     "text": "Le droit de grève"
+    },
+    {
+     "text": "La qualité d'OPJ"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que crée-t-on en 1921 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le GIGN"
+    },
+    {
+     "text": "Les pelotons de gendarmerie mobile",
+     "correct": true
+    },
+    {
+     "text": "La garde républicaine"
+    },
+    {
+     "text": "Les brigades territoriales"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En 1950, la gendarmerie est placée sous l'autorité du ministère…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De la Justice"
+    },
+    {
+     "text": "De l'Intérieur"
+    },
+    {
+     "text": "Des Finances"
+    },
+    {
+     "text": "De la Défense",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Depuis 2009, la gendarmerie relève du ministère…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De la Défense"
+    },
+    {
+     "text": "Des Armées et de l'Intérieur à parts égales"
+    },
+    {
+     "text": "De l'Intérieur",
+     "correct": true
+    },
+    {
+     "text": "De la Justice"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Remets dans l'ordre : quelle date vient en premier ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Création des brigades",
+     "correct": true
+    },
+    {
+     "text": "Création des pelotons mobiles"
+    },
+    {
+     "text": "Décret du 20 mai"
+    },
+    {
+     "text": "Statut militaire pour tous"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "1983 correspond à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La charte du gendarme"
+    },
+    {
+     "text": "La première femme mobile"
+    },
+    {
+     "text": "La première femme sous-officier",
+     "correct": true
+    },
+    {
+     "text": "La première femme officier"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "1998 correspond à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La première femme sous-officier"
+    },
+    {
+     "text": "La première femme officier",
+     "correct": true
+    },
+    {
+     "text": "La première femme mobile"
+    },
+    {
+     "text": "Le passage à l'Intérieur"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "2016 correspond à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La charte du gendarme"
+    },
+    {
+     "text": "La première femme officier"
+    },
+    {
+     "text": "Le passage à l'Intérieur"
+    },
+    {
+     "text": "La première femme en gendarmerie mobile",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quand la charte du gendarme a-t-elle été créée ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le 14 juillet 1913"
+    },
+    {
+     "text": "Le 1er janvier 2009"
+    },
+    {
+     "text": "Le 15 février 2010",
+     "correct": true
+    },
+    {
+     "text": "Le 20 mai 1903"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Hondschoote, c'est en…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1812"
+    },
+    {
+     "text": "1843"
+    },
+    {
+     "text": "1793",
+     "correct": true
+    },
+    {
+     "text": "1855"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Villodrigo, c'est en…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1793"
+    },
+    {
+     "text": "1812",
+     "correct": true
+    },
+    {
+     "text": "1843"
+    },
+    {
+     "text": "1855"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Taguin, c'est en…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1843",
+     "correct": true
+    },
+    {
+     "text": "1855"
+    },
+    {
+     "text": "1793"
+    },
+    {
+     "text": "1812"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Sébastopol, c'est en…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1793"
+    },
+    {
+     "text": "1855",
+     "correct": true
+    },
+    {
+     "text": "1954"
+    },
+    {
+     "text": "1843"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle est la première bataille inscrite au drapeau de la gendarmerie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Taguin"
+    },
+    {
+     "text": "Sébastopol"
+    },
+    {
+     "text": "Hondschoote",
+     "correct": true
+    },
+    {
+     "text": "Villodrigo"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de noms de batailles le drapeau de 1913 porte-t-il ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "4",
+     "correct": true
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "3"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Dans quel pays se déroule le combat de Villodrigo ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'Espagne",
+     "correct": true
+    },
+    {
+     "text": "La Crimée"
+    },
+    {
+     "text": "L'Algérie"
+    },
+    {
+     "text": "La Belgique"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Dans quelle région se trouve Sébastopol ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'Indochine"
+    },
+    {
+     "text": "La Crimée",
+     "correct": true
+    },
+    {
+     "text": "L'Espagne"
+    },
+    {
+     "text": "L'Algérie"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle inscription porte l'étendard de la gendarmerie mobile ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Servir et Protéger"
+    },
+    {
+     "text": "Honneur et Patrie"
+    },
+    {
+     "text": "Valeur et Discipline",
+     "correct": true
+    },
+    {
+     "text": "Pour la Patrie, l'Honneur et le Droit"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La campagne d'Indochine, ce sont les années…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1952-1962"
+    },
+    {
+     "text": "1914-1918"
+    },
+    {
+     "text": "1939-1945"
+    },
+    {
+     "text": "1945-1954",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La période AFN (Afrique française du Nord), ce sont les années…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1962-1975"
+    },
+    {
+     "text": "1945-1954"
+    },
+    {
+     "text": "1830-1843"
+    },
+    {
+     "text": "1952-1962",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une action d'éclat est récompensée par…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une lettre de félicitations"
+    },
+    {
+     "text": "Une citation sans croix"
+    },
+    {
+     "text": "Un témoignage de satisfaction"
+    },
+    {
+     "text": "Une citation avec croix",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un acte accompli avec un risque aggravé peut valoir…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une prime de résultat"
+    },
+    {
+     "text": "Une citation médaille d'or",
+     "correct": true
+    },
+    {
+     "text": "Un certificat de bonne conduite"
+    },
+    {
+     "text": "Une distinction de 1re classe"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un acte de courage et de dévouement peut valoir…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un avertissement"
+    },
+    {
+     "text": "Une mutation"
+    },
+    {
+     "text": "Une citation médaille d'or"
+    },
+    {
+     "text": "Une citation sans croix",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Dans quelle catégorie se trouve la prime de résultat ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Autres récompenses",
+     "correct": true
+    },
+    {
+     "text": "Témoignages de satisfaction"
+    },
+    {
+     "text": "Citations"
+    },
+    {
+     "text": "Sanctions du 1er groupe"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel de ces éléments N'EST PAS une récompense ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le témoignage de satisfaction"
+    },
+    {
+     "text": "Le certificat de bonne conduite"
+    },
+    {
+     "text": "La lettre de félicitations"
+    },
+    {
+     "text": "La réprimande",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "La distinction de première classe est une sanction.",
+   "correct": false,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "En combien de groupes les sanctions disciplinaires militaires sont-elles réparties ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "3",
+     "correct": true
+    },
+    {
+     "text": "4"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Laquelle est une sanction du 1er groupe ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'exclusion temporaire de fonctions"
+    },
+    {
+     "text": "Le retrait d'emploi"
+    },
+    {
+     "text": "Les arrêts",
+     "correct": true
+    },
+    {
+     "text": "La radiation des cadres"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Laquelle est une sanction du 2e groupe ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La radiation des cadres"
+    },
+    {
+     "text": "L'exclusion temporaire de fonctions",
+     "correct": true
+    },
+    {
+     "text": "La consigne"
+    },
+    {
+     "text": "L'avertissement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Laquelle est une sanction du 3e groupe ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La réprimande"
+    },
+    {
+     "text": "Le blâme du ministre"
+    },
+    {
+     "text": "La radiation des cadres ou résiliation du contrat",
+     "correct": true
+    },
+    {
+     "text": "Les arrêts"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Durée maximale de l'exclusion temporaire de fonctions (2e groupe) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "5 jours",
+     "correct": true
+    },
+    {
+     "text": "1 mois"
+    },
+    {
+     "text": "3 jours"
+    },
+    {
+     "text": "15 jours"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle est la sanction la plus légère du 1er groupe ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les arrêts"
+    },
+    {
+     "text": "Le blâme"
+    },
+    {
+     "text": "La consigne"
+    },
+    {
+     "text": "L'avertissement",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle sanction du 1er groupe est la plus sévère ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le blâme du ministre",
+     "correct": true
+    },
+    {
+     "text": "La réprimande"
+    },
+    {
+     "text": "La consigne"
+    },
+    {
+     "text": "L'avertissement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Avant une sanction du 2e groupe, on consulte…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le procureur"
+    },
+    {
+     "text": "Le Défenseur des droits"
+    },
+    {
+     "text": "Un conseil d'enquête"
+    },
+    {
+     "text": "Un conseil de discipline",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Avant une sanction du 3e groupe, on consulte…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le maire"
+    },
+    {
+     "text": "Un conseil d'enquête",
+     "correct": true
+    },
+    {
+     "text": "Un conseil de discipline"
+    },
+    {
+     "text": "La brigade"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "La radiation du tableau d'avancement fait partie des sanctions du 2e groupe.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "vf",
+   "text": "Plusieurs sanctions disciplinaires peuvent être cumulées pour un même fait.",
+   "correct": false,
+   "time": 20
+  }
+ ]
+}

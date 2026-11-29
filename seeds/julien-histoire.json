@@ -1,0 +1,608 @@
+{
+ "id": "julien-histoire",
+ "title": "Histoire, organisation, récompenses et sanctions de la Gendarmerie",
+ "description": "Questionnaire de Julien",
+ "author": "Julien Merceron",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "En quelle année la maréchaussée est-elle créée ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1526"
+    },
+    {
+     "text": "1720"
+    },
+    {
+     "text": "1791"
+    },
+    {
+     "text": "1373",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En quelle année les compétences judiciaires de la maréchaussée sont-elles reconnues ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1720"
+    },
+    {
+     "text": "1848"
+    },
+    {
+     "text": "1536",
+     "correct": true
+    },
+    {
+     "text": "1903"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle année correspond à la création des brigades ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1791"
+    },
+    {
+     "text": "1921"
+    },
+    {
+     "text": "1720",
+     "correct": true
+    },
+    {
+     "text": "1950"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel événement a lieu en 1791 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La maréchaussée devient gendarmerie",
+     "correct": true
+    },
+    {
+     "text": "Création des pelotons mobiles"
+    },
+    {
+     "text": "Décret de 1903"
+    },
+    {
+     "text": "Création des brigades"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que se passe-t-il en 1903 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Décret du 20 mai sur l’organisation de la gendarmerie",
+     "correct": true
+    },
+    {
+     "text": "Passage au ministère de l’Intérieur"
+    },
+    {
+     "text": "Première femme officier"
+    },
+    {
+     "text": "Création de la brigade"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel statut est attribué à tous les gendarmes en 1918 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Statut préfectoral"
+    },
+    {
+     "text": "Statut civil"
+    },
+    {
+     "text": "Statut judiciaire"
+    },
+    {
+     "text": "Statut militaire",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que se passe-t-il en 1921 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Première femme mobile"
+    },
+    {
+     "text": "Décret fondateur"
+    },
+    {
+     "text": "Création des pelotons de gendarmerie mobile",
+     "correct": true
+    },
+    {
+     "text": "Création de la maréchaussée"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Sous l’autorité de quel ministère la gendarmerie est-elle placée en 1950 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Défense",
+     "correct": true
+    },
+    {
+     "text": "Intérieur"
+    },
+    {
+     "text": "Justice"
+    },
+    {
+     "text": "Armées étrangères"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quand apparaît la première femme sous-officier ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2009"
+    },
+    {
+     "text": "2016"
+    },
+    {
+     "text": "1983",
+     "correct": true
+    },
+    {
+     "text": "1998"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quand apparaît la première femme officier ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1983"
+    },
+    {
+     "text": "2016"
+    },
+    {
+     "text": "1998",
+     "correct": true
+    },
+    {
+     "text": "2009"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quand apparaît la première femme mobile ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2016",
+     "correct": true
+    },
+    {
+     "text": "1791"
+    },
+    {
+     "text": "1921"
+    },
+    {
+     "text": "1983"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel changement intervient en 2009 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Passage sous l’autorité du ministère de l’Intérieur",
+     "correct": true
+    },
+    {
+     "text": "Décret de 1903"
+    },
+    {
+     "text": "Création des brigades"
+    },
+    {
+     "text": "Première femme officier"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "À quelle date la charte du gendarme est-elle créée ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "14/07/1789"
+    },
+    {
+     "text": "01/01/2009"
+    },
+    {
+     "text": "20/05/1903"
+    },
+    {
+     "text": "15/02/2010",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle bataille a eu lieu en 1793 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Hondschoote",
+     "correct": true
+    },
+    {
+     "text": "Taguin"
+    },
+    {
+     "text": "Sébastopol"
+    },
+    {
+     "text": "AFN"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle bataille a eu lieu en 1812 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Villodrigo",
+     "correct": true
+    },
+    {
+     "text": "Taguin"
+    },
+    {
+     "text": "Indochine"
+    },
+    {
+     "text": "AFN"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle bataille a eu lieu en 1843 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Hondschoote"
+    },
+    {
+     "text": "Taguin",
+     "correct": true
+    },
+    {
+     "text": "Sébastopol"
+    },
+    {
+     "text": "Villodrigo"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La bataille de Sébastopol date de :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1812"
+    },
+    {
+     "text": "1793"
+    },
+    {
+     "text": "1954"
+    },
+    {
+     "text": "1855",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La campagne d’Indochine couvre :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1812-1843"
+    },
+    {
+     "text": "1903-1921"
+    },
+    {
+     "text": "1945-1954",
+     "correct": true
+    },
+    {
+     "text": "1952-1962"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La période AFN correspond à :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2009-2010"
+    },
+    {
+     "text": "1952-1962",
+     "correct": true
+    },
+    {
+     "text": "1793-1812"
+    },
+    {
+     "text": "1945-1954"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une récompense est :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une marque de mérite",
+     "correct": true
+    },
+    {
+     "text": "Une sanction financière"
+    },
+    {
+     "text": "Une mutation"
+    },
+    {
+     "text": "Un avertissement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La citation avec croix récompense :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une faute légère"
+    },
+    {
+     "text": "Une action d’éclat",
+     "correct": true
+    },
+    {
+     "text": "Un retard"
+    },
+    {
+     "text": "Une mutation"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La citation médaille d’or est liée à :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Risque aggravé",
+     "correct": true
+    },
+    {
+     "text": "Notation"
+    },
+    {
+     "text": "Acte administratif"
+    },
+    {
+     "text": "Mutation"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La citation sans croix récompense :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Mutation"
+    },
+    {
+     "text": "Acte de courage et de dévouement",
+     "correct": true
+    },
+    {
+     "text": "Absence"
+    },
+    {
+     "text": "Retard"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le témoignage de satisfaction est :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une sanction"
+    },
+    {
+     "text": "Une récompense",
+     "correct": true
+    },
+    {
+     "text": "Une affectation"
+    },
+    {
+     "text": "Une mission"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La lettre de félicitations est :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une sanction"
+    },
+    {
+     "text": "Un grade"
+    },
+    {
+     "text": "Une punition"
+    },
+    {
+     "text": "Une récompense",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La certification de bonne conduite est :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un grade"
+    },
+    {
+     "text": "Une sanction"
+    },
+    {
+     "text": "Une bataille"
+    },
+    {
+     "text": "Une récompense",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La distinction de première classe est :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un ministère"
+    },
+    {
+     "text": "Une sanction"
+    },
+    {
+     "text": "Une unité"
+    },
+    {
+     "text": "Une récompense",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La prime de résultat appartient à la catégorie :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Grades"
+    },
+    {
+     "text": "Batailles"
+    },
+    {
+     "text": "Sanctions"
+    },
+    {
+     "text": "Autres récompenses",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de groupes de sanctions sont mentionnés ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "3",
+     "correct": true
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "5"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "L’avertissement ou lettre d’observation appartient à quel groupe ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Aucun"
+    },
+    {
+     "text": "2e groupe"
+    },
+    {
+     "text": "1er groupe",
+     "correct": true
+    },
+    {
+     "text": "3e groupe"
+    }
+   ]
+  }
+ ]
+}
