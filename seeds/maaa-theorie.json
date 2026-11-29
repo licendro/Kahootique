@@ -921,6 +921,256 @@
      "text": "Aucun"
     }
    ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie le P de PARA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Précision"
+    },
+    {
+     "text": "Position",
+     "correct": true
+    },
+    {
+     "text": "Protection"
+    },
+    {
+     "text": "Patience"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie le premier A de PARA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Approche"
+    },
+    {
+     "text": "Acquisition de l'objectif",
+     "correct": true
+    },
+    {
+     "text": "Armement"
+    },
+    {
+     "text": "Alerte"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie le R de PARA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Recul"
+    },
+    {
+     "text": "Riposte"
+    },
+    {
+     "text": "Respiration (contrôlée)",
+     "correct": true
+    },
+    {
+     "text": "Rechargement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie le dernier A de PARA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Action du doigt sur la détente (le lâcher)",
+     "correct": true
+    },
+    {
+     "text": "Analyse de la menace"
+    },
+    {
+     "text": "Arrêt du tir"
+    },
+    {
+     "text": "Appui du collègue"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire AUR ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Alerte Unité Renfort"
+    },
+    {
+     "text": "Action d'Urgence Rapide"
+    },
+    {
+     "text": "Arme Utilisée en Riposte"
+    },
+    {
+     "text": "Attitude Universelle de Riposte",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Dans PARA, à quelle lettre se rattache l'AUR ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "P - Position",
+     "correct": true
+    },
+    {
+     "text": "A - Acquisition"
+    },
+    {
+     "text": "A - Action du doigt"
+    },
+    {
+     "text": "R - Respiration"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La position (P de PARA) comprend l'AUR et...",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'appel au chef"
+    },
+    {
+     "text": "Le chargement de l'arme"
+    },
+    {
+     "text": "Une prise en main ferme de l'arme",
+     "correct": true
+    },
+    {
+     "text": "Le tir de semonce"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "L'acquisition de l'objectif, c'est...",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Contrôler sa respiration"
+    },
+    {
+     "text": "Lâcher le coup"
+    },
+    {
+     "text": "Approvisionner l'arme"
+    },
+    {
+     "text": "Voir la menace, interposer l'arme, adapter la visée",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Comment doit être l'action du doigt sur la détente ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Saccadée"
+    },
+    {
+     "text": "Rapide et sèche"
+    },
+    {
+     "text": "Progressive et rectiligne",
+     "correct": true
+    },
+    {
+     "text": "En biais vers la gauche"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Dans PARA, la respiration doit être contrôlée.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "PARA s'intègre au milieu d'une séquence chronologique appelée la séquence de feu.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Remets PARA dans l'ordre :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Respiration, Position, Acquisition, Action"
+    },
+    {
+     "text": "Acquisition, Position, Action, Respiration"
+    },
+    {
+     "text": "Position, Respiration, Action, Acquisition"
+    },
+    {
+     "text": "Position, Acquisition, Respiration, Action",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel sigle regroupe les éléments techniques du tir ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "AMER"
+    },
+    {
+     "text": "PARA",
+     "correct": true
+    },
+    {
+     "text": "REST"
+    },
+    {
+     "text": "VEP"
+    }
+   ]
   }
  ]
 }
