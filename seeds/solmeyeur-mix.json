@@ -10,14 +10,14 @@
    "time": 20,
    "answers": [
     {
-     "text": "En visitant un musée chaque année"
+     "text": "En lisant l'histoire de la gendarmerie"
+    },
+    {
+     "text": "En entretenant les tombes des gendarmes"
     },
     {
      "text": "En participant aux cérémonies en souvenir des anciens",
      "correct": true
-    },
-    {
-     "text": "En lisant l'histoire de la gendarmerie"
     },
     {
      "text": "En portant une médaille commémorative"
@@ -30,17 +30,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Une sanction disciplinaire"
+     "text": "Le règlement intérieur des unités"
     },
     {
      "text": "L'ensemble des règles et devoirs régissant une profession",
      "correct": true
     },
     {
-     "text": "Un code pénal"
+     "text": "La liste des sanctions disciplinaires"
     },
     {
-     "text": "Un règlement intérieur uniquement"
+     "text": "Le code pénal appliqué aux gendarmes"
     }
    ]
   },
@@ -50,17 +50,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "14/07/1789"
-    },
-    {
      "text": "01/01/2009"
     },
     {
-     "text": "20/05/1903"
+     "text": "03/08/2009"
     },
     {
      "text": "15/02/2010",
      "correct": true
+    },
+    {
+     "text": "15/02/2012"
     }
    ]
   },
@@ -70,17 +70,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Mutation"
+     "text": "Action d'éclat"
     },
     {
      "text": "Acte de courage et de dévouement",
      "correct": true
     },
     {
-     "text": "Absence"
+     "text": "Résultats en service"
     },
     {
-     "text": "Retard"
+     "text": "Risque aggravé"
     }
    ]
   },
@@ -110,17 +110,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Défense",
-     "correct": true
+     "text": "Justice"
+    },
+    {
+     "text": "Guerre et Intérieur conjointement"
     },
     {
      "text": "Intérieur"
     },
     {
-     "text": "Justice"
-    },
-    {
-     "text": "Armées étrangères"
+     "text": "Défense",
+     "correct": true
     }
    ]
   },
@@ -170,14 +170,14 @@
    "time": 20,
    "answers": [
     {
-     "text": "Aucun"
+     "text": "1er groupe",
+     "correct": true
     },
     {
      "text": "2e groupe"
     },
     {
-     "text": "1er groupe",
-     "correct": true
+     "text": "Ce n'est pas une sanction"
     },
     {
      "text": "3e groupe"
@@ -190,17 +190,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Aucune valeur juridique"
+     "text": "Une valeur réglementaire",
+     "correct": true
     },
     {
      "text": "Une valeur indicative"
     },
     {
-     "text": "Une valeur réglementaire",
-     "correct": true
+     "text": "Une valeur législative"
     },
     {
-     "text": "Une valeur uniquement morale"
+     "text": "Une valeur constitutionnelle"
     }
    ]
   },
@@ -210,17 +210,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "1812-1843"
+     "text": "1946-1956"
     },
     {
-     "text": "1903-1921"
+     "text": "1952-1962"
     },
     {
      "text": "1945-1954",
      "correct": true
     },
     {
-     "text": "1952-1962"
+     "text": "1939-1945"
     }
    ]
   },
@@ -230,17 +230,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Action d'éclat"
+    },
+    {
+     "text": "Acte de courage et de dévouement"
+    },
+    {
+     "text": "Manière de servir exemplaire"
+    },
+    {
      "text": "Risque aggravé",
      "correct": true
-    },
-    {
-     "text": "Notation"
-    },
-    {
-     "text": "Acte administratif"
-    },
-    {
-     "text": "Mutation"
     }
    ]
   },
@@ -250,17 +250,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Loi du 28 germinal an VI sur l'organisation"
+    },
+    {
      "text": "Décret du 20 mai sur l’organisation de la gendarmerie",
      "correct": true
     },
     {
-     "text": "Passage au ministère de l’Intérieur"
+     "text": "Statut militaire pour tous les gendarmes"
     },
     {
-     "text": "Première femme officier"
-    },
-    {
-     "text": "Création de la brigade"
+     "text": "Création des pelotons mobiles"
     }
    ]
   },
@@ -270,17 +270,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "1526"
+     "text": "1373",
+     "correct": true
     },
     {
      "text": "1720"
     },
     {
-     "text": "1791"
+     "text": "1314"
     },
     {
-     "text": "1373",
-     "correct": true
+     "text": "1536"
     }
    ]
   },
@@ -290,17 +290,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Une force armée",
-     "correct": true
+     "text": "Une force de police à statut civil"
     },
     {
-     "text": "Une administration de l'Intérieur"
+     "text": "Une force armée",
+     "correct": true
     },
     {
      "text": "Un service de la Justice"
     },
     {
-     "text": "Une force de police civile"
+     "text": "Une administration de l'Intérieur"
     }
    ]
   },
@@ -334,13 +334,13 @@
      "correct": true
     },
     {
+     "text": "Austerlitz"
+    },
+    {
+     "text": "Hondschoote"
+    },
+    {
      "text": "Taguin"
-    },
-    {
-     "text": "Indochine"
-    },
-    {
-     "text": "AFN"
     }
    ]
   },
@@ -350,17 +350,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le devoir d'obéissance"
+     "text": "Le secret professionnel"
+    },
+    {
+     "text": "L'obligation de discrétion"
     },
     {
      "text": "Le devoir de réserve",
      "correct": true
     },
     {
-     "text": "Le secret professionnel"
-    },
-    {
-     "text": "Le devoir de neutralité"
+     "text": "Le devoir d'obéissance"
     }
    ]
   },
@@ -374,13 +374,13 @@
      "correct": true
     },
     {
+     "text": "Valmy"
+    },
+    {
      "text": "Taguin"
     },
     {
-     "text": "Sébastopol"
-    },
-    {
-     "text": "AFN"
+     "text": "Villodrigo"
     }
    ]
   },
@@ -390,17 +390,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un ministère"
-    },
-    {
-     "text": "Une sanction"
-    },
-    {
-     "text": "Une unité"
-    },
-    {
      "text": "Une récompense",
      "correct": true
+    },
+    {
+     "text": "Une décoration"
+    },
+    {
+     "text": "Un grade"
+    },
+    {
+     "text": "Une sanction du 1er groupe"
     }
    ]
   },
@@ -414,13 +414,13 @@
      "correct": true
     },
     {
-     "text": "Les régions"
-    },
-    {
-     "text": "Les ministères"
+     "text": "Les unités"
     },
     {
      "text": "Les armées"
+    },
+    {
+     "text": "Les gendarmes et les policiers"
     }
    ]
   },
@@ -430,17 +430,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Grades"
+     "text": "Lettres de félicitations"
     },
     {
-     "text": "Batailles"
-    },
-    {
-     "text": "Sanctions"
+     "text": "Témoignages de satisfaction"
     },
     {
      "text": "Autres récompenses",
      "correct": true
+    },
+    {
+     "text": "Citations"
     }
    ]
   },
@@ -474,13 +474,13 @@
      "correct": true
     },
     {
-     "text": "1791"
+     "text": "2010"
     },
     {
-     "text": "1921"
+     "text": "1998"
     },
     {
-     "text": "1983"
+     "text": "2009"
     }
    ]
   },
@@ -490,17 +490,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Les associations de commerçants"
+     "text": "Les anciens gendarmes uniquement"
+    },
+    {
+     "text": "Les réservistes et leurs familles"
     },
     {
      "text": "Les retraités, les veuves et les orphelins de l'Arme",
      "correct": true
     },
     {
-     "text": "Les anciens détenus"
-    },
-    {
-     "text": "Les élus locaux"
+     "text": "Les associations d'anciens combattants"
     }
    ]
   },
@@ -510,17 +510,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Uniquement des gendarmes de sa brigade"
-    },
-    {
-     "text": "Uniquement des gendarmes d'active"
+     "text": "De ses camarades de brigade et de leurs familles"
     },
     {
      "text": "De ses camarades d'active ou de réserve, des civils et de leurs familles",
      "correct": true
     },
     {
-     "text": "Uniquement de ses supérieurs"
+     "text": "De la communauté militaire uniquement"
+    },
+    {
+     "text": "Des gendarmes d'active uniquement"
     }
    ]
   },
@@ -530,17 +530,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Au code du travail"
+     "text": "Au code de la sécurité intérieure"
+    },
+    {
+     "text": "Au statut des policiers"
+    },
+    {
+     "text": "Au statut général de la fonction publique"
     },
     {
      "text": "Au statut général des militaires",
      "correct": true
-    },
-    {
-     "text": "Au statut de la fonction publique"
-    },
-    {
-     "text": "Au statut des policiers"
     }
    ]
   },
@@ -590,13 +590,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "1812"
+     "text": "1843"
     },
     {
-     "text": "1793"
+     "text": "1830"
     },
     {
-     "text": "1954"
+     "text": "1870"
     },
     {
      "text": "1855",
@@ -610,17 +610,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Une sanction"
-    },
-    {
-     "text": "Un grade"
-    },
-    {
-     "text": "Une punition"
+     "text": "Une décoration"
     },
     {
      "text": "Une récompense",
      "correct": true
+    },
+    {
+     "text": "Une sanction du 1er groupe"
+    },
+    {
+     "text": "Une citation sans croix"
     }
    ]
   },
@@ -630,13 +630,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "Inévitables et acceptés"
+     "text": "Des éléments de discernement"
     },
     {
-     "text": "Sans conséquence"
+     "text": "Des fautes pénales en eux-mêmes"
     },
     {
-     "text": "Utiles au service"
+     "text": "Des biais sans conséquence en service"
     },
     {
      "text": "Des moteurs de discrimination",
@@ -650,7 +650,10 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le règlement intérieur"
+     "text": "La discipline et l'obéissance"
+    },
+    {
+     "text": "Le statut militaire seul"
     },
     {
      "text": "Le grade et l'ancienneté"
@@ -658,9 +661,6 @@
     {
      "text": "Une histoire, des valeurs et des traditions communes",
      "correct": true
-    },
-    {
-     "text": "La rémunération et les primes"
     }
    ]
   },
@@ -670,17 +670,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Une faute légère"
+     "text": "Un acte de courage et de dévouement"
+    },
+    {
+     "text": "Une manière de servir exemplaire"
     },
     {
      "text": "Une action d’éclat",
      "correct": true
     },
     {
-     "text": "Un retard"
-    },
-    {
-     "text": "Une mutation"
+     "text": "Un acte avec risque aggravé"
     }
    ]
   },
@@ -690,17 +690,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un grade"
+     "text": "Une sanction du 1er groupe"
     },
     {
-     "text": "Une sanction"
-    },
-    {
-     "text": "Une bataille"
+     "text": "Une notation"
     },
     {
      "text": "Une récompense",
      "correct": true
+    },
+    {
+     "text": "Une citation"
     }
    ]
   },
@@ -710,14 +710,14 @@
    "time": 20,
    "answers": [
     {
-     "text": "2009-2010"
+     "text": "1962-1972"
+    },
+    {
+     "text": "1954-1964"
     },
     {
      "text": "1952-1962",
      "correct": true
-    },
-    {
-     "text": "1793-1812"
     },
     {
      "text": "1945-1954"
@@ -754,13 +754,13 @@
      "correct": true
     },
     {
-     "text": "Rapidité, rentabilité, autonomie, ambition, réserve"
+     "text": "Discipline, disponibilité, loyalisme, neutralité, réserve"
     },
     {
-     "text": "Neutralité, secret, ponctualité, mobilité, tenue"
+     "text": "Honneur, fidélité, courage, rigueur, abnégation"
     },
     {
-     "text": "Obéissance, silence, force, autorité, rigueur"
+     "text": "Honneur, discipline, loyauté, courage, neutralité"
     }
    ]
   },
@@ -770,17 +770,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "De sa hiérarchie uniquement"
+     "text": "Des victimes uniquement"
     },
     {
-     "text": "De ses intérêts personnels"
+     "text": "De l'État et du gouvernement"
+    },
+    {
+     "text": "De sa hiérarchie avant tout"
     },
     {
      "text": "De l'intérêt général",
      "correct": true
-    },
-    {
-     "text": "De son unité"
     }
    ]
   },
@@ -856,17 +856,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Statut préfectoral"
-    },
-    {
-     "text": "Statut civil"
-    },
-    {
-     "text": "Statut judiciaire"
-    },
-    {
      "text": "Statut militaire",
      "correct": true
+    },
+    {
+     "text": "Statut de réserviste"
+    },
+    {
+     "text": "Statut d'officier de police judiciaire"
+    },
+    {
+     "text": "Statut de fonctionnaire civil"
     }
    ]
   },
@@ -876,17 +876,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Lorsqu'ils sont dans l'épreuve",
+     "correct": true
+    },
+    {
+     "text": "Lors des cérémonies"
+    },
+    {
      "text": "Lors des mutations"
     },
     {
-     "text": "Pendant les congés"
-    },
-    {
-     "text": "Lors des promotions"
-    },
-    {
-     "text": "Lorsqu'ils sont dans l'épreuve",
-     "correct": true
+     "text": "Lors des opérations de maintien de l'ordre"
     }
    ]
   },
@@ -896,13 +896,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "Rapidité et fermeté"
+     "text": "Proportionnalité et sommation"
     },
     {
-     "text": "Autorité et discipline"
+     "text": "Nécessité et rapidité"
     },
     {
-     "text": "Discrétion et réserve"
+     "text": "Légitimité et légalité"
     },
     {
      "text": "Nécessité et proportionnalité",
@@ -936,17 +936,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Une prime obligatoire"
+    },
+    {
      "text": "Une marque de mérite",
      "correct": true
     },
     {
-     "text": "Une sanction financière"
+     "text": "Une sanction du 1er groupe"
     },
     {
-     "text": "Une mutation"
-    },
-    {
-     "text": "Un avertissement"
+     "text": "Un avancement de grade"
     }
    ]
   },
@@ -1006,7 +1006,7 @@
      "text": "Uniquement en service"
     },
     {
-     "text": "Uniquement hors service"
+     "text": "En service et sur les trajets"
     }
    ]
   },
@@ -1036,17 +1036,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Une sanction"
+     "text": "Une citation"
+    },
+    {
+     "text": "Une sanction du 1er groupe"
+    },
+    {
+     "text": "Une décoration"
     },
     {
      "text": "Une récompense",
      "correct": true
-    },
-    {
-     "text": "Une affectation"
-    },
-    {
-     "text": "Une mission"
     }
    ]
   },
@@ -1056,17 +1056,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Privilégier son intérêt personnel"
+     "text": "Se retirer de l'affaire sans rien dire"
     },
     {
-     "text": "Ignorer le problème"
-    },
-    {
-     "text": "Quitter immédiatement son poste"
+     "text": "En parler à la personne concernée"
     },
     {
      "text": "Rendre compte et se conformer à la décision de son chef",
      "correct": true
+    },
+    {
+     "text": "Traiter l'affaire en restant impartial"
     }
    ]
   }

@@ -10,17 +10,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Une sanction disciplinaire"
+     "text": "Le règlement intérieur des unités"
     },
     {
      "text": "L'ensemble des règles et devoirs régissant une profession",
      "correct": true
     },
     {
-     "text": "Un code pénal"
+     "text": "La liste des sanctions disciplinaires"
     },
     {
-     "text": "Un règlement intérieur uniquement"
+     "text": "Le code pénal appliqué aux gendarmes"
     }
    ]
   },
@@ -30,17 +30,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Aucune valeur juridique"
+     "text": "Une valeur réglementaire",
+     "correct": true
     },
     {
      "text": "Une valeur indicative"
     },
     {
-     "text": "Une valeur réglementaire",
-     "correct": true
+     "text": "Une valeur législative"
     },
     {
-     "text": "Une valeur uniquement morale"
+     "text": "Une valeur constitutionnelle"
     }
    ]
   },
@@ -60,7 +60,7 @@
      "text": "Uniquement en service"
     },
     {
-     "text": "Uniquement hors service"
+     "text": "En service et sur les trajets"
     }
    ]
   },
@@ -70,13 +70,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "Inévitables et acceptés"
+     "text": "Des éléments de discernement"
     },
     {
-     "text": "Sans conséquence"
+     "text": "Des fautes pénales en eux-mêmes"
     },
     {
-     "text": "Utiles au service"
+     "text": "Des biais sans conséquence en service"
     },
     {
      "text": "Des moteurs de discrimination",
@@ -90,13 +90,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "Rapidité et fermeté"
+     "text": "Proportionnalité et sommation"
     },
     {
-     "text": "Autorité et discipline"
+     "text": "Nécessité et rapidité"
     },
     {
-     "text": "Discrétion et réserve"
+     "text": "Légitimité et légalité"
     },
     {
      "text": "Nécessité et proportionnalité",
@@ -110,17 +110,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "De sa hiérarchie uniquement"
+     "text": "Des victimes uniquement"
     },
     {
-     "text": "De ses intérêts personnels"
+     "text": "De l'État et du gouvernement"
+    },
+    {
+     "text": "De sa hiérarchie avant tout"
     },
     {
      "text": "De l'intérêt général",
      "correct": true
-    },
-    {
-     "text": "De son unité"
     }
    ]
   },
@@ -130,17 +130,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le devoir d'obéissance"
+     "text": "Le secret professionnel"
+    },
+    {
+     "text": "L'obligation de discrétion"
     },
     {
      "text": "Le devoir de réserve",
      "correct": true
     },
     {
-     "text": "Le secret professionnel"
-    },
-    {
-     "text": "Le devoir de neutralité"
+     "text": "Le devoir d'obéissance"
     }
    ]
   },
@@ -150,17 +150,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Privilégier son intérêt personnel"
+     "text": "Se retirer de l'affaire sans rien dire"
     },
     {
-     "text": "Ignorer le problème"
-    },
-    {
-     "text": "Quitter immédiatement son poste"
+     "text": "En parler à la personne concernée"
     },
     {
      "text": "Rendre compte et se conformer à la décision de son chef",
      "correct": true
+    },
+    {
+     "text": "Traiter l'affaire en restant impartial"
     }
    ]
   },
@@ -170,17 +170,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Une force armée",
-     "correct": true
+     "text": "Une force de police à statut civil"
     },
     {
-     "text": "Une administration de l'Intérieur"
+     "text": "Une force armée",
+     "correct": true
     },
     {
      "text": "Un service de la Justice"
     },
     {
-     "text": "Une force de police civile"
+     "text": "Une administration de l'Intérieur"
     }
    ]
   },
@@ -210,17 +210,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Au code du travail"
+     "text": "Au code de la sécurité intérieure"
+    },
+    {
+     "text": "Au statut des policiers"
+    },
+    {
+     "text": "Au statut général de la fonction publique"
     },
     {
      "text": "Au statut général des militaires",
      "correct": true
-    },
-    {
-     "text": "Au statut de la fonction publique"
-    },
-    {
-     "text": "Au statut des policiers"
     }
    ]
   },
@@ -254,13 +254,13 @@
      "correct": true
     },
     {
-     "text": "Rapidité, rentabilité, autonomie, ambition, réserve"
+     "text": "Discipline, disponibilité, loyalisme, neutralité, réserve"
     },
     {
-     "text": "Neutralité, secret, ponctualité, mobilité, tenue"
+     "text": "Honneur, fidélité, courage, rigueur, abnégation"
     },
     {
-     "text": "Obéissance, silence, force, autorité, rigueur"
+     "text": "Honneur, discipline, loyauté, courage, neutralité"
     }
    ]
   },
@@ -276,7 +276,10 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le règlement intérieur"
+     "text": "La discipline et l'obéissance"
+    },
+    {
+     "text": "Le statut militaire seul"
     },
     {
      "text": "Le grade et l'ancienneté"
@@ -284,9 +287,6 @@
     {
      "text": "Une histoire, des valeurs et des traditions communes",
      "correct": true
-    },
-    {
-     "text": "La rémunération et les primes"
     }
    ]
   },
@@ -296,17 +296,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Uniquement des gendarmes de sa brigade"
-    },
-    {
-     "text": "Uniquement des gendarmes d'active"
+     "text": "De ses camarades de brigade et de leurs familles"
     },
     {
      "text": "De ses camarades d'active ou de réserve, des civils et de leurs familles",
      "correct": true
     },
     {
-     "text": "Uniquement de ses supérieurs"
+     "text": "De la communauté militaire uniquement"
+    },
+    {
+     "text": "Des gendarmes d'active uniquement"
     }
    ]
   },
@@ -316,17 +316,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Lorsqu'ils sont dans l'épreuve",
+     "correct": true
+    },
+    {
+     "text": "Lors des cérémonies"
+    },
+    {
      "text": "Lors des mutations"
     },
     {
-     "text": "Pendant les congés"
-    },
-    {
-     "text": "Lors des promotions"
-    },
-    {
-     "text": "Lorsqu'ils sont dans l'épreuve",
-     "correct": true
+     "text": "Lors des opérations de maintien de l'ordre"
     }
    ]
   },
@@ -336,17 +336,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Les associations de commerçants"
+     "text": "Les anciens gendarmes uniquement"
+    },
+    {
+     "text": "Les réservistes et leurs familles"
     },
     {
      "text": "Les retraités, les veuves et les orphelins de l'Arme",
      "correct": true
     },
     {
-     "text": "Les anciens détenus"
-    },
-    {
-     "text": "Les élus locaux"
+     "text": "Les associations d'anciens combattants"
     }
    ]
   },
@@ -360,13 +360,13 @@
      "correct": true
     },
     {
-     "text": "Les régions"
-    },
-    {
-     "text": "Les ministères"
+     "text": "Les unités"
     },
     {
      "text": "Les armées"
+    },
+    {
+     "text": "Les gendarmes et les policiers"
     }
    ]
   },
@@ -376,14 +376,14 @@
    "time": 20,
    "answers": [
     {
-     "text": "En visitant un musée chaque année"
+     "text": "En lisant l'histoire de la gendarmerie"
+    },
+    {
+     "text": "En entretenant les tombes des gendarmes"
     },
     {
      "text": "En participant aux cérémonies en souvenir des anciens",
      "correct": true
-    },
-    {
-     "text": "En lisant l'histoire de la gendarmerie"
     },
     {
      "text": "En portant une médaille commémorative"

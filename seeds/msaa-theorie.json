@@ -10,17 +10,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Mise en sécurité avant arrestation"
+     "text": "Méthode de sécurisation des agents"
     },
     {
      "text": "Maîtrise sans arme de l'adversaire",
      "correct": true
     },
     {
-     "text": "Méthode de sécurité armée active"
+     "text": "Maîtrise sans arme de l'agresseur"
     },
     {
-     "text": "Maîtrise et sécurité des agents armés"
+     "text": "Mise en sécurité avant arrestation"
     }
    ]
   },
@@ -30,17 +30,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Neutraliser l'adversaire par des frappes"
+    },
+    {
+     "text": "Intervenir sans binôme"
+    },
+    {
      "text": "Maîtriser un adversaire sans recourir à l'arme à feu",
      "correct": true
     },
     {
-     "text": "Blesser l'adversaire pour le dissuader"
-    },
-    {
-     "text": "Impressionner la population"
-    },
-    {
-     "text": "Remplacer la procédure judiciaire"
+     "text": "Remplacer les moyens de force intermédiaire"
     }
    ]
   },
@@ -50,17 +50,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le principe de surprise"
-    },
-    {
      "text": "La nécessité absolue et la stricte proportionnalité",
      "correct": true
     },
     {
-     "text": "La rapidité avant tout"
+     "text": "La gradation et la sommation"
     },
     {
-     "text": "L'ordre du chef uniquement"
+     "text": "La nécessité et la légitime défense"
+    },
+    {
+     "text": "La proportionnalité et l'ordre du chef"
     }
    ]
   },
@@ -70,17 +70,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "L435-1 du CSI"
-    },
-    {
-     "text": "R434-5 du CSI"
+     "text": "R434-10 du CSI"
     },
     {
      "text": "R434-18 du CSI",
      "correct": true
     },
     {
-     "text": "Article 73 du CPP"
+     "text": "R434-5 du CSI"
+    },
+    {
+     "text": "L435-1 du CSI"
     }
    ]
   },
@@ -90,17 +90,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Attendre l'accord du parquet"
+     "text": "Commencer par le moyen le plus efficace"
+    },
+    {
+     "text": "Monter d'un cran à chaque refus d'obtempérer"
     },
     {
      "text": "Adapter le niveau de force à la menace, du dialogue à la contrainte",
      "correct": true
     },
     {
-     "text": "Toujours commencer par la force maximale"
-    },
-    {
-     "text": "Intervenir uniquement à plusieurs"
+     "text": "Attendre des renforts avant d'agir"
     }
    ]
   },
@@ -113,14 +113,14 @@
      "text": "Le contact physique immédiat"
     },
     {
-     "text": "Le menottage préventif"
-    },
-    {
      "text": "La verbalisation et le dialogue",
      "correct": true
     },
     {
-     "text": "L'usage du pistolet à impulsion électrique"
+     "text": "Le menottage préventif"
+    },
+    {
+     "text": "L'usage d'un moyen intermédiaire"
     }
    ]
   },
@@ -130,17 +130,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "122-5",
-     "correct": true
+     "text": "122-4"
     },
     {
      "text": "122-7"
     },
     {
-     "text": "122-4"
+     "text": "122-5",
+     "correct": true
     },
     {
-     "text": "121-3"
+     "text": "122-6"
     }
    ]
   },
@@ -213,14 +213,14 @@
      "text": "La filmer pour prouver l'interpellation"
     },
     {
+     "text": "La laisser seule si elle est calme"
+    },
+    {
+     "text": "La protéger seulement si elle coopère"
+    },
+    {
      "text": "La préserver de toute violence et de tout traitement dégradant",
      "correct": true
-    },
-    {
-     "text": "La présenter au public"
-    },
-    {
-     "text": "La laisser seule si elle est calme"
     }
    ]
   },
@@ -230,17 +230,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Article 73"
+     "text": "Article 78-3"
+    },
+    {
+     "text": "Article 63"
     },
     {
      "text": "Article 803",
      "correct": true
     },
     {
-     "text": "Article 63"
-    },
-    {
-     "text": "Article 78-2"
+     "text": "Article 73"
     }
    ]
   },
@@ -250,9 +250,6 @@
    "time": 20,
    "answers": [
     {
-     "text": "Connue des services"
-    },
-    {
      "text": "Dangereuse pour autrui ou elle-même, ou susceptible de fuir",
      "correct": true
     },
@@ -260,7 +257,10 @@
      "text": "Placée en garde à vue, dans tous les cas"
     },
     {
-     "text": "Majeure"
+     "text": "Soupçonnée d'un crime"
+    },
+    {
+     "text": "Refuse de décliner son identité"
     }
    ]
   },
@@ -276,9 +276,6 @@
    "time": 20,
    "answers": [
     {
-     "text": "L'avis de la victime"
-    },
-    {
      "text": "L'accord de la personne"
     },
     {
@@ -287,6 +284,9 @@
     },
     {
      "text": "La rapidité avant tout"
+    },
+    {
+     "text": "L'avis de l'OPJ"
     }
    ]
   },
@@ -296,17 +296,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Mains au-dessus de la tête"
+     "text": "Mains dans le dos",
+     "correct": true
     },
     {
-     "text": "Une main attachée au véhicule"
+     "text": "Mains au-dessus de la tête"
     },
     {
      "text": "Mains devant le ventre"
     },
     {
-     "text": "Mains dans le dos",
-     "correct": true
+     "text": "Une main devant, une derrière"
     }
    ]
   },
@@ -320,13 +320,13 @@
      "correct": true
     },
     {
+     "text": "Bloque les menottes avant de vérifier le serrage"
+    },
+    {
      "text": "Serre au maximum"
     },
     {
-     "text": "Retire le blocage pour son confort"
-    },
-    {
-     "text": "Laisse la personne sans surveillance"
+     "text": "Contrôle le serrage seulement"
     }
    ]
   },
@@ -336,7 +336,10 @@
    "time": 20,
    "answers": [
     {
-     "text": "Ignores, c'est normal"
+     "text": "Retires les menottes sans vérifier"
+    },
+    {
+     "text": "Attends l'arrivée à la brigade"
     },
     {
      "text": "Resserres pour qu'elle se calme"
@@ -344,9 +347,6 @@
     {
      "text": "Vérifies le serrage et l'ajustes si besoin",
      "correct": true
-    },
-    {
-     "text": "Attends l'arrivée à la brigade"
     }
    ]
   },
@@ -362,17 +362,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Risque de blessure au visage"
+    },
+    {
      "text": "Risque d'asphyxie (asphyxie positionnelle)",
      "correct": true
     },
     {
-     "text": "Cela fatigue les gendarmes"
+     "text": "Risque de fuite"
     },
     {
-     "text": "Cela salit l'uniforme"
-    },
-    {
-     "text": "Ce n'est pas réglementaire en extérieur"
+     "text": "Risque d'hypothermie"
     }
    ]
   },
@@ -382,17 +382,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "La redresse (assise ou sur le côté) et la surveille",
-     "correct": true
+     "text": "La laisse au sol face contre terre"
     },
     {
-     "text": "Lui retire ses chaussures"
+     "text": "La maintient à genoux"
     },
     {
      "text": "La laisse seule pour remplir le PV"
     },
     {
-     "text": "La laisse au sol face contre terre"
+     "text": "La redresse (assise ou sur le côté) et la surveille",
+     "correct": true
     }
    ]
   },
@@ -402,17 +402,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un risque uniquement pour les témoins"
-    },
-    {
-     "text": "Aucun risque particulier"
-    },
-    {
      "text": "Un risque accru pour elle-même et pour les intervenants",
      "correct": true
     },
     {
-     "text": "Moins de risques qu'une personne calme"
+     "text": "Aucun risque si elle est menottée"
+    },
+    {
+     "text": "Un risque uniquement pour les intervenants"
+    },
+    {
+     "text": "Moins de risques car elle est désorientée"
     }
    ]
   },
@@ -422,6 +422,9 @@
    "time": 20,
    "answers": [
     {
+     "text": "Épaules et omoplates"
+    },
+    {
      "text": "Cuisses et bras"
     },
     {
@@ -429,10 +432,7 @@
      "correct": true
     },
     {
-     "text": "Mollets"
-    },
-    {
-     "text": "Épaules"
+     "text": "Mollets et fessiers"
     }
    ]
   },
@@ -442,17 +442,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Le cou"
+    },
+    {
      "text": "Les membres (bras, jambes)",
      "correct": true
     },
     {
-     "text": "La tête"
+     "text": "Le thorax"
     },
     {
-     "text": "La colonne vertébrale"
-    },
-    {
-     "text": "Le cou"
+     "text": "La nuque"
     }
    ]
   },
@@ -462,17 +462,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Détecter un objet dangereux pour la sécurité",
+     "correct": true
+    },
+    {
+     "text": "Vérifier l'identité de la personne"
+    },
+    {
      "text": "Rechercher des preuves de l'infraction"
     },
     {
-     "text": "Humilier la personne"
-    },
-    {
      "text": "Remplacer la fouille judiciaire"
-    },
-    {
-     "text": "Détecter un objet dangereux pour la sécurité",
-     "correct": true
     }
    ]
   },
@@ -482,17 +482,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un médecin"
+     "text": "Un OPJ uniquement"
     },
     {
-     "text": "N'importe quel gendarme"
+     "text": "Deux gendarmes dont un OPJ"
+    },
+    {
+     "text": "Un gradé"
     },
     {
      "text": "Une personne du même sexe",
      "correct": true
-    },
-    {
-     "text": "Un OPJ uniquement"
     }
    ]
   },
@@ -502,17 +502,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Masqué"
+     "text": "Seul pour rester discret"
+    },
+    {
+     "text": "En civil pour surprendre"
+    },
+    {
+     "text": "Porteur d'un brassard seulement s'il est OPJ"
     },
     {
      "text": "Identifiable comme gendarme (uniforme ou brassard)",
      "correct": true
-    },
-    {
-     "text": "Seul pour être discret"
-    },
-    {
-     "text": "En civil pour surprendre"
     }
    ]
   },
@@ -522,17 +522,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Assure la couverture et la sécurité",
-     "correct": true
-    },
-    {
-     "text": "Discute avec les témoins"
+     "text": "Fouille le véhicule"
     },
     {
      "text": "Rédige le PV"
     },
     {
-     "text": "Reste dans le véhicule"
+     "text": "Interroge les témoins"
+    },
+    {
+     "text": "Assure la couverture et la sécurité",
+     "correct": true
     }
    ]
   },
@@ -542,17 +542,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Des outils de signalisation"
-    },
-    {
-     "text": "Des armes létales"
+     "text": "Des moyens réservés au GIGN"
     },
     {
      "text": "Des moyens entre la contrainte à mains nues et l'arme à feu",
      "correct": true
     },
     {
-     "text": "Des moyens réservés au GIGN"
+     "text": "Des armes létales de dernier recours"
+    },
+    {
+     "text": "Des outils de signalisation"
     }
    ]
   },

@@ -10,17 +10,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "L211-9"
+     "text": "L511-5"
     },
     {
      "text": "L435-1",
      "correct": true
     },
     {
-     "text": "122-5"
+     "text": "R434-18"
     },
     {
-     "text": "R434-18"
+     "text": "L211-9"
     }
    ]
   },
@@ -30,17 +30,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Uniforme et présence d'un OPJ"
-    },
-    {
-     "text": "Ordre du chef et sommation"
-    },
-    {
      "text": "Absolue nécessité et stricte proportionnalité",
      "correct": true
     },
     {
      "text": "Légitime défense et flagrance"
+    },
+    {
+     "text": "Proportionnalité et ordre hiérarchique"
+    },
+    {
+     "text": "Nécessité et sommation préalable"
     }
    ]
   },
@@ -50,17 +50,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "3"
-    },
-    {
      "text": "5",
      "correct": true
     },
     {
-     "text": "7"
+     "text": "4"
     },
     {
-     "text": "4"
+     "text": "3"
+    },
+    {
+     "text": "6"
     }
    ]
   },
@@ -76,11 +76,11 @@
      "text": "Article 121-3"
     },
     {
-     "text": "Article 73"
-    },
-    {
      "text": "Article 122-5",
      "correct": true
+    },
+    {
+     "text": "Article 122-7"
     }
    ]
   },
@@ -90,17 +90,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Précédée de sommations"
+    },
+    {
      "text": "Nécessaire, concomitante et proportionnée",
      "correct": true
     },
     {
-     "text": "Précédée de deux sommations"
+     "text": "Nécessaire et immédiate, quelle qu'en soit l'intensité"
     },
     {
-     "text": "Autorisée par un supérieur"
-    },
-    {
-     "text": "Rapide, efficace et définitive"
+     "text": "Postérieure à l'attaque pour la faire cesser"
     }
    ]
   },
@@ -110,17 +110,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Vérifier ses munitions chaque matin"
-    },
-    {
-     "text": "Ne tirer qu'en cas d'ordre"
-    },
-    {
-     "text": "L'arme est toujours au cran de sûreté"
-    },
-    {
      "text": "Toute arme doit être considérée comme chargée",
      "correct": true
+    },
+    {
+     "text": "Vérifier l'arme avant chaque prise de service"
+    },
+    {
+     "text": "Ne jamais charger l'arme dans un local"
+    },
+    {
+     "text": "Le cran de sûreté doit toujours être mis"
     }
    ]
   },
@@ -130,17 +130,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Sur le chien"
-    },
-    {
      "text": "Le long de la carcasse, hors du pontet",
      "correct": true
     },
     {
-     "text": "Sur la détente, sans appuyer"
+     "text": "Replié dans le pontet"
     },
     {
      "text": "Sur l'arrêtoir de culasse"
+    },
+    {
+     "text": "Sur la détente, sans appuyer"
     }
    ]
   },
@@ -170,17 +170,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le HK416"
+     "text": "Le HK USP"
+    },
+    {
+     "text": "Le PAMAS G1"
+    },
+    {
+     "text": "Le CZ 75"
     },
     {
      "text": "Le SIG Sauer SP 2022",
      "correct": true
-    },
-    {
-     "text": "Le MAS 1950"
-    },
-    {
-     "text": "Le Beretta 92"
     }
    ]
   },
@@ -190,17 +190,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Interpellée, dans tous les cas"
+     "text": "Refuse de décliner son identité"
     },
     {
-     "text": "Mineure"
-    },
-    {
-     "text": "Placée en vérification d'identité, systématiquement"
+     "text": "Soupçonnée d'un crime ou d'un délit"
     },
     {
      "text": "Dangereuse pour autrui ou elle-même, ou susceptible de fuir",
      "correct": true
+    },
+    {
+     "text": "Placée en garde à vue, systématiquement"
     }
    ]
   },
@@ -210,14 +210,14 @@
    "time": 20,
    "answers": [
     {
-     "text": "Maîtrise sous autorité d'un agent"
-    },
-    {
-     "text": "Mesure de sécurité armée active"
+     "text": "Méthode de sécurité de l'agent armé"
     },
     {
      "text": "Maîtrise sans arme de l'adversaire",
      "correct": true
+    },
+    {
+     "text": "Maîtrise sans arme de l'agresseur"
     },
     {
      "text": "Mise en sécurité avant arrestation"
@@ -236,17 +236,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Lanceur de balles de défense"
-    },
-    {
      "text": "Pistolet à impulsion électrique",
      "correct": true
     },
     {
-     "text": "Générateur d'aérosol incapacitant"
+     "text": "Lanceur de balles de défense"
     },
     {
-     "text": "Bâton de protection télescopique"
+     "text": "Arme à impulsion acoustique"
+    },
+    {
+     "text": "Générateur d'aérosol incapacitant"
     }
    ]
   },
@@ -256,17 +256,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "4"
+    },
+    {
      "text": "3"
-    },
-    {
-     "text": "1"
-    },
-    {
-     "text": "Aucune"
     },
     {
      "text": "2",
      "correct": true
+    },
+    {
+     "text": "1"
     }
    ]
   },
@@ -282,17 +282,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un véhicule est mal stationné"
+     "text": "Une personne prend la fuite après un délit"
     },
     {
-     "text": "Un individu insulte la patrouille"
-    },
-    {
-     "text": "Une personne refuse un contrôle d'identité"
+     "text": "Un véhicule force un barrage sans danger"
     },
     {
      "text": "On porte atteinte à leur vie ou intégrité physique, ou à celle d'autrui",
      "correct": true
+    },
+    {
+     "text": "Un individu refuse de se soumettre à un contrôle"
     }
    ]
   },
@@ -302,17 +302,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un ordre écrit du procureur"
+     "text": "Un tir de semonce"
     },
     {
-     "text": "Un tir de semonce obligatoire"
+     "text": "Un ordre du commandant de brigade"
     },
     {
      "text": "Deux sommations faites à haute voix",
      "correct": true
     },
     {
-     "text": "L'accord du maire"
+     "text": "Une seule sommation claire"
     }
    ]
   },
@@ -322,17 +322,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "« Au nom de la loi, rendez-vous ! »"
-    },
-    {
-     "text": "« Police, ne bougez plus ! »"
-    },
-    {
-     "text": "« Rendez-vous ou je tire ! »"
-    },
-    {
      "text": "« Halte, gendarmerie ! »",
      "correct": true
+    },
+    {
+     "text": "« Halte ou je fais feu ! »"
+    },
+    {
+     "text": "« Gendarmerie, ne bougez plus ! »"
+    },
+    {
+     "text": "« Au nom de la loi, rendez-vous ! »"
     }
    ]
   },
@@ -342,17 +342,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Le refus de s'arrêter suffit à lui seul"
+    },
+    {
      "text": "Ses occupants risquent de porter atteinte à des vies dans leur fuite",
      "correct": true
     },
     {
-     "text": "Le refus de s'arrêter suffit à lui seul"
+     "text": "Le conducteur est en état d'ivresse"
     },
     {
-     "text": "Le conducteur n'a pas de permis"
-    },
-    {
-     "text": "Le véhicule roule au-dessus de la vitesse limite"
+     "text": "Le véhicule est signalé volé"
     }
    ]
   },
@@ -362,17 +362,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "L'évasion d'un détenu"
+    },
+    {
+     "text": "Un vol avec violence en cours"
+    },
+    {
+     "text": "La fuite d'un auteur de crime"
+    },
+    {
      "text": "La réitération de meurtres (périple meurtrier)",
      "correct": true
-    },
-    {
-     "text": "Un tag sur un bâtiment"
-    },
-    {
-     "text": "Un vol à l'étalage"
-    },
-    {
-     "text": "Une fuite à pied d'un contrevenant"
     }
    ]
   },
@@ -382,13 +382,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un automobiliste qui klaxonne"
+     "text": "De nuit, un vol dans un véhicule"
     },
     {
-     "text": "Une insulte en public"
+     "text": "De jour, l'entrée par effraction dans un lieu habité"
     },
     {
-     "text": "De jour, un vol à l'arraché"
+     "text": "Un cambriolage de commerce fermé"
     },
     {
      "text": "De nuit, l'entrée par effraction dans un lieu habité",
@@ -408,17 +408,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Graduée et proportionnée à la menace",
-     "correct": true
-    },
-    {
-     "text": "Décidée uniquement par le chef de patrouille"
+     "text": "Maximale pour mettre fin vite à la menace"
     },
     {
      "text": "Identique quelle que soit la situation"
     },
     {
-     "text": "Maximale dès le départ"
+     "text": "Graduée et proportionnée à la menace",
+     "correct": true
+    },
+    {
+     "text": "Décidée uniquement par le chef de patrouille"
     }
    ]
   },
@@ -428,17 +428,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Lanceur de bombes dispersantes"
-    },
-    {
      "text": "Lanceur de balles de défense",
      "correct": true
     },
     {
-     "text": "Lunette balistique de défense"
+     "text": "Lanceur de billes de défense"
     },
     {
-     "text": "Lance-grenades de défense"
+     "text": "Lance-balles dissuasif"
+    },
+    {
+     "text": "Lanceur balistique de défense"
     }
    ]
   },
@@ -448,17 +448,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Générateur d'aérosol irritant"
+    },
+    {
+     "text": "Gaz anti-intrusion"
+    },
+    {
+     "text": "Grenade à action instantanée"
+    },
+    {
      "text": "Générateur d'aérosol incapacitant",
      "correct": true
-    },
-    {
-     "text": "Grenade à action immédiate"
-    },
-    {
-     "text": "Gaz d'alerte individuel"
-    },
-    {
-     "text": "Gilet anti-impact"
     }
    ]
   },
@@ -468,6 +468,9 @@
    "time": 20,
    "answers": [
     {
+     "text": "Maîtrise armée de l'adversaire"
+    },
+    {
      "text": "Maîtrise avec arme de l'adversaire",
      "correct": true
     },
@@ -475,10 +478,7 @@
      "text": "Méthode d'approche d'un adversaire armé"
     },
     {
-     "text": "Mise en alerte avant arrestation"
-    },
-    {
-     "text": "Manœuvre d'appui armé"
+     "text": "Maîtrise avec arme de l'agresseur"
     }
    ]
   },
@@ -488,13 +488,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "Discute avec les témoins"
+     "text": "Interroge le passager à part"
     },
     {
-     "text": "Remplit le PV"
+     "text": "Rédige le PV pendant le contrôle"
     },
     {
-     "text": "Reste dans le véhicule radio coupée"
+     "text": "Fouille le véhicule en même temps"
     },
     {
      "text": "Assure la couverture et la sécurité",
@@ -508,17 +508,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "En courant pour surprendre"
-    },
-    {
      "text": "Côté passager uniquement"
-    },
-    {
-     "text": "Par l'avant, face au pare-brise"
     },
     {
      "text": "Par l'arrière, en restant légèrement en retrait",
      "correct": true
+    },
+    {
+     "text": "Par l'avant pour voir les mains"
+    },
+    {
+     "text": "Directement à hauteur de la portière conducteur"
     }
    ]
   },
@@ -528,17 +528,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Vider toutes les poches"
-    },
-    {
      "text": "Tâter l'extérieur des vêtements pour détecter un objet dangereux",
      "correct": true
     },
     {
-     "text": "Fouiller le sac et le véhicule"
+     "text": "Vider les poches de la personne"
     },
     {
-     "text": "Faire déshabiller la personne"
+     "text": "Fouiller le sac et les bagages"
+    },
+    {
+     "text": "Contrôler l'intérieur des vêtements"
     }
    ]
   },
@@ -548,17 +548,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Une palpation de sécurité"
+    },
+    {
      "text": "Une perquisition",
      "correct": true
     },
     {
+     "text": "Une vérification d'identité"
+    },
+    {
      "text": "Une mesure administrative"
-    },
-    {
-     "text": "Une palpation"
-    },
-    {
-     "text": "Un contrôle d'identité"
     }
    ]
   },
@@ -568,17 +568,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Retirer immédiatement les menottes"
-    },
-    {
-     "text": "Serrer au maximum"
-    },
-    {
-     "text": "Laisser la personne seule"
+     "text": "Vérifier uniquement le serrage"
     },
     {
      "text": "Vérifier le serrage et bloquer les menottes",
      "correct": true
+    },
+    {
+     "text": "Retirer les menottes dès l'arrivée au véhicule"
+    },
+    {
+     "text": "Serrer au maximum pour éviter la fuite"
     }
    ]
   },
@@ -588,14 +588,14 @@
    "time": 20,
    "answers": [
     {
-     "text": "Attachées à un véhicule"
+     "text": "Au-dessus de la tête"
+    },
+    {
+     "text": "Une main devant, une derrière"
     },
     {
      "text": "Dans le dos",
      "correct": true
-    },
-    {
-     "text": "Au-dessus de la tête"
     },
     {
      "text": "Devant le ventre"
@@ -608,17 +608,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "9 mm",
+     "correct": true
+    },
+    {
+     "text": ".40 S&W"
+    },
+    {
      "text": "7,65 mm"
     },
     {
-     "text": "11,43 mm (.45)"
-    },
-    {
      "text": "5,56 mm"
-    },
-    {
-     "text": "9 mm",
-     "correct": true
     }
    ]
   },
@@ -628,13 +628,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "Appuyer sur la détente"
+     "text": "Mettre le cran de sûreté"
     },
     {
-     "text": "Fermer la culasse"
+     "text": "Ouvrir la culasse"
     },
     {
-     "text": "Ranger l'arme dans l'étui"
+     "text": "Désarmer le chien"
     },
     {
      "text": "Retirer le chargeur",
@@ -652,13 +652,13 @@
      "correct": true
     },
     {
-     "text": "Tirer en l'air pour vider l'arme"
-    },
-    {
-     "text": "Nettoyer le canon"
-    },
-    {
      "text": "Remettre le chargeur aussitôt"
+    },
+    {
+     "text": "Fermer la culasse et ranger l'arme"
+    },
+    {
+     "text": "Appuyer sur la détente vers une zone sûre"
     }
    ]
   },
@@ -668,17 +668,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Canon tourné vers lui"
+     "text": "Chargeur engagé, culasse fermée"
     },
     {
-     "text": "Sans rien dire, c'est plus rapide"
-    },
-    {
-     "text": "Chargée, cran de sûreté mis"
+     "text": "Canon tourné vers soi pour la tendre"
     },
     {
      "text": "Mise en sécurité, culasse ouverte",
      "correct": true
+    },
+    {
+     "text": "Chargée, cran de sûreté mis"
     }
    ]
   },
@@ -688,17 +688,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Sa cible et de ce qu'il y a autour et derrière",
-     "correct": true
+     "text": "Avoir fait les sommations"
     },
     {
-     "text": "L'accord de la personne visée"
+     "text": "La présence d'un témoin"
     },
     {
      "text": "Avoir un chargeur plein"
     },
     {
-     "text": "La présence d'un témoin"
+     "text": "Sa cible et de ce qu'il y a autour et derrière",
+     "correct": true
     }
    ]
   },
@@ -708,17 +708,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Rouge (action)"
-    },
-    {
-     "text": "Blanc (aucune vigilance)"
-    },
-    {
      "text": "Jaune (vigilance détendue)",
      "correct": true
     },
     {
-     "text": "Noir (panique)"
+     "text": "Rouge (action)"
+    },
+    {
+     "text": "Orange (alerte)"
+    },
+    {
+     "text": "Blanc (détendu)"
     }
    ]
   },
@@ -728,17 +728,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Prévenir seulement son binôme"
+     "text": "Rédiger un rapport dans la semaine"
     },
     {
-     "text": "Attendre le lendemain"
+     "text": "Rendre compte seulement s'il y a un blessé"
     },
     {
      "text": "Rendre compte immédiatement à sa hiérarchie",
      "correct": true
     },
     {
-     "text": "Ne rien dire s'il n'y a pas de blessé"
+     "text": "Prévenir seulement le procureur"
     }
    ]
   },
@@ -748,17 +748,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un groupe d'amis dans un bar"
-    },
-    {
-     "text": "Toute réunion de plus de 3 personnes"
-    },
-    {
-     "text": "Une manifestation déclarée"
-    },
-    {
      "text": "Rassemblement sur la voie ou dans un lieu public pouvant troubler l'ordre",
      "correct": true
+    },
+    {
+     "text": "Une manifestation déclarée en préfecture"
+    },
+    {
+     "text": "Toute réunion de plus de 10 personnes"
+    },
+    {
+     "text": "Un rassemblement privé sur un terrain clos"
     }
    ]
   },
@@ -768,17 +768,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Répétés par chaque gendarme en même temps"
+    },
+    {
      "text": "Longs et détaillés"
     },
     {
-     "text": "Donnés par écrit"
+     "text": "Donnés à voix basse pour rester discret"
     },
     {
      "text": "Clairs, courts et audibles",
      "correct": true
-    },
-    {
-     "text": "Murmurés pour ne pas paniquer"
     }
    ]
   },
@@ -794,17 +794,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Réservé au GIGN"
+     "text": "Réservé aux unités d'intervention"
+    },
+    {
+     "text": "Un moyen de force intermédiaire (MFI)",
+     "correct": true
     },
     {
      "text": "Une arme létale par principe"
     },
     {
      "text": "Un moyen de signalisation"
-    },
-    {
-     "text": "Un moyen de force intermédiaire (MFI)",
-     "correct": true
     }
    ]
   },
@@ -814,17 +814,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "L'appel immédiat de renforts"
+    },
+    {
+     "text": "L'usage d'un moyen intermédiaire"
+    },
+    {
      "text": "Le dialogue et la persuasion",
      "correct": true
     },
     {
-     "text": "L'usage de l'arme"
-    },
-    {
      "text": "L'effet de surprise"
-    },
-    {
-     "text": "L'attente sans rien faire"
     }
    ]
   },
@@ -834,9 +834,6 @@
    "time": 20,
    "answers": [
     {
-     "text": "Ignores, c'est normal"
-    },
-    {
      "text": "Attends l'arrivée en brigade"
     },
     {
@@ -844,7 +841,10 @@
      "correct": true
     },
     {
-     "text": "Resserres pour qu'elle se calme"
+     "text": "Resserres pour qu'elle cesse de bouger"
+    },
+    {
+     "text": "Retires les menottes sans vérifier"
     }
    ]
   },
@@ -857,14 +857,14 @@
      "text": "Autorisé par radio"
     },
     {
+     "text": "Accompagné d'un OPJ"
+    },
+    {
      "text": "En uniforme ou porteur des insignes de sa qualité",
      "correct": true
     },
     {
-     "text": "Accompagné d'un OPJ"
-    },
-    {
-     "text": "En civil pour plus de discrétion"
+     "text": "Commandé par un gradé"
     }
    ]
   },
@@ -874,17 +874,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Les auteurs de vols ou pillages exécutés avec violence",
-     "correct": true
-    },
-    {
-     "text": "Les mendiants"
+     "text": "Les conducteurs en refus d'obtempérer"
     },
     {
      "text": "Les auteurs d'injures"
     },
     {
-     "text": "Les conducteurs en excès de vitesse"
+     "text": "Les auteurs de vols sans violence"
+    },
+    {
+     "text": "Les auteurs de vols ou pillages exécutés avec violence",
+     "correct": true
     }
    ]
   },
@@ -894,17 +894,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Uniquement vers ce qu'on est prêt à neutraliser",
+     "correct": true
+    },
+    {
      "text": "Vers le sol en permanence, même en danger"
     },
     {
-     "text": "N'importe où si l'arme est sécurisée"
+     "text": "Vers le haut, en position d'attente"
     },
     {
      "text": "Vers la personne contrôlée par précaution"
-    },
-    {
-     "text": "Uniquement vers ce qu'on est prêt à neutraliser",
-     "correct": true
     }
    ]
   },
@@ -920,17 +920,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Oui, s'il a assisté aux faits"
+     "text": "Oui, avec l'accord du procureur par téléphone"
     },
     {
-     "text": "Oui, si la personne est majeure"
-    },
-    {
-     "text": "Oui, avec l'accord de son binôme"
+     "text": "Oui, en flagrance"
     },
     {
      "text": "Non, c'est une décision d'OPJ",
      "correct": true
+    },
+    {
+     "text": "Oui, s'il a assisté aux faits"
     }
    ]
   }

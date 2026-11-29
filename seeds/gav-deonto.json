@@ -30,17 +30,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "1er janvier 2016"
+    },
+    {
+     "text": "1er janvier 2012"
+    },
+    {
      "text": "1er janvier 2014",
      "correct": true
     },
     {
-     "text": "1er janvier 2017"
-    },
-    {
-     "text": "1er janvier 2009"
-    },
-    {
-     "text": "1er janvier 1986"
+     "text": "1er janvier 2010"
     }
    ]
   },
@@ -54,13 +54,13 @@
      "correct": true
     },
     {
-     "text": "Articles 1 à 33 du CPP"
+     "text": "R411-1 à R411-33"
     },
     {
-     "text": "L435-1 à L435-5"
+     "text": "D434-1 à D434-33"
     },
     {
-     "text": "R211-1 à R211-30"
+     "text": "L434-1 à L434-33"
     }
    ]
   },
@@ -70,17 +70,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "La personne refuse de parler"
+     "text": "La personne est en état d'ivresse"
     },
     {
-     "text": "Un supérieur est présent"
+     "text": "Il est ordonné par un OPJ"
+    },
+    {
+     "text": "La personne refuse d'obtempérer à un ordre"
     },
     {
      "text": "Il est nécessaire et proportionné",
      "correct": true
-    },
-    {
-     "text": "La personne est connue des services"
     }
    ]
   },
@@ -90,17 +90,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Doit l'exécuter puis rendre compte"
-    },
-    {
-     "text": "Doit l'exécuter sans discuter"
-    },
-    {
      "text": "Ne l'exécute pas et fait part de ses objections",
      "correct": true
     },
     {
-     "text": "Demande l'avis de ses collègues"
+     "text": "Demande l'avis du procureur avant d'agir"
+    },
+    {
+     "text": "L'exécute s'il est confirmé par écrit"
+    },
+    {
+     "text": "L'exécute puis rend compte par écrit"
     }
    ]
   },
@@ -116,17 +116,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un OPJ uniquement"
+     "text": "Un gradé de la brigade"
     },
     {
-     "text": "N'importe quel gendarme"
+     "text": "Deux gendarmes dont un OPJ"
     },
     {
      "text": "Une personne du même sexe",
      "correct": true
     },
     {
-     "text": "Un médecin"
+     "text": "Un OPJ uniquement"
     }
    ]
   },
@@ -142,17 +142,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le code OPJ"
+     "text": "Le numéro OPJ"
+    },
+    {
+     "text": "Le RIO",
+     "correct": true
     },
     {
      "text": "Le NIGEND"
     },
     {
-     "text": "Le matricule FAED"
-    },
-    {
-     "text": "Le RIO",
-     "correct": true
+     "text": "Le matricule"
     }
    ]
   },
@@ -168,17 +168,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "La probité",
+     "correct": true
+    },
+    {
      "text": "La neutralité"
     },
     {
-     "text": "La disponibilité"
+     "text": "La loyauté"
     },
     {
-     "text": "Le discernement"
-    },
-    {
-     "text": "La probité",
-     "correct": true
+     "text": "L'impartialité"
     }
    ]
   },
@@ -188,17 +188,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le procureur général"
-    },
-    {
-     "text": "Le maire"
+     "text": "Le procureur de la République"
     },
     {
      "text": "Le Défenseur des droits",
      "correct": true
     },
     {
-     "text": "Le préfet"
+     "text": "L'IGGN"
+    },
+    {
+     "text": "La CNIL"
     }
    ]
   },
@@ -211,14 +211,14 @@
      "text": "L'IGA"
     },
     {
-     "text": "L'IGPN"
-    },
-    {
-     "text": "La CNIL"
+     "text": "L'IGSJ"
     },
     {
      "text": "L'IGGN",
      "correct": true
+    },
+    {
+     "text": "L'IGPN"
     }
    ]
   },
@@ -228,17 +228,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Obéir à tous les ordres"
+     "text": "Rester neutre politiquement"
+    },
+    {
+     "text": "Garder pour soi ses opinions"
     },
     {
      "text": "Traiter chacun de la même façon",
      "correct": true
     },
     {
-     "text": "Ne jamais donner son avis"
-    },
-    {
-     "text": "Être neutre politiquement en service seulement"
+     "text": "Appliquer les ordres sans les discuter"
     }
    ]
   },
@@ -254,17 +254,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le secret professionnel"
+     "text": "Le devoir de réserve",
+     "correct": true
     },
     {
      "text": "La loyauté"
     },
     {
-     "text": "La disponibilité"
+     "text": "Le secret professionnel"
     },
     {
-     "text": "Le devoir de réserve",
-     "correct": true
+     "text": "L'obligation de discrétion"
     }
    ]
   },
@@ -274,17 +274,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Ferme et distante"
+    },
+    {
+     "text": "Bienveillante mais familière"
+    },
+    {
      "text": "Exemplaire et courtoise",
      "correct": true
     },
     {
-     "text": "Distante et autoritaire"
-    },
-    {
-     "text": "Familière pour créer du lien"
-    },
-    {
-     "text": "Neutre et silencieuse"
+     "text": "Neutre et réservée"
     }
    ]
   },
@@ -294,17 +294,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Acceptes si c'est discret"
+     "text": "Acceptes s'il n'y a pas d'enquête en cours"
     },
     {
      "text": "Refuses poliment",
      "correct": true
     },
     {
-     "text": "Acceptes s'il n'y a pas d'enquête en cours"
+     "text": "Acceptes si c'est un geste isolé"
     },
     {
-     "text": "Acceptes et le partages avec la brigade"
+     "text": "Acceptes et le signales à ton chef"
     }
    ]
   },
@@ -318,13 +318,13 @@
      "correct": true
     },
     {
-     "text": "Peut faire valoir sa qualité pour régler un litige personnel"
+     "text": "N'a d'obligations que s'il est en uniforme"
     },
     {
-     "text": "Est libre de tout comportement"
+     "text": "N'est soumis qu'au droit commun"
     },
     {
-     "text": "N'a aucune obligation"
+     "text": "Peut faire valoir sa qualité pour un litige personnel"
     }
    ]
   },
@@ -334,17 +334,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Uniquement de la sécurité du matériel"
-    },
-    {
-     "text": "De rien s'il délègue"
+     "text": "Des ordres qu'il donne",
+     "correct": true
     },
     {
      "text": "Des seules fautes graves de ses subordonnés"
     },
     {
-     "text": "Des ordres qu'il donne",
-     "correct": true
+     "text": "De leur seule légalité, pas de leur exécution"
+    },
+    {
+     "text": "Uniquement des ordres écrits"
     }
    ]
   },
@@ -360,17 +360,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "L'immunité pénale du gendarme"
+     "text": "La prise en charge de ses fautes personnelles"
     },
     {
-     "text": "Une assurance auto gratuite"
+     "text": "L'immunité pénale pour les actes de service"
     },
     {
      "text": "La protection par l'État du gendarme attaqué du fait de ses fonctions",
      "correct": true
     },
     {
-     "text": "Le droit de porter son arme hors service"
+     "text": "Une indemnité automatique en cas de blessure"
     }
    ]
   },
@@ -380,17 +380,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Acceptes si le voisin est dangereux"
+     "text": "Acceptes si le voisin semble dangereux"
     },
     {
-     "text": "Acceptes si c'est rapide"
+     "text": "Acceptes si tu ne lui donnes aucun détail"
+    },
+    {
+     "text": "Demandes l'accord de ton chef de patrouille"
     },
     {
      "text": "Refuses : c'est interdit",
      "correct": true
-    },
-    {
-     "text": "Demandes l'accord de ton binôme"
     }
    ]
   },
@@ -407,10 +407,10 @@
      "correct": true
     },
     {
-     "text": "Parler de son métier en général"
+     "text": "Transmettre une procédure au parquet"
     },
     {
-     "text": "Rédiger un procès-verbal"
+     "text": "Témoigner devant un tribunal"
     }
    ]
   },
@@ -424,13 +424,13 @@
      "correct": true
     },
     {
-     "text": "Toujours demander l'avis d'un supérieur"
-    },
-    {
      "text": "Fermer les yeux sur les petites infractions"
     },
     {
-     "text": "Appliquer la règle sans réfléchir"
+     "text": "Toujours demander l'avis d'un supérieur"
+    },
+    {
+     "text": "Appliquer la règle à la lettre en toute circonstance"
     }
    ]
   },
@@ -440,17 +440,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Être soignée seulement si elle le demande par écrit"
+     "text": "Être soignée après son audition"
     },
     {
      "text": "Recevoir les soins nécessaires",
      "correct": true
     },
     {
-     "text": "Être conduite directement en cellule"
+     "text": "Être conduite d'abord en cellule de sûreté"
     },
     {
-     "text": "Attendre la fin de la procédure"
+     "text": "Être examinée seulement si elle le demande"
     }
    ]
   },
@@ -460,17 +460,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "La renvoie vers la mairie"
+     "text": "La renvoie vers la brigade de son domicile"
     },
     {
-     "text": "Lui demande de revenir avec un avocat"
-    },
-    {
-     "text": "N'intervient que si elle a des preuves"
+     "text": "Lui demande de revenir avec des preuves"
     },
     {
      "text": "L'accueille avec attention et l'informe de ses droits",
      "correct": true
+    },
+    {
+     "text": "Prend sa plainte seulement si l'auteur est connu"
     }
    ]
   },
@@ -486,13 +486,13 @@
    "time": 20,
    "answers": [
     {
+     "text": "Rester neutre face à un conflit de voisinage"
+    },
+    {
      "text": "Verbaliser un ami en infraction"
     },
     {
-     "text": "Appliquer la loi à tous de la même façon"
-    },
-    {
-     "text": "Rester neutre face à un conflit de voisinage"
+     "text": "Refuser un cadeau d'un commerçant"
     },
     {
      "text": "Traiter différemment une personne selon son origine",
@@ -509,14 +509,14 @@
      "text": "Peut refuser toute audition"
     },
     {
-     "text": "Ne peut pas être interpellée"
+     "text": "Ne peut pas être interpellée en flagrance"
+    },
+    {
+     "text": "Ne peut pas être placée en garde à vue"
     },
     {
      "text": "Est considérée innocente tant que sa culpabilité n'est pas établie",
      "correct": true
-    },
-    {
-     "text": "Est coupable jusqu'à preuve du contraire"
     }
    ]
   },
@@ -526,17 +526,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Autorisé hors service"
+    },
+    {
+     "text": "Autorisé si les visages sont floutés"
+    },
+    {
      "text": "Un manquement (secret, discrétion, réserve)",
      "correct": true
     },
     {
-     "text": "Autorisé si on floute les visages"
-    },
-    {
-     "text": "Conseillé pour la communication"
-    },
-    {
-     "text": "Autorisé hors service"
+     "text": "Toléré sur un compte privé"
     }
    ]
   },
@@ -546,17 +546,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Uniquement aux officiers"
-    },
-    {
-     "text": "Seulement pendant les élections"
+     "text": "Seulement pendant les périodes électorales"
     },
     {
      "text": "Aussi sur internet et les réseaux sociaux",
      "correct": true
     },
     {
-     "text": "Uniquement en service"
+     "text": "Uniquement aux militaires de carrière"
+    },
+    {
+     "text": "Uniquement en service et en uniforme"
     }
    ]
   },
@@ -566,17 +566,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Ne dis rien par solidarité"
+     "text": "Laisses faire si la personne a été violente avant"
+    },
+    {
+     "text": "Laisses faire et en parles à un gradé après"
+    },
+    {
+     "text": "Le signales seulement si la personne porte plainte"
     },
     {
      "text": "Interviens pour faire cesser les violences et en rends compte",
      "correct": true
-    },
-    {
-     "text": "En parles seulement à un ami"
-    },
-    {
-     "text": "Attends la fin de la mission pour en rire"
     }
    ]
   },
@@ -586,17 +586,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Rien s'il est en formation"
+     "text": "Une sanction disciplinaire, mais jamais pénale"
     },
     {
      "text": "Une sanction disciplinaire, sans préjudice de poursuites pénales",
      "correct": true
     },
     {
-     "text": "Une amende forfaitaire"
+     "text": "Une simple mise en garde la première fois"
     },
     {
-     "text": "Un simple rappel oral"
+     "text": "Une amende administrative"
     }
    ]
   },
@@ -606,17 +606,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un juge du tribunal administratif"
+     "text": "Une juridiction administrative"
     },
     {
-     "text": "Un service de l'IGGN"
+     "text": "Un service rattaché au ministère de l'Intérieur"
     },
     {
      "text": "Une autorité constitutionnelle indépendante",
      "correct": true
     },
     {
-     "text": "Un syndicat de gendarmes"
+     "text": "Un service de l'IGGN"
     }
    ]
   },
@@ -632,17 +632,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Inspection des grades de la gendarmerie nationale"
+     "text": "Instance de gestion de la gendarmerie nationale"
     },
     {
-     "text": "Institut de gestion de la gendarmerie nationale"
+     "text": "Institut général de la gendarmerie nationale"
     },
     {
      "text": "Inspection générale de la gendarmerie nationale",
      "correct": true
     },
     {
-     "text": "Instruction générale des gendarmes nationaux"
+     "text": "Inspection générale de la garde nationale"
     }
    ]
   },
@@ -652,17 +652,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Trouver un motif d'interpellation"
+     "text": "La présence d'un témoin"
+    },
+    {
+     "text": "La rapidité de l'opération"
     },
     {
      "text": "La dignité de la personne",
      "correct": true
     },
     {
-     "text": "La rapidité"
-    },
-    {
-     "text": "Faire le moins de bruit possible"
+     "text": "Trouver un motif d'interpellation"
     }
    ]
   },
@@ -672,17 +672,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Est majeure"
+     "text": "A refusé de décliner son identité"
+    },
+    {
+     "text": "Est soupçonnée d'un délit puni de prison"
+    },
+    {
+     "text": "Est placée en garde à vue, dans tous les cas"
     },
     {
      "text": "Est dangereuse pour autrui ou elle-même, ou susceptible de fuir",
      "correct": true
-    },
-    {
-     "text": "A refusé de donner son nom"
-    },
-    {
-     "text": "Est en garde à vue, dans tous les cas"
     }
    ]
   },
@@ -692,17 +692,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "D'une simple option"
-    },
-    {
-     "text": "De la seule politesse personnelle"
-    },
-    {
-     "text": "De la faiblesse"
-    },
-    {
      "text": "Du respect de la dignité des personnes",
      "correct": true
+    },
+    {
+     "text": "De la courtoisie, sans obligation"
+    },
+    {
+     "text": "De la simple politesse personnelle"
+    },
+    {
+     "text": "Du devoir de réserve"
     }
    ]
   },
@@ -712,17 +712,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Autorisé si c'est en ligne"
-    },
-    {
-     "text": "Autorisé le week-end"
-    },
-    {
-     "text": "Toujours autorisé"
+     "text": "Autorisé si c'est hors des heures de service"
     },
     {
      "text": "Interdit (cumul d'activités encadré)",
      "correct": true
+    },
+    {
+     "text": "Autorisé si l'activité est en ligne"
+    },
+    {
+     "text": "Autorisé s'il le déclare après coup"
     }
    ]
   },
@@ -732,17 +732,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Obéir à toute personne en uniforme"
-    },
-    {
-     "text": "Soutenir le gouvernement en place politiquement"
-    },
-    {
-     "text": "Ne jamais signaler un dysfonctionnement"
+     "text": "Ne jamais critiquer sa hiérarchie, même en interne"
     },
     {
      "text": "Servir l'État et respecter ses lois",
      "correct": true
+    },
+    {
+     "text": "Soutenir le gouvernement en place"
+    },
+    {
+     "text": "Obéir à tout ordre, même illégal"
     }
    ]
   },
@@ -762,13 +762,13 @@
      "correct": true
     },
     {
+     "text": "Une retenue sur solde automatique"
+    },
+    {
      "text": "Une amende administrative"
     },
     {
-     "text": "Aucune pour un volontaire"
-    },
-    {
-     "text": "Un retrait de permis"
+     "text": "Une sanction du tribunal administratif"
     }
    ]
   },
@@ -778,17 +778,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Ne pas porter son uniforme"
+     "text": "Refuser de verbaliser un élu"
     },
     {
      "text": "Ne manifester aucune opinion politique ou religieuse",
      "correct": true
     },
     {
-     "text": "Ne jamais parler à la presse"
+     "text": "Ne pas voter aux élections"
     },
     {
-     "text": "Refuser de verbaliser un élu"
+     "text": "Ne jamais parler à la presse"
     }
    ]
   },
@@ -798,17 +798,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "2017"
+     "text": "2011"
+    },
+    {
+     "text": "2016"
+    },
+    {
+     "text": "2014"
     },
     {
      "text": "2013",
      "correct": true
-    },
-    {
-     "text": "2009"
-    },
-    {
-     "text": "1986"
     }
    ]
   },
@@ -818,17 +818,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Contrôler en priorité selon l'apparence"
+     "text": "Tutoyer pour détendre l'ambiance"
     },
     {
      "text": "Rester courtois, sans se fonder sur l'apparence physique",
      "correct": true
     },
     {
-     "text": "Refuser toute explication"
+     "text": "Ne donner aucune explication sur le motif"
     },
     {
-     "text": "Tutoyer pour détendre l'ambiance"
+     "text": "Contrôler en priorité selon l'apparence"
     }
    ]
   },
@@ -838,17 +838,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "En parler d'abord au collègue concerné"
+    },
+    {
      "text": "En rendre compte",
      "correct": true
     },
     {
-     "text": "La couvrir"
-    },
-    {
-     "text": "La régler lui-même avec le collègue"
-    },
-    {
      "text": "L'ignorer si elle est mineure"
+    },
+    {
+     "text": "La régler directement avec le collègue"
     }
    ]
   },
@@ -858,17 +858,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Uniquement les officiers"
-    },
-    {
      "text": "Les policiers et les gendarmes",
      "correct": true
     },
     {
-     "text": "Uniquement la police"
+     "text": "Uniquement la police nationale"
     },
     {
-     "text": "Les polices municipales seulement"
+     "text": "Gendarmes, policiers et douaniers"
+    },
+    {
+     "text": "Uniquement les gendarmes"
     }
    ]
   },

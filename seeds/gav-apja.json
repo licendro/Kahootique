@@ -13,14 +13,14 @@
      "text": "Article 16"
     },
     {
-     "text": "Article 20"
-    },
-    {
      "text": "Article 21",
      "correct": true
     },
     {
-     "text": "Article 53"
+     "text": "Article 20"
+    },
+    {
+     "text": "Article 15"
     }
    ]
   },
@@ -34,13 +34,13 @@
      "correct": true
     },
     {
-     "text": "Le commandant de brigade"
+     "text": "Le procureur général"
     },
     {
-     "text": "Le préfet"
+     "text": "Le juge d'instruction"
     },
     {
-     "text": "Le maire"
+     "text": "Le juge des libertés et de la détention"
     }
    ]
   },
@@ -50,17 +50,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Les remplacer en leur absence"
+     "text": "Diriger les auditions des témoins"
+    },
+    {
+     "text": "Rendre compte au procureur à leur place"
     },
     {
      "text": "Les seconder dans leurs fonctions",
      "correct": true
     },
     {
-     "text": "Les contrôler"
-    },
-    {
-     "text": "Diriger leurs enquêtes"
+     "text": "Les suppléer en cas d'absence"
     }
    ]
   },
@@ -70,17 +70,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Délits, fautes, contraventions"
+     "text": "Crimes, délits, infractions de police"
+    },
+    {
+     "text": "Délits, contraventions, infractions mineures"
     },
     {
      "text": "Crimes, délits, contraventions",
      "correct": true
     },
     {
-     "text": "Crimes, délits, infractions"
-    },
-    {
-     "text": "Crimes, délits, amendes"
+     "text": "Crimes, délits, fautes pénales"
     }
    ]
   },
@@ -90,17 +90,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "La cour d'assises"
-    },
-    {
-     "text": "Le tribunal administratif"
-    },
-    {
      "text": "Le tribunal de police"
+    },
+    {
+     "text": "Le tribunal judiciaire (formation civile)"
     },
     {
      "text": "Le tribunal correctionnel",
      "correct": true
+    },
+    {
+     "text": "La cour criminelle départementale"
     }
    ]
   },
@@ -110,17 +110,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "La cour d'assises"
+     "text": "Le juge de proximité"
+    },
+    {
+     "text": "Le tribunal correctionnel"
     },
     {
      "text": "Le tribunal de police",
      "correct": true
     },
     {
-     "text": "Le conseil de prud'hommes"
-    },
-    {
-     "text": "Le tribunal correctionnel"
+     "text": "La cour d'appel"
     }
    ]
   },
@@ -170,17 +170,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "A été commise il y a moins de 8 jours"
+     "text": "Est punie d'au moins 3 ans d'emprisonnement"
     },
     {
-     "text": "Est punie de plus de 5 ans de prison"
+     "text": "A été dénoncée par la victime le jour même"
+    },
+    {
+     "text": "A été commise dans les 48 heures"
     },
     {
      "text": "Se commet actuellement ou vient de se commettre",
      "correct": true
-    },
-    {
-     "text": "A été dénoncée par un témoin"
     }
    ]
   },
@@ -190,13 +190,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "Article 21 du CPP"
+     "text": "Article 122-7 du code pénal"
     },
     {
-     "text": "Article 803 du CPP"
+     "text": "Article 78-2 du CPP"
     },
     {
-     "text": "Article 122-5 du code pénal"
+     "text": "Article 53 du CPP"
     },
     {
      "text": "Article 73 du CPP",
@@ -216,17 +216,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "24 heures",
+     "correct": true
+    },
+    {
      "text": "48 heures"
     },
     {
+     "text": "36 heures"
+    },
+    {
      "text": "12 heures"
-    },
-    {
-     "text": "4 heures"
-    },
-    {
-     "text": "24 heures",
-     "correct": true
     }
    ]
   },
@@ -260,10 +260,10 @@
      "correct": true
     },
     {
-     "text": "6 heures"
+     "text": "8 heures"
     },
     {
-     "text": "24 heures"
+     "text": "6 heures"
     },
     {
      "text": "2 heures"
@@ -276,17 +276,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "20 ans"
-    },
-    {
-     "text": "1 an"
+     "text": "3 ans"
     },
     {
      "text": "6 ans",
      "correct": true
     },
     {
-     "text": "3 ans"
+     "text": "1 an"
+    },
+    {
+     "text": "10 ans"
     }
    ]
   },
@@ -299,14 +299,14 @@
      "text": "10 ans"
     },
     {
+     "text": "20 ans",
+     "correct": true
+    },
+    {
      "text": "30 ans"
     },
     {
-     "text": "6 ans"
-    },
-    {
-     "text": "20 ans",
-     "correct": true
+     "text": "15 ans"
     }
    ]
   },
@@ -342,17 +342,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Article 15"
+    },
+    {
      "text": "Article 21"
+    },
+    {
+     "text": "Article 20"
     },
     {
      "text": "Article 16",
      "correct": true
-    },
-    {
-     "text": "Article 12"
-    },
-    {
-     "text": "Article 20"
     }
    ]
   },
@@ -382,14 +382,14 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le Conseil d'État"
+     "text": "La cour d'appel"
+    },
+    {
+     "text": "La Cour de cassation"
     },
     {
      "text": "La chambre de l'instruction",
      "correct": true
-    },
-    {
-     "text": "La cour d'assises"
     },
     {
      "text": "Le tribunal correctionnel"
@@ -402,17 +402,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Article 11 du CPP"
-    },
-    {
-     "text": "Article 73 du CPP"
-    },
-    {
      "text": "Article 40 du CPP",
      "correct": true
     },
     {
-     "text": "Article 122-4 du code pénal"
+     "text": "Article 434-1 du code pénal"
+    },
+    {
+     "text": "Article 11 du CPP"
+    },
+    {
+     "text": "Article 73 du CPP"
     }
    ]
   },
@@ -442,13 +442,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "48 heures"
-    },
-    {
      "text": "15 jours"
     },
     {
-     "text": "1 mois"
+     "text": "72 heures"
+    },
+    {
+     "text": "48 heures"
     },
     {
      "text": "8 jours",
@@ -462,17 +462,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le commandant de brigade"
+     "text": "Le procureur de la République",
+     "correct": true
     },
     {
      "text": "L'OPJ"
     },
     {
-     "text": "Le procureur de la République",
-     "correct": true
+     "text": "Le commandant de compagnie"
     },
     {
-     "text": "Le préfet"
+     "text": "Le juge des libertés et de la détention"
     }
    ]
   },
@@ -502,17 +502,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Être examinée par un médecin"
-    },
-    {
-     "text": "Être assistée par un avocat"
+     "text": "Garder le silence"
     },
     {
      "text": "Choisir l'enquêteur qui l'auditionne",
      "correct": true
     },
     {
-     "text": "Faire prévenir un proche"
+     "text": "Faire prévenir son employeur"
+    },
+    {
+     "text": "Être examinée par un médecin"
     }
    ]
   },
@@ -528,17 +528,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Matériel, financier, moral"
+     "text": "Légal, matériel, pénal"
     },
     {
-     "text": "Légal, pénal, civil"
+     "text": "Légal, moral, causal"
+    },
+    {
+     "text": "Matériel, moral, préjudiciable"
     },
     {
      "text": "Légal, matériel, moral",
      "correct": true
-    },
-    {
-     "text": "Intentionnel, public, légal"
     }
    ]
   },
@@ -574,17 +574,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Punie comme une contravention"
-    },
-    {
-     "text": "Jamais punissable"
+     "text": "Punissable seulement si la loi le prévoit"
     },
     {
      "text": "Toujours punissable",
      "correct": true
     },
     {
-     "text": "Punissable si la loi le prévoit"
+     "text": "Punie de la moitié de la peine"
+    },
+    {
+     "text": "Punissable seulement en cas de récidive"
     }
    ]
   },
@@ -597,14 +597,14 @@
      "text": "Toujours"
     },
     {
-     "text": "Seulement en cas de récidive"
-    },
-    {
-     "text": "Jamais"
-    },
-    {
      "text": "Seulement si la loi le prévoit",
      "correct": true
+    },
+    {
+     "text": "Seulement pour les délits contre les personnes"
+    },
+    {
+     "text": "Seulement en cas de récidive"
     }
    ]
   },
@@ -614,17 +614,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "La présence d'un témoin"
-    },
-    {
-     "text": "Une arme"
-    },
-    {
      "text": "Un préjudice pour la victime"
     },
     {
      "text": "L'absence de désistement volontaire",
      "correct": true
+    },
+    {
+     "text": "L'usage d'une arme"
+    },
+    {
+     "text": "La préméditation"
     }
    ]
   },
@@ -714,17 +714,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un meurtre aggravé simple"
+     "text": "Un homicide involontaire aggravé"
     },
     {
      "text": "Un assassinat",
      "correct": true
     },
     {
-     "text": "Des violences mortelles"
+     "text": "Un meurtre en bande organisée"
     },
     {
-     "text": "Un homicide involontaire"
+     "text": "Des violences volontaires mortelles"
     }
    ]
   },
@@ -734,17 +734,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "15 ans de réclusion criminelle"
+    },
+    {
      "text": "30 ans de réclusion criminelle",
      "correct": true
     },
     {
-     "text": "15 ans de réclusion criminelle"
+     "text": "20 ans de réclusion criminelle"
     },
     {
-     "text": "La réclusion à perpétuité"
-    },
-    {
-     "text": "20 ans d'emprisonnement"
+     "text": "La réclusion criminelle à perpétuité"
     }
    ]
   },
@@ -754,7 +754,7 @@
    "time": 20,
    "answers": [
     {
-     "text": "750 €"
+     "text": "1 000 €"
     },
     {
      "text": "1 500 €",
@@ -764,7 +764,7 @@
      "text": "3 000 €"
     },
     {
-     "text": "450 €"
+     "text": "750 €"
     }
    ]
   },
@@ -774,17 +774,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Entre 7 h et 22 h"
-    },
-    {
      "text": "Entre 8 h et 20 h"
-    },
-    {
-     "text": "À toute heure"
     },
     {
      "text": "Entre 6 h et 21 h",
      "correct": true
+    },
+    {
+     "text": "Entre 6 h et 22 h"
+    },
+    {
+     "text": "Entre 7 h et 21 h"
     }
    ]
   },
@@ -820,17 +820,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Le commandant de brigade"
+    },
+    {
+     "text": "Un APJ"
+    },
+    {
      "text": "Un OPJ",
      "correct": true
     },
     {
-     "text": "Le préfet"
-    },
-    {
-     "text": "Le maire"
-    },
-    {
-     "text": "Un APJA"
+     "text": "Le procureur de la République"
     }
    ]
   },
@@ -840,17 +840,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "La victime seule"
+     "text": "L'OPJ"
     },
     {
-     "text": "L'OPJ"
+     "text": "Le juge d'instruction"
+    },
+    {
+     "text": "Le juge des libertés et de la détention"
     },
     {
      "text": "Le procureur de la République",
      "correct": true
-    },
-    {
-     "text": "Le juge d'instruction"
     }
    ]
   },
@@ -860,17 +860,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "0,10 mg/L"
+     "text": "0,25 mg/L"
     },
     {
-     "text": "0,25 mg/L"
+     "text": "0,40 mg/L",
+     "correct": true
     },
     {
      "text": "0,80 mg/L"
     },
     {
-     "text": "0,40 mg/L",
-     "correct": true
+     "text": "0,50 mg/L"
     }
    ]
   },
@@ -880,17 +880,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "0,1 g/L de sang"
+    },
+    {
+     "text": "0,5 g/L de sang"
+    },
+    {
      "text": "0,2 g/L de sang",
      "correct": true
     },
     {
-     "text": "0,4 g/L de sang"
-    },
-    {
-     "text": "0,8 g/L de sang"
-    },
-    {
-     "text": "0,5 g/L de sang"
+     "text": "0,3 g/L de sang"
     }
    ]
   },
@@ -900,17 +900,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Un outrage",
+     "correct": true
+    },
+    {
+     "text": "Une injure publique"
+    },
+    {
      "text": "Une rébellion"
     },
     {
-     "text": "Une contravention de 1re classe"
-    },
-    {
-     "text": "Une diffamation publique"
-    },
-    {
-     "text": "Un outrage",
-     "correct": true
+     "text": "Une diffamation"
     }
    ]
   },
@@ -924,13 +924,13 @@
      "correct": true
     },
     {
-     "text": "Une entrave"
+     "text": "Un outrage"
+    },
+    {
+     "text": "Une entrave à la justice"
     },
     {
      "text": "Un refus d'obtempérer"
-    },
-    {
-     "text": "Un outrage"
     }
    ]
   }

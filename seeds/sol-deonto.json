@@ -10,17 +10,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "La liste des sanctions"
+     "text": "L'ensemble des sanctions disciplinaires"
     },
     {
-     "text": "Le règlement de la caserne"
-    },
-    {
-     "text": "Le code pénal appliqué aux gendarmes"
+     "text": "Le règlement intérieur des unités"
     },
     {
      "text": "L'ensemble des règles et devoirs d'une profession",
      "correct": true
+    },
+    {
+     "text": "Le code pénal appliqué aux gendarmes"
     }
    ]
   },
@@ -30,17 +30,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Aucune"
-    },
-    {
      "text": "Réglementaire",
      "correct": true
     },
     {
-     "text": "Indicative"
+     "text": "Indicative, sans force obligatoire"
     },
     {
-     "text": "Purement morale"
+     "text": "Législative"
+    },
+    {
+     "text": "Constitutionnelle"
     }
    ]
   },
@@ -50,17 +50,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Dans le code civil"
-    },
-    {
-     "text": "Dans le code de la route"
-    },
-    {
-     "text": "Dans le règlement de l'école"
-    },
-    {
      "text": "Dans le code de la sécurité intérieure",
      "correct": true
+    },
+    {
+     "text": "Dans le code de la défense"
+    },
+    {
+     "text": "Dans le code pénal"
+    },
+    {
+     "text": "Dans le code de procédure pénale"
     }
    ]
   },
@@ -70,17 +70,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Seulement en service"
-    },
-    {
-     "text": "Seulement pendant les missions judiciaires"
-    },
-    {
      "text": "Seulement en uniforme"
+    },
+    {
+     "text": "Seulement en service"
     },
     {
      "text": "En service et hors service",
      "correct": true
+    },
+    {
+     "text": "En service et lors des trajets domicile-travail"
     }
    ]
   },
@@ -90,17 +90,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un fait prouvé par une enquête"
+     "text": "Une opinion fondée sur des faits établis"
+    },
+    {
+     "text": "Un jugement porté sur quelqu'un avant de le connaître"
+    },
+    {
+     "text": "Un traitement défavorable fondé sur un critère interdit"
     },
     {
      "text": "Une idée toute faite qu'on plaque sur tout un groupe",
      "correct": true
-    },
-    {
-     "text": "Une règle de procédure"
-    },
-    {
-     "text": "Une sanction disciplinaire"
     }
    ]
   },
@@ -110,17 +110,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Un traitement défavorable fondé sur l'origine"
+    },
+    {
      "text": "Un jugement porté sur quelqu'un avant de le connaître",
      "correct": true
     },
     {
-     "text": "Un jugement rendu par un tribunal"
+     "text": "Une opinion fondée sur l'expérience"
     },
     {
-     "text": "Une décision du supérieur"
-    },
-    {
-     "text": "Un avis d'expert"
+     "text": "Une idée toute faite plaquée sur tout un groupe"
     }
    ]
   },
@@ -130,17 +130,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Refuser un ordre illégal"
+     "text": "Avoir un préjugé sur un groupe"
+    },
+    {
+     "text": "Traiter différemment selon la gravité des faits"
     },
     {
      "text": "Défavoriser quelqu'un pour un critère interdit (origine, sexe…)",
      "correct": true
     },
     {
-     "text": "Appliquer la même règle à tous"
-    },
-    {
-     "text": "Avoir une opinion différente"
+     "text": "Avoir une idée toute faite sur quelqu'un"
     }
    ]
   },
@@ -150,17 +150,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Un abus d'autorité"
+    },
+    {
      "text": "La discrimination",
      "correct": true
     },
     {
-     "text": "La neutralité"
+     "text": "Un manquement à la probité"
     },
     {
-     "text": "L'impartialité"
-    },
-    {
-     "text": "La proportionnalité"
+     "text": "Un conflit d'intérêts"
     }
    ]
   },
@@ -176,17 +176,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Surprise et efficacité"
-    },
-    {
-     "text": "Rapidité et fermeté"
-    },
-    {
      "text": "Nécessité et proportionnalité",
      "correct": true
     },
     {
-     "text": "Autorité et discipline"
+     "text": "Proportionnalité et sommation"
+    },
+    {
+     "text": "Nécessité et rapidité"
+    },
+    {
+     "text": "Légitimité et légalité"
     }
    ]
   },
@@ -196,17 +196,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Le pistolet à impulsion électrique tout de suite"
+    },
+    {
      "text": "La laisser partir sans rien dire"
-    },
-    {
-     "text": "Le pistolet à impulsion électrique immédiatement"
-    },
-    {
-     "text": "Un coup pour la faire réagir"
     },
     {
      "text": "Le dialogue puis, si besoin, une contrainte mesurée",
      "correct": true
+    },
+    {
+     "text": "Le menottage immédiat sans parler"
     }
    ]
   },
@@ -216,17 +216,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Des victimes uniquement"
+    },
+    {
      "text": "De l'intérêt général",
      "correct": true
     },
     {
-     "text": "De ses amis"
+     "text": "De l'État et du gouvernement"
     },
     {
-     "text": "De ses intérêts personnels"
-    },
-    {
-     "text": "De son seul chef"
+     "text": "De sa hiérarchie avant tout"
     }
    ]
   },
@@ -236,17 +236,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le droit de grève"
-    },
-    {
-     "text": "Le devoir d'obéissance"
-    },
-    {
      "text": "Le devoir de réserve",
      "correct": true
     },
     {
+     "text": "L'obligation de discrétion"
+    },
+    {
      "text": "Le secret professionnel"
+    },
+    {
+     "text": "Le devoir d'obéissance"
     }
    ]
   },
@@ -256,17 +256,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le stock de munitions"
+     "text": "Les relations avec la hiérarchie"
     },
     {
-     "text": "Les congés"
+     "text": "Le comportement pendant le service uniquement"
+    },
+    {
+     "text": "Les informations connues en service"
     },
     {
      "text": "La façon d'exprimer ses opinions en public",
      "correct": true
-    },
-    {
-     "text": "Le secret des fichiers uniquement"
     }
    ]
   },
@@ -276,6 +276,9 @@
    "time": 20,
    "answers": [
     {
+     "text": "Ne dis rien mais refuses d'y participer"
+    },
+    {
      "text": "Rends compte à ton chef et suis sa décision",
      "correct": true
     },
@@ -283,10 +286,7 @@
      "text": "Le préviens discrètement"
     },
     {
-     "text": "Ne dis rien pour rester neutre"
-    },
-    {
-     "text": "Traites l'affaire toi-même"
+     "text": "Traites l'affaire en restant impartial"
     }
    ]
   },
@@ -296,17 +296,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Une atteinte à la neutralité"
+    },
+    {
+     "text": "Un manquement à la probité"
+    },
+    {
      "text": "Un conflit d'intérêts",
      "correct": true
     },
     {
-     "text": "Un outrage"
-    },
-    {
      "text": "Un abus de confiance"
-    },
-    {
-     "text": "Une discrimination"
     }
    ]
   },
@@ -326,7 +326,7 @@
      "text": "Rédiger un procès-verbal"
     },
     {
-     "text": "Parler de son métier en général"
+     "text": "Témoigner en justice"
     }
    ]
   },
@@ -336,17 +336,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Ne pas porter l'uniforme"
-    },
-    {
-     "text": "Refuser de parler aux journalistes"
-    },
-    {
-     "text": "Ne jamais donner d'ordre"
-    },
-    {
      "text": "Ne montrer aucune opinion politique ou religieuse",
      "correct": true
+    },
+    {
+     "text": "Refuser de verbaliser un élu"
+    },
+    {
+     "text": "Ne pas voter aux élections"
+    },
+    {
+     "text": "Ne jamais parler à la presse"
     }
    ]
   },
@@ -356,17 +356,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Favoriser les victimes connues"
+     "text": "Être plus sévère avec les récidivistes"
+    },
+    {
+     "text": "Rester neutre politiquement"
+    },
+    {
+     "text": "Appliquer la règle sans tenir compte du contexte"
     },
     {
      "text": "Traiter chacun de la même façon",
      "correct": true
-    },
-    {
-     "text": "Laisser filer les petites infractions"
-    },
-    {
-     "text": "Être plus sévère avec les récidivistes"
     }
    ]
   },
@@ -376,17 +376,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Refuser seulement l'argent liquide"
+    },
+    {
      "text": "Refuser tout avantage lié à ses fonctions",
      "correct": true
     },
     {
-     "text": "Accepter les petits cadeaux"
+     "text": "Accepter seulement les cadeaux de faible valeur"
     },
     {
-     "text": "Utiliser sa carte pour des réductions"
-    },
-    {
-     "text": "Faire sauter un PV à un ami"
+     "text": "Déclarer les cadeaux reçus à son chef"
     }
    ]
   },
@@ -396,17 +396,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Seulement devant les chefs"
-    },
-    {
      "text": "Aussi dans sa vie privée",
      "correct": true
     },
     {
-     "text": "Seulement en public"
+     "text": "Seulement dans sa circonscription"
     },
     {
-     "text": "Seulement pendant le service"
+     "text": "Seulement en uniforme"
+    },
+    {
+     "text": "Seulement en service"
     }
    ]
   },
@@ -416,17 +416,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "L'humilier pour l'exemple"
+     "text": "La garder menottée en toute circonstance"
+    },
+    {
+     "text": "La préserver seulement si elle coopère"
+    },
+    {
+     "text": "La présenter à la victime pour l'identifier"
     },
     {
      "text": "La préserver de toute violence",
      "correct": true
-    },
-    {
-     "text": "La laisser aux témoins"
-    },
-    {
-     "text": "La filmer pour les réseaux"
     }
    ]
   },
@@ -436,17 +436,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le procureur de la République uniquement"
+     "text": "La CNIL"
     },
     {
-     "text": "Le commandant de brigade"
+     "text": "Le procureur de la République"
     },
     {
      "text": "Le Défenseur des droits",
      "correct": true
     },
     {
-     "text": "Le maire"
+     "text": "L'IGGN"
     }
    ]
   },

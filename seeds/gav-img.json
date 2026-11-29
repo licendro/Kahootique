@@ -13,14 +13,14 @@
      "text": "Honneur et Patrie"
     },
     {
-     "text": "Liberté, Égalité, Fraternité"
+     "text": "Pour la Patrie et le Droit"
     },
     {
      "text": "Pour la Patrie, l'Honneur et le Droit",
      "correct": true
     },
     {
-     "text": "Servir et protéger"
+     "text": "Servir la loi, protéger la Nation"
     }
    ]
   },
@@ -30,17 +30,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Honneur et Patrie",
-     "correct": true
+     "text": "Honneur, Patrie, Valeur, Discipline"
     },
     {
      "text": "Pour la Patrie, l'Honneur et le Droit"
     },
     {
-     "text": "Liberté, Égalité, Fraternité"
+     "text": "Honneur et Patrie",
+     "correct": true
     },
     {
-     "text": "Toujours prêt"
+     "text": "Valeur et Discipline"
     }
    ]
   },
@@ -50,17 +50,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "La garde royale"
+    },
+    {
      "text": "La garde nationale"
     },
     {
-     "text": "Les mousquetaires"
+     "text": "Le guet royal"
     },
     {
      "text": "La maréchaussée",
      "correct": true
-    },
-    {
-     "text": "La police royale"
     }
    ]
   },
@@ -70,17 +70,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "1789"
+     "text": "1804"
     },
     {
-     "text": "1815"
+     "text": "1789"
     },
     {
      "text": "1791",
      "correct": true
     },
     {
-     "text": "1870"
+     "text": "1799"
     }
    ]
   },
@@ -90,17 +90,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Des Armées"
-    },
-    {
-     "text": "De l'Économie"
-    },
-    {
      "text": "De la Justice"
+    },
+    {
+     "text": "Du Premier ministre"
     },
     {
      "text": "De l'Intérieur",
      "correct": true
+    },
+    {
+     "text": "Des Armées"
     }
    ]
   },
@@ -136,17 +136,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Sainte Barbe"
+    },
+    {
      "text": "Sainte Geneviève",
      "correct": true
     },
     {
+     "text": "Saint Michel"
+    },
+    {
      "text": "Jeanne d'Arc"
-    },
-    {
-     "text": "Sainte Barbe"
-    },
-    {
-     "text": "Sainte Thérèse"
     }
    ]
   },
@@ -156,17 +156,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le glaive ailé"
-    },
-    {
      "text": "Le coq gaulois"
-    },
-    {
-     "text": "L'ancre de marine"
     },
     {
      "text": "La grenade enflammée",
      "correct": true
+    },
+    {
+     "text": "La Marianne casquée"
+    },
+    {
+     "text": "Le glaive ailé"
     }
    ]
   },
@@ -176,17 +176,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Maréchal des logis-chef",
-     "correct": true
+     "text": "Maréchal des logis"
     },
     {
      "text": "Adjudant"
     },
     {
-     "text": "Brigadier"
+     "text": "Maréchal des logis-chef",
+     "correct": true
     },
     {
-     "text": "Major"
+     "text": "Brigadier-chef"
     }
    ]
   },
@@ -196,7 +196,10 @@
    "time": 20,
    "answers": [
     {
-     "text": "Maréchal des logis-chef"
+     "text": "Aspirant"
+    },
+    {
+     "text": "Adjudant-chef"
     },
     {
      "text": "Adjudant"
@@ -204,9 +207,6 @@
     {
      "text": "Major",
      "correct": true
-    },
-    {
-     "text": "Adjudant-chef"
     }
    ]
   },
@@ -219,14 +219,14 @@
      "text": "Chef de bataillon"
     },
     {
-     "text": "Capitaine de frégate"
-    },
-    {
-     "text": "Lieutenant-colonel"
-    },
-    {
      "text": "Chef d'escadron",
      "correct": true
+    },
+    {
+     "text": "Chef d'escadrille"
+    },
+    {
+     "text": "Commandant"
     }
    ]
   },
@@ -236,7 +236,7 @@
    "time": 20,
    "answers": [
     {
-     "text": "Capitaine"
+     "text": "Lieutenant"
     },
     {
      "text": "Sous-lieutenant",
@@ -246,7 +246,7 @@
      "text": "Aspirant"
     },
     {
-     "text": "Lieutenant"
+     "text": "Élève-officier"
     }
    ]
   },
@@ -256,17 +256,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Caporal"
+     "text": "Maréchal des logis"
     },
     {
-     "text": "Brigadier",
-     "correct": true
+     "text": "Caporal"
     },
     {
      "text": "Brigadier-chef"
     },
     {
-     "text": "Maréchal des logis"
+     "text": "Brigadier",
+     "correct": true
     }
    ]
   },
@@ -276,17 +276,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le GIGN"
+     "text": "La gendarmerie mobile"
     },
     {
      "text": "La garde républicaine",
      "correct": true
     },
     {
-     "text": "La gendarmerie maritime"
+     "text": "Le GIGN"
     },
     {
-     "text": "La gendarmerie mobile"
+     "text": "La gendarmerie de l'air"
     }
    ]
   },
@@ -296,17 +296,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Direction des gendarmes du gouvernement national"
-    },
-    {
-     "text": "Division générale de la garde nationale"
-    },
-    {
-     "text": "Délégation générale de la gendarmerie nationale"
+     "text": "Direction des groupements de gendarmerie nationale"
     },
     {
      "text": "Direction générale de la gendarmerie nationale",
      "correct": true
+    },
+    {
+     "text": "Direction générale de la garde nationale"
+    },
+    {
+     "text": "Délégation générale de la gendarmerie nationale"
     }
    ]
   },
@@ -328,17 +328,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Mobilité, polyvalence, ancienneté"
+     "text": "Obéissance, disponibilité, secret et neutralité"
     },
     {
-     "text": "Rentabilité, rapidité, autonomie"
-    },
-    {
-     "text": "Obéissance aveugle et secret absolu"
+     "text": "Discipline, mobilité, loyauté et réserve"
     },
     {
      "text": "Discipline, disponibilité, loyalisme et neutralité",
      "correct": true
+    },
+    {
+     "text": "Discipline, polyvalence, loyalisme et réserve"
     }
    ]
   },
@@ -348,17 +348,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Être joignable seulement en service"
-    },
-    {
-     "text": "Pouvoir refuser une mutation"
-    },
-    {
-     "text": "Avoir des horaires fixes"
-    },
-    {
      "text": "Pouvoir être appelé à servir en tout temps et en tout lieu",
      "correct": true
+    },
+    {
+     "text": "Accepter des heures supplémentaires rémunérées"
+    },
+    {
+     "text": "Pouvoir être muté une fois par an"
+    },
+    {
+     "text": "Être joignable pendant ses heures de service"
     }
    ]
   },
@@ -374,17 +374,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Syndicats militaires"
-    },
-    {
-     "text": "Comités d'entreprise"
-    },
-    {
-     "text": "CHSCT"
-    },
-    {
      "text": "APNM",
      "correct": true
+    },
+    {
+     "text": "CFMG (Conseil de la fonction militaire)"
+    },
+    {
+     "text": "Comités d'entreprise militaires"
+    },
+    {
+     "text": "Syndicats militaires"
     }
    ]
   },
@@ -394,17 +394,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le code du travail"
+     "text": "Le code de la sécurité intérieure"
+    },
+    {
+     "text": "Le code de justice militaire"
+    },
+    {
+     "text": "Le code général de la fonction publique"
     },
     {
      "text": "Le code de la défense",
      "correct": true
-    },
-    {
-     "text": "Le code de la sécurité intérieure"
-    },
-    {
-     "text": "Le code civil"
     }
    ]
   },
@@ -414,17 +414,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Groupement d'investigation de la gendarmerie nationale"
-    },
-    {
      "text": "Groupe d'intervention de la gendarmerie nationale",
      "correct": true
     },
     {
-     "text": "Garde d'intervention des gendarmes nationaux"
+     "text": "Groupement d'intervention de la gendarmerie nationale"
     },
     {
-     "text": "Groupe d'information et de gestion nationale"
+     "text": "Groupement d'interpellation de la gendarmerie nationale"
+    },
+    {
+     "text": "Groupe d'investigation de la gendarmerie nationale"
     }
    ]
   },
@@ -434,17 +434,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Peloton spécial d'investigation de gendarmerie"
-    },
-    {
      "text": "Peloton de surveillance et d'intervention de la gendarmerie",
      "correct": true
     },
     {
-     "text": "Patrouille spéciale d'intervention de gendarmerie"
+     "text": "Patrouille de surveillance et d'intervention de la gendarmerie"
     },
     {
-     "text": "Poste de sécurité et d'intervention générale"
+     "text": "Peloton spécial d'intervention de la gendarmerie"
+    },
+    {
+     "text": "Peloton de sécurité et d'intervention de la gendarmerie"
     }
    ]
   },
@@ -454,17 +454,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Compagnie opérationnelle de base"
+     "text": "Compagnie opérationnelle de brigades"
     },
     {
-     "text": "Commandement des brigades"
+     "text": "Commandement opérationnel de brigade"
+    },
+    {
+     "text": "Coordination des brigades"
     },
     {
      "text": "Communauté de brigades",
      "correct": true
-    },
-    {
-     "text": "Centre opérationnel de brigade"
     }
    ]
   },
@@ -474,17 +474,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Patrouille de gendarmerie de haute montagne"
+    },
+    {
+     "text": "Peloton de gendarmerie de haute mobilité"
+    },
+    {
+     "text": "Peloton de garde de haute montagne"
+    },
+    {
      "text": "Peloton de gendarmerie de haute montagne",
      "correct": true
-    },
-    {
-     "text": "Poste de garde de haute montagne"
-    },
-    {
-     "text": "Patrouille de gendarmerie en haute mer"
-    },
-    {
-     "text": "Peloton général de haute mobilité"
     }
    ]
   },
@@ -494,17 +494,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Escadron de défense et de secours régional"
+     "text": "Escadron départemental de surveillance routière"
     },
     {
-     "text": "Équipe de surveillance routière"
+     "text": "Escadron de défense et de sécurité routière"
+    },
+    {
+     "text": "Équipe départementale de sécurité routière"
     },
     {
      "text": "Escadron départemental de sécurité routière",
      "correct": true
-    },
-    {
-     "text": "État-major départemental de sécurité routière"
     }
    ]
   },
@@ -514,17 +514,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le peloton autoroutier"
-    },
-    {
-     "text": "Le PSIG"
+     "text": "La brigade territoriale autonome"
     },
     {
      "text": "La brigade de recherches",
      "correct": true
     },
     {
-     "text": "La brigade motorisée"
+     "text": "La brigade de proximité"
+    },
+    {
+     "text": "Le PSIG"
     }
    ]
   },
@@ -538,13 +538,13 @@
      "correct": true
     },
     {
-     "text": "Les enquêtes criminelles"
+     "text": "La police judiciaire spécialisée"
     },
     {
-     "text": "La protection du président à l'Élysée uniquement"
+     "text": "La sécurité routière"
     },
     {
-     "text": "La police de la route uniquement"
+     "text": "La protection des institutions à Paris"
     }
    ]
   },
@@ -558,13 +558,13 @@
      "correct": true
     },
     {
-     "text": "Régiments d'infanterie"
+     "text": "Groupements"
     },
     {
-     "text": "Compagnies républicaines"
+     "text": "Pelotons autonomes"
     },
     {
-     "text": "Brigades territoriales"
+     "text": "Compagnies"
     }
    ]
   },
@@ -574,17 +574,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "70 %"
-    },
-    {
-     "text": "50 %"
+     "text": "60 %"
     },
     {
      "text": "95 %",
      "correct": true
     },
     {
-     "text": "30 %"
+     "text": "70 %"
+    },
+    {
+     "text": "80 %"
     }
    ]
   },
@@ -594,17 +594,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Satory"
+     "text": "Maisons-Alfort"
     },
     {
      "text": "Issy-les-Moulineaux",
      "correct": true
     },
     {
-     "text": "Versailles"
+     "text": "Satory (Versailles)"
     },
     {
-     "text": "Melun"
+     "text": "Paris, place Beauvau"
     }
    ]
   },
@@ -614,17 +614,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "La loi du 16 février 1791"
-    },
-    {
-     "text": "La loi du 13 juillet 1983"
-    },
-    {
      "text": "La loi du 3 août 2009",
      "correct": true
     },
     {
-     "text": "La loi du 28 février 2017"
+     "text": "La loi du 24 mars 2005"
+    },
+    {
+     "text": "La loi du 16 février 1791"
+    },
+    {
+     "text": "La loi du 28 germinal an VI (1798)"
     }
    ]
   },
@@ -637,14 +637,14 @@
      "text": "Major"
     },
     {
-     "text": "Commandant de brigade"
+     "text": "Lieutenant-colonel"
+    },
+    {
+     "text": "Commandant"
     },
     {
      "text": "Chef d'escadron",
      "correct": true
-    },
-    {
-     "text": "Lieutenant-colonel"
     }
    ]
   },
@@ -674,17 +674,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Général de corps d'armée"
+     "text": "Maréchal de France"
+    },
+    {
+     "text": "Général de division"
     },
     {
      "text": "Général d'armée",
      "correct": true
     },
     {
-     "text": "Général de division"
-    },
-    {
-     "text": "Maréchal des logis"
+     "text": "Général de corps d'armée"
     }
    ]
   },
@@ -694,17 +694,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Adjudant-chef"
+     "text": "Aspirant",
+     "correct": true
     },
     {
      "text": "Élève-officier"
     },
     {
-     "text": "Major"
+     "text": "Adjudant-chef"
     },
     {
-     "text": "Aspirant",
-     "correct": true
+     "text": "Major"
     }
    ]
   },
@@ -714,17 +714,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Brigadier-chef"
+     "text": "Maréchal des logis-chef"
     },
     {
      "text": "Maréchal des logis",
      "correct": true
     },
     {
-     "text": "Gendarme"
+     "text": "Brigadier-chef"
     },
     {
-     "text": "Adjudant"
+     "text": "Brigadier"
     }
    ]
   },
@@ -734,17 +734,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Bleu"
+     "text": "Argent (blanc)",
+     "correct": true
     },
     {
      "text": "Or (jaune)"
     },
     {
-     "text": "Rouge"
+     "text": "Bleu"
     },
     {
-     "text": "Argent (blanc)",
-     "correct": true
+     "text": "Bronze"
     }
    ]
   },
@@ -754,17 +754,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "« Mon capitaine »",
-     "correct": true
-    },
-    {
-     "text": "« Chef »"
-    },
-    {
      "text": "« Monsieur le capitaine »"
     },
     {
-     "text": "« Capitaine Dupont »"
+     "text": "« Capitaine »"
+    },
+    {
+     "text": "« Mon commandant »"
+    },
+    {
+     "text": "« Mon capitaine »",
+     "correct": true
     }
    ]
   },
@@ -774,17 +774,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "« Colonel »"
+    },
+    {
      "text": "« Mon lieutenant-colonel »"
+    },
+    {
+     "text": "« Mon commandant »"
     },
     {
      "text": "« Mon colonel »",
      "correct": true
-    },
-    {
-     "text": "« Lieutenant »"
-    },
-    {
-     "text": "« Mon commandant »"
     }
    ]
   },
@@ -794,17 +794,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "L'ordre national du Mérite"
-    },
-    {
-     "text": "La médaille de la gendarmerie"
-    },
-    {
      "text": "La médaille militaire"
+    },
+    {
+     "text": "L'ordre national du Mérite"
     },
     {
      "text": "La Légion d'honneur",
      "correct": true
+    },
+    {
+     "text": "La croix de guerre"
     }
    ]
   },
@@ -834,13 +834,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "Hector Berlioz"
-    },
-    {
-     "text": "Napoléon"
-    },
-    {
      "text": "Victor Hugo"
+    },
+    {
+     "text": "Claude Debussy"
+    },
+    {
+     "text": "Hector Berlioz"
     },
     {
      "text": "Rouget de Lisle",
@@ -854,17 +854,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Marine, Air, Garde nationale, Police"
-    },
-    {
-     "text": "Terre, Marine, Air, Police"
-    },
-    {
-     "text": "Terre, Air, Douanes, Gendarmerie"
+     "text": "Terre, Marine, Air et Espace, Garde nationale"
     },
     {
      "text": "Terre, Marine, Air et Espace, Gendarmerie",
      "correct": true
+    },
+    {
+     "text": "Terre, Marine, Air, Police nationale"
+    },
+    {
+     "text": "Terre, Air, Marine, Service de santé"
     }
    ]
   },
@@ -900,17 +900,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Les brigades de recherches"
+     "text": "Le GIGN"
+    },
+    {
+     "text": "Une flottille d'hélicoptères"
+    },
+    {
+     "text": "Les PSIG de Paris"
     },
     {
      "text": "Un régiment de cavalerie",
      "correct": true
-    },
-    {
-     "text": "Une flottille d'hélicoptères de combat"
-    },
-    {
-     "text": "Le GIGN"
     }
    ]
   },
@@ -920,17 +920,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Attendre d'être appelé"
+     "text": "Continuer son activité s'il est occupé"
+    },
+    {
+     "text": "Saluer en restant assis"
     },
     {
      "text": "Se lever et observer les marques de respect",
      "correct": true
     },
     {
-     "text": "Continuer son activité"
-    },
-    {
-     "text": "Saluer en restant assis"
+     "text": "Attendre que le supérieur s'adresse à lui"
     }
    ]
   }

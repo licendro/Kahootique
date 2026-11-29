@@ -150,17 +150,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "De la Défense",
+     "correct": true
+    },
+    {
+     "text": "De la France d'outre-mer"
+    },
+    {
      "text": "De la Justice"
     },
     {
      "text": "De l'Intérieur"
-    },
-    {
-     "text": "Des Finances"
-    },
-    {
-     "text": "De la Défense",
-     "correct": true
     }
    ]
   },
@@ -270,7 +270,7 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le 14 juillet 1913"
+     "text": "Le 15 février 2012"
     },
     {
      "text": "Le 1er janvier 2009"
@@ -280,7 +280,7 @@
      "correct": true
     },
     {
-     "text": "Le 20 mai 1903"
+     "text": "Le 3 août 2009"
     }
    ]
   },
@@ -350,17 +350,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "1793"
+     "text": "1843"
+    },
+    {
+     "text": "1870"
     },
     {
      "text": "1855",
      "correct": true
     },
     {
-     "text": "1954"
-    },
-    {
-     "text": "1843"
+     "text": "1830"
     }
    ]
   },
@@ -450,17 +450,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Servir et Protéger"
+     "text": "Pour la Patrie, l'Honneur et le Droit"
     },
     {
-     "text": "Force à la loi"
+     "text": "Honneur et Patrie"
+    },
+    {
+     "text": "Force reste à la loi"
     },
     {
      "text": "Valeur et Discipline",
      "correct": true
-    },
-    {
-     "text": "Pour la Patrie, l'Honneur et le Droit"
     }
    ]
   },
@@ -530,17 +530,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Une prime de résultat"
+     "text": "Une citation sans croix"
     },
     {
      "text": "Une citation médaille d'or",
      "correct": true
     },
     {
-     "text": "Un certificat de bonne conduite"
+     "text": "Une lettre de félicitations"
     },
     {
-     "text": "Une distinction de 1re classe"
+     "text": "Une citation avec croix"
     }
    ]
   },
@@ -550,10 +550,7 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un avertissement"
-    },
-    {
-     "text": "Une mutation"
+     "text": "Un témoignage de satisfaction"
     },
     {
      "text": "Une citation médaille d'or"
@@ -561,6 +558,9 @@
     {
      "text": "Une citation sans croix",
      "correct": true
+    },
+    {
+     "text": "Une citation avec croix"
     }
    ]
   },
@@ -580,7 +580,7 @@
      "text": "Citations"
     },
     {
-     "text": "Sanctions du 1er groupe"
+     "text": "Lettres de félicitations"
     }
    ]
   },
@@ -590,17 +590,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le témoignage de satisfaction"
-    },
-    {
-     "text": "Le certificat de bonne conduite"
+     "text": "La réprimande",
+     "correct": true
     },
     {
      "text": "La lettre de félicitations"
     },
     {
-     "text": "La réprimande",
-     "correct": true
+     "text": "La citation sans croix"
+    },
+    {
+     "text": "Le témoignage de satisfaction"
     }
    ]
   },
@@ -639,14 +639,14 @@
      "text": "L'exclusion temporaire de fonctions"
     },
     {
+     "text": "L'abaissement d'échelon"
+    },
+    {
      "text": "Le retrait d'emploi"
     },
     {
      "text": "Les arrêts",
      "correct": true
-    },
-    {
-     "text": "La radiation des cadres"
     }
    ]
   },
@@ -659,30 +659,10 @@
      "text": "La radiation des cadres"
     },
     {
-     "text": "L'exclusion temporaire de fonctions",
-     "correct": true
-    },
-    {
-     "text": "La consigne"
-    },
-    {
-     "text": "L'avertissement"
-    }
-   ]
-  },
-  {
-   "type": "qcm",
-   "text": "Laquelle est une sanction du 3e groupe ?",
-   "time": 20,
-   "answers": [
-    {
-     "text": "La réprimande"
-    },
-    {
      "text": "Le blâme du ministre"
     },
     {
-     "text": "La radiation des cadres ou résiliation du contrat",
+     "text": "L'exclusion temporaire de fonctions",
      "correct": true
     },
     {
@@ -692,21 +672,41 @@
   },
   {
    "type": "qcm",
+   "text": "Laquelle est une sanction du 3e groupe ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'abaissement d'échelon"
+    },
+    {
+     "text": "La radiation des cadres ou résiliation du contrat",
+     "correct": true
+    },
+    {
+     "text": "Le blâme du ministre"
+    },
+    {
+     "text": "L'exclusion temporaire de fonctions"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
    "text": "Durée maximale de l'exclusion temporaire de fonctions (2e groupe) ?",
    "time": 20,
    "answers": [
+    {
+     "text": "15 jours"
+    },
     {
      "text": "5 jours",
      "correct": true
     },
     {
-     "text": "1 mois"
-    },
-    {
      "text": "3 jours"
     },
     {
-     "text": "15 jours"
+     "text": "8 jours"
     }
    ]
   },
@@ -756,10 +756,10 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le procureur"
+     "text": "La commission d'avancement"
     },
     {
-     "text": "Le Défenseur des droits"
+     "text": "Le commandant de groupement seul"
     },
     {
      "text": "Un conseil d'enquête"
@@ -776,17 +776,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le maire"
+     "text": "Le Conseil supérieur de la fonction militaire"
     },
     {
-     "text": "Un conseil d'enquête",
-     "correct": true
+     "text": "Le ministre seul"
     },
     {
      "text": "Un conseil de discipline"
     },
     {
-     "text": "La brigade"
+     "text": "Un conseil d'enquête",
+     "correct": true
     }
    ]
   },

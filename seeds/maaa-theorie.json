@@ -10,17 +10,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Mise en alerte avant arrestation"
-    },
-    {
      "text": "Maîtrise avec arme de l'adversaire",
      "correct": true
+    },
+    {
+     "text": "Maîtrise avec arme de l'agresseur"
     },
     {
      "text": "Méthode d'approche d'un adversaire armé"
     },
     {
-     "text": "Manœuvre d'appui armé"
+     "text": "Maîtrise armée de l'adversaire"
     }
    ]
   },
@@ -50,17 +50,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Ordre du chef et sommation"
-    },
-    {
-     "text": "Flagrance et légitime défense"
-    },
-    {
      "text": "Absolue nécessité et stricte proportionnalité",
      "correct": true
     },
     {
-     "text": "Uniforme et accord de l'OPJ"
+     "text": "Nécessité et sommation préalable"
+    },
+    {
+     "text": "Proportionnalité et ordre hiérarchique"
+    },
+    {
+     "text": "Légitime défense et flagrance"
     }
    ]
   },
@@ -96,11 +96,11 @@
      "text": "Accompagné d'un OPJ"
     },
     {
-     "text": "En uniforme ou porteur des insignes de sa qualité",
-     "correct": true
+     "text": "Commandé par un gradé"
     },
     {
-     "text": "En civil"
+     "text": "En uniforme ou porteur des insignes de sa qualité",
+     "correct": true
     }
    ]
   },
@@ -110,17 +110,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "L'accord du maire"
-    },
-    {
-     "text": "Deux sommations faites à haute voix",
-     "correct": true
+     "text": "Un ordre du commandant de brigade"
     },
     {
      "text": "Un tir de semonce"
     },
     {
-     "text": "Un ordre écrit"
+     "text": "Une seule sommation claire"
+    },
+    {
+     "text": "Deux sommations faites à haute voix",
+     "correct": true
     }
    ]
   },
@@ -130,17 +130,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le véhicule soit volé"
-    },
-    {
-     "text": "Le refus de s'arrêter suffise"
-    },
-    {
-     "text": "Le conducteur soit sans permis"
-    },
-    {
      "text": "Les occupants risquent de porter atteinte à des vies dans leur fuite",
      "correct": true
+    },
+    {
+     "text": "Le refus de s'arrêter suffise à lui seul"
+    },
+    {
+     "text": "Le véhicule soit signalé volé"
+    },
+    {
+     "text": "Le conducteur soit en état d'ivresse"
     }
    ]
   },
@@ -150,17 +150,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "La fuite d'un contrevenant"
+     "text": "La fuite d'un auteur de crime"
     },
     {
-     "text": "Les dégradations"
-    },
-    {
-     "text": "Le vol à l'étalage"
+     "text": "Un vol avec violence en cours"
     },
     {
      "text": "Le périple meurtrier (réitération de meurtres)",
      "correct": true
+    },
+    {
+     "text": "L'évasion d'une personne gardée"
     }
    ]
   },
@@ -170,13 +170,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "L435-1"
-    },
-    {
      "text": "L4137-2"
     },
     {
-     "text": "L4111-1"
+     "text": "L2338-3"
+    },
+    {
+     "text": "L435-1"
     },
     {
      "text": "L4123-12",
@@ -190,17 +190,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Un supérieur est absent"
-    },
-    {
-     "text": "La personne refuse de donner son nom"
-    },
-    {
-     "text": "On veut gagner du temps"
-    },
-    {
      "text": "La coercition physique est insuffisante ou impossible",
      "correct": true
+    },
+    {
+     "text": "La personne refuse de décliner son identité"
+    },
+    {
+     "text": "Un supérieur l'ordonne"
+    },
+    {
+     "text": "Le dialogue n'a pas encore été tenté"
     }
    ]
   },
@@ -230,17 +230,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Lance-bombes dispersantes"
-    },
-    {
-     "text": "Lanceur balistique directionnel"
-    },
-    {
-     "text": "Lunette balistique de défense"
+     "text": "Lance-balles dissuasif"
     },
     {
      "text": "Lanceur de balles de défense",
      "correct": true
+    },
+    {
+     "text": "Lanceur de billes de défense"
+    },
+    {
+     "text": "Lanceur balistique de défense"
     }
    ]
   },
@@ -250,17 +250,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Gilet anti-impact"
-    },
-    {
-     "text": "Grenade à action immédiate"
-    },
-    {
-     "text": "Gaz d'alerte individuel"
+     "text": "Générateur d'aérosol irritant"
     },
     {
      "text": "Générateur d'aérosol incapacitant",
      "correct": true
+    },
+    {
+     "text": "Gaz anti-intrusion"
+    },
+    {
+     "text": "Grenade à action instantanée"
     }
    ]
   },
@@ -322,17 +322,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Lui tends l'arme pour parler"
+     "text": "Continues en discutant, sans le regarder"
     },
     {
-     "text": "Poses l'arme chargée sur la table"
+     "text": "Lui réponds sans t'arrêter, canon vers le sol"
+    },
+    {
+     "text": "Lui tends l'arme pour qu'il la tienne"
     },
     {
      "text": "Interromps la manipulation ou ne réponds qu'après",
      "correct": true
-    },
-    {
-     "text": "Continues en discutant"
     }
    ]
   },
@@ -342,17 +342,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Elle est la plus courte à retenir"
+     "text": "Elle protège l'arme des dégâts"
     },
     {
-     "text": "Elle accélère le tir"
+     "text": "Elle permet de tirer plus vite"
+    },
+    {
+     "text": "Elle évite de se tromper de munitions"
     },
     {
      "text": "La plupart des accidents viennent d'une arme crue non chargée",
      "correct": true
-    },
-    {
-     "text": "Elle évite d'user les munitions"
     }
    ]
   },
@@ -362,17 +362,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le plus haut possible sur la crosse, index hors de la détente",
-     "correct": true
-    },
-    {
-     "text": "Avec les deux index sur la détente"
-    },
-    {
      "text": "Le plus bas possible sur la crosse"
     },
     {
-     "text": "Par le canon"
+     "text": "Index posé sur la détente"
+    },
+    {
+     "text": "Paume contre le pontet"
+    },
+    {
+     "text": "Le plus haut possible sur la crosse, index hors de la détente",
+     "correct": true
     }
    ]
   },
@@ -382,17 +382,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "L'épaule et la cible"
-    },
-    {
-     "text": "Les deux yeux sur le canon"
-    },
-    {
-     "text": "Le pied avant et la cible"
+     "text": "Les deux yeux et le canon"
     },
     {
      "text": "L'œil, les organes de visée et la cible",
      "correct": true
+    },
+    {
+     "text": "La hausse et la cible seulement"
+    },
+    {
+     "text": "L'œil, le guidon et l'épaule"
     }
    ]
   },
@@ -405,14 +405,14 @@
      "text": "Le guidon"
     },
     {
-     "text": "Le pontet"
+     "text": "La glissière"
+    },
+    {
+     "text": "La bouche du canon"
     },
     {
      "text": "La hausse",
      "correct": true
-    },
-    {
-     "text": "Le chien"
     }
    ]
   },
@@ -422,17 +422,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Relâcher la prise en main"
+     "text": "Un coup sec sur la détente"
     },
     {
-     "text": "Lâcher l'arme après le tir"
+     "text": "Relâcher la prise en main après le tir"
     },
     {
      "text": "Une pression progressive sur la queue de détente jusqu'au départ du coup",
      "correct": true
     },
     {
-     "text": "Un coup sec sur la détente"
+     "text": "Appuyer en tirant l'arme vers soi"
     }
    ]
   },
@@ -462,17 +462,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "En inspirant fort"
-    },
-    {
-     "text": "En parlant"
+     "text": "Pendant l'inspiration"
     },
     {
      "text": "Pendant une courte pause respiratoire, après une expiration",
      "correct": true
     },
     {
-     "text": "En retenant son souffle une minute"
+     "text": "En inspirant profondément"
+    },
+    {
+     "text": "Poumons pleins, souffle bloqué longtemps"
     }
    ]
   },
@@ -482,17 +482,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Le recul"
+    },
+    {
      "text": "La tenue (le suivi)",
      "correct": true
     },
     {
-     "text": "Le recul"
+     "text": "Le contrôle du lâcher"
     },
     {
      "text": "La mise en sécurité"
-    },
-    {
-     "text": "La recharge"
     }
    ]
   },
@@ -502,17 +502,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "7,65 mm"
+    },
+    {
      "text": "5,56 mm"
     },
     {
-     "text": "7,65 mm"
+     "text": ".40 S&W"
     },
     {
      "text": "9 mm",
      "correct": true
-    },
-    {
-     "text": ".45 ACP"
     }
    ]
   },
@@ -522,17 +522,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Ranger l'arme"
+     "text": "Désarmer le chien"
     },
     {
      "text": "Retirer le chargeur",
      "correct": true
     },
     {
-     "text": "Fermer la culasse"
+     "text": "Mettre le cran de sûreté"
     },
     {
-     "text": "Appuyer sur la détente"
+     "text": "Ouvrir la culasse"
     }
    ]
   },
@@ -542,17 +542,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Nettoyer le canon"
+     "text": "Fermer la culasse et ranger l'arme"
     },
     {
-     "text": "Tirer en l'air"
-    },
-    {
-     "text": "Remettre le chargeur"
+     "text": "Appuyer sur la détente vers une zone sûre"
     },
     {
      "text": "Ouvrir la culasse et vérifier que la chambre est vide",
      "correct": true
+    },
+    {
+     "text": "Remettre le chargeur aussitôt"
     }
    ]
   },
@@ -562,13 +562,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "Quitter les lieux"
+     "text": "Rendre compte seulement s'il y a un blessé"
     },
     {
-     "text": "Prévenir seulement son binôme"
+     "text": "Prévenir seulement le procureur"
     },
     {
-     "text": "Attendre le lendemain pour en parler"
+     "text": "Rédiger un rapport dans la semaine"
     },
     {
      "text": "Porter secours si besoin et rendre compte immédiatement",
@@ -582,17 +582,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Vérification, Enquête, Procédure"
+     "text": "Visée, Environnement, Position"
     },
     {
      "text": "Vérification, Environnement, Protection",
      "correct": true
     },
     {
-     "text": "Visée, Exécution, Pression"
+     "text": "Vérification, Évaluation, Protection"
     },
     {
-     "text": "Vigilance, Engagement, Position"
+     "text": "Vigilance, Environnement, Prudence"
     }
    ]
   },
@@ -602,17 +602,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Verbaliser l'adversaire"
-    },
-    {
-     "text": "Vider son arme"
-    },
-    {
      "text": "Visualiser la cible et son arme",
      "correct": true
     },
     {
-     "text": "Vérifier son chargeur uniquement"
+     "text": "Vérifier que les sommations sont faites"
+    },
+    {
+     "text": "Vérifier son angle de tir uniquement"
+    },
+    {
+     "text": "Vérifier que le chargeur est engagé"
     }
    ]
   },
@@ -622,11 +622,11 @@
    "time": 20,
    "answers": [
     {
-     "text": "Engager le tir sans attendre"
-    },
-    {
      "text": "Regarder derrière la cible, ses collègues et les alentours",
      "correct": true
+    },
+    {
+     "text": "Évaluer la dangerosité de la menace"
     },
     {
      "text": "Évacuer les témoins"
@@ -642,17 +642,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Procédure"
+     "text": "Précision"
+    },
+    {
+     "text": "Position"
     },
     {
      "text": "Protection",
      "correct": true
     },
     {
-     "text": "Position"
-    },
-    {
-     "text": "Pression"
+     "text": "Prudence"
     }
    ]
   },
@@ -662,17 +662,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Approche, Maîtrise, Escorte, Rapport"
-    },
-    {
-     "text": "Alerte, Mise en joue, Engagement, Riposte"
+     "text": "Alerte, Menace, Environnement, Recours"
     },
     {
      "text": "Atteinte, Menace, Environnement, dernier Recours",
      "correct": true
     },
     {
-     "text": "Arme, Munition, Étui, Recharge"
+     "text": "Atteinte, Mise en joue, Environnement, Riposte"
+    },
+    {
+     "text": "Atteinte, Menace, Évaluation, Riposte"
     }
    ]
   },
@@ -682,17 +682,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Arme"
-    },
-    {
-     "text": "Approche"
+     "text": "Alerte"
     },
     {
      "text": "Atteinte",
      "correct": true
     },
     {
-     "text": "Alerte"
+     "text": "Arme"
+    },
+    {
+     "text": "Agression"
     }
    ]
   },
@@ -702,17 +702,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Menace",
-     "correct": true
+     "text": "Mouvement"
     },
     {
      "text": "Maîtrise"
     },
     {
-     "text": "Mise en joue"
+     "text": "Menace",
+     "correct": true
     },
     {
-     "text": "Munition"
+     "text": "Mise en joue"
     }
    ]
   },
@@ -722,17 +722,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Escorte"
-    },
-    {
-     "text": "Engagement"
-    },
-    {
-     "text": "Étui"
+     "text": "Évaluation"
     },
     {
      "text": "Environnement",
      "correct": true
+    },
+    {
+     "text": "Escalade"
+    },
+    {
+     "text": "Engagement"
     }
    ]
   },
@@ -742,17 +742,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Retrait"
+    },
+    {
      "text": "Riposte"
     },
     {
-     "text": "Recharge"
+     "text": "Réaction"
     },
     {
      "text": "Dernier recours",
      "correct": true
-    },
-    {
-     "text": "Rapport"
     }
    ]
   },
@@ -768,17 +768,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Rendre compte"
+     "text": "Rester à couvert"
     },
     {
-     "text": "Recharger son arme"
+     "text": "Riposter immédiatement"
+    },
+    {
+     "text": "Rendre compte"
     },
     {
      "text": "Respecter les fondamentaux",
      "correct": true
-    },
-    {
-     "text": "Riposter immédiatement"
     }
    ]
   },
@@ -788,10 +788,6 @@
    "time": 20,
    "answers": [
     {
-     "text": "Éviter d'exposer du personnel inutilement",
-     "correct": true
-    },
-    {
      "text": "Économiser les munitions"
     },
     {
@@ -799,6 +795,10 @@
     },
     {
      "text": "Engager le tir en premier"
+    },
+    {
+     "text": "Éviter d'exposer du personnel inutilement",
+     "correct": true
     }
    ]
   },
@@ -808,13 +808,13 @@
    "time": 20,
    "answers": [
     {
-     "text": "Arrêter immédiatement"
+     "text": "Temporiser et attendre des renforts"
     },
     {
-     "text": "Attendre des renforts sans bouger"
+     "text": "Arrêter immédiatement l'action"
     },
     {
-     "text": "Tirer en l'air"
+     "text": "Se replier à couvert"
     },
     {
      "text": "Dynamiser l'action",
@@ -828,17 +828,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Tirer sur toute menace"
-    },
-    {
-     "text": "Transmettre l'alerte au CORG"
-    },
-    {
      "text": "Traiter de zone de danger en zone de danger",
      "correct": true
     },
     {
-     "text": "Temporiser jusqu'à l'arrivée du GIGN"
+     "text": "Temporiser jusqu'à l'arrivée des renforts"
+    },
+    {
+     "text": "Tirer sur toute menace identifiée"
+    },
+    {
+     "text": "Transmettre l'alerte au CORG"
     }
    ]
   },
@@ -928,17 +928,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Précision"
+     "text": "Protection"
     },
     {
      "text": "Position",
      "correct": true
     },
     {
-     "text": "Protection"
+     "text": "Pression"
     },
     {
-     "text": "Patience"
+     "text": "Précision"
     }
    ]
   },
@@ -968,17 +968,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Respiration (contrôlée)",
+     "correct": true
+    },
+    {
      "text": "Recul"
     },
     {
      "text": "Riposte"
     },
     {
-     "text": "Respiration (contrôlée)",
-     "correct": true
-    },
-    {
-     "text": "Rechargement"
+     "text": "Relâchement"
     }
    ]
   },
@@ -988,17 +988,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Analyse de la menace"
+    },
+    {
+     "text": "Appui d'un coup sec sur la détente"
+    },
+    {
      "text": "Action du doigt sur la détente (le lâcher)",
      "correct": true
     },
     {
-     "text": "Analyse de la menace"
-    },
-    {
      "text": "Arrêt du tir"
-    },
-    {
-     "text": "Appui du collègue"
     }
    ]
   },
@@ -1011,14 +1011,14 @@
      "text": "Alerte Unité Renfort"
     },
     {
-     "text": "Action d'Urgence Rapide"
-    },
-    {
-     "text": "Arme Utilisée en Riposte"
+     "text": "Attitude Unique de Réaction"
     },
     {
      "text": "Attitude Universelle de Riposte",
      "correct": true
+    },
+    {
+     "text": "Action Universelle de Riposte"
     }
    ]
   },
@@ -1088,17 +1088,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Saccadée"
-    },
-    {
-     "text": "Rapide et sèche"
+     "text": "Saccadée, par petits coups"
     },
     {
      "text": "Progressive et rectiligne",
      "correct": true
     },
     {
-     "text": "En biais vers la gauche"
+     "text": "Progressive, en tirant vers la gauche"
+    },
+    {
+     "text": "Rapide et sèche"
     }
    ]
   },
