@@ -66,7 +66,7 @@
       h('summary', { style: { fontWeight: 800, cursor: 'pointer' } }, '⚡ Ou un quiz sur mesure avec l\'IA'),
       h('div.stack', { style: { maxWidth: 'none', marginTop: '.6rem' } }, aiTheme, h('div.row', null, aiCount, aiDiff), aiBtn, h('p.ai-warn', null, K.AI_WARN))) : null;
     app.replaceChildren(...[
-      h('div.shead', null, h('a.btn.ghost.small', { href: '/' }, '← Accueil'),
+      h('div.shead', null, h('a.btn.ghost.small', { href: '/', style: { position: 'relative', zIndex: 20 }, onclick: e => { e.preventDefault(); location.assign('/'); } }, '← Accueil'),
         h('select.sel', { onchange: e => { store.set('soloTheme', e.target.value); K.setTheme(e.target.value); pick(); } },
           [['gendarmerie', '🚓 Gendarmerie'], ['classique', '🎉 Classique']].map(([v, l]) => h('option', { value: v, selected: K.theme === v || null }, l)))),
       h('div', { style: { textAlign: 'center' } }, h('div.badge-gend', null, '🎯'), h('h1.logo', null, 'Ka', h('span', null, 'hoot'), 'ique', h('small', null, 'Entraînement solo'))),

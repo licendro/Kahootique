@@ -133,17 +133,7 @@
     main.replaceChildren(h('div.wrap', { style: { width: '100%' } },
       h('div', { style: { textAlign: 'center' } }, h('div.badge-gend', null, '🫡')),
       h('h1.logo', { style: { marginBottom: '1rem' } }, 'Ka', h('span', null, 'hoot'), 'ique', h('small', null, K.theme === 'gendarmerie' ? 'Poste de commandement de l\'animateur' : 'Mode animateur')),
-      h('details.card', { style: { marginBottom: '1rem' } },
-        h('summary', { style: { fontWeight: 800, cursor: 'pointer' } }, '⚙️ Réglages de la partie (thème, chrono…)'),
-        h('label.switch', null, h('span', null, 'Thème'), themeSel),
-        h('label.switch', null, h('span', null, 'Temps d\'affichage de la question avant les réponses'), intro),
-        h('label.switch', null, h('span', null, 'Chrono de toutes les questions (« Celui du quiz » garde les durées choisies par l\'auteur)'), tov),
-        chk('showOnPhone', 'Afficher la question et les réponses sur les téléphones'),
-        chk('shuffle', 'Mélanger l\'ordre des questions'),
-        chk('allowProposals', 'Les joueurs peuvent proposer des questions dans la salle d\'attente'),
-        chk('allowAvatars', 'Les joueurs peuvent mettre une photo de profil'),
-        chk('autoNext', 'Enchaîner automatiquement (sans cliquer sur Suivant)'),
-        musicSettings(opts)),
+      h('div.row', { style: { justifyContent: 'flex-end', marginBottom: '.4rem' } }, h('span.muted', null, 'Thème '), themeSel),
       h('div.row', { style: { justifyContent: 'space-between', margin: '.6rem 0 .6rem' } },
         h('h2', { style: { margin: 0 } }, 'Choisis un quiz à lancer'), h('a.btn.white.small', { href: '/create' }, '➕ Créer un quiz')),
       list,
@@ -160,7 +150,7 @@
       aiBtn.disabled = true; aiBtn.textContent = 'L\'IA prépare tes questions…';
       try {
         const q = await K.api('/api/ai/generate', { method: 'POST', body: { theme: aiTheme.value, count: +aiCount.value, difficulty: aiDiff.value, tf: aiTf.checked } });
-        await start({ quiz: q });
+        await start({ quiz: q }, q.title);
       } catch (e) { aiErr.textContent = e.message; }
       aiBtn.disabled = false; aiBtn.textContent = '⚡ Générer et lancer';
     }
@@ -172,7 +162,28 @@
         location.href = '/create?id=' + encodeURIComponent(r.id);
       } catch (e) { K.toast(e.message); }
     }
-    async function start(payload) {
+    // réglages affichés juste avant de créer le salon
+    function start(payload, title) {
+      return new Promise(resolve => {
+        const go = h('button.btn.green', { style: { width: '100%', marginTop: '.8rem' } }, '🚀 Créer le salon');
+        const close = () => { modal.remove(); resolve(); };
+        const modal = h('div.modal', { onclick: e => { if (e.target === modal) close(); } }, h('div.card', null,
+          h('h2', { style: { margin: '0 0 .2rem' } }, '⚙️ Réglages de la partie'),
+          title ? h('p.muted', { style: { margin: '0 0 .4rem' } }, title) : null,
+          h('label.switch', null, h('span', null, '⏱️ Temps pour répondre à chaque question'), tov),
+          h('label.switch', null, h('span', null, '👀 Lecture de la question avant les réponses'), intro),
+          chk('shuffle', '🔀 Mélanger l\'ordre des questions'),
+          chk('showOnPhone', '📱 Afficher la question et les réponses sur les téléphones'),
+          chk('autoNext', '⏩ Enchaîner tout seul (sans cliquer sur Suivant)'),
+          chk('allowAvatars', '🖼️ Photos de profil autorisées'),
+          chk('allowProposals', '💬 Les joueurs peuvent proposer des questions en salle d\'attente'),
+          musicSettings(opts),
+          go, h('button.btn.ghost', { style: { width: '100%', marginTop: '.4rem' }, onclick: close }, 'Annuler')));
+        go.onclick = async () => { go.disabled = true; await create(payload); modal.remove(); resolve(); };
+        document.body.append(modal);
+      });
+    }
+    async function create(payload) {
       const r = await K.emit(socket, 'host:create', { ...payload, settings: opts });
       if (r.error) { K.toast(r.error); return; }
       store.set('hostSession', { pin: r.pin, hostToken: r.hostToken });
@@ -192,7 +203,7 @@
           h('div.cover', null, q.title),
           h('div.meta', null, `${q.count} question${q.count > 1 ? 's' : ''}${q.author ? ' · par ' + q.author : ''}`, mine[q.id] ? ' · ✏️ à toi' : ''),
           h('div.acts', null,
-            h('button.btn.green.small', { onclick: () => start({ quizId: q.id }) }, '▶ Lancer'),
+            h('button.btn.green.small', { onclick: () => start({ quizId: q.id }, q.title) }, '▶ Lancer'),
             h('a.btn.ghost.small', { href: '/solo?quiz=' + encodeURIComponent(q.id) }, '🎯 Solo'),
             mine[q.id] ? h('a.btn.ghost.small', { href: '/create?id=' + encodeURIComponent(q.id) }, 'Modifier')
               : h('button.btn.ghost.small', { title: 'Créer ta propre copie modifiable', onclick: () => duplicate(q.id) }, '⧉ Dupliquer')))));
@@ -200,7 +211,7 @@
       };
       search.addEventListener('input', draw);
       list.replaceWith(h('div', null, search, grid)); draw();
-      if (preset && qs.some(q => q.id === preset)) start({ quizId: preset });
+      { const pq = preset && qs.find(q => q.id === preset); if (pq) start({ quizId: preset }, pq.title); }
     } catch (e) { list.replaceChildren(h('p.err', null, e.message)); }
   }
 
