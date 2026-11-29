@@ -53,7 +53,8 @@
     const el = $('#answered'); if (el) el.textContent = a.answered;
     const ec = $('#connected'); if (ec) ec.textContent = `sur ${a.connected}`;
     { const ids = new Set(a.ids); st.players.forEach(p => p.answered = ids.has(p.id)); }
-    if (drawerKind === 'players') openDrawer('players');
+    if (drawerKind === 'players' || drawerKind === 'answered') openDrawer(drawerKind);
+    renderBar();
   });
   socket.on('toast', d => K.toast(d.msg));
   socket.on('kicked', d => { K.toast(d.reason, 5000); store.del('hostSession'); st = null; lastKey = ''; setup(); });
@@ -346,6 +347,7 @@
     if (ph === 'question') {
       kids.push(B('+10 s', 'host:addTime', 'ghost', { seconds: 10 }), B('−5 s', 'host:addTime', 'ghost', { seconds: -5 }));
       kids.push(h('button.btn.ghost', { onclick: timerDialog }, '⏱ Chrono'));
+      kids.push(h('button.btn.ghost', { onclick: () => toggleDrawer('answered'), title: 'Voir qui a répondu (sans dévoiler juste ou faux)' }, `✋ Qui a répondu ? ${st.answered}/${st.connected}`));
     }
     if (live) kids.push(B('⏭ Passer', 'host:skip', 'ghost', null, { title: 'Passer cette question sans points (S)' }));
     if (ph === 'lobby') kids.push(h('button.btn.ghost', { onclick: () => send('host:lock', { locked: !st.locked }) }, st.locked ? '🔓 Déverrouiller' : '🔒 Verrouiller'));
@@ -411,7 +413,16 @@
     drawerKind = kind;
     const close = h('button.btn.ghost.small', { onclick: closeDrawer }, '✕');
     let body;
-    if (kind === 'questions') {
+    if (kind === 'answered') {
+      const done = st.players.filter(p => p.answered), wait = st.players.filter(p => !p.answered);
+      const row = (p, icon) => h('div.qitem', null, K.avatar(st.pin, p, 30), h('span.t', null, p.name, p.connected ? '' : ' (déconnecté)'), h('span', null, icon));
+      body = [h('h3', null, `Qui a répondu ? ${done.length}/${st.players.length}`, close),
+        h('p.muted', { style: { fontSize: '.85rem', marginTop: 0 } }, 'Juste ou faux n\'est jamais affiché ici, pour ne pas influencer ceux qui n\'ont pas encore répondu.'),
+        h('h4', { style: { margin: '.6rem 0 .3rem' } }, `⏳ En attente (${wait.length})`),
+        ...(wait.length ? wait.map(p => row(p, '⏳')) : [h('p.muted', null, 'Tout le monde a répondu 🎉')]),
+        h('h4', { style: { margin: '.9rem 0 .3rem' } }, `✅ A répondu (${done.length})`),
+        ...(done.length ? done.map(p => row(p, '✅')) : [h('p.muted', null, 'Personne pour l\'instant.')])];
+    } else if (kind === 'questions') {
       const all = h('input', { type: 'number', min: 5, max: 600, placeholder: 's', style: { width: '4.5rem', padding: '.4rem' } });
       body = [h('h3', null, 'Questions', close),
         h('div.row', { style: { marginBottom: '.7rem' } }, h('span', { style: { fontWeight: 600 } }, 'Chrono de toutes les questions restantes :'), all,

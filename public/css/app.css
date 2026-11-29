@@ -293,6 +293,6 @@ body:has(.ptbar.show) .pqtext { top: calc(3rem + 26px); }
 .reveal-stat { text-align: center; margin: .3rem 0 1rem; font-size: clamp(1rem, 2.6vh, 1.8rem); }
 .reveal-stat b { font-size: clamp(1.8rem, 6vh, 4rem); margin-right: .4rem; }
 .pause-banner { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); background: rgba(0,0,0,.75); color: #fff; font-size: clamp(3rem, 14vh, 10rem); padding: .2em .8em; border-radius: 16px; z-index: 25; letter-spacing: .1em; }
-.pin-corner { position: fixed; left: .7rem; top: .7rem; background: rgba(0,0,0,.45); color: #fff; padding: .3rem .7rem; border-radius: 6px; font-size: clamp(.8rem, 2vh, 1.3rem); z-index: 22; }
+.pin-corner { position: fixed; left: .7rem; bottom: 4.8rem; background: rgba(0,0,0,.45); color: #fff; padding: .3rem .7rem; border-radius: 6px; font-size: clamp(.8rem, 2vh, 1.3rem); z-index: 22; }
 .hbar .btn.white { font-size: clamp(1rem, 2.2vh, 1.4rem); padding: .6rem 1.4rem; box-shadow: 0 0 0 3px #ffd23f; }
 .drawer { z-index: 30; bottom: 4.5rem; }
