@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#46178f">
+<title>Kahootique — En jeu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2346178f%22/%3E%3Cpath d=%22M16 6 L26 24 L6 24 Z%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="bg-shapes"><i></i><i></i></div>
+<div class="ptop"><span id="t-left">PIN</span><span id="t-right"></span></div>
+<div id="view"></div>
+<div class="pbot"><span id="b-name"></span><span class="score" id="b-score">0</span></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  const { $, h, store } = K;
+  const session = store.get('session', null);
+  if (!session) { location.replace('/'); return; }
+  const socket = io();
+  let st = null, lastKey = '', tick = null, sending = false, kicked = false;
+  const view = $('#view');
+
+  socket.on('connect', async () => {
+    const r = await K.emit(socket, 'player:rejoin', session);
+    if (r.error === 'Session expirée') { store.del('session'); showEnd('La partie n\'existe plus.'); }
+    else if (r.error) K.toast(r.error + ' — nouvelle tentative…', 3000), setTimeout(() => socket.connected && socket.emit('player:rejoin', session, x => { if (x && x.error === 'Session expirée') { store.del('session'); showEnd('La partie n\'existe plus.'); } }), 2500);
+  });
+  socket.on('disconnect', () => { if (!kicked) K.toast('Connexion perdue… reconnexion', 4000); });
+  socket.on('state', s => { K.sync(s.serverNow); st = s; render(); });
+  socket.on('kicked', d => { kicked = true; store.del('session'); showEnd(d.reason); socket.disconnect(); });
+
+  function showEnd(msg) {
+    clearInterval(tick);
+    view.replaceChildren(h('div.pscreen', null,
+      h('div.big-emoji', null, '👋'), h('h2', null, msg || 'Partie terminée'),
+      h('a.btn.white', { href: '/' }, 'Rejoindre une autre partie')));
+  }
+
+  function bars() {
+    $('#t-left').textContent = 'PIN : ' + st.pin;
+    $('#b-name').textContent = st.me.name;
+    $('#b-score').textContent = st.me.score.toLocaleString('fr-FR');
+    let right = '';
+    if (st.qIndex >= 0 && st.phase !== 'podium') right = `${st.qIndex + 1} / ${st.qCount}`;
+    $('#t-right').textContent = right;
+  }
+
+  function render() {
+    if (!st || kicked) return;
+    bars();
+    // on ne reconstruit l'écran que s'il a vraiment changé (évite de casser un clic en cours)
+    const key = [st.phase, st.qIndex, st.phase === 'lobby' ? st.playerCount : '', st.me.answered, st.paused, st.me.result && st.me.result.points, st.allowProposals, st.me.rank, st.question && st.question.time].join('|');
+    if (key === lastKey) return;
+    lastKey = key;
+    clearInterval(tick);
+    document.body.classList.remove('result-ok', 'result-ko');
+    const fn = screens[st.phase] || screens.lobby;
+    view.replaceChildren(fn());
+  }
+
+  const screens = {
+    lobby() {
+      const kids = [
+        h('div.big-emoji.pop', null, '✅'),
+        h('h2', null, 'Tu es dans la partie !'),
+        h('p.muted', null, 'Ton pseudo s\'affiche sur l\'écran ? La partie va bientôt commencer.'),
+        h('div.pill', null, st.title),
+        h('p.muted', null, `👤 ${st.playerCount} joueur${st.playerCount > 1 ? 's' : ''} dans la partie`),
+      ];
+      if (st.allowProposals) kids.push(h('button.btn.white', { onclick: openPropose }, '➕ Proposer une question'));
+      return h('div.pscreen', null, kids);
+    },
+    intro() {
+      const q = st.question || {};
+      const bar = h('div'); const prog = h('div.progress', null, bar);
+      const start = K.serverNow(), total = Math.max(1, st.endsAt - start);
+      tick = setInterval(() => { bar.style.width = Math.min(100, (1 - K.remainingMs(st) / total) * 100) + '%'; }, 100);
+      return h('div.pscreen', null,
+        h('div.pill', null, `Question ${st.qIndex + 1}`),
+        q.text ? h('h2', null, q.text) : h('h2', null, 'Prépare-toi !'),
+        q.points === 'double' ? h('div.pill', null, '⚡ Points doublés') : null,
+        prog);
+    },
+    question() {
+      const q = st.question;
+      if (st.paused) return h('div.pscreen', null, h('div.big-emoji', null, '⏸️'), h('h2', null, 'Pause'));
+      if (st.me.answered) {
+        return h('div.pscreen', null, h('div.spinner'), h('h2', null, 'Réponse envoyée !'), h('p.muted', null, 'On attend les autres…'));
+      }
+      const showText = q.answers && q.answers.some(a => a.text);
+      const grid = h('div.pgrid' + (q.nAnswers === 2 ? (q.type === 'vf' ? '.vf' : '.two') : '') + (q.text ? '.withtext' : ''));
+      for (let i = 0; i < q.nAnswers; i++) {
+        const a = q.answers && q.answers[i];
+        grid.append(h('button.pans.c' + (q.type === 'vf' ? (i === 0 ? 1 : 0) : i), {
+          'aria-label': a && a.text ? a.text : 'Réponse ' + (i + 1),
+          onclick: () => answer(i),
+        }, q.type === 'vf' ? K.shape(i === 0 ? 1 : 0) : K.shape(i), showText && a ? h('span', null, a.text) : null));
+      }
+      const timerEl = $('#t-right');
+      tick = setInterval(() => {
+        const s = Math.ceil(K.remainingMs(st) / 1000);
+        timerEl.textContent = `⏱ ${s}s · ${st.qIndex + 1}/${st.qCount}`;
+      }, 200);
+      const wrap = h('div.pq');
+      if (q.text) wrap.append(h('div.pqtext', null, q.text));
+      wrap.append(grid);
+      return wrap;
+    },
+    reveal() { return resultScreen(); },
+    leaderboard() { return resultScreen(true); },
+    podium() {
+      const r = st.me.rank;
+      const medal = r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : '🎉';
+      return h('div.pscreen', null,
+        h('div.big-emoji.pop', null, medal),
+        h('h2', null, r ? `Tu termines ${r === 1 ? '1er' : r + 'e'} !` : 'Partie terminée'),
+        h('div.pill', null, st.me.score.toLocaleString('fr-FR') + ' points'),
+        r > 3 ? h('p.muted', null, 'Bien joué, la prochaine sera la bonne 💪') : h('p.muted', null, 'Sur le podium, respect !'),
+        h('p.muted', null, 'Reste sur cette page : si l\'animateur relance, tu rejoues automatiquement.'));
+    },
+  };
+
+  function resultScreen(lb) {
+    const r = st.me.result;
+    const ok = r && r.correct;
+    document.body.classList.add(ok ? 'result-ok' : 'result-ko');
+    if (!lb) { if (ok) { K.beep(880, .12, 'triangle', .08); K.vibrate(60); } else K.vibrate([80, 60, 80]); }
+    const kids = [
+      h('h2.pop', { style: { fontSize: '2.2rem', margin: 0 } }, !r || r.choice == null ? 'Temps écoulé !' : ok ? 'Correct' : 'Incorrect'),
+      h('div.big-emoji.pop', null, ok ? '✔️' : '✖️'),
+    ];
+    if (ok && st.me.streak >= 2) kids.push(h('div.pill', null, `🔥 Série de ${st.me.streak}`));
+    kids.push(h('div.pill', null, ok ? `+ ${r.points.toLocaleString('fr-FR')}` : (r && r.choice == null ? 'Pas de réponse' : 'Ça arrive aux meilleurs')));
+    if (!ok && st.question && st.question.answers) {
+      const good = st.question.answers.filter(a => a.correct && a.text).map(a => a.text);
+      if (good.length) kids.push(h('p', null, 'Bonne réponse : ' + good.join(' / ')));
+    }
+    if (lb && st.me.rank && st.me.rank <= 5) kids.push(h('div.pill', null, '🏅 Tu es dans le top 5 !'));
+    if (st.me.rank) kids.push(h('p', null, `Tu es ${st.me.rank === 1 ? '1er 👑' : st.me.rank + 'e'}`));
+    if (st.ahead) kids.push(h('p.muted', null, st.ahead.gap > 0 ? `à ${st.ahead.gap.toLocaleString('fr-FR')} pts de ${st.ahead.name}` : `à égalité avec ${st.ahead.name}`));
+    return h('div.pscreen', null, kids);
+  }
+
+  async function answer(i) {
+    if (sending) return;
+    sending = true;
+    K.vibrate(30);
+    K.$$('.pans').forEach((b, k) => { if (k !== i) b.classList.add('dim'); b.disabled = true; });
+    const r = await K.emit(socket, 'player:answer', { qIndex: st.qIndex, choice: i });
+    sending = false;
+    if (r.error) { K.toast(r.error); lastKey = ''; render(); }
+  }
+
+  function openPropose() {
+    let type = 'qcm', vf = true;
+    const text = h('textarea.input.left', { maxlength: 160, rows: 2, placeholder: 'Ta question' });
+    const good = h('input.input.left', { maxlength: 75, placeholder: 'Bonne réponse' });
+    const w = [0, 1, 2].map(i => h('input.input.left', { maxlength: 75, placeholder: `Fausse réponse ${i + 1} (facultatif)` }));
+    const qcmBox = h('div.stack', { style: { maxWidth: 'none' } }, good, ...w,
+      h('p.muted', { style: { fontSize: '.8rem', margin: 0 } }, 'Laisse les fausses réponses vides : l\'IA les invente.'));
+    const vBtn = h('button.btn.green', { type: 'button' }, 'Vrai'); const fBtn = h('button.btn.ghost', { type: 'button' }, 'Faux');
+    const setVf = v => { vf = v; vBtn.className = 'btn ' + (v ? 'green' : 'ghost'); fBtn.className = 'btn ' + (!v ? 'red' : 'ghost'); };
+    vBtn.onclick = () => setVf(true); fBtn.onclick = () => setVf(false);
+    const vfBox = h('div.row.hidden', null, h('span', null, 'La bonne réponse est :'), vBtn, fBtn);
+    const t1 = h('button.on', { type: 'button' }, 'QCM'), t2 = h('button', { type: 'button' }, 'Vrai / Faux');
+    t1.onclick = () => { type = 'qcm'; t1.className = 'on'; t2.className = ''; qcmBox.classList.remove('hidden'); vfBox.classList.add('hidden'); };
+    t2.onclick = () => { type = 'vf'; t2.className = 'on'; t1.className = ''; vfBox.classList.remove('hidden'); qcmBox.classList.add('hidden'); };
+    const err = h('p.err');
+    const modal = h('div.modal', { onclick: e => { if (e.target === modal) modal.remove(); } },
+      h('form.card', { onsubmit: async e => {
+        e.preventDefault();
+        const payload = type === 'vf' ? { type, text: text.value, correct: vf } : { type, text: text.value, correct: good.value, wrong: w.map(x => x.value) };
+        const r = await K.emit(socket, 'player:propose', payload);
+        if (r.error) { err.textContent = r.error; return; }
+        modal.remove(); K.toast('Question envoyée à l\'animateur 👍');
+      } },
+        h('h3', { style: { marginTop: 0 } }, 'Proposer une question'),
+        h('div.tabs', null, t1, t2), h('div.stack', { style: { maxWidth: 'none' } }, text, qcmBox, vfBox),
+        err, h('div.row', { style: { justifyContent: 'flex-end', marginTop: '.6rem' } },
+          h('button.btn.ghost', { type: 'button', onclick: () => modal.remove() }, 'Annuler'),
+          h('button.btn.violet', { type: 'submit' }, 'Envoyer'))));
+    document.body.append(modal);
+    setTimeout(() => text.focus(), 50);
+  }
+})();
+</script>
+</body>
+</html>

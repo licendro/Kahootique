@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#46178f">
+<title>Kahootique — Rejoindre une partie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2346178f%22/%3E%3Cpath d=%22M16 6 L26 24 L6 24 Z%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="bg-shapes"><i></i><i></i></div>
+<main class="center">
+  <h1 class="logo">Ka<span>hoot</span>ique<small>Le quiz qui fait chauffer les pouces</small></h1>
+  <form class="card stack" id="f" autocomplete="off">
+    <div id="step-pin">
+      <input class="input" id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Code PIN" aria-label="Code PIN">
+    </div>
+    <div id="step-name" class="hidden">
+      <input class="input" id="name" maxlength="16" placeholder="Pseudo" aria-label="Pseudo" autocapitalize="words">
+    </div>
+    <button class="btn big" id="go" type="submit">Entrer</button>
+    <p class="err" id="err"></p>
+  </form>
+</main>
+<div class="foot">
+  <a href="/host">Lancer une partie</a> · <a href="/create">Créer un quiz</a>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  const { $, store } = K;
+  const params = new URLSearchParams(location.search);
+  let pin = (params.get('pin') || '').replace(/\D/g, '');
+  const socket = io();
+  const err = m => { $('#err').textContent = m || ''; };
+
+  function showName() {
+    $('#step-pin').classList.add('hidden');
+    $('#step-name').classList.remove('hidden');
+    $('#go').textContent = 'C\'est parti !';
+    $('#name').value = store.get('lastName', '');
+    setTimeout(() => $('#name').focus(), 50);
+  }
+  if (pin) { $('#pin').value = pin; showName(); } else setTimeout(() => $('#pin').focus(), 50);
+
+  $('#f').addEventListener('submit', async e => {
+    e.preventDefault(); err();
+    if ($('#step-name').classList.contains('hidden')) {
+      pin = $('#pin').value.replace(/\D/g, '');
+      if (pin.length < 6) return err('Le code PIN fait 6 chiffres');
+      showName();
+      return;
+    }
+    const name = $('#name').value.trim();
+    if (name.length < 2) return err('Choisis un pseudo (2 caractères min.)');
+    $('#go').disabled = true;
+    const r = await K.emit(socket, 'player:join', { pin, name });
+    $('#go').disabled = false;
+    if (r.error) {
+      err(r.error);
+      if (/PIN|terminée|verrouillée/.test(r.error)) { $('#step-name').classList.add('hidden'); $('#step-pin').classList.remove('hidden'); $('#go').textContent = 'Entrer'; }
+      return;
+    }
+    store.set('lastName', name);
+    store.set('session', { pin: r.pin, playerId: r.playerId, token: r.token, name: r.name });
+    location.href = '/play';
+  });
+})();
+</script>
+</body>
+</html>

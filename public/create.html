@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Kahootique — Créer un quiz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2346178f%22/%3E%3Cpath d=%22M16 6 L26 24 L6 24 Z%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="light">
+<header class="topnav">
+  <a class="logo" href="/" style="text-decoration:none">Ka<span>hoot</span>ique</a>
+  <div class="row">
+    <a class="btn ghost small" href="/host">Mes parties</a>
+    <button class="btn green small" id="save">💾 Enregistrer</button>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  const { $, h, store } = K;
+  const app = $('#app');
+  const params = new URLSearchParams(location.search);
+  let id = params.get('id');
+  let cfg = { ai: false, times: [5, 10, 20, 30, 45, 60, 90, 120, 240] };
+  const keys = store.get('editKeys', {});
+  let quiz = null, readOnly = false;
+
+  const blankQ = () => ({ type: 'qcm', text: '', time: 20, points: 'standard', answers: [{ text: '', correct: true }, { text: '' }, { text: '' }, { text: '' }] });
+
+  init();
+  async function init() {
+    try { cfg = await K.api('/api/config'); } catch {}
+    if (id) {
+      try {
+        quiz = await K.api('/api/quizzes/' + encodeURIComponent(id), { headers: { 'x-edit-key': keys[id] || '' } });
+        quiz.questions.forEach(padAnswers);
+        readOnly = !keys[id];
+      } catch (e) { K.toast(e.message); id = null; }
+    }
+    if (!quiz) {
+      quiz = store.get('draft', null) || { title: '', description: '', author: store.get('lastName', ''), questions: [blankQ()] };
+    }
+    draw();
+  }
+  function padAnswers(q) {
+    if (q.type === 'vf') return;
+    while (q.answers.length < 4) q.answers.push({ text: '', correct: false });
+  }
+  const saveDraft = () => { if (!id) store.set('draft', quiz); };
+
+  /* -------------------- rendu -------------------- */
+  function draw() {
+    const head = h('div.qcard', null,
+      readOnly ? h('p', { style: { background: '#fff3cd', padding: '.6rem', borderRadius: '6px', fontWeight: 600, margin: '0 0 .6rem' } },
+        quiz.hidden ? 'Ce quiz a été créé sur un autre appareil : les bonnes réponses sont cachées (anti-triche). Pour en faire une copie à toi, recoche les bonnes réponses ✔ puis enregistre.' : 'Ce quiz a été créé sur un autre appareil : en enregistrant, tu en feras une copie à toi.') : null,
+      h('label.lbl', null, 'Titre du quiz'),
+      h('input.input.left', { value: quiz.title, maxlength: 80, placeholder: 'Ex. : Quiz de la chambrée', oninput: e => { quiz.title = e.target.value; saveDraft(); } }),
+      h('div.row', { style: { alignItems: 'flex-start' } },
+        h('div', { style: { flex: 2, minWidth: '200px' } }, h('label.lbl', null, 'Description (facultatif)'),
+          h('input.input.left', { value: quiz.description || '', maxlength: 200, oninput: e => { quiz.description = e.target.value; saveDraft(); } })),
+        h('div', { style: { flex: 1, minWidth: '140px' } }, h('label.lbl', null, 'Auteur'),
+          h('input.input.left', { value: quiz.author || '', maxlength: 30, oninput: e => { quiz.author = e.target.value; saveDraft(); } }))),
+      h('div.row', { style: { marginTop: '.9rem' } },
+        cfg.ai ? h('button.btn.violet.small', { onclick: aiModal }, '🤖 Générer des questions avec l\'IA') : null,
+        h('button.btn.ghost.small', { onclick: quickModal }, '⚡ Ajout rapide (texte)'),
+        cfg.ai ? h('button.btn.ghost.small', { onclick: fillAll }, '🤖 Compléter toutes les fausses réponses') : null,
+        !id ? h('button.btn.ghost.small', { onclick: () => { if (confirm('Effacer ce brouillon ?')) { store.del('draft'); quiz = { title: '', description: '', author: quiz.author, questions: [blankQ()] }; draw(); } } }, '🗑 Nouveau') : null,
+        id && !readOnly ? h('button.btn.red.small', { onclick: del }, 'Supprimer le quiz') : null));
+
+    const list = quiz.questions.map((q, i) => qCard(q, i));
+    app.replaceChildren(head, ...list,
+      h('button.btn.violet.big', { onclick: () => { quiz.questions.push(blankQ()); saveDraft(); draw(); setTimeout(() => { const t = K.$$('.qcard textarea'); t[t.length - 1].focus(); }, 30); } }, '➕ Ajouter une question'),
+      h('div', { style: { height: '1rem' } }),
+      h('button.btn.green.big', { onclick: save }, '💾 Enregistrer le quiz'));
+  }
+
+  function qCard(q, i) {
+    const n = quiz.questions.length;
+    const sel = (opts, val, on) => h('select.sel', { onchange: e => on(e.target.value) }, opts.map(([v, l]) => h('option', { value: v, selected: String(v) === String(val) || null }, l)));
+    const typeSel = sel([['qcm', 'QCM'], ['vf', 'Vrai / Faux']], q.type, v => {
+      q.type = v;
+      q.answers = v === 'vf' ? [{ text: 'Vrai', correct: true }, { text: 'Faux', correct: false }] : [{ text: '', correct: true }, { text: '' }, { text: '' }, { text: '' }];
+      saveDraft(); draw();
+    });
+    const timeSel = sel(cfg.times.map(t => [t, `⏱ ${t} s`]), q.time, v => { q.time = +v; saveDraft(); });
+    const ptsSel = sel([['standard', 'Points normaux'], ['double', 'Points doublés'], ['none', 'Sans points']], q.points || 'standard', v => { q.points = v; saveDraft(); });
+    const grid = h('div.agrid');
+    q.answers.forEach((a, k) => {
+      const ci = q.type === 'vf' ? (k === 0 ? 1 : 0) : k;
+      const chk = h('button.chk' + (a.correct ? '.on' : ''), { type: 'button', title: 'Bonne réponse ?', onclick: () => {
+        if (q.type === 'vf') { q.answers[0].correct = k === 0; q.answers[1].correct = k === 1; }
+        else a.correct = !a.correct;
+        saveDraft(); draw();
+      } }, a.correct ? '✔' : '');
+      grid.append(h('div.aedit.c' + ci, null, K.shape(ci),
+        q.type === 'vf' ? h('span', { style: { flex: 1, color: '#fff' } }, a.text)
+          : h('input', { type: 'text', value: a.text, maxlength: 75, placeholder: k < 2 ? `Réponse ${k + 1}` : `Réponse ${k + 1} (facultatif)`, oninput: e => { a.text = e.target.value; saveDraft(); } }),
+        chk));
+    });
+    return h('div.qcard', null,
+      h('div.qhead', null, h('b', null, `Question ${i + 1}`),
+        h('div.row', null, typeSel, timeSel, ptsSel,
+          h('button.btn.ghost.small', { title: 'Monter', disabled: i === 0 || null, onclick: () => move(i, -1) }, '↑'),
+          h('button.btn.ghost.small', { title: 'Descendre', disabled: i === n - 1 || null, onclick: () => move(i, 1) }, '↓'),
+          h('button.btn.ghost.small', { title: 'Dupliquer', onclick: () => { quiz.questions.splice(i + 1, 0, JSON.parse(JSON.stringify(q))); saveDraft(); draw(); } }, '⧉'),
+          h('button.btn.ghost.small', { title: 'Supprimer', onclick: () => { quiz.questions.splice(i, 1); if (!quiz.questions.length) quiz.questions.push(blankQ()); saveDraft(); draw(); } }, '🗑'))),
+      h('textarea', { maxlength: 160, rows: 2, placeholder: q.type === 'vf' ? 'Écris une affirmation (vraie ou fausse)' : 'Écris ta question', oninput: e => { q.text = e.target.value; saveDraft(); } }, q.text),
+      grid,
+      q.type === 'qcm' && cfg.ai ? h('div.row', { style: { marginTop: '.5rem', justifyContent: 'space-between' } },
+        h('span.muted', { style: { fontSize: '.8rem' } }, 'Coche la bonne réponse ✔. Pas d\'idée pour les fausses ? L\'IA s\'en charge.'),
+        h('button.btn.violet.small', { onclick: e => fillOne(q, e.target) }, '🤖 Fausses réponses')) :
+        q.type === 'qcm' ? h('p.muted', { style: { fontSize: '.8rem' } }, 'Coche la bonne réponse ✔ (plusieurs possibles).') : null);
+  }
+  function move(i, d) { const qs = quiz.questions; [qs[i], qs[i + d]] = [qs[i + d], qs[i]]; saveDraft(); draw(); }
+
+  /* -------------------- IA -------------------- */
+  async function fillOne(q, btn) {
+    const correct = q.answers.find(a => a.correct && a.text.trim());
+    if (!q.text.trim() || !correct) { K.toast('Écris la question et coche une bonne réponse remplie'); return false; }
+    const wrong = q.answers.filter(a => !a.correct && a.text.trim()).map(a => a.text);
+    const empty = q.answers.filter(a => !a.correct && !a.text.trim());
+    if (!empty.length) { K.toast('Les 4 réponses sont déjà remplies'); return true; }
+    if (btn) { btn.disabled = true; btn.textContent = '…'; }
+    try {
+      const r = await K.api('/api/ai/complete', { method: 'POST', body: { text: q.text, correct: correct.text, wrong, count: empty.length } });
+      r.wrong.forEach((w, k) => { if (empty[k]) empty[k].text = w; });
+      saveDraft(); draw();
+      return true;
+    } catch (e) { K.toast(e.message); if (btn) { btn.disabled = false; btn.textContent = '🤖 Fausses réponses'; } return false; }
+  }
+  async function fillAll() {
+    const todo = quiz.questions.filter(q => q.type === 'qcm' && q.text.trim() && q.answers.some(a => a.correct && a.text.trim()) && q.answers.some(a => !a.correct && !a.text.trim()));
+    if (!todo.length) { K.toast('Rien à compléter'); return; }
+    K.toast(`L'IA complète ${todo.length} question(s)…`, 6000);
+    for (const q of todo) await fillOne(q);
+    K.toast('Terminé ✔');
+  }
+
+  function aiModal() {
+    const theme = h('input.input.left', { placeholder: 'Thème : ex. la gendarmerie, les films des années 2000…', maxlength: 200 });
+    const count = h('select.sel', null, [5, 8, 10, 15, 20].map(v => h('option', { value: v, selected: v === 10 || null }, v + ' questions')));
+    const diff = h('select.sel', null, ['facile', 'moyen', 'difficile'].map(v => h('option', { value: v, selected: v === 'moyen' || null }, v)));
+    const aud = h('input.input.left', { placeholder: 'Public (facultatif) : ex. collègues, ados…', maxlength: 80 });
+    const tf = h('input', { type: 'checkbox' });
+    const err = h('p.err');
+    const go = h('button.btn.violet', { type: 'submit' }, 'Générer');
+    const modal = h('div.modal', { onclick: e => { if (e.target === modal) modal.remove(); } },
+      h('form.card', { onsubmit: async e => {
+        e.preventDefault(); err.textContent = '';
+        if (!theme.value.trim()) { err.textContent = 'Donne un thème'; return; }
+        go.disabled = true; go.textContent = 'Génération… (10-30 s)';
+        try {
+          const r = await K.api('/api/ai/generate', { method: 'POST', body: { theme: theme.value, count: +count.value, difficulty: diff.value, audience: aud.value, tf: tf.checked } });
+          r.questions.forEach(padAnswers);
+          const empty = quiz.questions.length === 1 && !quiz.questions[0].text.trim();
+          quiz.questions = empty ? r.questions : quiz.questions.concat(r.questions);
+          if (!quiz.title.trim()) quiz.title = r.title;
+          saveDraft(); modal.remove(); draw();
+          K.toast(`${r.questions.length} questions ajoutées — relis-les avant d'enregistrer`);
+        } catch (e2) { err.textContent = e2.message; go.disabled = false; go.textContent = 'Générer'; }
+      } },
+        h('h3', { style: { marginTop: 0 } }, '🤖 Générer avec l\'IA'),
+        h('div.stack', { style: { maxWidth: 'none' } }, theme, aud, h('div.row', null, count, diff, h('label.row', null, tf, 'Vrai/Faux aussi'))),
+        err, h('div.row', { style: { justifyContent: 'flex-end', marginTop: '.6rem' } }, h('button.btn.ghost', { type: 'button', onclick: () => modal.remove() }, 'Annuler'), go)));
+    document.body.append(modal);
+    setTimeout(() => theme.focus(), 50);
+  }
+
+  function quickModal() {
+    const ta = h('textarea.input.left', { rows: 9, placeholder: 'Une question par ligne :\nQuestion ? | bonne réponse | fausse | fausse | fausse\n\nVrai/Faux :\nL\'eau bout à 100 °C | vrai\n\nTu peux ne mettre que la bonne réponse : l\'IA ajoutera les fausses à l\'enregistrement.' });
+    const modal = h('div.modal', { onclick: e => { if (e.target === modal) modal.remove(); } },
+      h('div.card', null, h('h3', { style: { marginTop: 0 } }, '⚡ Ajout rapide'), ta,
+        h('div.row', { style: { justifyContent: 'flex-end', marginTop: '.6rem' } },
+          h('button.btn.ghost', { onclick: () => modal.remove() }, 'Annuler'),
+          h('button.btn.violet', { onclick: () => {
+            const added = [];
+            for (const line of ta.value.split('\n')) {
+              const parts = line.split('|').map(s => s.trim());
+              if (parts.length < 2 || !parts[0] || !parts[1]) continue;
+              if (parts.length === 2 && /^(vrai|faux|v|f|true|false)$/i.test(parts[1])) {
+                const t = /^(vrai|v|true)$/i.test(parts[1]);
+                added.push({ type: 'vf', text: parts[0], time: 20, points: 'standard', answers: [{ text: 'Vrai', correct: t }, { text: 'Faux', correct: !t }] });
+              } else {
+                const q = blankQ(); q.text = parts[0];
+                q.answers = [parts[1], parts[2] || '', parts[3] || '', parts[4] || ''].map((t, k) => ({ text: t, correct: k === 0 }));
+                // on mélange pour que la bonne réponse ne soit pas toujours rouge
+                const filled = q.answers.filter(a => a.text), empty = q.answers.filter(a => !a.text);
+                for (let k = filled.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [filled[k], filled[j]] = [filled[j], filled[k]]; }
+                q.answers = filled.concat(empty);
+                added.push(q);
+              }
+            }
+            if (!added.length) { K.toast('Aucune ligne reconnue (sépare avec |)'); return; }
+            const empty = quiz.questions.length === 1 && !quiz.questions[0].text.trim();
+            quiz.questions = empty ? added : quiz.questions.concat(added);
+            saveDraft(); modal.remove(); draw(); K.toast(added.length + ' question(s) ajoutée(s)');
+          } }, 'Ajouter'))));
+    document.body.append(modal);
+    setTimeout(() => ta.focus(), 50);
+  }
+
+  /* -------------------- enregistrement -------------------- */
+  function problems() {
+    const out = [];
+    quiz.questions.forEach((q, i) => {
+      if (!q.text.trim()) { out.push(`Question ${i + 1} : texte manquant`); return; }
+      if (q.type === 'qcm') {
+        const filled = q.answers.filter(a => a.text.trim());
+        if (!filled.some(a => a.correct)) out.push(`Question ${i + 1} : coche une bonne réponse remplie`);
+        else if (filled.length < 2 && !cfg.ai) out.push(`Question ${i + 1} : il faut au moins 2 réponses`);
+      }
+    });
+    return out;
+  }
+  async function save() {
+    const errs = problems();
+    if (errs.length) { alert('À corriger :\n• ' + errs.join('\n• ')); return; }
+    const btns = [$('#save'), ...K.$$('.btn.green.big')];
+    btns.forEach(b => b.disabled = true);
+    try {
+      // l'IA complète les questions qui n'ont que la bonne réponse
+      if (cfg.ai) {
+        const lonely = quiz.questions.filter(q => q.type === 'qcm' && q.answers.filter(a => a.text.trim()).length < 2);
+        if (lonely.length) { K.toast('L\'IA ajoute les fausses réponses manquantes…', 8000); for (const q of lonely) await fillOne(q); }
+      }
+      const still = quiz.questions.filter(q => q.type === 'qcm' && q.answers.filter(a => a.text.trim()).length < 2);
+      if (still.length) {
+        alert(`${still.length} question(s) n'ont qu'une seule réponse (l'IA n'a pas pu les compléter) : ajoute au moins une fausse réponse avant d'enregistrer.`);
+        btns.forEach(b => b.disabled = false); return;
+      }
+      const body = {
+        title: quiz.title, description: quiz.description, author: quiz.author,
+        questions: quiz.questions.map(q => ({ ...q, answers: q.answers.filter(a => a.text.trim()) })),
+      };
+      if (id && !readOnly) {
+        await K.api('/api/quizzes/' + encodeURIComponent(id), { method: 'PUT', body, headers: { 'x-edit-key': keys[id] } });
+      } else {
+        const r = await K.api('/api/quizzes', { method: 'POST', body });
+        if (r.dropped) alert(r.dropped + ' question(s) incomplète(s) n\'ont pas été enregistrées.');
+        id = r.id; keys[id] = r.editKey; store.set('editKeys', keys); readOnly = false;
+        store.del('draft');
+        history.replaceState(null, '', '/create?id=' + id);
+      }
+      store.set('lastName', quiz.author || store.get('lastName', ''));
+      savedModal();
+      draw();
+    } catch (e) { alert(e.message); }
+    btns.forEach(b => b.disabled = false);
+  }
+  function savedModal() {
+    const modal = h('div.modal', { onclick: e => { if (e.target === modal) modal.remove(); } },
+      h('div.card', { style: { textAlign: 'center' } }, h('div.big-emoji', null, '🎉'), h('h3', null, 'Quiz enregistré !'),
+        h('div.stack', { style: { margin: '0 auto' } },
+          h('a.btn.green.big', { href: '/host?quiz=' + encodeURIComponent(id) }, '▶ Lancer une partie maintenant'),
+          h('button.btn.ghost', { onclick: () => modal.remove() }, 'Continuer à modifier'))));
+    document.body.append(modal);
+  }
+  async function del() {
+    if (!confirm('Supprimer définitivement ce quiz ?')) return;
+    try {
+      await K.api('/api/quizzes/' + encodeURIComponent(id), { method: 'DELETE', headers: { 'x-edit-key': keys[id] } });
+      delete keys[id]; store.set('editKeys', keys); location.href = '/host';
+    } catch (e) { alert(e.message); }
+  }
+  $('#save').addEventListener('click', save);
+})();
+</script>
+</body>
+</html>
