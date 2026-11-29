@@ -1,8 +1,8 @@
 {
  "id": "gav-deonto",
- "title": "GAV - Déontologie - Solmeyeur",
+ "title": "GAV - Déontologie",
  "description": "Révisions pour l'évaluation GAV - à vérifier avec tes cours",
- "author": "Solmeyeur",
+ "author": "Julien Merceron",
  "questions": [
   {
    "type": "qcm",

@@ -1,8 +1,8 @@
 {
  "id": "julien-deonto",
- "title": "Quiz Déontologie - Révision",
- "description": "Questionnaire de Julien",
- "author": "Julien Merceron",
+ "title": "Quiz Déontologie - Révision - Solmeyeur",
+ "description": "Questionnaire de Solmeyeur",
+ "author": "Solmeyeur",
  "questions": [
   {
    "type": "qcm",

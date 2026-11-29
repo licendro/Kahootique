@@ -1,8 +1,8 @@
 {
  "id": "gav-img",
- "title": "GAV - Instruction militaire générale - Solmeyeur",
+ "title": "GAV - Instruction militaire générale",
  "description": "Révisions pour l'évaluation GAV - à vérifier avec tes cours",
- "author": "Solmeyeur",
+ "author": "Julien Merceron",
  "questions": [
   {
    "type": "qcm",
