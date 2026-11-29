@@ -321,6 +321,618 @@
    "text": "Les militaires ont le droit de grève.",
    "correct": false,
    "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Selon le code de la défense, l'état militaire exige notamment…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Mobilité, polyvalence, ancienneté"
+    },
+    {
+     "text": "Rentabilité, rapidité, autonomie"
+    },
+    {
+     "text": "Obéissance aveugle et secret absolu"
+    },
+    {
+     "text": "Discipline, disponibilité, loyalisme et neutralité",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie la disponibilité du militaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Être joignable seulement en service"
+    },
+    {
+     "text": "Pouvoir refuser une mutation"
+    },
+    {
+     "text": "Avoir des horaires fixes"
+    },
+    {
+     "text": "Pouvoir être appelé à servir en tout temps et en tout lieu",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Un militaire en activité peut adhérer à un parti politique.",
+   "correct": false,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Comment s'appellent les associations qui peuvent représenter les militaires ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Syndicats militaires"
+    },
+    {
+     "text": "Comités d'entreprise"
+    },
+    {
+     "text": "CHSCT"
+    },
+    {
+     "text": "APNM",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Dans quel code figure le statut général des militaires ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le code du travail"
+    },
+    {
+     "text": "Le code de la défense",
+     "correct": true
+    },
+    {
+     "text": "Le code de la sécurité intérieure"
+    },
+    {
+     "text": "Le code civil"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie GIGN ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Groupement d'investigation de la gendarmerie nationale"
+    },
+    {
+     "text": "Groupe d'intervention de la gendarmerie nationale",
+     "correct": true
+    },
+    {
+     "text": "Garde d'intervention des gendarmes nationaux"
+    },
+    {
+     "text": "Groupe d'information et de gestion nationale"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie PSIG ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Peloton spécial d'investigation de gendarmerie"
+    },
+    {
+     "text": "Peloton de surveillance et d'intervention de la gendarmerie",
+     "correct": true
+    },
+    {
+     "text": "Patrouille spéciale d'intervention de gendarmerie"
+    },
+    {
+     "text": "Poste de sécurité et d'intervention générale"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie COB ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Compagnie opérationnelle de base"
+    },
+    {
+     "text": "Commandement des brigades"
+    },
+    {
+     "text": "Communauté de brigades",
+     "correct": true
+    },
+    {
+     "text": "Centre opérationnel de brigade"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie PGHM ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Peloton de gendarmerie de haute montagne",
+     "correct": true
+    },
+    {
+     "text": "Poste de garde de haute montagne"
+    },
+    {
+     "text": "Patrouille de gendarmerie en haute mer"
+    },
+    {
+     "text": "Peloton général de haute mobilité"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie EDSR ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Escadron de défense et de secours régional"
+    },
+    {
+     "text": "Équipe de surveillance routière"
+    },
+    {
+     "text": "Escadron départemental de sécurité routière",
+     "correct": true
+    },
+    {
+     "text": "État-major départemental de sécurité routière"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle unité est spécialisée dans les enquêtes judiciaires complexes au niveau de la compagnie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le peloton autoroutier"
+    },
+    {
+     "text": "Le PSIG"
+    },
+    {
+     "text": "La brigade de recherches",
+     "correct": true
+    },
+    {
+     "text": "La brigade motorisée"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle est la mission principale de la gendarmerie mobile ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le maintien et le rétablissement de l'ordre",
+     "correct": true
+    },
+    {
+     "text": "Les enquêtes criminelles"
+    },
+    {
+     "text": "La protection du président à l'Élysée uniquement"
+    },
+    {
+     "text": "La police de la route uniquement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La gendarmerie mobile est organisée en…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Escadrons",
+     "correct": true
+    },
+    {
+     "text": "Régiments d'infanterie"
+    },
+    {
+     "text": "Compagnies républicaines"
+    },
+    {
+     "text": "Brigades territoriales"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle part du territoire national la gendarmerie couvre-t-elle environ ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "70 %"
+    },
+    {
+     "text": "50 %"
+    },
+    {
+     "text": "95 %",
+     "correct": true
+    },
+    {
+     "text": "30 %"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Où se trouve la Direction générale de la gendarmerie nationale ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Satory"
+    },
+    {
+     "text": "Issy-les-Moulineaux",
+     "correct": true
+    },
+    {
+     "text": "Versailles"
+    },
+    {
+     "text": "Melun"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle loi a rattaché la gendarmerie au ministère de l'Intérieur ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La loi du 16 février 1791"
+    },
+    {
+     "text": "La loi du 13 juillet 1983"
+    },
+    {
+     "text": "La loi du 3 août 2009",
+     "correct": true
+    },
+    {
+     "text": "La loi du 28 février 2017"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel est le grade d'officier juste au-dessus de capitaine ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Major"
+    },
+    {
+     "text": "Commandant de brigade"
+    },
+    {
+     "text": "Chef d'escadron",
+     "correct": true
+    },
+    {
+     "text": "Lieutenant-colonel"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Combien d'étoiles porte un général de brigade ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2",
+     "correct": true
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "4"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel est le plus haut grade de général ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Général de corps d'armée"
+    },
+    {
+     "text": "Général d'armée",
+     "correct": true
+    },
+    {
+     "text": "Général de division"
+    },
+    {
+     "text": "Maréchal des logis"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel grade précède celui de sous-lieutenant ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Adjudant-chef"
+    },
+    {
+     "text": "Élève-officier"
+    },
+    {
+     "text": "Major"
+    },
+    {
+     "text": "Aspirant",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel est le grade le plus élevé d'un GAV ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Brigadier-chef"
+    },
+    {
+     "text": "Maréchal des logis",
+     "correct": true
+    },
+    {
+     "text": "Gendarme"
+    },
+    {
+     "text": "Adjudant"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "De quelle couleur sont les galons de la gendarmerie départementale ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Bleu"
+    },
+    {
+     "text": "Or (jaune)"
+    },
+    {
+     "text": "Rouge"
+    },
+    {
+     "text": "Argent (blanc)",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Comment s'adresse-t-on à un capitaine ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Mon capitaine »",
+     "correct": true
+    },
+    {
+     "text": "« Chef »"
+    },
+    {
+     "text": "« Monsieur le capitaine »"
+    },
+    {
+     "text": "« Capitaine Dupont »"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Comment s'adresse-t-on à un lieutenant-colonel ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Mon lieutenant-colonel »"
+    },
+    {
+     "text": "« Mon colonel »",
+     "correct": true
+    },
+    {
+     "text": "« Lieutenant »"
+    },
+    {
+     "text": "« Mon commandant »"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle est la plus haute décoration française ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'ordre national du Mérite"
+    },
+    {
+     "text": "La médaille de la gendarmerie"
+    },
+    {
+     "text": "La médaille militaire"
+    },
+    {
+     "text": "La Légion d'honneur",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui a créé la Légion d'honneur ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Louis XIV"
+    },
+    {
+     "text": "Charles de Gaulle"
+    },
+    {
+     "text": "Napoléon Bonaparte",
+     "correct": true
+    },
+    {
+     "text": "Napoléon III"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui a écrit La Marseillaise ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Hector Berlioz"
+    },
+    {
+     "text": "Napoléon"
+    },
+    {
+     "text": "Victor Hugo"
+    },
+    {
+     "text": "Rouget de Lisle",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelles sont les forces armées françaises ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Marine, Air, Garde nationale, Police"
+    },
+    {
+     "text": "Terre, Marine, Air, Police"
+    },
+    {
+     "text": "Terre, Air, Douanes, Gendarmerie"
+    },
+    {
+     "text": "Terre, Marine, Air et Espace, Gendarmerie",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "La gendarmerie dispose d'une réserve opérationnelle.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Quel numéro d'urgence européen fonctionne dans toute l'UE ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "17"
+    },
+    {
+     "text": "112",
+     "correct": true
+    },
+    {
+     "text": "911"
+    },
+    {
+     "text": "15"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La garde républicaine comprend notamment…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les brigades de recherches"
+    },
+    {
+     "text": "Un régiment de cavalerie",
+     "correct": true
+    },
+    {
+     "text": "Une flottille d'hélicoptères de combat"
+    },
+    {
+     "text": "Le GIGN"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que doit faire un militaire lorsqu'un supérieur entre dans la pièce ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Attendre d'être appelé"
+    },
+    {
+     "text": "Se lever et observer les marques de respect",
+     "correct": true
+    },
+    {
+     "text": "Continuer son activité"
+    },
+    {
+     "text": "Saluer en restant assis"
+    }
+   ]
   }
  ]
 }

@@ -281,6 +281,644 @@
    "text": "Le refus d'obtempérer est une simple contravention.",
    "correct": false,
    "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Cas n°1 de l'article L435-1 : usage de l'arme lorsque…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un véhicule est mal stationné"
+    },
+    {
+     "text": "Un individu insulte la patrouille"
+    },
+    {
+     "text": "Une personne refuse un contrôle d'identité"
+    },
+    {
+     "text": "On porte atteinte à leur vie ou intégrité physique, ou à celle d'autrui",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Avant de faire usage de l'arme pour défendre un lieu ou des personnes confiés (L435-1, 2°), il faut…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un ordre écrit du procureur"
+    },
+    {
+     "text": "Un tir de semonce obligatoire"
+    },
+    {
+     "text": "Deux sommations faites à haute voix",
+     "correct": true
+    },
+    {
+     "text": "L'accord du maire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle formule accompagne les sommations ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Stop ou je tire ! »"
+    },
+    {
+     "text": "« Au nom de la loi, rendez-vous ! »"
+    },
+    {
+     "text": "« Police, ne bougez plus ! »"
+    },
+    {
+     "text": "« Halte, gendarmerie ! »",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le 4° de L435-1 concerne l'immobilisation de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Personnes en état d'ivresse"
+    },
+    {
+     "text": "Animaux dangereux"
+    },
+    {
+     "text": "Véhicules dont les conducteurs n'obtempèrent pas à l'ordre d'arrêt",
+     "correct": true
+    },
+    {
+     "text": "Manifestants pacifiques"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le 5° de L435-1 permet l'usage de l'arme pour empêcher…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La réitération de meurtres (périple meurtrier)",
+     "correct": true
+    },
+    {
+     "text": "Un tag sur un bâtiment"
+    },
+    {
+     "text": "Un vol à l'étalage"
+    },
+    {
+     "text": "Une fuite à pied d'un contrevenant"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Selon l'article 122-6 du code pénal, est présumé en légitime défense celui qui repousse…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un automobiliste qui klaxonne"
+    },
+    {
+     "text": "Une insulte en public"
+    },
+    {
+     "text": "De jour, un vol à l'arraché"
+    },
+    {
+     "text": "De nuit, l'entrée par effraction dans un lieu habité",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "La légitime défense des biens peut justifier un homicide volontaire.",
+   "correct": false,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Dans l'emploi de la force, la réponse doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Graduée et proportionnée à la menace",
+     "correct": true
+    },
+    {
+     "text": "Décidée uniquement par le chef de patrouille"
+    },
+    {
+     "text": "Identique quelle que soit la situation"
+    },
+    {
+     "text": "Maximale dès le départ"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie LBD ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Lanceur de bombes dispersantes"
+    },
+    {
+     "text": "Lanceur de balles de défense",
+     "correct": true
+    },
+    {
+     "text": "Lunette balistique de défense"
+    },
+    {
+     "text": "Lance-grenades de défense"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie GAI ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Générateur d'aérosol incapacitant",
+     "correct": true
+    },
+    {
+     "text": "Grenade à action immédiate"
+    },
+    {
+     "text": "Gaz d'alerte individuel"
+    },
+    {
+     "text": "Gilet anti-impact"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie MAAA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Maîtrise avec arme de l'adversaire",
+     "correct": true
+    },
+    {
+     "text": "Méthode d'approche d'un adversaire armé"
+    },
+    {
+     "text": "Mise en alerte avant arrestation"
+    },
+    {
+     "text": "Manœuvre d'appui armé"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Lors d'un contrôle en binôme, le second gendarme…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Discute avec les témoins"
+    },
+    {
+     "text": "Remplit le PV"
+    },
+    {
+     "text": "Reste dans le véhicule radio coupée"
+    },
+    {
+     "text": "Assure la couverture et la sécurité",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Lors d'un contrôle routier, on approche le véhicule contrôlé…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "En courant pour surprendre"
+    },
+    {
+     "text": "Côté passager uniquement"
+    },
+    {
+     "text": "Par l'avant, face au pare-brise"
+    },
+    {
+     "text": "Par l'arrière, en restant légèrement en retrait",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La palpation de sécurité consiste à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vider toutes les poches"
+    },
+    {
+     "text": "Tâter l'extérieur des vêtements pour détecter un objet dangereux",
+     "correct": true
+    },
+    {
+     "text": "Fouiller le sac et le véhicule"
+    },
+    {
+     "text": "Faire déshabiller la personne"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La fouille corporelle (intégrale) est assimilée à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une perquisition",
+     "correct": true
+    },
+    {
+     "text": "Une mesure administrative"
+    },
+    {
+     "text": "Une palpation"
+    },
+    {
+     "text": "Un contrôle d'identité"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Après le menottage, il faut…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Retirer immédiatement les menottes"
+    },
+    {
+     "text": "Serrer au maximum"
+    },
+    {
+     "text": "Laisser la personne seule"
+    },
+    {
+     "text": "Vérifier le serrage et bloquer les menottes",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Pour un menottage standard, les mains sont placées…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Attachées à un véhicule"
+    },
+    {
+     "text": "Dans le dos",
+     "correct": true
+    },
+    {
+     "text": "Au-dessus de la tête"
+    },
+    {
+     "text": "Devant le ventre"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel calibre utilise le SIG Sauer SP 2022 en dotation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "7,65 mm"
+    },
+    {
+     "text": "11,43 mm (.45)"
+    },
+    {
+     "text": "5,56 mm"
+    },
+    {
+     "text": "9 mm",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Pour mettre une arme de poing en sécurité, on commence par…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Appuyer sur la détente"
+    },
+    {
+     "text": "Fermer la culasse"
+    },
+    {
+     "text": "Ranger l'arme dans l'étui"
+    },
+    {
+     "text": "Retirer le chargeur",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Après avoir retiré le chargeur, il faut…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ouvrir la culasse et vérifier que la chambre est vide",
+     "correct": true
+    },
+    {
+     "text": "Tirer en l'air pour vider l'arme"
+    },
+    {
+     "text": "Nettoyer le canon"
+    },
+    {
+     "text": "Remettre le chargeur aussitôt"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "On remet une arme à quelqu'un…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Canon tourné vers lui"
+    },
+    {
+     "text": "Sans rien dire, c'est plus rapide"
+    },
+    {
+     "text": "Chargée, cran de sûreté mis"
+    },
+    {
+     "text": "Mise en sécurité, culasse ouverte",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Avant de tirer, il faut être sûr de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sa cible et de ce qu'il y a autour et derrière",
+     "correct": true
+    },
+    {
+     "text": "L'accord de la personne visée"
+    },
+    {
+     "text": "Avoir un chargeur plein"
+    },
+    {
+     "text": "La présence d'un témoin"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Dans le code couleur de vigilance (Cooper), le niveau attendu en service est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rouge (action)"
+    },
+    {
+     "text": "Blanc (aucune vigilance)"
+    },
+    {
+     "text": "Jaune (vigilance détendue)",
+     "correct": true
+    },
+    {
+     "text": "Noir (panique)"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Après un usage de l'arme, le gendarme doit…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Prévenir seulement son binôme"
+    },
+    {
+     "text": "Attendre le lendemain"
+    },
+    {
+     "text": "Rendre compte immédiatement à sa hiérarchie",
+     "correct": true
+    },
+    {
+     "text": "Ne rien dire s'il n'y a pas de blessé"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qu'est-ce qu'un attroupement (art. 431-3 CP) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un groupe d'amis dans un bar"
+    },
+    {
+     "text": "Toute réunion de plus de 3 personnes"
+    },
+    {
+     "text": "Une manifestation déclarée"
+    },
+    {
+     "text": "Un rassemblement sur la voie publique pouvant troubler l'ordre public",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Lors d'une interpellation, les ordres donnés doivent être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Longs et détaillés"
+    },
+    {
+     "text": "Donnés par écrit"
+    },
+    {
+     "text": "Clairs, courts et audibles",
+     "correct": true
+    },
+    {
+     "text": "Murmurés pour ne pas paniquer"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Le gilet pare-balles fait partie des équipements de protection individuelle.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Le pistolet à impulsion électrique est un moyen…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Réservé au GIGN"
+    },
+    {
+     "text": "Létal par principe"
+    },
+    {
+     "text": "De signalisation"
+    },
+    {
+     "text": "Intermédiaire de force",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Avant d'employer la force, on privilégie si possible…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le dialogue et la persuasion",
+     "correct": true
+    },
+    {
+     "text": "L'usage de l'arme"
+    },
+    {
+     "text": "L'effet de surprise"
+    },
+    {
+     "text": "L'attente sans rien faire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une personne menottée signale une douleur au poignet. Tu…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ignores, c'est normal"
+    },
+    {
+     "text": "Attends l'arrivée en brigade"
+    },
+    {
+     "text": "Vérifies le serrage et l'ajustes",
+     "correct": true
+    },
+    {
+     "text": "Resserres pour qu'elle se calme"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Pour l'usage de l'arme selon L435-1, le gendarme doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Autorisé par radio"
+    },
+    {
+     "text": "En uniforme ou porteur des insignes de sa qualité",
+     "correct": true
+    },
+    {
+     "text": "Accompagné d'un OPJ"
+    },
+    {
+     "text": "En civil pour plus de discrétion"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La présomption de légitime défense (122-6) couvre aussi la défense contre…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les auteurs de vols ou pillages exécutés avec violence",
+     "correct": true
+    },
+    {
+     "text": "Les mendiants"
+    },
+    {
+     "text": "Les auteurs d'injures"
+    },
+    {
+     "text": "Les conducteurs en excès de vitesse"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "L'arme doit être pointée…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vers le sol en permanence, même en danger"
+    },
+    {
+     "text": "N'importe où si l'arme est sécurisée"
+    },
+    {
+     "text": "Vers la personne contrôlée par précaution"
+    },
+    {
+     "text": "Uniquement vers ce qu'on est prêt à neutraliser",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "L'état de nécessité (art. 122-7 du code pénal) peut exonérer de responsabilité pénale celui qui agit face à un danger actuel ou imminent.",
+   "correct": true,
+   "time": 20
   }
  ]
 }

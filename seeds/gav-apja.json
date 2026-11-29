@@ -10,17 +10,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Article 21",
-     "correct": true
+     "text": "Article 16"
     },
     {
      "text": "Article 20"
     },
     {
-     "text": "Article 53"
+     "text": "Article 21",
+     "correct": true
     },
     {
-     "text": "Article 16"
+     "text": "Article 53"
     }
    ]
   },
@@ -30,9 +30,6 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le maire"
-    },
-    {
      "text": "Le procureur de la République",
      "correct": true
     },
@@ -41,6 +38,9 @@
     },
     {
      "text": "Le préfet"
+    },
+    {
+     "text": "Le maire"
     }
    ]
   },
@@ -50,17 +50,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "Les remplacer en leur absence"
+    },
+    {
      "text": "Les seconder dans leurs fonctions",
      "correct": true
     },
     {
-     "text": "Les remplacer en leur absence"
+     "text": "Les contrôler"
     },
     {
      "text": "Diriger leurs enquêtes"
-    },
-    {
-     "text": "Les contrôler"
     }
    ]
   },
@@ -70,17 +70,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Crimes, délits, infractions"
-    },
-    {
-     "text": "Crimes, délits, amendes"
+     "text": "Délits, fautes, contraventions"
     },
     {
      "text": "Crimes, délits, contraventions",
      "correct": true
     },
     {
-     "text": "Délits, fautes, contraventions"
+     "text": "Crimes, délits, infractions"
+    },
+    {
+     "text": "Crimes, délits, amendes"
     }
    ]
   },
@@ -90,13 +90,13 @@
    "time": 20,
    "answers": [
     {
+     "text": "La cour d'assises"
+    },
+    {
      "text": "Le tribunal administratif"
     },
     {
      "text": "Le tribunal de police"
-    },
-    {
-     "text": "La cour d'assises"
     },
     {
      "text": "Le tribunal correctionnel",
@@ -110,17 +110,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Le conseil de prud'hommes"
-    },
-    {
-     "text": "Le tribunal correctionnel"
-    },
-    {
      "text": "La cour d'assises"
     },
     {
      "text": "Le tribunal de police",
      "correct": true
+    },
+    {
+     "text": "Le conseil de prud'hommes"
+    },
+    {
+     "text": "Le tribunal correctionnel"
     }
    ]
   },
@@ -130,17 +130,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "5",
-     "correct": true
+     "text": "4"
     },
     {
-     "text": "4"
+     "text": "3"
     },
     {
      "text": "6"
     },
     {
-     "text": "3"
+     "text": "5",
+     "correct": true
     }
    ]
   },
@@ -150,17 +150,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Article 53",
-     "correct": true
+     "text": "Article 63"
     },
     {
-     "text": "Article 78-2"
+     "text": "Article 53",
+     "correct": true
     },
     {
      "text": "Article 73"
     },
     {
-     "text": "Article 63"
+     "text": "Article 78-2"
     }
    ]
   },
@@ -170,14 +170,14 @@
    "time": 20,
    "answers": [
     {
-     "text": "Se commet actuellement ou vient de se commettre",
-     "correct": true
-    },
-    {
      "text": "A été commise il y a moins de 8 jours"
     },
     {
      "text": "Est punie de plus de 5 ans de prison"
+    },
+    {
+     "text": "Se commet actuellement ou vient de se commettre",
+     "correct": true
     },
     {
      "text": "A été dénoncée par un témoin"
@@ -190,17 +190,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Article 73 du CPP",
-     "correct": true
+     "text": "Article 21 du CPP"
     },
     {
-     "text": "Article 21 du CPP"
+     "text": "Article 803 du CPP"
     },
     {
      "text": "Article 122-5 du code pénal"
     },
     {
-     "text": "Article 803 du CPP"
+     "text": "Article 73 du CPP",
+     "correct": true
     }
    ]
   },
@@ -216,6 +216,9 @@
    "time": 20,
    "answers": [
     {
+     "text": "48 heures"
+    },
+    {
      "text": "12 heures"
     },
     {
@@ -224,9 +227,6 @@
     {
      "text": "24 heures",
      "correct": true
-    },
-    {
-     "text": "48 heures"
     }
    ]
   },
@@ -236,7 +236,7 @@
    "time": 20,
    "answers": [
     {
-     "text": "Article 21"
+     "text": "Article 53"
     },
     {
      "text": "Article 78-2",
@@ -246,7 +246,7 @@
      "text": "Article 63"
     },
     {
-     "text": "Article 53"
+     "text": "Article 21"
     }
    ]
   },
@@ -256,17 +256,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "24 heures"
-    },
-    {
-     "text": "2 heures"
+     "text": "4 heures",
+     "correct": true
     },
     {
      "text": "6 heures"
     },
     {
-     "text": "4 heures",
-     "correct": true
+     "text": "24 heures"
+    },
+    {
+     "text": "2 heures"
     }
    ]
   },
@@ -276,17 +276,17 @@
    "time": 20,
    "answers": [
     {
+     "text": "20 ans"
+    },
+    {
+     "text": "1 an"
+    },
+    {
      "text": "6 ans",
      "correct": true
     },
     {
-     "text": "20 ans"
-    },
-    {
      "text": "3 ans"
-    },
-    {
-     "text": "1 an"
     }
    ]
   },
@@ -296,17 +296,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "20 ans",
-     "correct": true
+     "text": "10 ans"
     },
     {
-     "text": "10 ans"
+     "text": "30 ans"
     },
     {
      "text": "6 ans"
     },
     {
-     "text": "30 ans"
+     "text": "20 ans",
+     "correct": true
     }
    ]
   },
@@ -333,6 +333,604 @@
     },
     {
      "text": "Article 40"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du CPP confère la qualité d'OPJ, notamment aux maires et à leurs adjoints ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 21"
+    },
+    {
+     "text": "Article 16",
+     "correct": true
+    },
+    {
+     "text": "Article 12"
+    },
+    {
+     "text": "Article 20"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du CPP définit les agents de police judiciaire (APJ) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 16"
+    },
+    {
+     "text": "Article 20",
+     "correct": true
+    },
+    {
+     "text": "Article 53"
+    },
+    {
+     "text": "Article 21"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Sous le contrôle de quelle juridiction la police judiciaire est-elle placée ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le Conseil d'État"
+    },
+    {
+     "text": "La chambre de l'instruction",
+     "correct": true
+    },
+    {
+     "text": "La cour d'assises"
+    },
+    {
+     "text": "Le tribunal correctionnel"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article oblige tout fonctionnaire à signaler au procureur un crime ou délit dont il a connaissance ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 11 du CPP"
+    },
+    {
+     "text": "Article 73 du CPP"
+    },
+    {
+     "text": "Article 40 du CPP",
+     "correct": true
+    },
+    {
+     "text": "Article 122-4 du code pénal"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du CPP encadre l'enquête préliminaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 63"
+    },
+    {
+     "text": "Article 53"
+    },
+    {
+     "text": "Article 78-2"
+    },
+    {
+     "text": "Article 75",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Durée de l'enquête de flagrance avant une éventuelle prolongation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "48 heures"
+    },
+    {
+     "text": "15 jours"
+    },
+    {
+     "text": "1 mois"
+    },
+    {
+     "text": "8 jours",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui peut prolonger une garde à vue de 24 heures (droit commun) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le commandant de brigade"
+    },
+    {
+     "text": "L'OPJ"
+    },
+    {
+     "text": "Le procureur de la République",
+     "correct": true
+    },
+    {
+     "text": "Le préfet"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Durée maximale d'une garde à vue de droit commun, prolongation comprise ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "24 heures"
+    },
+    {
+     "text": "48 heures",
+     "correct": true
+    },
+    {
+     "text": "72 heures"
+    },
+    {
+     "text": "96 heures"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel n'est PAS un droit de la personne gardée à vue ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Être examinée par un médecin"
+    },
+    {
+     "text": "Être assistée par un avocat"
+    },
+    {
+     "text": "Choisir l'enquêteur qui l'auditionne",
+     "correct": true
+    },
+    {
+     "text": "Faire prévenir un proche"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Les droits de la personne placée en garde à vue doivent lui être notifiés immédiatement.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Quels sont les trois éléments constitutifs d'une infraction ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Matériel, financier, moral"
+    },
+    {
+     "text": "Légal, pénal, civil"
+    },
+    {
+     "text": "Légal, matériel, moral",
+     "correct": true
+    },
+    {
+     "text": "Intentionnel, public, légal"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "« Nul ne peut être puni pour un crime ou un délit dont les éléments ne sont pas définis par la loi » : c'est le principe…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De territorialité"
+    },
+    {
+     "text": "De légalité",
+     "correct": true
+    },
+    {
+     "text": "De proportionnalité"
+    },
+    {
+     "text": "D'opportunité"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Une loi pénale plus sévère peut s'appliquer à des faits commis avant son entrée en vigueur.",
+   "correct": false,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "La tentative d'un crime est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Punie comme une contravention"
+    },
+    {
+     "text": "Jamais punissable"
+    },
+    {
+     "text": "Toujours punissable",
+     "correct": true
+    },
+    {
+     "text": "Punissable si la loi le prévoit"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La tentative d'un délit est punissable…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Toujours"
+    },
+    {
+     "text": "Seulement en cas de récidive"
+    },
+    {
+     "text": "Jamais"
+    },
+    {
+     "text": "Seulement si la loi le prévoit",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La tentative suppose un commencement d'exécution et…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La présence d'un témoin"
+    },
+    {
+     "text": "Une arme"
+    },
+    {
+     "text": "Un préjudice pour la victime"
+    },
+    {
+     "text": "L'absence de désistement volontaire",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Comment le code pénal définit-il le vol (art. 311-1) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La soustraction frauduleuse de la chose d'autrui",
+     "correct": true
+    },
+    {
+     "text": "La tromperie pour obtenir un bien"
+    },
+    {
+     "text": "L'appropriation d'un bien trouvé"
+    },
+    {
+     "text": "Le détournement d'un bien confié"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Détourner un bien qu'on vous a confié, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un abus de confiance",
+     "correct": true
+    },
+    {
+     "text": "Une escroquerie"
+    },
+    {
+     "text": "Un vol"
+    },
+    {
+     "text": "Un recel"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Obtenir un bien par une fausse qualité ou des manœuvres frauduleuses, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une extorsion"
+    },
+    {
+     "text": "Un abus de confiance"
+    },
+    {
+     "text": "Une escroquerie",
+     "correct": true
+    },
+    {
+     "text": "Un vol"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Détenir en connaissance de cause un objet volé, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De l'abus de confiance"
+    },
+    {
+     "text": "Du recel",
+     "correct": true
+    },
+    {
+     "text": "De la complicité"
+    },
+    {
+     "text": "Du vol simple"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un meurtre commis avec préméditation ou guet-apens est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un meurtre aggravé simple"
+    },
+    {
+     "text": "Un assassinat",
+     "correct": true
+    },
+    {
+     "text": "Des violences mortelles"
+    },
+    {
+     "text": "Un homicide involontaire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle peine encourt l'auteur d'un meurtre (sans circonstance aggravante) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "30 ans de réclusion criminelle",
+     "correct": true
+    },
+    {
+     "text": "15 ans de réclusion criminelle"
+    },
+    {
+     "text": "La réclusion à perpétuité"
+    },
+    {
+     "text": "20 ans d'emprisonnement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Montant maximal de l'amende pour une contravention de 5e classe (hors récidive) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "750 €"
+    },
+    {
+     "text": "1 500 €",
+     "correct": true
+    },
+    {
+     "text": "3 000 €"
+    },
+    {
+     "text": "450 €"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Entre quelles heures une perquisition au domicile peut-elle commencer (règle générale) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Entre 7 h et 22 h"
+    },
+    {
+     "text": "Entre 8 h et 20 h"
+    },
+    {
+     "text": "À toute heure"
+    },
+    {
+     "text": "Entre 6 h et 21 h",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Une perquisition commencée avant 21 h peut se poursuivre après 21 h.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du CPP permet aux APJA de relever l'identité d'un contrevenant pour dresser un PV ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 78-6",
+     "correct": true
+    },
+    {
+     "text": "Article 78-2"
+    },
+    {
+     "text": "Article 61"
+    },
+    {
+     "text": "Article 78-3"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui décide d'une vérification d'identité (art. 78-3) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un OPJ",
+     "correct": true
+    },
+    {
+     "text": "Le préfet"
+    },
+    {
+     "text": "Le maire"
+    },
+    {
+     "text": "Un APJA"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui décide de poursuivre ou de classer sans suite une affaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La victime seule"
+    },
+    {
+     "text": "L'OPJ"
+    },
+    {
+     "text": "Le procureur de la République",
+     "correct": true
+    },
+    {
+     "text": "Le juge d'instruction"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Taux d'alcool à partir duquel la conduite devient un délit (air expiré) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "0,10 mg/L"
+    },
+    {
+     "text": "0,25 mg/L"
+    },
+    {
+     "text": "0,80 mg/L"
+    },
+    {
+     "text": "0,40 mg/L",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Taux d'alcool maximal autorisé pour un conducteur titulaire d'un permis probatoire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "0,2 g/L de sang",
+     "correct": true
+    },
+    {
+     "text": "0,4 g/L de sang"
+    },
+    {
+     "text": "0,8 g/L de sang"
+    },
+    {
+     "text": "0,5 g/L de sang"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Injurier un gendarme dans l'exercice de ses fonctions constitue…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une rébellion"
+    },
+    {
+     "text": "Une contravention de 1re classe"
+    },
+    {
+     "text": "Une diffamation publique"
+    },
+    {
+     "text": "Un outrage",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Résister avec violence à un gendarme qui agit pour l'exécution des lois, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une rébellion",
+     "correct": true
+    },
+    {
+     "text": "Une entrave"
+    },
+    {
+     "text": "Un refus d'obtempérer"
+    },
+    {
+     "text": "Un outrage"
     }
    ]
   }

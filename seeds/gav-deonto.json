@@ -267,6 +267,616 @@
      "correct": true
     }
    ]
+  },
+  {
+   "type": "qcm",
+   "text": "Face à la population, le gendarme se comporte de manière…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Exemplaire et courtoise",
+     "correct": true
+    },
+    {
+     "text": "Distante et autoritaire"
+    },
+    {
+     "text": "Familière pour créer du lien"
+    },
+    {
+     "text": "Neutre et silencieuse"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un commerçant t'offre un repas « pour te remercier de ton travail ». Tu…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Acceptes si c'est discret"
+    },
+    {
+     "text": "Refuses poliment",
+     "correct": true
+    },
+    {
+     "text": "Acceptes s'il n'y a pas d'enquête en cours"
+    },
+    {
+     "text": "Acceptes et le partages avec la brigade"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En dehors du service, le gendarme…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Doit s'abstenir de tout acte qui déconsidère l'institution",
+     "correct": true
+    },
+    {
+     "text": "Peut faire valoir sa qualité pour régler un litige personnel"
+    },
+    {
+     "text": "Est libre de tout comportement"
+    },
+    {
+     "text": "N'a aucune obligation"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le supérieur hiérarchique est responsable…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Uniquement de la sécurité du matériel"
+    },
+    {
+     "text": "De rien s'il délègue"
+    },
+    {
+     "text": "Des seules fautes graves de ses subordonnés"
+    },
+    {
+     "text": "Des ordres qu'il donne",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Le subordonné reste responsable de l'exécution des ordres qu'il reçoit.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Que garantit la protection fonctionnelle ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'immunité pénale du gendarme"
+    },
+    {
+     "text": "Une assurance auto gratuite"
+    },
+    {
+     "text": "La protection par l'État du gendarme attaqué du fait de ses fonctions",
+     "correct": true
+    },
+    {
+     "text": "Le droit de porter son arme hors service"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un ami te demande de consulter un fichier pour savoir si son voisin est connu des services. Tu…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Acceptes si le voisin est dangereux"
+    },
+    {
+     "text": "Acceptes si c'est rapide"
+    },
+    {
+     "text": "Refuses : c'est interdit",
+     "correct": true
+    },
+    {
+     "text": "Demandes l'accord de ton binôme"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le secret professionnel interdit notamment de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rendre compte à sa hiérarchie"
+    },
+    {
+     "text": "Divulguer des informations connues en service",
+     "correct": true
+    },
+    {
+     "text": "Parler de son métier en général"
+    },
+    {
+     "text": "Témoigner devant un juge"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le discernement, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Adapter son action aux circonstances, dans le respect de la loi",
+     "correct": true
+    },
+    {
+     "text": "Toujours demander l'avis d'un supérieur"
+    },
+    {
+     "text": "Fermer les yeux sur les petites infractions"
+    },
+    {
+     "text": "Appliquer la règle sans réfléchir"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une personne appréhendée et blessée doit…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Être soignée seulement si elle le demande par écrit"
+    },
+    {
+     "text": "Recevoir les soins nécessaires",
+     "correct": true
+    },
+    {
+     "text": "Être conduite directement en cellule"
+    },
+    {
+     "text": "Attendre la fin de la procédure"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une victime se présente à la brigade : le gendarme…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La renvoie vers la mairie"
+    },
+    {
+     "text": "Lui demande de revenir avec un avocat"
+    },
+    {
+     "text": "N'intervient que si elle a des preuves"
+    },
+    {
+     "text": "L'accueille avec attention et l'informe de ses droits",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Le gendarme doit porter assistance à toute personne en danger.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Quel acte est contraire à l'impartialité ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Verbaliser un ami en infraction"
+    },
+    {
+     "text": "Appliquer la loi à tous de la même façon"
+    },
+    {
+     "text": "Rester neutre face à un conflit de voisinage"
+    },
+    {
+     "text": "Traiter différemment une personne selon son origine",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La présomption d'innocence signifie qu'une personne suspectée…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Peut refuser toute audition"
+    },
+    {
+     "text": "Ne peut pas être interpellée"
+    },
+    {
+     "text": "Est considérée innocente tant que sa culpabilité n'est pas établie",
+     "correct": true
+    },
+    {
+     "text": "Est coupable jusqu'à preuve du contraire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Publier sur les réseaux sociaux des photos d'une intervention en cours, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un manquement (secret, discrétion, réserve)",
+     "correct": true
+    },
+    {
+     "text": "Autorisé si on floute les visages"
+    },
+    {
+     "text": "Conseillé pour la communication"
+    },
+    {
+     "text": "Autorisé hors service"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le devoir de réserve s'applique…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Uniquement aux officiers"
+    },
+    {
+     "text": "Seulement pendant les élections"
+    },
+    {
+     "text": "Aussi sur internet et les réseaux sociaux",
+     "correct": true
+    },
+    {
+     "text": "Uniquement en service"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un collègue frappe gratuitement une personne menottée. Tu…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ne dis rien par solidarité"
+    },
+    {
+     "text": "Interviens pour faire cesser les violences et en rends compte",
+     "correct": true
+    },
+    {
+     "text": "En parles seulement à un ami"
+    },
+    {
+     "text": "Attends la fin de la mission pour en rire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Tout manquement au code de déontologie expose le gendarme à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rien s'il est en formation"
+    },
+    {
+     "text": "Une sanction disciplinaire, sans préjudice de poursuites pénales",
+     "correct": true
+    },
+    {
+     "text": "Une amende forfaitaire"
+    },
+    {
+     "text": "Un simple rappel oral"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le Défenseur des droits est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un juge du tribunal administratif"
+    },
+    {
+     "text": "Un service de l'IGGN"
+    },
+    {
+     "text": "Une autorité constitutionnelle indépendante",
+     "correct": true
+    },
+    {
+     "text": "Un syndicat de gendarmes"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Saisir le Défenseur des droits est gratuit.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie IGGN ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Inspection des grades de la gendarmerie nationale"
+    },
+    {
+     "text": "Institut de gestion de la gendarmerie nationale"
+    },
+    {
+     "text": "Inspection générale de la gendarmerie nationale",
+     "correct": true
+    },
+    {
+     "text": "Instruction générale des gendarmes nationaux"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Pendant une palpation de sécurité, le gendarme veille avant tout à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Trouver un motif d'interpellation"
+    },
+    {
+     "text": "La dignité de la personne",
+     "correct": true
+    },
+    {
+     "text": "La rapidité"
+    },
+    {
+     "text": "Faire le moins de bruit possible"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le port des menottes n'est justifié que si la personne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Est majeure"
+    },
+    {
+     "text": "Est dangereuse ou risque de prendre la fuite",
+     "correct": true
+    },
+    {
+     "text": "A refusé de donner son nom"
+    },
+    {
+     "text": "Est en garde à vue, dans tous les cas"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Être poli et vouvoyer, même face à une personne agressive, relève…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "D'une simple option"
+    },
+    {
+     "text": "De la seule politesse personnelle"
+    },
+    {
+     "text": "De la faiblesse"
+    },
+    {
+     "text": "Du respect de la dignité des personnes",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un gendarme exerce une activité privée rémunérée sans autorisation. C'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Autorisé si c'est en ligne"
+    },
+    {
+     "text": "Autorisé le week-end"
+    },
+    {
+     "text": "Toujours autorisé"
+    },
+    {
+     "text": "Interdit (cumul d'activités encadré)",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La loyauté envers les institutions républicaines implique de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Obéir à toute personne en uniforme"
+    },
+    {
+     "text": "Soutenir le gouvernement en place politiquement"
+    },
+    {
+     "text": "Ne jamais signaler un dysfonctionnement"
+    },
+    {
+     "text": "Servir l'État et respecter ses lois",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Un gendarme peut utiliser sa carte professionnelle pour obtenir une réduction dans un magasin.",
+   "correct": false,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle sanction l'état militaire peut-il entraîner en cas de faute ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une sanction disciplinaire militaire",
+     "correct": true
+    },
+    {
+     "text": "Une amende administrative"
+    },
+    {
+     "text": "Aucune pour un volontaire"
+    },
+    {
+     "text": "Un retrait de permis"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le principe de neutralité impose en service de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ne pas porter son uniforme"
+    },
+    {
+     "text": "Ne manifester aucune opinion politique ou religieuse",
+     "correct": true
+    },
+    {
+     "text": "Ne jamais parler à la presse"
+    },
+    {
+     "text": "Refuser de verbaliser un élu"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le code de déontologie commun a été créé par un décret de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2017"
+    },
+    {
+     "text": "2013",
+     "correct": true
+    },
+    {
+     "text": "2009"
+    },
+    {
+     "text": "1986"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel comportement est attendu lors d'un contrôle d'identité ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Contrôler en priorité selon l'apparence"
+    },
+    {
+     "text": "Expliquer le cadre du contrôle et rester courtois",
+     "correct": true
+    },
+    {
+     "text": "Refuser toute explication"
+    },
+    {
+     "text": "Tutoyer pour détendre l'ambiance"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que doit faire un gendarme qui constate une infraction commise par un collègue ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "En rendre compte",
+     "correct": true
+    },
+    {
+     "text": "La couvrir"
+    },
+    {
+     "text": "La régler lui-même avec le collègue"
+    },
+    {
+     "text": "L'ignorer si elle est mineure"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le code de déontologie concerne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Uniquement les officiers"
+    },
+    {
+     "text": "Les policiers et les gendarmes",
+     "correct": true
+    },
+    {
+     "text": "Uniquement la police"
+    },
+    {
+     "text": "Les polices municipales seulement"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Les règles de déontologie s'appliquent aussi aux gendarmes adjoints volontaires.",
+   "correct": true,
+   "time": 20
   }
  ]
 }
