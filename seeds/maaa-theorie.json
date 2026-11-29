@@ -1,7 +1,7 @@
 {
  "id": "maaa-theorie",
  "title": "MAAA - Maîtrise avec arme, règles de sécurité et tir (théorie)",
- "description": "Cadre légal, armes de force intermédiaire, 5 règles fondamentales de sécurité, technique de tir",
+ "description": "Cadre légal, armes de force intermédiaire, règles fondamentales de sécurité (1 et 2), technique de tir",
  "author": "Julien Merceron",
  "questions": [
   {
@@ -266,41 +266,21 @@
   },
   {
    "type": "qcm",
-   "text": "Combien y a-t-il de règles fondamentales de sécurité ?",
-   "time": 20,
-   "answers": [
-    {
-     "text": "5",
-     "correct": true
-    },
-    {
-     "text": "3"
-    },
-    {
-     "text": "6"
-    },
-    {
-     "text": "4"
-    }
-   ]
-  },
-  {
-   "type": "qcm",
    "text": "Quelle est la 1re règle fondamentale de sécurité ?",
    "time": 20,
    "answers": [
     {
-     "text": "Index hors de la détente tant que la visée n'est pas sur l'objectif"
-    },
-    {
-     "text": "Être sûr de son objectif et de son environnement"
-    },
-    {
-     "text": "Ne jamais diriger le canon vers ce qu'on ne veut pas détruire"
-    },
-    {
      "text": "Une arme doit toujours être considérée comme chargée",
      "correct": true
+    },
+    {
+     "text": "La manipulation d'une arme est exclusive de toute autre action"
+    },
+    {
+     "text": "Une arme au cran de sûreté ne peut pas tirer"
+    },
+    {
+     "text": "On peut confier son arme chargée à un collègue"
     }
    ]
   },
@@ -310,77 +290,17 @@
    "time": 20,
    "answers": [
     {
-     "text": "Être sûr de son objectif et de son environnement"
+     "text": "Une arme doit toujours être considérée comme chargée"
+    },
+    {
+     "text": "Une arme rangée dans son étui est forcément sûre"
     },
     {
      "text": "La manipulation d'une arme est exclusive de toute autre action",
      "correct": true
     },
     {
-     "text": "Une arme doit toujours être considérée comme chargée"
-    },
-    {
-     "text": "Ne jamais diriger le canon vers ce qu'on ne veut pas détruire"
-    }
-   ]
-  },
-  {
-   "type": "qcm",
-   "text": "Quelle est la 3e règle fondamentale de sécurité ?",
-   "time": 20,
-   "answers": [
-    {
-     "text": "Index hors de la détente tant que la visée n'est pas sur l'objectif"
-    },
-    {
-     "text": "Ne jamais diriger le canon vers ce qu'on ne veut pas détruire",
-     "correct": true
-    },
-    {
-     "text": "Être sûr de son objectif et de son environnement"
-    },
-    {
-     "text": "Une arme doit toujours être considérée comme chargée"
-    }
-   ]
-  },
-  {
-   "type": "qcm",
-   "text": "Quelle est la 4e règle fondamentale de sécurité ?",
-   "time": 20,
-   "answers": [
-    {
-     "text": "Index hors de la détente tant que la visée n'est pas sur l'objectif",
-     "correct": true
-    },
-    {
-     "text": "Une arme doit toujours être considérée comme chargée"
-    },
-    {
-     "text": "Ne jamais diriger le canon vers ce qu'on ne veut pas détruire"
-    },
-    {
-     "text": "La manipulation d'une arme est exclusive de toute autre action"
-    }
-   ]
-  },
-  {
-   "type": "qcm",
-   "text": "Quelle est la 5e règle fondamentale de sécurité ?",
-   "time": 20,
-   "answers": [
-    {
-     "text": "Index hors de la détente tant que la visée n'est pas sur l'objectif"
-    },
-    {
-     "text": "Ne jamais diriger le canon vers ce qu'on ne veut pas détruire"
-    },
-    {
-     "text": "Une arme doit toujours être considérée comme chargée"
-    },
-    {
-     "text": "Être sûr de son objectif et de son environnement",
-     "correct": true
+     "text": "On peut confier son arme chargée à un collègue"
     }
    ]
   },
