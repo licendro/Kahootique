@@ -1,8 +1,8 @@
 {
  "id": "sol-deonto",
- "title": "Déontologie (cours) - Solmeyeur",
- "description": "Questionnaire qui accompagne le cours de Julien",
- "author": "Solmeyeur",
+ "title": "Déontologie (cours)",
+ "description": "D'après le cours de Julien",
+ "author": "Julien Merceron",
  "questions": [
   {
    "type": "qcm",

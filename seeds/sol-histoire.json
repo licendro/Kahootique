@@ -1,8 +1,8 @@
 {
  "id": "sol-histoire",
- "title": "Histoire, traditions, récompenses et sanctions - Solmeyeur",
- "description": "Questionnaire qui accompagne le cours de Julien",
- "author": "Solmeyeur",
+ "title": "Histoire, traditions, récompenses et sanctions",
+ "description": "D'après le cours de Julien",
+ "author": "Julien Merceron",
  "questions": [
   {
    "type": "qcm",

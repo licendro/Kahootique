@@ -114,7 +114,7 @@ function loadSeeds() {
       if (!clean.questions.length) continue;
       const old = quizzes[id];
       if (old && !old.seed) continue; // ne jamais écraser un quiz créé par quelqu'un
-      if (old && JSON.stringify(old.questions) === JSON.stringify(clean.questions) && old.title === clean.title) continue;
+      if (old && JSON.stringify(old.questions) === JSON.stringify(clean.questions) && old.title === clean.title && old.author === clean.author && old.description === clean.description) continue;
       quizzes[id] = { id, editKey: old ? old.editKey : rid(), seed: true, createdAt: old ? old.createdAt : Date.now(), updatedAt: Date.now(), ...clean };
       changed = true;
     } catch (e) { console.error('[seed]', f, e.message); }
