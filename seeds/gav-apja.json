@@ -6,7 +6,7 @@
  "questions": [
   {
    "type": "qcm",
-   "text": "Quel article du CPP donne aux GAV la qualité d'agent de police judiciaire adjoint ?",
+   "text": "Quel article du CPP (1° bis) donne aux GAV la qualité d'agent de police judiciaire adjoint ?",
    "time": 20,
    "answers": [
     {
@@ -272,7 +272,7 @@
   },
   {
    "type": "qcm",
-   "text": "Délai de prescription de l'action publique pour un délit ?",
+   "text": "Délai de prescription de l'action publique pour un délit (droit commun) ?",
    "time": 20,
    "answers": [
     {
@@ -518,7 +518,7 @@
   },
   {
    "type": "vf",
-   "text": "Les droits de la personne placée en garde à vue doivent lui être notifiés immédiatement.",
+   "text": "En principe, les droits de la personne placée en garde à vue lui sont notifiés immédiatement par un OPJ (ou un APJ sous son contrôle).",
    "correct": true,
    "time": 20
   },
@@ -876,7 +876,7 @@
   },
   {
    "type": "qcm",
-   "text": "Taux d'alcool maximal autorisé pour un conducteur titulaire d'un permis probatoire ?",
+   "text": "Taux d'alcool maximal pour un permis probatoire (soit 0,10 mg/L d'air expiré) ?",
    "time": 20,
    "answers": [
     {
@@ -896,7 +896,7 @@
   },
   {
    "type": "qcm",
-   "text": "Injurier un gendarme dans l'exercice de ses fonctions constitue…",
+   "text": "Injurier directement un gendarme dans l'exercice de ses fonctions constitue…",
    "time": 20,
    "answers": [
     {

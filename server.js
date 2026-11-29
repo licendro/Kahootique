@@ -474,9 +474,12 @@ const now = () => Date.now();
 const currentQ = g => g.questions[g.qIndex];
 
 function ranking(g) {
-  return [...g.players.values()]
-    .sort((a, b) => b.score - a.score || a.joinedAt - b.joinedAt)
-    .map((p, i) => ({ p, rank: i + 1 }));
+  const list = [...g.players.values()].sort((a, b) => b.score - a.score || a.joinedAt - b.joinedAt);
+  let rank = 0;
+  return list.map((p, i) => {
+    if (i === 0 || p.score !== list[i - 1].score) rank = i + 1; // ex aequo : même rang
+    return { p, rank };
+  });
 }
 
 function closeGame(g, reason) {

@@ -86,7 +86,7 @@
   },
   {
    "type": "qcm",
-   "text": "Depuis 2009, la gendarmerie est rattachée au ministère…",
+   "text": "Depuis 2009, pour ses missions de sécurité intérieure, la gendarmerie relève du ministère…",
    "time": 20,
    "answers": [
     {
@@ -252,9 +252,12 @@
   },
   {
    "type": "qcm",
-   "text": "Quel grade GAV vient juste après gendarme adjoint de 1re classe ?",
+   "text": "Quel est le premier avancement d'un gendarme adjoint volontaire ?",
    "time": 20,
    "answers": [
+    {
+     "text": "Caporal"
+    },
     {
      "text": "Brigadier",
      "correct": true
@@ -264,9 +267,6 @@
     },
     {
      "text": "Maréchal des logis"
-    },
-    {
-     "text": "Caporal"
     }
    ]
   },
@@ -690,7 +690,7 @@
   },
   {
    "type": "qcm",
-   "text": "Quel grade précède celui de sous-lieutenant ?",
+   "text": "Quel grade précède celui de sous-lieutenant (l'aspirant n'est pas encore officier) ?",
    "time": 20,
    "answers": [
     {
@@ -710,7 +710,7 @@
   },
   {
    "type": "qcm",
-   "text": "Quel est le grade le plus élevé d'un GAV ?",
+   "text": "Quel est le grade le plus élevé d'un gendarme adjoint volontaire (APJA ou EP) ?",
    "time": 20,
    "answers": [
     {
@@ -850,7 +850,7 @@
   },
   {
    "type": "qcm",
-   "text": "Quelles sont les forces armées françaises ?",
+   "text": "Quelles armées et forces composent principalement les forces armées françaises ?",
    "time": 20,
    "answers": [
     {

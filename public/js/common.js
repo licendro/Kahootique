@@ -139,7 +139,13 @@
     document.body.classList.toggle('theme-gend', K.theme === 'gendarmerie');
   };
   K.t = (key, ...a) => { const v = TXT[K.theme][key]; return typeof v === 'function' ? v(...a) : v; };
-  K.grade = (rank, score) => { const g = TXT[K.theme].grades; if (!g || !rank) return null; return score === 0 ? g[g.length - 1] : g[Math.min(rank, g.length) - 1]; };
+  K.grade = (rank, score, total) => {
+    const g = TXT[K.theme].grades; if (!g || !rank) return null;
+    if (score === 0) return g[g.length - 1];
+    if (rank === 1) return g[0];
+    const n = Math.max(total || g.length, 2);
+    return g[Math.min(g.length - 1, Math.max(1, Math.floor((rank - 1) / n * g.length)))];
+  };
   /* sirène deux tons « pin-pon » */
   K.siren = (times = 2) => {
     if (K.muted) return;

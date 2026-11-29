@@ -131,7 +131,7 @@
         h('div.pop', { style: { position: 'relative' } }, K.avatar(st.pin, st.me, 110), h('div', { style: { position: 'absolute', right: '-14px', bottom: '-10px', fontSize: '3rem' } }, medal)),
         h('h2', null, r ? `Tu termines ${r === 1 ? '1er' : r + 'e'} !` : 'Partie terminée'),
         h('div.pill', null, st.me.score.toLocaleString('fr-FR') + ' points'),
-        K.grade(r, st.me.score) ? h('div.grade', null, 'Grade final : ' + K.grade(r, st.me.score)) : null,
+        K.grade(r, st.me.score, st.playerCount) ? h('div.grade', null, 'Grade final : ' + K.grade(r, st.me.score, st.playerCount)) : null,
         r > 3 ? h('p.muted', null, K.t('podiumOther')) : h('p.muted', null, K.t('podiumWin')),
         h('p.muted', null, K.t('stay')));
     },
@@ -156,7 +156,7 @@
       if (good.length) kids.push(h('p', null, 'Bonne réponse : ' + good.join(' / ')));
     }
     if (lb && st.me.rank && st.me.rank <= 5 && st.me.score > 0) kids.push(h('div.pill', null, K.t('top5')));
-    if (K.grade(st.me.rank, st.me.score)) kids.push(h('div.grade', null, 'Grade : ' + K.grade(st.me.rank, st.me.score)));
+    if (K.grade(st.me.rank, st.me.score, st.playerCount)) kids.push(h('div.grade', null, 'Grade : ' + K.grade(st.me.rank, st.me.score, st.playerCount)));
     if (st.me.rank) kids.push(h('p', null, `Tu es ${st.me.rank === 1 ? '1er 👑' : st.me.rank + 'e'}`));
     if (st.ahead) kids.push(h('p.muted', null, st.ahead.gap > 0 ? `à ${st.ahead.gap.toLocaleString('fr-FR')} pts de ${st.ahead.name}` : `à égalité avec ${st.ahead.name}`));
     return h('div.pscreen', null, kids);

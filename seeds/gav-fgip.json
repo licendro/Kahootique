@@ -65,12 +65,6 @@
    ]
   },
   {
-   "type": "vf",
-   "text": "Pour utiliser son arme au titre de L435-1, le gendarme doit être en uniforme ou porter des insignes apparents.",
-   "correct": true,
-   "time": 20
-  },
-  {
    "type": "qcm",
    "text": "Quel article du code pénal définit la légitime défense ?",
    "time": 20,
@@ -92,11 +86,11 @@
   },
   {
    "type": "qcm",
-   "text": "Pour la légitime défense, la riposte doit être…",
+   "text": "Face à une attaque actuelle et injustifiée, la riposte en légitime défense doit être…",
    "time": 20,
    "answers": [
     {
-     "text": "Nécessaire, simultanée et proportionnée",
+     "text": "Nécessaire, concomitante et proportionnée",
      "correct": true
     },
     {
@@ -139,7 +133,7 @@
      "text": "Sur le chien"
     },
     {
-     "text": "Le long de la carcasse, hors de la détente",
+     "text": "Le long de la carcasse, hors du pontet",
      "correct": true
     },
     {
@@ -205,7 +199,7 @@
      "text": "Placée en vérification d'identité, systématiquement"
     },
     {
-     "text": "Dangereuse ou susceptible de prendre la fuite",
+     "text": "Dangereuse pour autrui ou elle-même, ou susceptible de fuir",
      "correct": true
     }
    ]
@@ -232,7 +226,7 @@
   },
   {
    "type": "vf",
-   "text": "La fouille d'une personne est une palpation de sécurité que tout APJA peut faire librement.",
+   "text": "La fouille et la palpation de sécurité sont une seule et même mesure.",
    "correct": false,
    "time": 20
   },
@@ -324,17 +318,17 @@
   },
   {
    "type": "qcm",
-   "text": "Quelle formule accompagne les sommations ?",
+   "text": "Selon l'usage en gendarmerie, quelle est la première sommation avant l'usage de l'arme ?",
    "time": 20,
    "answers": [
-    {
-     "text": "« Stop ou je tire ! »"
-    },
     {
      "text": "« Au nom de la loi, rendez-vous ! »"
     },
     {
      "text": "« Police, ne bougez plus ! »"
+    },
+    {
+     "text": "« Rendez-vous ou je tire ! »"
     },
     {
      "text": "« Halte, gendarmerie ! »",
@@ -344,21 +338,21 @@
   },
   {
    "type": "qcm",
-   "text": "Le 4° de L435-1 concerne l'immobilisation de…",
+   "text": "Le 4° de L435-1 permet d'immobiliser un véhicule en refus d'obtempérer à quelle condition ?",
    "time": 20,
    "answers": [
     {
-     "text": "Personnes en état d'ivresse"
-    },
-    {
-     "text": "Animaux dangereux"
-    },
-    {
-     "text": "Véhicules dont les conducteurs n'obtempèrent pas à l'ordre d'arrêt",
+     "text": "Ses occupants risquent de porter atteinte à des vies dans leur fuite",
      "correct": true
     },
     {
-     "text": "Manifestants pacifiques"
+     "text": "Le refus de s'arrêter suffit à lui seul"
+    },
+    {
+     "text": "Le conducteur n'a pas de permis"
+    },
+    {
+     "text": "Le véhicule roule au-dessus de la vitesse limite"
     }
    ]
   },
@@ -550,7 +544,7 @@
   },
   {
    "type": "qcm",
-   "text": "La fouille corporelle (intégrale) est assimilée à…",
+   "text": "La fouille corporelle d'enquête est assimilée à…",
    "time": 20,
    "answers": [
     {
@@ -630,7 +624,7 @@
   },
   {
    "type": "qcm",
-   "text": "Pour mettre une arme de poing en sécurité, on commence par…",
+   "text": "Canon orienté vers une direction sûre et index hors de la détente, la première manipulation pour mettre l'arme en sécurité est…",
    "time": 20,
    "answers": [
     {
@@ -763,7 +757,7 @@
      "text": "Une manifestation déclarée"
     },
     {
-     "text": "Un rassemblement sur la voie publique pouvant troubler l'ordre public",
+     "text": "Rassemblement sur la voie ou dans un lieu public pouvant troubler l'ordre",
      "correct": true
     }
    ]
@@ -796,20 +790,20 @@
   },
   {
    "type": "qcm",
-   "text": "Le pistolet à impulsion électrique est un moyen…",
+   "text": "Le pistolet à impulsion électrique est…",
    "time": 20,
    "answers": [
     {
      "text": "Réservé au GIGN"
     },
     {
-     "text": "Létal par principe"
+     "text": "Une arme létale par principe"
     },
     {
-     "text": "De signalisation"
+     "text": "Un moyen de signalisation"
     },
     {
-     "text": "Intermédiaire de force",
+     "text": "Un moyen de force intermédiaire (MFI)",
      "correct": true
     }
    ]
@@ -919,6 +913,26 @@
    "text": "L'état de nécessité (art. 122-7 du code pénal) peut exonérer de responsabilité pénale celui qui agit face à un danger actuel ou imminent.",
    "correct": true,
    "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Lors d'une interpellation, un APJA peut-il placer seul la personne en garde à vue ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Oui, s'il a assisté aux faits"
+    },
+    {
+     "text": "Oui, si la personne est majeure"
+    },
+    {
+     "text": "Oui, avec l'accord de son binôme"
+    },
+    {
+     "text": "Non, c'est une décision d'OPJ",
+     "correct": true
+    }
+   ]
   }
  ]
 }

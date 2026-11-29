@@ -386,7 +386,7 @@
   },
   {
    "type": "qcm",
-   "text": "Combien de noms de batailles le drapeau de 1913 porte-t-il ?",
+   "text": "Combien de noms de batailles le drapeau porte-t-il lors de sa remise en 1913 ?",
    "time": 20,
    "answers": [
     {
@@ -446,14 +446,14 @@
   },
   {
    "type": "qcm",
-   "text": "Quelle inscription porte l'étendard de la gendarmerie mobile ?",
+   "text": "Quelle devise est propre aux emblèmes de la gendarmerie mobile (1934) ?",
    "time": 20,
    "answers": [
     {
      "text": "Servir et Protéger"
     },
     {
-     "text": "Honneur et Patrie"
+     "text": "Force à la loi"
     },
     {
      "text": "Valeur et Discipline",
@@ -798,8 +798,8 @@
   },
   {
    "type": "vf",
-   "text": "Plusieurs sanctions disciplinaires peuvent être cumulées pour un même fait.",
-   "correct": false,
+   "text": "En principe, les sanctions disciplinaires ne se cumulent pas pour un même fait.",
+   "correct": true,
    "time": 20
   }
  ]

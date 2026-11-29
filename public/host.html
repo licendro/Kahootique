@@ -251,22 +251,22 @@
       const oldPos = new Map(before.map((x, i) => [x.p.id, i]));
       const shown = list.slice(0, N);
       const box = h('div.sb', { style: { height: (Math.min(N, list.length) * ROW) + 'px' } });
-      const rows = shown.map(p => {
+      const rows = shown.map((p, idx) => {
         const op = oldPos.get(p.id), gain = (p.last && p.last.points) || 0;
         const sc = h('span.sc', null, fmt(p.score - gain));
-        const moved = op - (p.rank - 1);
+        const moved = op - idx;
         const row = h('div.sbrow' + (p.rank === 1 ? '.first' : ''), { style: { top: Math.min(op, N) * ROW + 'px', opacity: op >= N ? 0 : 1 } },
           h('span.rk', null, p.rank), K.avatar(st.pin, p, 44),
           h('span.nm', null, p.name, p.streak >= 2 ? '  🔥' + p.streak : ''),
           h('span.mv', null, moved > 0 ? '▲' + moved : ''),
           gain ? h('span.gain', null, '+' + fmt(gain)) : null,
-          K.grade(p.rank, p.score) ? h('span.grade', null, K.grade(p.rank, p.score)) : null, sc);
-        return { row, p, sc, gain };
+          K.grade(p.rank, p.score, st.players.length) ? h('span.grade', null, K.grade(p.rank, p.score, st.players.length)) : null, sc);
+        return { row, p, sc, gain, idx };
       });
       box.append(...rows.map(r => r.row));
       setTimeout(() => {
-        rows.forEach(({ row, p, sc, gain }) => {
-          row.style.top = (p.rank - 1) * ROW + 'px'; row.style.opacity = 1; row.classList.add('show-gain');
+        rows.forEach(({ row, p, sc, gain, idx }) => {
+          row.style.top = idx * ROW + 'px'; row.style.opacity = 1; row.classList.add('show-gain');
           if (gain) K.countUp(sc, p.score - gain, p.score, 1100);
         });
         K.beep(660, .08, 'triangle', .05); setTimeout(() => K.beep(880, .12, 'triangle', .05), 120);
@@ -281,7 +281,7 @@
       const pod = (r, cls, medal) => {
         const x = p[r - 1];
         return h('div.pod.' + cls, null,
-          h('div.who', null, x ? K.avatar(st.pin, x, r === 1 ? 110 : 84) : null, x ? x.name : '-', x && K.grade(r, x.score) ? h('span.grade', null, K.grade(r, x.score)) : null),
+          h('div.who', null, x ? K.avatar(st.pin, x, r === 1 ? 110 : 84) : null, x ? x.name : '-', x && K.grade(r, x.score, st.players.length) ? h('span.grade', null, K.grade(r, x.score, st.players.length)) : null),
           h('div.block', null, h('div.medal', null, medal), x ? h('div', null, fmt(x.score) + ' pts') : null));
       };
       const p1 = pod(1, 'p1', '🥇'), p2 = pod(2, 'p2', '🥈'), p3 = pod(3, 'p3', '🥉');
@@ -301,7 +301,7 @@
       const full = h('div.lb.hidden', { style: { marginTop: '1rem' } }, p.map(x => h('div.lbrow', null,
         h('span', { style: { display: 'flex', alignItems: 'center', gap: '.6rem' } }, x.rank + '.', K.avatar(st.pin, x, 32), x.name), h('span', null, fmt(x.score)))));
       return h('div', { style: { display: 'flex', flexDirection: 'column', flex: 1 } },
-        h('h2', { style: { textAlign: 'center', fontSize: '2.4rem', margin: '.5rem 0' } }, K.t('podium') + ' - ' + st.title),
+        h('h2.podium-title', null, K.t('podium') + ' - ' + st.title),
         drum, h('div.podium', null, p2, p1, p3),
         h('div', { style: { textAlign: 'center', marginTop: '1rem' } }, h('button.btn.ghost', { onclick: e => { full.classList.toggle('hidden'); e.target.textContent = full.classList.contains('hidden') ? 'Voir le classement complet' : 'Masquer le classement'; } }, 'Voir le classement complet')),
         full);

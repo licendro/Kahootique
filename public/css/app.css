@@ -249,3 +249,6 @@ body.theme-gend .home-btn.host { background: #c9a227; color: #0b1f4b; }
 .disclaimer p { margin: .4rem 0; }
 .ai-warn { font-size: .8rem; font-weight: 600; opacity: .8; margin: .2rem 0 0; }
 .card .ai-warn { color: #555; }
+
+.pod.p1 .block { height: 36vh !important; } .pod.p2 .block { height: 27vh !important; } .pod.p3 .block { height: 20vh !important; }
+.podium-title { text-align: center; font-size: clamp(1.3rem, 2.6vw, 2rem); margin: .3rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 1rem; }

@@ -96,7 +96,7 @@
      "text": "Doit l'exécuter sans discuter"
     },
     {
-     "text": "N'est pas tenu d'y obéir",
+     "text": "Ne l'exécute pas et fait part de ses objections",
      "correct": true
     },
     {
@@ -410,7 +410,7 @@
      "text": "Parler de son métier en général"
     },
     {
-     "text": "Témoigner devant un juge"
+     "text": "Rédiger un procès-verbal"
     }
    ]
   },
@@ -675,7 +675,7 @@
      "text": "Est majeure"
     },
     {
-     "text": "Est dangereuse ou risque de prendre la fuite",
+     "text": "Est dangereuse pour autrui ou elle-même, ou susceptible de fuir",
      "correct": true
     },
     {
@@ -754,7 +754,7 @@
   },
   {
    "type": "qcm",
-   "text": "Quelle sanction l'état militaire peut-il entraîner en cas de faute ?",
+   "text": "À quel type de sanction s'expose un gendarme pour une faute disciplinaire ?",
    "time": 20,
    "answers": [
     {
@@ -821,7 +821,7 @@
      "text": "Contrôler en priorité selon l'apparence"
     },
     {
-     "text": "Expliquer le cadre du contrôle et rester courtois",
+     "text": "Rester courtois, sans se fonder sur l'apparence physique",
      "correct": true
     },
     {
