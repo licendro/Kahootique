@@ -90,3 +90,59 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, unlock, { capture: true, passive: true }));
   window.K = K;
 })();
+
+/* ---------- Thèmes : « gendarmerie » (par défaut) et « classique » ---------- */
+(function () {
+  const TXT = {
+    gendarmerie: {
+      tagline: 'Brigade de recherche… des bonnes réponses',
+      pin: 'Code PIN de la brigade', name: 'Ton matricule (pseudo)',
+      enter: 'Valider', go: 'Se présenter au rapport 🫡',
+      lobbyEmoji: '🫡', lobbyTitle: 'Présent, mon adjudant !',
+      lobbySub: 'Ton matricule s\'affiche à l\'écran ? Rassemblement en cours, garde-à-vous…',
+      propose: '📝 Déposer une question (main courante)',
+      ready: 'Préparez vos papiers…', double: '⚡ Prime de risque : points doublés',
+      sent: 'Déposition enregistrée', waitOthers: 'Les autres sont encore en audition…',
+      pause: 'Pause café ☕ (réglementaire)',
+      ok: 'Procédure validée', ko: 'PV dressé !', none: 'Délit de fuite !',
+      okSub: 'Bon pour une citation à l\'ordre de la brigade', koSub: 'Outrage à la bonne réponse', noneSub: 'Pas de réponse = refus d\'obtempérer',
+      streak: n => `🔥 Série de ${n} — avancement en vue`,
+      top5: '🎖️ Inscrit au tableau d\'avancement (top 5)',
+      podiumWin: 'Médaille de la défense… du quiz', podiumOther: 'Rompez ! La prochaine sera la bonne 💪',
+      stay: 'Reste en position : si l\'animateur relance, tu rempiles automatiquement.',
+      hostJoin: 'Rassemblement ! Rejoins sur', hostWait: 'En attente des effectifs…',
+      leaderboard: 'Tableau d\'avancement', podium: '🎖️ Remise de décorations',
+      answers: 'dépositions', kicked: '👋',
+      grades: ['Général 👑', 'Colonel', 'Capitaine', 'Lieutenant', 'Adjudant-chef', 'Adjudant', 'Maréchal des logis-chef', 'Gendarme', 'Brigadier-chef', 'Brigadier', 'Gendarme adjoint 1re classe', 'Gendarme adjoint 2e classe'],
+    },
+    classique: {
+      tagline: 'Le quiz qui fait chauffer les pouces',
+      pin: 'Code PIN', name: 'Pseudo', enter: 'Entrer', go: 'C\'est parti !',
+      lobbyEmoji: '✅', lobbyTitle: 'Tu es dans la partie !',
+      lobbySub: 'Ton pseudo s\'affiche sur l\'écran ? La partie va bientôt commencer.',
+      propose: '➕ Proposer une question',
+      ready: 'Prépare-toi !', double: '⚡ Points doublés',
+      sent: 'Réponse envoyée !', waitOthers: 'On attend les autres…', pause: 'Pause',
+      ok: 'Correct', ko: 'Incorrect', none: 'Temps écoulé !',
+      okSub: '', koSub: 'Ça arrive aux meilleurs', noneSub: 'Pas de réponse',
+      streak: n => `🔥 Série de ${n}`, top5: '🏅 Tu es dans le top 5 !',
+      podiumWin: 'Sur le podium, respect !', podiumOther: 'Bien joué, la prochaine sera la bonne 💪',
+      stay: 'Reste sur cette page : si l\'animateur relance, tu rejoues automatiquement.',
+      hostJoin: 'Rejoins sur', hostWait: 'En attente des joueurs…',
+      leaderboard: 'Classement', podium: '🏆', answers: 'réponses', kicked: '👋', grades: null,
+    },
+  };
+  K.theme = 'gendarmerie';
+  K.setTheme = t => {
+    K.theme = TXT[t] ? t : 'gendarmerie';
+    document.body.classList.toggle('theme-gend', K.theme === 'gendarmerie');
+  };
+  K.t = (key, ...a) => { const v = TXT[K.theme][key]; return typeof v === 'function' ? v(...a) : v; };
+  K.grade = rank => { const g = TXT[K.theme].grades; return g && rank ? g[Math.min(rank, g.length) - 1] : null; };
+  /* sirène deux tons « pin-pon » */
+  K.siren = (times = 2) => {
+    if (K.muted) return;
+    for (let i = 0; i < times * 2; i++) setTimeout(() => K.beep(i % 2 ? 488 : 435, .38, 'triangle', .06), i * 400);
+  };
+  if (document.body) K.setTheme('gendarmerie'); else document.addEventListener('DOMContentLoaded', () => K.setTheme(K.theme));
+})();

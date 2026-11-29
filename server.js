@@ -406,6 +406,7 @@ function createGame(quiz, settings, hostSocket) {
     proposals: [],
     settings: {
       introSeconds: clampInt(settings && settings.introSeconds, 0, 10, 4),
+      theme: settings && settings.theme === 'classique' ? 'classique' : 'gendarmerie',
       showOnPhone: settings && settings.showOnPhone !== undefined ? !!settings.showOnPhone : true,
       shuffle: !!(settings && settings.shuffle),
       allowProposals: settings && settings.allowProposals !== undefined ? !!settings.allowProposals : true,
@@ -703,6 +704,7 @@ function playerView(g, p) {
     },
     ahead, podium: rk, playerCount: g.players.size,
     allowProposals: g.settings.allowProposals && g.phase === 'lobby',
+    theme: g.settings.theme,
   };
 }
 function broadcast(g) {
@@ -819,6 +821,7 @@ io.on('connection', socket => {
     if (d.showOnPhone !== undefined) g.settings.showOnPhone = !!d.showOnPhone;
     if (d.allowProposals !== undefined) g.settings.allowProposals = !!d.allowProposals;
     if (d.autoNext !== undefined) g.settings.autoNext = !!d.autoNext;
+    if (d.theme !== undefined) g.settings.theme = d.theme === 'classique' ? 'classique' : 'gendarmerie';
     broadcast(g);
   });
   onHost('host:kick', (g, d) => {

@@ -11,7 +11,7 @@
 <body>
 <div class="bg-shapes"><i></i><i></i></div>
 <main class="center">
-  <h1 class="logo">Ka<span>hoot</span>ique<small>Le quiz qui fait chauffer les pouces</small></h1>
+  <div style="text-align:center"><div class="badge-gend">🫡</div><h1 class="logo">Ka<span>hoot</span>ique<small id="tagline"></small></h1></div>
   <form class="card stack" id="f" autocomplete="off">
     <div id="step-pin">
       <input class="input" id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Code PIN" aria-label="Code PIN">
@@ -35,11 +35,13 @@
   let pin = (params.get('pin') || '').replace(/\D/g, '');
   const socket = io();
   const err = m => { $('#err').textContent = m || ''; };
+  $('#tagline').textContent = K.t('tagline');
+  $('#pin').placeholder = K.t('pin'); $('#name').placeholder = K.t('name'); $('#go').textContent = K.t('enter');
 
   function showName() {
     $('#step-pin').classList.add('hidden');
     $('#step-name').classList.remove('hidden');
-    $('#go').textContent = 'C\'est parti !';
+    $('#go').textContent = K.t('go');
     $('#name').value = store.get('lastName', '');
     setTimeout(() => $('#name').focus(), 50);
   }
@@ -60,7 +62,7 @@
     $('#go').disabled = false;
     if (r.error) {
       err(r.error);
-      if (/PIN|terminée|verrouillée/.test(r.error)) { $('#step-name').classList.add('hidden'); $('#step-pin').classList.remove('hidden'); $('#go').textContent = 'Entrer'; }
+      if (/PIN|terminée|verrouillée/.test(r.error)) { $('#step-name').classList.add('hidden'); $('#step-pin').classList.remove('hidden'); $('#go').textContent = K.t('enter'); }
       return;
     }
     store.set('lastName', name);

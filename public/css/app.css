@@ -186,3 +186,22 @@ select.sel { padding: .45rem; border-radius: 4px; border: 1px solid #ccc; backgr
 
 .pinbox { display: flex; flex-direction: column; justify-content: center; }
 .topnav .row { flex-wrap: nowrap; }
+
+/* ---------- Thème gendarmerie ---------- */
+body.theme-gend { --violet: #0b1f4b; --violet-2: #06122e; --violet-3: #2d4f9e; background: radial-gradient(circle at 50% -20%, #1d3a7a 0%, #0b1f4b 55%, #06122e 100%) fixed; }
+body.theme-gend::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 5px; z-index: 60;
+  background: linear-gradient(90deg, #002395 0 33.3%, #fff 33.3% 66.6%, #ed2939 66.6%); }
+body.theme-gend .bg-shapes i { background: rgba(255,255,255,.04); }
+body.theme-gend .logo span { color: #c9a227; }
+body.theme-gend .badge-gend { display: inline-flex; align-items: center; justify-content: center; width: 4.2rem; height: 4.2rem; border-radius: 50%;
+  background: radial-gradient(circle, #e9c75a, #b38b1d); color: #0b1f4b; font-size: 2.1rem; box-shadow: 0 0 0 4px #fff, 0 0 0 7px #0b1f4b, 0 6px 18px rgba(0,0,0,.5); margin-bottom: .6rem; }
+body:not(.theme-gend) .badge-gend { display: none; }
+body.theme-gend .timer { background: #2d4f9e; border: 4px solid #c9a227; }
+body.theme-gend .pinbox { border-top: 6px solid #c9a227; }
+body.theme-gend .lbrow:first-of-type { background: #c9a227; }
+body.theme-gend .pod.p1 .block { background: #c9a227; }
+body.theme-gend .grade { display: inline-block; background: #c9a227; color: #0b1f4b; border-radius: 4px; padding: .2rem .6rem; font-size: .95rem; }
+body.theme-gend .gyro { position: fixed; top: 12px; left: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; z-index: 61; animation: gyro .5s infinite alternate; }
+@keyframes gyro { from { background: #2b6cff; box-shadow: 0 0 14px 6px #2b6cff; } to { background: #ff2b2b; box-shadow: 0 0 14px 6px #ff2b2b; } }
+body:not(.theme-gend) .gyro { display: none; }
+body.light.theme-gend { background: var(--gris); }
