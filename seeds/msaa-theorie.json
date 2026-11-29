@@ -1,0 +1,566 @@
+{
+ "id": "msaa-theorie",
+ "title": "MSAA - Maîtrise sans arme (théorie)",
+ "description": "Partie théorique : cadre légal, menottage, armes, fondamentaux du tir",
+ "author": "Julien Merceron",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Que signifie MSAA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Mise en sécurité avant arrestation"
+    },
+    {
+     "text": "Maîtrise sans arme de l'adversaire",
+     "correct": true
+    },
+    {
+     "text": "Méthode de sécurité armée active"
+    },
+    {
+     "text": "Maîtrise et sécurité des agents armés"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel est le but premier de la MSAA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Maîtriser un adversaire sans recourir à l'arme à feu",
+     "correct": true
+    },
+    {
+     "text": "Blesser l'adversaire pour le dissuader"
+    },
+    {
+     "text": "Impressionner la population"
+    },
+    {
+     "text": "Remplacer la procédure judiciaire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "L'emploi de la force doit toujours respecter…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le principe de surprise"
+    },
+    {
+     "text": "La nécessité absolue et la stricte proportionnalité",
+     "correct": true
+    },
+    {
+     "text": "La rapidité avant tout"
+    },
+    {
+     "text": "L'ordre du chef uniquement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du code de déontologie encadre l'emploi de la force ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L435-1 du CSI"
+    },
+    {
+     "text": "R434-5 du CSI"
+    },
+    {
+     "text": "R434-18 du CSI",
+     "correct": true
+    },
+    {
+     "text": "Article 73 du CPP"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "« Intervention graduée » signifie…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Attendre l'accord du parquet"
+    },
+    {
+     "text": "Adapter le niveau de force à la menace, du dialogue à la contrainte",
+     "correct": true
+    },
+    {
+     "text": "Toujours commencer par la force maximale"
+    },
+    {
+     "text": "Intervenir uniquement à plusieurs"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Avant tout geste de contrainte, on privilégie si possible…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le contact physique immédiat"
+    },
+    {
+     "text": "Le menottage préventif"
+    },
+    {
+     "text": "La verbalisation et le dialogue",
+     "correct": true
+    },
+    {
+     "text": "L'usage du pistolet à impulsion électrique"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du code pénal définit la légitime défense ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "122-5",
+     "correct": true
+    },
+    {
+     "text": "122-7"
+    },
+    {
+     "text": "122-4"
+    },
+    {
+     "text": "121-3"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du code pénal couvre l'état de nécessité ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "122-7",
+     "correct": true
+    },
+    {
+     "text": "122-5"
+    },
+    {
+     "text": "122-6"
+    },
+    {
+     "text": "122-4"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "N'est pas pénalement responsable celui qui accomplit un acte commandé par l'autorité légitime, sauf acte manifestement illégal : c'est l'article…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "122-4 du code pénal",
+     "correct": true
+    },
+    {
+     "text": "122-7 du code pénal"
+    },
+    {
+     "text": "40 du CPP"
+    },
+    {
+     "text": "122-5 du code pénal"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article permet à toute personne d'appréhender l'auteur d'un crime ou délit flagrant puni d'emprisonnement ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 73 du CPP",
+     "correct": true
+    },
+    {
+     "text": "Article 53 du CPP"
+    },
+    {
+     "text": "Article 21 du CPP"
+    },
+    {
+     "text": "Article 803 du CPP"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une personne appréhendée est placée sous la protection du gendarme, qui doit…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La filmer pour prouver l'interpellation"
+    },
+    {
+     "text": "La préserver de toute violence et de tout traitement dégradant",
+     "correct": true
+    },
+    {
+     "text": "La présenter au public"
+    },
+    {
+     "text": "La laisser seule si elle est calme"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du CPP encadre le port des menottes ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 73"
+    },
+    {
+     "text": "Article 803",
+     "correct": true
+    },
+    {
+     "text": "Article 63"
+    },
+    {
+     "text": "Article 78-2"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Selon l'article 803, le menottage n'est possible que si la personne est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Connue des services"
+    },
+    {
+     "text": "Dangereuse pour autrui ou elle-même, ou susceptible de fuir",
+     "correct": true
+    },
+    {
+     "text": "Placée en garde à vue, dans tous les cas"
+    },
+    {
+     "text": "Majeure"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Le menottage est une mesure systématique lors de toute interpellation.",
+   "correct": false,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "En plus de l'article 803, le menottage doit respecter…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'avis de la victime"
+    },
+    {
+     "text": "L'accord de la personne"
+    },
+    {
+     "text": "L'intégrité physique et la dignité de la personne",
+     "correct": true
+    },
+    {
+     "text": "La rapidité avant tout"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Position standard de menottage enseignée :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Mains au-dessus de la tête"
+    },
+    {
+     "text": "Une main attachée au véhicule"
+    },
+    {
+     "text": "Mains devant le ventre"
+    },
+    {
+     "text": "Mains dans le dos",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une fois les menottes posées, on…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Contrôle le serrage puis bloque les menottes (double verrouillage)",
+     "correct": true
+    },
+    {
+     "text": "Serre au maximum"
+    },
+    {
+     "text": "Retire le blocage pour son confort"
+    },
+    {
+     "text": "Laisse la personne sans surveillance"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une personne menottée se plaint d'une douleur au poignet. Tu…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ignores, c'est normal"
+    },
+    {
+     "text": "Resserres pour qu'elle se calme"
+    },
+    {
+     "text": "Vérifies le serrage et l'ajustes si besoin",
+     "correct": true
+    },
+    {
+     "text": "Attends l'arrivée à la brigade"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Diffuser l'image d'une personne menottée identifiable, sans son accord, est interdit.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Pourquoi éviter de maintenir longtemps une personne à plat ventre sous contrainte ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Risque d'asphyxie (asphyxie positionnelle)",
+     "correct": true
+    },
+    {
+     "text": "Cela fatigue les gendarmes"
+    },
+    {
+     "text": "Cela salit l'uniforme"
+    },
+    {
+     "text": "Ce n'est pas réglementaire en extérieur"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une fois la personne maîtrisée et menottée, on…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La redresse (assise ou sur le côté) et la surveille",
+     "correct": true
+    },
+    {
+     "text": "Lui retire ses chaussures"
+    },
+    {
+     "text": "La laisse seule pour remplir le PV"
+    },
+    {
+     "text": "La laisse au sol face contre terre"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une personne très agitée (stupéfiants, troubles psychiatriques) présente…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un risque uniquement pour les témoins"
+    },
+    {
+     "text": "Aucun risque particulier"
+    },
+    {
+     "text": "Un risque accru pour elle-même et pour les intervenants",
+     "correct": true
+    },
+    {
+     "text": "Moins de risques qu'une personne calme"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelles zones du corps faut-il éviter lors d'une frappe ou d'un contrôle, car elles peuvent causer des lésions graves ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Cuisses et bras"
+    },
+    {
+     "text": "Tête, cou et colonne vertébrale",
+     "correct": true
+    },
+    {
+     "text": "Mollets"
+    },
+    {
+     "text": "Épaules"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelles zones sont généralement privilégiées pour contrôler un adversaire avec un minimum de risques ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les membres (bras, jambes)",
+     "correct": true
+    },
+    {
+     "text": "La tête"
+    },
+    {
+     "text": "La colonne vertébrale"
+    },
+    {
+     "text": "Le cou"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La palpation de sécurité a pour but de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rechercher des preuves de l'infraction"
+    },
+    {
+     "text": "Humilier la personne"
+    },
+    {
+     "text": "Remplacer la fouille judiciaire"
+    },
+    {
+     "text": "Détecter un objet dangereux pour la sécurité",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La palpation de sécurité est réalisée par…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un médecin"
+    },
+    {
+     "text": "N'importe quel gendarme"
+    },
+    {
+     "text": "Une personne du même sexe",
+     "correct": true
+    },
+    {
+     "text": "Un OPJ uniquement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Lors d'une interpellation, l'intervenant doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Masqué"
+    },
+    {
+     "text": "Identifiable comme gendarme (uniforme ou brassard)",
+     "correct": true
+    },
+    {
+     "text": "Seul pour être discret"
+    },
+    {
+     "text": "En civil pour surprendre"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En binôme, pendant qu'un gendarme contrôle la personne, l'autre…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Assure la couverture et la sécurité",
+     "correct": true
+    },
+    {
+     "text": "Discute avec les témoins"
+    },
+    {
+     "text": "Rédige le PV"
+    },
+    {
+     "text": "Reste dans le véhicule"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que sont les moyens de force intermédiaire (BPT, GAI, PIE) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Des outils de signalisation"
+    },
+    {
+     "text": "Des armes létales"
+    },
+    {
+     "text": "Des moyens entre la contrainte à mains nues et l'arme à feu",
+     "correct": true
+    },
+    {
+     "text": "Des moyens réservés au GIGN"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Après une interpellation avec usage de la force, le gendarme doit en rendre compte.",
+   "correct": true,
+   "time": 20
+  }
+ ]
+}

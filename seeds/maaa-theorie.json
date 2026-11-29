@@ -1,0 +1,608 @@
+{
+ "id": "maaa-theorie",
+ "title": "MAAA - Maîtrise avec arme et tir (théorie)",
+ "description": "Partie théorique : cadre légal, menottage, armes, fondamentaux du tir",
+ "author": "Julien Merceron",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Que signifie MAAA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Mise en alerte avant arrestation"
+    },
+    {
+     "text": "Maîtrise avec arme de l'adversaire",
+     "correct": true
+    },
+    {
+     "text": "Méthode d'approche d'un adversaire armé"
+    },
+    {
+     "text": "Manœuvre d'appui armé"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du CSI fixe le cadre commun d'usage des armes par policiers et gendarmes ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L435-1",
+     "correct": true
+    },
+    {
+     "text": "122-5"
+    },
+    {
+     "text": "R434-18"
+    },
+    {
+     "text": "L4123-12"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Les deux conditions cumulatives de l'usage de l'arme (L435-1) :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ordre du chef et sommation"
+    },
+    {
+     "text": "Flagrance et légitime défense"
+    },
+    {
+     "text": "Absolue nécessité et stricte proportionnalité",
+     "correct": true
+    },
+    {
+     "text": "Uniforme et accord de l'OPJ"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de cas d'usage de l'arme l'article L435-1 prévoit-il ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "6"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "5",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Pour l'usage de l'arme au titre de L435-1, le gendarme doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Autorisé par radio"
+    },
+    {
+     "text": "Accompagné d'un OPJ"
+    },
+    {
+     "text": "En uniforme ou porteur des insignes de sa qualité",
+     "correct": true
+    },
+    {
+     "text": "En civil"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Défense d'un lieu ou de personnes confiés (L435-1, 2°) : il faut d'abord…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'accord du maire"
+    },
+    {
+     "text": "Deux sommations faites à haute voix",
+     "correct": true
+    },
+    {
+     "text": "Un tir de semonce"
+    },
+    {
+     "text": "Un ordre écrit"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le 4° de L435-1 (véhicule en refus d'obtempérer) exige en plus que…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le véhicule soit volé"
+    },
+    {
+     "text": "Le refus de s'arrêter suffise"
+    },
+    {
+     "text": "Le conducteur soit sans permis"
+    },
+    {
+     "text": "Les occupants risquent de porter atteinte à des vies dans leur fuite",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le 5° de L435-1 vise…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La fuite d'un contrevenant"
+    },
+    {
+     "text": "Les dégradations"
+    },
+    {
+     "text": "Le vol à l'étalage"
+    },
+    {
+     "text": "Le périple meurtrier (réitération de meurtres)",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du code de la défense, propre aux militaires de la gendarmerie, concerne les zones de défense hautement sensibles ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L435-1"
+    },
+    {
+     "text": "L4137-2"
+    },
+    {
+     "text": "L4111-1"
+    },
+    {
+     "text": "L4123-12",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Les armes de force intermédiaire (AFI) sont utilisées lorsque…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un supérieur est absent"
+    },
+    {
+     "text": "La personne refuse de donner son nom"
+    },
+    {
+     "text": "On veut gagner du temps"
+    },
+    {
+     "text": "La coercition physique est insuffisante ou impossible",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel est une arme de force intermédiaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le pistolet à impulsion électrique",
+     "correct": true
+    },
+    {
+     "text": "La grenade explosive offensive"
+    },
+    {
+     "text": "Le fusil HK G36"
+    },
+    {
+     "text": "Le SIG Sauer SP 2022"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie LBD ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Lance-bombes dispersantes"
+    },
+    {
+     "text": "Lanceur balistique directionnel"
+    },
+    {
+     "text": "Lunette balistique de défense"
+    },
+    {
+     "text": "Lanceur de balles de défense",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie GAI ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Gilet anti-impact"
+    },
+    {
+     "text": "Grenade à action immédiate"
+    },
+    {
+     "text": "Gaz d'alerte individuel"
+    },
+    {
+     "text": "Générateur d'aérosol incapacitant",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Règle de sécurité n°1 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'arme est toujours au cran de sûreté"
+    },
+    {
+     "text": "Toute arme est considérée comme chargée",
+     "correct": true
+    },
+    {
+     "text": "Ne tirer que sur ordre"
+    },
+    {
+     "text": "Vérifier ses munitions chaque matin"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Tant que la décision de tirer n'est pas prise, l'index est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sur la détente sans appuyer"
+    },
+    {
+     "text": "Sur le chien"
+    },
+    {
+     "text": "Le long de la carcasse, hors du pontet",
+     "correct": true
+    },
+    {
+     "text": "Sur l'arrêtoir de culasse"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le canon ne doit jamais être dirigé vers…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La cible de tir"
+    },
+    {
+     "text": "Ce qu'on n'est pas prêt à neutraliser",
+     "correct": true
+    },
+    {
+     "text": "Le sol"
+    },
+    {
+     "text": "Le pare-balles"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Avant de tirer, il faut être sûr de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'heure exacte"
+    },
+    {
+     "text": "Sa cible et de ce qu'il y a autour et derrière",
+     "correct": true
+    },
+    {
+     "text": "Avoir un chargeur plein"
+    },
+    {
+     "text": "La présence d'un témoin"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel N'EST PAS un des fondamentaux du tir ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La prise en main"
+    },
+    {
+     "text": "La visée"
+    },
+    {
+     "text": "La vitesse de dégainage",
+     "correct": true
+    },
+    {
+     "text": "La position"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quels sont les fondamentaux du tir ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Respiration, cri, posture, visée, tenue"
+    },
+    {
+     "text": "Position, prise en main, visée, respiration, lâcher",
+     "correct": true
+    },
+    {
+     "text": "Dégainer, viser, tirer, recharger, ranger"
+    },
+    {
+     "text": "Position, vitesse, puissance, visée, recul"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La prise en main consiste à saisir l'arme…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le plus haut possible sur la crosse, index hors de la détente",
+     "correct": true
+    },
+    {
+     "text": "Avec les deux index sur la détente"
+    },
+    {
+     "text": "Le plus bas possible sur la crosse"
+    },
+    {
+     "text": "Par le canon"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La visée, c'est aligner…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L'épaule et la cible"
+    },
+    {
+     "text": "Les deux yeux sur le canon"
+    },
+    {
+     "text": "Le pied avant et la cible"
+    },
+    {
+     "text": "L'œil, les organes de visée et la cible",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel organe de visée est le plus proche de l'œil ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le guidon"
+    },
+    {
+     "text": "Le pontet"
+    },
+    {
+     "text": "La hausse",
+     "correct": true
+    },
+    {
+     "text": "Le chien"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le lâcher, c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Relâcher la prise en main"
+    },
+    {
+     "text": "Lâcher l'arme après le tir"
+    },
+    {
+     "text": "Une pression progressive sur la queue de détente jusqu'au départ du coup",
+     "correct": true
+    },
+    {
+     "text": "Un coup sec sur la détente"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Dans quel ordre se déroule l'action sur la détente ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Point dur, pré-course, départ du coup"
+    },
+    {
+     "text": "Pré-course, point dur, départ du coup",
+     "correct": true
+    },
+    {
+     "text": "Départ du coup, point dur, pré-course"
+    },
+    {
+     "text": "Pré-course, départ du coup, point dur"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Pour la respiration, on tire de préférence…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "En inspirant fort"
+    },
+    {
+     "text": "En parlant"
+    },
+    {
+     "text": "Pendant une courte pause respiratoire, après une expiration",
+     "correct": true
+    },
+    {
+     "text": "En retenant son souffle une minute"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Après le départ du coup, on maintient position et visée un instant : c'est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La tenue (le suivi)",
+     "correct": true
+    },
+    {
+     "text": "Le recul"
+    },
+    {
+     "text": "La mise en sécurité"
+    },
+    {
+     "text": "La recharge"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Calibre du SIG Sauer SP 2022 en dotation :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "5,56 mm"
+    },
+    {
+     "text": "7,65 mm"
+    },
+    {
+     "text": "9 mm",
+     "correct": true
+    },
+    {
+     "text": ".45 ACP"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Pour mettre l'arme en sécurité, canon dans une direction sûre, on commence par…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ranger l'arme"
+    },
+    {
+     "text": "Retirer le chargeur",
+     "correct": true
+    },
+    {
+     "text": "Fermer la culasse"
+    },
+    {
+     "text": "Appuyer sur la détente"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Après avoir retiré le chargeur, il faut…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Nettoyer le canon"
+    },
+    {
+     "text": "Tirer en l'air"
+    },
+    {
+     "text": "Remettre le chargeur"
+    },
+    {
+     "text": "Ouvrir la culasse et vérifier que la chambre est vide",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Après un usage de l'arme, le gendarme doit…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Quitter les lieux"
+    },
+    {
+     "text": "Prévenir seulement son binôme"
+    },
+    {
+     "text": "Attendre le lendemain pour en parler"
+    },
+    {
+     "text": "Porter secours si besoin et rendre compte immédiatement",
+     "correct": true
+    }
+   ]
+  }
+ ]
+}
