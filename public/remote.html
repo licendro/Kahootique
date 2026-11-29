@@ -36,52 +36,47 @@
   const { $, h, store } = K;
   const app = $('#app');
   const socket = io();
-  let code = store.get('remoteCode', ''), pin = store.get('remotePin', ''), st = null, tick = null;
+  let auth = store.get('remoteAuth', null), st = null, tick = null;
+  let device = store.get('remoteDevice', null);
+  if (!device) {
+    const ua = navigator.userAgent, kind = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : 'Téléphone';
+    device = kind + ' ' + Math.floor(100 + Math.random() * 900); store.set('remoteDevice', device);
+  }
   const send = async (ev, data) => { K.vibrate(25); const r = await K.emit(socket, ev, data); if (r.error) K.toast(r.error); return r; };
 
   socket.on('connect', async () => {
-    if (code && pin) { const r = await K.emit(socket, 'remote:attach', { code, pin }); if (!r.error) return; }
-    if (code) list(); else login();
+    if (auth) { const r = await K.emit(socket, 'remote:attach', auth); if (!r.error) return; store.del('remoteAuth'); auth = null; }
+    login();
   });
   socket.on('disconnect', () => K.toast('Connexion perdue… reconnexion', 3000));
   socket.on('state', s => { K.sync(s.serverNow); if (s.settings) K.setTheme(s.settings.theme); st = s; render(); });
   socket.on('answers', a => { if (!st) return; st.answered = a.answered; st.connected = a.connected; const ids = new Set(a.ids); st.players.forEach(p => p.answered = ids.has(p.id)); render(); });
   socket.on('toast', d => K.toast(d.msg));
+  socket.on('remote:granted', d => { auth = { pin: d.pin, token: d.token }; store.set('remoteAuth', auth); K.vibrate(80); });
+  socket.on('remote:denied', d => { store.del('remoteAuth'); auth = null; login(d.reason); });
 
   function login(msg) {
     st = null; clearInterval(tick);
-    const inp = h('input.input', { type: 'password', placeholder: 'Code secret', autocomplete: 'current-password' });
+    const inp = h('input.input', { inputmode: 'numeric', pattern: '[0-9]*', maxlength: 8, placeholder: 'Code PIN de la partie' });
+    const err = h('p.err', null, msg || '');
     app.replaceChildren(h('div.center', { style: { minHeight: '80dvh' } },
       h('div', { style: { textAlign: 'center' } }, h('div.badge-gend', null, '📱'), h('h1.logo', null, 'Ka', h('span', null, 'hoot'), 'ique', h('small', null, 'Télécommande de l\'animateur'))),
       h('form.card.stack', { onsubmit: async e => {
         e.preventDefault();
-        const r = await K.emit(socket, 'remote:list', { code: inp.value });
+        const r = await K.emit(socket, 'remote:request', { pin: inp.value, device });
         if (r.error) { err.textContent = r.error; return; }
-        code = inp.value; store.set('remoteCode', code); list(r.games);
-      } }, inp, h('button.btn.big', { type: 'submit' }, 'Déverrouiller'), h('p.err', null, msg || '')),
-      h('p.muted', { style: { textAlign: 'center', fontSize: '.85rem' } }, 'Le code est celui de REMOTE_CODE dans le fichier .env du serveur. Il reste enregistré sur ce téléphone.')));
-    const err = app.querySelector('.err');
+        waiting(r.pin);
+      } }, inp, h('button.btn.big', { type: 'submit' }, 'Prendre le contrôle'), err),
+      h('p.muted', { style: { textAlign: 'center', fontSize: '.85rem' } }, 'Tape le PIN affiché sur l\'écran animateur, puis accepte la demande sur le PC.')));
+    setTimeout(() => inp.focus(), 50);
   }
-
-  async function list(games) {
-    st = null; clearInterval(tick);
-    if (!games) {
-      const r = await K.emit(socket, 'remote:list', { code });
-      if (r.error) { store.del('remoteCode'); code = ''; return login(r.error); }
-      games = r.games;
-    }
-    app.replaceChildren(
-      h('div.rhead', null, h('b', null, '📱 Télécommande'), h('button.btn.ghost.small', { onclick: () => { store.del('remoteCode'); code = ''; login(); } }, '🔒 Verrouiller')),
-      h('h2', { style: { margin: '.3rem 0' } }, 'Quelle partie piloter ?'),
-      ...(games.length ? games.map(g => h('button.btn.white', { style: { textAlign: 'left' }, onclick: () => attach(g.pin) },
-        h('b', null, g.title), h('div', { style: { fontWeight: 600, fontSize: '.85rem' } }, `PIN ${g.pin} · ${g.players} joueur(s) · ${g.host ? 'écran animateur ouvert' : 'écran animateur fermé'}`)))
-        : [h('p.muted', null, 'Aucune partie en cours. Lance une partie sur l\'écran animateur (Héberger), puis actualise.')]),
-      h('button.btn.ghost', { onclick: () => list() }, '🔄 Actualiser'));
-  }
-  async function attach(p) {
-    const r = await K.emit(socket, 'remote:attach', { code, pin: p });
-    if (r.error) { K.toast(r.error); return list(); }
-    pin = p; store.set('remotePin', pin);
+  function waiting(pin) {
+    app.replaceChildren(h('div.center', { style: { minHeight: '80dvh', textAlign: 'center' } },
+      h('div.spinner'), h('h2', null, 'En attente de validation'),
+      h('p', null, 'Sur le PC de l\'animateur, clique sur « Autoriser » pour :'),
+      h('div.pill', { style: { fontSize: '1.4rem' } }, device),
+      h('p.muted', null, 'Partie ' + pin),
+      h('button.btn.ghost', { onclick: () => login() }, 'Annuler')));
   }
 
   function render() {
@@ -91,7 +86,7 @@
     const nextLabel = { lobby: '▶ Démarrer', intro: 'Afficher les réponses ▶', question: 'Terminer la question ▶', reveal: st.hasMore ? 'Classement ▶' : '🏆 Podium', leaderboard: st.hasMore ? 'Question suivante ▶' : '🏆 Podium', podium: '' }[ph];
     const timer = h('b', null, '');
     const kids = [
-      h('div.rhead', null, h('span', null, `📱 PIN ${st.pin} · ${st.players.length} joueur(s)`), h('button.btn.ghost.small', { onclick: () => { store.del('remotePin'); pin = ''; list(); } }, '↩ Parties')),
+      h('div.rhead', null, h('span', null, `📱 PIN ${st.pin} · ${st.players.length} joueur(s)`), h('button.btn.ghost.small', { onclick: () => { if (confirm('Quitter la télécommande de cette partie ?')) { store.del('remoteAuth'); auth = null; socket.disconnect(); socket.connect(); } } }, '↩ Quitter')),
     ];
     if (ph === 'lobby') {
       kids.push(h('div.rlist', null, h('b', null, `Salle d'attente : ${st.players.length} joueur(s)`), h('div', null, st.players.map(p => h('span.who', null, K.avatar(st.pin, p, 22), p.name)))));

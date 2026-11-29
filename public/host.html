@@ -94,6 +94,16 @@
     renderBar();
   });
   socket.on('toast', d => K.toast(d.msg));
+  socket.on('remote:ask', d => {
+    K.beep(880, .12, 'triangle', .06);
+    const answer = accept => { send('host:remoteAnswer', { id: d.id, accept }); modal.remove(); };
+    const modal = h('div.modal', null, h('div.card', { style: { textAlign: 'center' } },
+      h('div.big-emoji', null, '📱'), h('h3', null, 'Un téléphone veut piloter la partie'),
+      h('p', null, 'Appareil : ', h('b', null, d.device)),
+      h('p.muted', { style: { fontSize: '.85rem' } }, 'N\'autorise que TON téléphone : la télécommande voit les bonnes réponses. Vérifie que le même nom s\'affiche sur ton écran.'),
+      h('div.row', { style: { justifyContent: 'center' } }, h('button.btn.red', { onclick: () => answer(false) }, '✕ Refuser'), h('button.btn.green', { onclick: () => answer(true) }, '✔ Autoriser'))));
+    document.body.append(modal);
+  });
   socket.on('kicked', d => { K.toast(d.reason, 5000); store.del('hostSession'); st = null; lastKey = ''; setup(); });
 
   /* -------------------- écran de préparation -------------------- */
@@ -418,7 +428,7 @@
     kids.push(h('button.btn.ghost', { onclick: () => toggleDrawer('settings') }, '⚙'));
     if (document.documentElement.requestFullscreen) kids.push(h('button.btn.ghost', { onclick: fullscreen, title: 'Plein écran (F)' }, '⛶'));
     kids.push(h('button.btn.ghost', { onclick: () => { K.muted = !K.muted; store.set('muted', K.muted); if (K.muted) Music.pause(); else musicFor(st.phase); renderBar(); } }, K.muted ? '🔇' : '🔊'));
-    if (st.remotes) kids.push(h('span.btn.ghost', { title: 'Télécommande connectée' }, '📱'));
+    if (st.remotes) kids.push(h('button.btn.ghost', { title: 'Télécommande connectée : cliquer pour lui retirer l\'accès', onclick: () => { if (confirm('Retirer l\'accès à la télécommande ?')) send('host:remoteRevoke'); } }, '📱 ✓'));
     if (ph !== 'podium' && ph !== 'lobby') kids.push(h('button.btn.red', { onclick: () => { if (confirm('Terminer la partie et afficher le podium ?')) send('host:podium'); } }, '🏁 Fin'));
     if (ph === 'podium') {
       if (st.report) kids.push(h('button.btn.white', { onclick: exportCsv }, '📥 Résultats (Excel)'));

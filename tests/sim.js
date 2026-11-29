@@ -184,9 +184,20 @@ function waitFor(getter, pred, ms = 5000, label = '') {
 
   // télécommande : mauvais code refusé, bon code = pilotage + bonne réponse visible
   const rc = ioc(URL, { transports: ['websocket'], forceNew: true }); let rs = null; rc.on('state', s => rs = s);
-  assert.ok((await emit(rc, 'remote:list', { code: 'faux' })).error); pass('télécommande : mauvais code refusé');
-  const gl = await emit(rc, 'remote:list', { code: 'code-secret-test' }); assert.ok(gl.games.some(g => g.pin === c.pin)); pass('télécommande : liste des parties avec le bon code');
-  assert.ok((await emit(rc, 'remote:attach', { code: 'code-secret-test', pin: c.pin })).ok);
+  assert.ok((await emit(rc, 'remote:attach', { pin: c.pin, token: 'invente' })).error); pass('télécommande : faux jeton refusé');
+  // un élève tape le PIN : l'animateur refuse
+  const intrus = ioc(URL, { transports: ['websocket'], forceNew: true }); let denied = false; intrus.on('remote:denied', () => denied = true);
+  const askP = new Promise(r => host.once('remote:ask', r));
+  assert.ok((await emit(intrus, 'remote:request', { pin: c.pin, device: 'Android 123' })).ok);
+  const ask1 = await askP; assert.strictEqual(ask1.device, 'Android 123'); pass('l\'écran animateur reçoit la demande de télécommande');
+  await emit(host, 'host:remoteAnswer', { id: ask1.id, accept: false });
+  await waitFor(() => denied, x => x, 2000, 'refus'); pass('demande refusée par l\'animateur');
+  // ton téléphone tape le PIN : l'animateur accepte
+  let granted = null; rc.on('remote:granted', g => granted = g);
+  const askP2 = new Promise(r => host.once('remote:ask', r));
+  await emit(rc, 'remote:request', { pin: c.pin, device: 'iPhone 427' });
+  await emit(host, 'host:remoteAnswer', { id: (await askP2).id, accept: true });
+  await waitFor(() => granted, x => x && x.token, 2000, 'accord'); pass('télécommande autorisée par l\'animateur');
   await waitFor(() => rs, s => s.role === 'remote' && s.question, 2000, 'remote state'); pass('télécommande reçoit l\'état de la partie');
   assert.ok(rs.question.answers.some(a => a.correct)); pass('la télécommande voit la bonne réponse (en privé)');
   await emit(rc, 'host:explain');

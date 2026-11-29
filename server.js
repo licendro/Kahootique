@@ -503,6 +503,8 @@ function createGame(quiz, settings, hostSocket) {
     locked: false,
     proposals: [],
     remotes: new Set(),
+    remoteTokens: new Set(),
+    remoteAsks: new Map(),
     explainShown: new Set(),
     settings: {
       introSeconds: clampInt(settings && settings.introSeconds, 0, 10, 4),
@@ -929,11 +931,23 @@ io.on('connection', socket => {
       .sort((a, b) => b.createdAt - a.createdAt)
       .map(g => ({ pin: g.pin, title: g.title, players: g.players.size, phase: g.phase, host: !!g.hostSocketId })) });
   });
+  socket.on('remote:request', (data, cb) => {
+    if (limited()) return ack(cb, { error: 'Doucement !' });
+    const g = games.get(String(data.pin || '').replace(/\D/g, ''));
+    if (!g) return ack(cb, { error: 'Aucune partie avec ce code PIN' });
+    if (!g.hostSocketId) return ack(cb, { error: 'L\'écran animateur n\'est pas ouvert' });
+    if (g.remoteAsks.size >= 5) return ack(cb, { error: 'Trop de demandes en attente' });
+    const id = rid(5), device = str(data.device, 40) || 'Téléphone';
+    g.remoteAsks.set(id, socket.id);
+    io.to(g.hostSocketId).emit('remote:ask', { id, device });
+    ack(cb, { ok: true, pin: g.pin });
+  });
   socket.on('remote:attach', (data, cb) => {
     if (limited()) return ack(cb, { error: 'Doucement !' });
-    if (!codeOk(data.code)) { if (++remoteFails >= 5) socket.disconnect(true); return ack(cb, { error: 'Code incorrect' }); }
     const g = games.get(String(data.pin));
     if (!g) return ack(cb, { error: 'Partie introuvable' });
+    const tokenOk = typeof data.token === 'string' && g.remoteTokens.has(data.token);
+    if (!tokenOk && !codeOk(data.code)) { if (++remoteFails >= 5) socket.disconnect(true); return ack(cb, { error: 'Accès refusé' }); }
     const old = games.get(socket.data.remotePin); if (old) old.remotes.delete(socket.id);
     g.remotes.add(socket.id); socket.data.remotePin = g.pin;
     ack(cb, { ok: true, pin: g.pin });
@@ -951,6 +965,22 @@ io.on('connection', socket => {
   });
 
   onHost('host:next', g => next(g));
+  onHost('host:remoteAnswer', (g, d) => {
+    const sid = g.remoteAsks.get(d.id);
+    g.remoteAsks.delete(d.id);
+    const s = sid && io.sockets.sockets.get(sid);
+    if (!s) return;
+    if (!d.accept) { s.emit('remote:denied', { reason: 'L\'animateur a refusé' }); return; }
+    const token = rid(); g.remoteTokens.add(token);
+    const old = games.get(s.data.remotePin); if (old) old.remotes.delete(s.id);
+    g.remotes.add(s.id); s.data.remotePin = g.pin;
+    s.emit('remote:granted', { pin: g.pin, token });
+    broadcast(g);
+  });
+  onHost('host:remoteRevoke', g => {
+    for (const id of g.remotes) { const s = io.sockets.sockets.get(id); if (s) { s.emit('remote:denied', { reason: 'Accès retiré par l\'animateur' }); s.data.remotePin = null; } }
+    g.remotes.clear(); g.remoteTokens.clear(); broadcast(g);
+  });
   // explication de la question (après la révélation, avant la suivante)
   onHost('host:explain', async g => {
     if (!(g.phase === 'reveal' || g.phase === 'leaderboard')) return;
