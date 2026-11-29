@@ -82,6 +82,28 @@ function loadQuizzes() {
     quizzes = {};
   }
   if (!Object.keys(quizzes).length) seedDemo();
+  loadSeeds();
+}
+/** Quiz fournis avec le site (dossier seeds/) : ajoutés ou mis à jour à chaque démarrage. */
+function loadSeeds() {
+  const dir = path.join(__dirname, 'seeds');
+  let files = [];
+  try { files = fs.readdirSync(dir).filter(f => f.endsWith('.json')); } catch { return; }
+  let changed = false;
+  for (const f of files) {
+    try {
+      const raw = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      const id = str(raw.id, 24) || f.replace(/\.json$/, '');
+      const clean = sanitizeQuiz(raw);
+      if (!clean.questions.length) continue;
+      const old = quizzes[id];
+      if (old && !old.seed) continue; // ne jamais écraser un quiz créé par quelqu'un
+      if (old && JSON.stringify(old.questions) === JSON.stringify(clean.questions) && old.title === clean.title) continue;
+      quizzes[id] = { id, editKey: old ? old.editKey : rid(), seed: true, createdAt: old ? old.createdAt : Date.now(), updatedAt: Date.now(), ...clean };
+      changed = true;
+    } catch (e) { console.error('[seed]', f, e.message); }
+  }
+  if (changed) saveQuizzes();
 }
 let saveTimer = null;
 function saveQuizzes() {

@@ -1,0 +1,286 @@
+{
+ "id": "gav-fgip",
+ "title": "GAV — Intervention professionnelle",
+ "description": "Révisions pour l'évaluation GAV — à vérifier avec tes cours",
+ "author": "Kahootique · formation GAV",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Quel article du CSI encadre l'usage des armes par policiers et gendarmes ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L211-9"
+    },
+    {
+     "text": "L435-1",
+     "correct": true
+    },
+    {
+     "text": "122-5"
+    },
+    {
+     "text": "R434-18"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelles sont les deux conditions cumulatives d'usage de l'arme (L435-1) ?",
+   "time": 25,
+   "answers": [
+    {
+     "text": "Uniforme et présence d'un OPJ"
+    },
+    {
+     "text": "Ordre du chef et sommation"
+    },
+    {
+     "text": "Absolue nécessité et stricte proportionnalité",
+     "correct": true
+    },
+    {
+     "text": "Légitime défense et flagrance"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de cas d'usage des armes l'article L435-1 prévoit-il ?",
+   "time": 10,
+   "answers": [
+    {
+     "text": "3"
+    },
+    {
+     "text": "5",
+     "correct": true
+    },
+    {
+     "text": "7"
+    },
+    {
+     "text": "4"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Pour utiliser son arme au titre de L435-1, le gendarme doit être en uniforme ou porter des insignes apparents.",
+   "correct": true,
+   "time": 15
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du code pénal définit la légitime défense ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 122-4"
+    },
+    {
+     "text": "Article 121-3"
+    },
+    {
+     "text": "Article 73"
+    },
+    {
+     "text": "Article 122-5",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Pour la légitime défense, la riposte doit être…",
+   "time": 25,
+   "answers": [
+    {
+     "text": "Nécessaire, simultanée et proportionnée",
+     "correct": true
+    },
+    {
+     "text": "Précédée de deux sommations"
+    },
+    {
+     "text": "Autorisée par un supérieur"
+    },
+    {
+     "text": "Rapide, efficace et définitive"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Règle de sécurité n°1 du maniement des armes :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vérifier ses munitions chaque matin"
+    },
+    {
+     "text": "Ne tirer qu'en cas d'ordre"
+    },
+    {
+     "text": "L'arme est toujours au cran de sûreté"
+    },
+    {
+     "text": "Toute arme doit être considérée comme chargée",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Où doit se trouver l'index tant que la décision de tirer n'est pas prise ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sur le chien"
+    },
+    {
+     "text": "Le long de la carcasse, hors de la détente",
+     "correct": true
+    },
+    {
+     "text": "Sur la détente, sans appuyer"
+    },
+    {
+     "text": "Sur l'arrêtoir de culasse"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le canon de l'arme ne doit jamais être dirigé vers…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ce qu'on ne veut pas atteindre",
+     "correct": true
+    },
+    {
+     "text": "Le sol"
+    },
+    {
+     "text": "Le ciel"
+    },
+    {
+     "text": "Une cible de tir"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle est l'arme de poing individuelle du gendarme ?",
+   "time": 15,
+   "answers": [
+    {
+     "text": "Le HK416"
+    },
+    {
+     "text": "Le SIG Sauer SP 2022",
+     "correct": true
+    },
+    {
+     "text": "Le MAS 1950"
+    },
+    {
+     "text": "Le Beretta 92"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Selon l'article 803 du CPP, une personne peut être menottée si elle est…",
+   "time": 25,
+   "answers": [
+    {
+     "text": "Interpellée, dans tous les cas"
+    },
+    {
+     "text": "Mineure"
+    },
+    {
+     "text": "Placée en vérification d'identité, systématiquement"
+    },
+    {
+     "text": "Dangereuse ou susceptible de prendre la fuite",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie MSAA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Maîtrise sous autorité d'un agent"
+    },
+    {
+     "text": "Mesure de sécurité armée active"
+    },
+    {
+     "text": "Maîtrise sans arme de l'adversaire",
+     "correct": true
+    },
+    {
+     "text": "Mise en sécurité avant arrestation"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "La fouille d'une personne est une palpation de sécurité que tout APJA peut faire librement.",
+   "correct": false,
+   "time": 15
+  },
+  {
+   "type": "qcm",
+   "text": "Comment appelle-t-on le « taser » ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Lanceur de balles de défense"
+    },
+    {
+     "text": "Pistolet à impulsion électrique",
+     "correct": true
+    },
+    {
+     "text": "Générateur d'aérosol incapacitant"
+    },
+    {
+     "text": "Bâton de protection télescopique"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Avant de disperser par la force un attroupement, combien de sommations faut-il ?",
+   "time": 10,
+   "answers": [
+    {
+     "text": "3"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "Aucune"
+    },
+    {
+     "text": "2",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Le refus d'obtempérer est une simple contravention.",
+   "correct": false,
+   "time": 15
+  }
+ ]
+}

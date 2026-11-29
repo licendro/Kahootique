@@ -1,0 +1,340 @@
+{
+ "id": "gav-apja",
+ "title": "GAV — APJA (procédure pénale)",
+ "description": "Révisions pour l'évaluation GAV — à vérifier avec tes cours",
+ "author": "Kahootique · formation GAV",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Quel article du CPP donne aux GAV la qualité d'agent de police judiciaire adjoint ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 21",
+     "correct": true
+    },
+    {
+     "text": "Article 20"
+    },
+    {
+     "text": "Article 53"
+    },
+    {
+     "text": "Article 16"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Sous la direction de qui la police judiciaire est-elle exercée ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le maire"
+    },
+    {
+     "text": "Le procureur de la République",
+     "correct": true
+    },
+    {
+     "text": "Le commandant de brigade"
+    },
+    {
+     "text": "Le préfet"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle est la mission première de l'APJA envers les OPJ ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les seconder dans leurs fonctions",
+     "correct": true
+    },
+    {
+     "text": "Les remplacer en leur absence"
+    },
+    {
+     "text": "Diriger leurs enquêtes"
+    },
+    {
+     "text": "Les contrôler"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelles sont les trois catégories d'infractions ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Crimes, délits, infractions"
+    },
+    {
+     "text": "Crimes, délits, amendes"
+    },
+    {
+     "text": "Crimes, délits, contraventions",
+     "correct": true
+    },
+    {
+     "text": "Délits, fautes, contraventions"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle juridiction juge les délits ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le tribunal administratif"
+    },
+    {
+     "text": "Le tribunal de police"
+    },
+    {
+     "text": "La cour d'assises"
+    },
+    {
+     "text": "Le tribunal correctionnel",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle juridiction juge les contraventions ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le conseil de prud'hommes"
+    },
+    {
+     "text": "Le tribunal correctionnel"
+    },
+    {
+     "text": "La cour d'assises"
+    },
+    {
+     "text": "Le tribunal de police",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Combien existe-t-il de classes de contraventions ?",
+   "time": 10,
+   "answers": [
+    {
+     "text": "5",
+     "correct": true
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "3"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du CPP définit la flagrance ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 53",
+     "correct": true
+    },
+    {
+     "text": "Article 78-2"
+    },
+    {
+     "text": "Article 73"
+    },
+    {
+     "text": "Article 63"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un crime ou délit flagrant, c'est une infraction qui…",
+   "time": 25,
+   "answers": [
+    {
+     "text": "Se commet actuellement ou vient de se commettre",
+     "correct": true
+    },
+    {
+     "text": "A été commise il y a moins de 8 jours"
+    },
+    {
+     "text": "Est punie de plus de 5 ans de prison"
+    },
+    {
+     "text": "A été dénoncée par un témoin"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article permet à toute personne d'appréhender l'auteur d'un crime ou délit flagrant puni d'emprisonnement ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 73 du CPP",
+     "correct": true
+    },
+    {
+     "text": "Article 21 du CPP"
+    },
+    {
+     "text": "Article 122-5 du code pénal"
+    },
+    {
+     "text": "Article 803 du CPP"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Un APJA peut décider seul de placer une personne en garde à vue.",
+   "correct": false,
+   "time": 15
+  },
+  {
+   "type": "qcm",
+   "text": "Durée initiale maximale d'une garde à vue (droit commun) ?",
+   "time": 10,
+   "answers": [
+    {
+     "text": "12 heures"
+    },
+    {
+     "text": "4 heures"
+    },
+    {
+     "text": "24 heures",
+     "correct": true
+    },
+    {
+     "text": "48 heures"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du CPP encadre les contrôles d'identité ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 21"
+    },
+    {
+     "text": "Article 78-2",
+     "correct": true
+    },
+    {
+     "text": "Article 63"
+    },
+    {
+     "text": "Article 53"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Durée maximale d'une vérification d'identité ?",
+   "time": 10,
+   "answers": [
+    {
+     "text": "24 heures"
+    },
+    {
+     "text": "2 heures"
+    },
+    {
+     "text": "6 heures"
+    },
+    {
+     "text": "4 heures",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Délai de prescription de l'action publique pour un délit ?",
+   "time": 15,
+   "answers": [
+    {
+     "text": "6 ans",
+     "correct": true
+    },
+    {
+     "text": "20 ans"
+    },
+    {
+     "text": "3 ans"
+    },
+    {
+     "text": "1 an"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Délai de prescription de l'action publique pour un crime (droit commun) ?",
+   "time": 15,
+   "answers": [
+    {
+     "text": "20 ans",
+     "correct": true
+    },
+    {
+     "text": "10 ans"
+    },
+    {
+     "text": "6 ans"
+    },
+    {
+     "text": "30 ans"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Les APJA doivent rendre compte à leurs chefs des crimes, délits et contraventions dont ils ont connaissance.",
+   "correct": true,
+   "time": 15
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article du CPP pose le secret de l'enquête et de l'instruction ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 75"
+    },
+    {
+     "text": "Article 1"
+    },
+    {
+     "text": "Article 11",
+     "correct": true
+    },
+    {
+     "text": "Article 40"
+    }
+   ]
+  }
+ ]
+}

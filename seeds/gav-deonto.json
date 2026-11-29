@@ -1,0 +1,272 @@
+{
+ "id": "gav-deonto",
+ "title": "GAV — Déontologie",
+ "description": "Révisions pour l'évaluation GAV — à vérifier avec tes cours",
+ "author": "Kahootique · formation GAV",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Dans quel code figure le code de déontologie de la police et de la gendarmerie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le code pénal"
+    },
+    {
+     "text": "Le code de la sécurité intérieure",
+     "correct": true
+    },
+    {
+     "text": "Le code de procédure pénale"
+    },
+    {
+     "text": "Le code de la défense"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Depuis quand ce code commun est-il en vigueur ?",
+   "time": 15,
+   "answers": [
+    {
+     "text": "1er janvier 2014",
+     "correct": true
+    },
+    {
+     "text": "1er janvier 2017"
+    },
+    {
+     "text": "1er janvier 2009"
+    },
+    {
+     "text": "1er janvier 1986"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quels articles forment le code de déontologie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "R434-1 à R434-33",
+     "correct": true
+    },
+    {
+     "text": "Articles 1 à 33 du CPP"
+    },
+    {
+     "text": "L435-1 à L435-5"
+    },
+    {
+     "text": "R211-1 à R211-30"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "L'emploi de la force n'est autorisé que si…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La personne refuse de parler"
+    },
+    {
+     "text": "Un supérieur est présent"
+    },
+    {
+     "text": "Il est nécessaire et proportionné",
+     "correct": true
+    },
+    {
+     "text": "La personne est connue des services"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Face à un ordre manifestement illégal et compromettant gravement un intérêt public, le gendarme…",
+   "time": 25,
+   "answers": [
+    {
+     "text": "Doit l'exécuter puis rendre compte"
+    },
+    {
+     "text": "Doit l'exécuter sans discuter"
+    },
+    {
+     "text": "N'est pas tenu d'y obéir",
+     "correct": true
+    },
+    {
+     "text": "Demande l'avis de ses collègues"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Toute personne appréhendée est placée sous la protection des forces de l'ordre et préservée de toute violence.",
+   "correct": true,
+   "time": 15
+  },
+  {
+   "type": "qcm",
+   "text": "Une palpation de sécurité est pratiquée par…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un OPJ uniquement"
+    },
+    {
+     "text": "N'importe quel gendarme"
+    },
+    {
+     "text": "Une personne du même sexe",
+     "correct": true
+    },
+    {
+     "text": "Un médecin"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Sans signalement précis, un contrôle d'identité peut se fonder sur l'apparence physique de la personne.",
+   "correct": false,
+   "time": 15
+  },
+  {
+   "type": "qcm",
+   "text": "Comment s'appelle le numéro d'identification individuel porté sur l'uniforme ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le code OPJ"
+    },
+    {
+     "text": "Le NIGEND"
+    },
+    {
+     "text": "Le matricule FAED"
+    },
+    {
+     "text": "Le RIO",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Le code de déontologie prévoit l'usage du vouvoiement envers la population.",
+   "correct": true,
+   "time": 15
+  },
+  {
+   "type": "qcm",
+   "text": "Quel principe interdit d'accepter un avantage lié à ses fonctions ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La neutralité"
+    },
+    {
+     "text": "La disponibilité"
+    },
+    {
+     "text": "Le discernement"
+    },
+    {
+     "text": "La probité",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle autorité indépendante peut être saisie par un citoyen pour un manquement déontologique ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le procureur général"
+    },
+    {
+     "text": "Le maire"
+    },
+    {
+     "text": "Le Défenseur des droits",
+     "correct": true
+    },
+    {
+     "text": "Le préfet"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle inspection contrôle les gendarmes ?",
+   "time": 15,
+   "answers": [
+    {
+     "text": "L'IGA"
+    },
+    {
+     "text": "L'IGPN"
+    },
+    {
+     "text": "La CNIL"
+    },
+    {
+     "text": "L'IGGN",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le gendarme agit avec impartialité : cela signifie…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Obéir à tous les ordres"
+    },
+    {
+     "text": "Traiter chacun de la même façon",
+     "correct": true
+    },
+    {
+     "text": "Ne jamais donner son avis"
+    },
+    {
+     "text": "Être neutre politiquement en service seulement"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Le secret professionnel ne s'applique plus une fois le service terminé.",
+   "correct": false,
+   "time": 15
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle obligation impose de rester mesuré dans l'expression publique de ses opinions ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le secret professionnel"
+    },
+    {
+     "text": "La loyauté"
+    },
+    {
+     "text": "La disponibilité"
+    },
+    {
+     "text": "Le devoir de réserve",
+     "correct": true
+    }
+   ]
+  }
+ ]
+}

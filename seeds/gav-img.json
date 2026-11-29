@@ -1,0 +1,326 @@
+{
+ "id": "gav-img",
+ "title": "GAV — Instruction militaire générale",
+ "description": "Révisions pour l'évaluation GAV — à vérifier avec tes cours",
+ "author": "Kahootique · formation GAV",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Quelle est la devise de la gendarmerie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Honneur et Patrie"
+    },
+    {
+     "text": "Liberté, Égalité, Fraternité"
+    },
+    {
+     "text": "Pour la Patrie, l'Honneur et le Droit",
+     "correct": true
+    },
+    {
+     "text": "Servir et protéger"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle inscription figure sur les drapeaux et étendards des armées ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Honneur et Patrie",
+     "correct": true
+    },
+    {
+     "text": "Pour la Patrie, l'Honneur et le Droit"
+    },
+    {
+     "text": "Liberté, Égalité, Fraternité"
+    },
+    {
+     "text": "Toujours prêt"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel est l'ancêtre de la gendarmerie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La garde nationale"
+    },
+    {
+     "text": "Les mousquetaires"
+    },
+    {
+     "text": "La maréchaussée",
+     "correct": true
+    },
+    {
+     "text": "La police royale"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En quelle année la maréchaussée devient-elle gendarmerie nationale ?",
+   "time": 15,
+   "answers": [
+    {
+     "text": "1789"
+    },
+    {
+     "text": "1815"
+    },
+    {
+     "text": "1791",
+     "correct": true
+    },
+    {
+     "text": "1870"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Depuis 2009, la gendarmerie est rattachée au ministère…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Des Armées"
+    },
+    {
+     "text": "De l'Économie"
+    },
+    {
+     "text": "De la Justice"
+    },
+    {
+     "text": "De l'Intérieur",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Depuis son rattachement au ministère de l'Intérieur, la gendarmerie a perdu son statut militaire.",
+   "correct": false,
+   "time": 15
+  },
+  {
+   "type": "qcm",
+   "text": "Qui est le chef des armées ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le ministre des Armées"
+    },
+    {
+     "text": "Le Président de la République",
+     "correct": true
+    },
+    {
+     "text": "Le Premier ministre"
+    },
+    {
+     "text": "Le chef d'état-major des armées"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui est la sainte patronne des gendarmes ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sainte Geneviève",
+     "correct": true
+    },
+    {
+     "text": "Jeanne d'Arc"
+    },
+    {
+     "text": "Sainte Barbe"
+    },
+    {
+     "text": "Sainte Thérèse"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel est l'emblème de la gendarmerie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le glaive ailé"
+    },
+    {
+     "text": "Le coq gaulois"
+    },
+    {
+     "text": "L'ancre de marine"
+    },
+    {
+     "text": "La grenade enflammée",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel grade de sous-officier vient juste après « gendarme » ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Maréchal des logis-chef",
+     "correct": true
+    },
+    {
+     "text": "Adjudant"
+    },
+    {
+     "text": "Brigadier"
+    },
+    {
+     "text": "Major"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel est le grade de sous-officier le plus élevé ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Maréchal des logis-chef"
+    },
+    {
+     "text": "Adjudant"
+    },
+    {
+     "text": "Major",
+     "correct": true
+    },
+    {
+     "text": "Adjudant-chef"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En gendarmerie, quel grade remplace « commandant » ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Chef de bataillon"
+    },
+    {
+     "text": "Capitaine de frégate"
+    },
+    {
+     "text": "Lieutenant-colonel"
+    },
+    {
+     "text": "Chef d'escadron",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel est le premier grade d'officier ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Capitaine"
+    },
+    {
+     "text": "Sous-lieutenant",
+     "correct": true
+    },
+    {
+     "text": "Aspirant"
+    },
+    {
+     "text": "Lieutenant"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel grade GAV vient juste après gendarme adjoint de 1re classe ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Brigadier",
+     "correct": true
+    },
+    {
+     "text": "Brigadier-chef"
+    },
+    {
+     "text": "Maréchal des logis"
+    },
+    {
+     "text": "Caporal"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle composante assure les honneurs et la sécurité des hautes institutions à Paris ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le GIGN"
+    },
+    {
+     "text": "La garde républicaine",
+     "correct": true
+    },
+    {
+     "text": "La gendarmerie maritime"
+    },
+    {
+     "text": "La gendarmerie mobile"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie DGGN ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Direction des gendarmes du gouvernement national"
+    },
+    {
+     "text": "Division générale de la garde nationale"
+    },
+    {
+     "text": "Délégation générale de la gendarmerie nationale"
+    },
+    {
+     "text": "Direction générale de la gendarmerie nationale",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Un militaire peut adhérer à un syndicat professionnel.",
+   "correct": false,
+   "time": 15
+  },
+  {
+   "type": "vf",
+   "text": "Les militaires ont le droit de grève.",
+   "correct": false,
+   "time": 15
+  }
+ ]
+}
