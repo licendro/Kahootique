@@ -1,7 +1,7 @@
 {
  "id": "maaa-theorie",
  "title": "MAAA - Maîtrise avec arme, règles de sécurité et tir (théorie)",
- "description": "Cadre légal, armes de force intermédiaire, règles fondamentales de sécurité (1 et 2), technique de tir",
+ "description": "Cadre légal, armes de force intermédiaire, règles de sécurité, technique de tir, sigles VEP / AMER / REST (d'après le cours)",
  "author": "Julien Merceron",
  "questions": [
   {
@@ -573,6 +573,352 @@
     {
      "text": "Porter secours si besoin et rendre compte immédiatement",
      "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Tir : que signifie le sigle VEP ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vérification, Enquête, Procédure"
+    },
+    {
+     "text": "Vérification, Environnement, Protection",
+     "correct": true
+    },
+    {
+     "text": "Visée, Exécution, Pression"
+    },
+    {
+     "text": "Vigilance, Engagement, Position"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "VEP : le V (Vérification) consiste à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Verbaliser l'adversaire"
+    },
+    {
+     "text": "Vider son arme"
+    },
+    {
+     "text": "Visualiser la cible et son arme",
+     "correct": true
+    },
+    {
+     "text": "Vérifier son chargeur uniquement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "VEP : le E (Environnement) consiste à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Engager le tir sans attendre"
+    },
+    {
+     "text": "Regarder derrière la cible, ses collègues et les alentours",
+     "correct": true
+    },
+    {
+     "text": "Évacuer les témoins"
+    },
+    {
+     "text": "Économiser ses munitions"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "VEP : que signifie le P ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Procédure"
+    },
+    {
+     "text": "Protection",
+     "correct": true
+    },
+    {
+     "text": "Position"
+    },
+    {
+     "text": "Pression"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie le sigle AMER ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Approche, Maîtrise, Escorte, Rapport"
+    },
+    {
+     "text": "Alerte, Mise en joue, Engagement, Riposte"
+    },
+    {
+     "text": "Atteinte, Menace, Environnement, dernier Recours",
+     "correct": true
+    },
+    {
+     "text": "Arme, Munition, Étui, Recharge"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "AMER : que signifie le A ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Arme"
+    },
+    {
+     "text": "Approche"
+    },
+    {
+     "text": "Atteinte",
+     "correct": true
+    },
+    {
+     "text": "Alerte"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "AMER : que signifie le M ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Menace",
+     "correct": true
+    },
+    {
+     "text": "Maîtrise"
+    },
+    {
+     "text": "Mise en joue"
+    },
+    {
+     "text": "Munition"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "AMER : que signifie le E ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Escorte"
+    },
+    {
+     "text": "Engagement"
+    },
+    {
+     "text": "Étui"
+    },
+    {
+     "text": "Environnement",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "AMER : que signifie le R ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Riposte"
+    },
+    {
+     "text": "Recharge"
+    },
+    {
+     "text": "Dernier recours",
+     "correct": true
+    },
+    {
+     "text": "Rapport"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Selon AMER, l'usage de l'arme est un dernier recours.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "REST : que signifie le R ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rendre compte"
+    },
+    {
+     "text": "Recharger son arme"
+    },
+    {
+     "text": "Respecter les fondamentaux",
+     "correct": true
+    },
+    {
+     "text": "Riposter immédiatement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "REST : que signifie le E ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Éviter d'exposer du personnel inutilement",
+     "correct": true
+    },
+    {
+     "text": "Économiser les munitions"
+    },
+    {
+     "text": "Évacuer la zone"
+    },
+    {
+     "text": "Engager le tir en premier"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "REST : le S dit que si les fondamentaux ne sont pas respectés, il faut…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Arrêter immédiatement"
+    },
+    {
+     "text": "Attendre des renforts sans bouger"
+    },
+    {
+     "text": "Tirer en l'air"
+    },
+    {
+     "text": "Dynamiser l'action",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "REST : que signifie le T ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Tirer sur toute menace"
+    },
+    {
+     "text": "Transmettre l'alerte au CORG"
+    },
+    {
+     "text": "Traiter de zone de danger en zone de danger",
+     "correct": true
+    },
+    {
+     "text": "Temporiser jusqu'à l'arrivée du GIGN"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel sigle contient « dernier recours » ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "VEP"
+    },
+    {
+     "text": "REST"
+    },
+    {
+     "text": "AMER",
+     "correct": true
+    },
+    {
+     "text": "Aucun"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel sigle contient « Protection » ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Aucun"
+    },
+    {
+     "text": "VEP",
+     "correct": true
+    },
+    {
+     "text": "AMER"
+    },
+    {
+     "text": "REST"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel sigle dit de traiter de zone de danger en zone de danger ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "AMER"
+    },
+    {
+     "text": "REST",
+     "correct": true
+    },
+    {
+     "text": "Aucun"
+    },
+    {
+     "text": "VEP"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel sigle rappelle d'éviter d'exposer du personnel inutilement ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "VEP"
+    },
+    {
+     "text": "REST",
+     "correct": true
+    },
+    {
+     "text": "AMER"
+    },
+    {
+     "text": "Aucun"
     }
    ]
   }
