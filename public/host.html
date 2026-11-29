@@ -52,7 +52,8 @@
     st.answered = a.answered; st.connected = a.connected;
     const el = $('#answered'); if (el) el.textContent = a.answered;
     const ec = $('#connected'); if (ec) ec.textContent = `sur ${a.connected}`;
-    if (drawerKind === 'players') { const ids = new Set(a.ids); st.players.forEach(p => p.answered = ids.has(p.id)); openDrawer('players'); }
+    { const ids = new Set(a.ids); st.players.forEach(p => p.answered = ids.has(p.id)); }
+    if (drawerKind === 'players') openDrawer('players');
   });
   socket.on('toast', d => K.toast(d.msg));
   socket.on('kicked', d => { K.toast(d.reason, 5000); store.del('hostSession'); st = null; lastKey = ''; setup(); });
@@ -84,24 +85,25 @@
     main.replaceChildren(h('div.wrap', { style: { width: '100%' } },
       h('div', { style: { textAlign: 'center' } }, h('div.badge-gend', null, '🫡')),
       h('h1.logo', { style: { marginBottom: '1rem' } }, 'Ka', h('span', null, 'hoot'), 'ique', h('small', null, K.theme === 'gendarmerie' ? 'Poste de commandement de l\'animateur' : 'Mode animateur')),
-      h('div.card', { style: { marginBottom: '1rem' } },
-        h('h3', { style: { marginTop: 0 } }, '⚡ Partie rapide avec l\'IA'),
-        cfg.ai ? h('div.stack', { style: { maxWidth: 'none' } }, aiTheme,
-          h('div.row', null, aiCount, aiDiff, h('label.row', null, aiTf, 'Ajouter des Vrai/Faux')), aiBtn, aiErr, h('p.ai-warn', null, K.AI_WARN))
-          : h('p.muted', null, 'IA non configurée sur le serveur (clé ANTHROPIC_API_KEY manquante dans .env).')),
-      h('div.card', { style: { marginBottom: '1rem' } },
-        h('h3', { style: { marginTop: 0 } }, '⚙️ Réglages de la partie'),
+      h('details.card', { style: { marginBottom: '1rem' } },
+        h('summary', { style: { fontWeight: 800, cursor: 'pointer' } }, '⚙️ Réglages de la partie (thème, chrono…)'),
         h('label.switch', null, h('span', null, 'Thème'), themeSel),
         h('label.switch', null, h('span', null, 'Temps d\'affichage de la question avant les réponses'), intro),
-        h('label.switch', null, h('span', null, 'Chrono de toutes les questions'), tov),
+        h('label.switch', null, h('span', null, 'Chrono de toutes les questions (« Celui du quiz » garde les durées choisies par l\'auteur)'), tov),
         chk('showOnPhone', 'Afficher la question et les réponses sur les téléphones'),
         chk('shuffle', 'Mélanger l\'ordre des questions'),
         chk('allowProposals', 'Les joueurs peuvent proposer des questions dans la salle d\'attente'),
         chk('allowAvatars', 'Les joueurs peuvent mettre une photo de profil'),
         chk('autoNext', 'Enchaîner automatiquement (sans cliquer sur Suivant)')),
-      h('div.row', { style: { justifyContent: 'space-between', margin: '1.2rem 0 .6rem' } },
-        h('h2', { style: { margin: 0 } }, 'Tous les quiz (créés par tout le monde)'), h('a.btn.white.small', { href: '/create' }, '➕ Créer un quiz')),
-      list));
+      h('div.row', { style: { justifyContent: 'space-between', margin: '.6rem 0 .6rem' } },
+        h('h2', { style: { margin: 0 } }, 'Choisis un quiz à lancer'), h('a.btn.white.small', { href: '/create' }, '➕ Créer un quiz')),
+      list,
+      h('details.card', { style: { margin: '1rem 0' } },
+        h('summary', { style: { fontWeight: 800, cursor: 'pointer' } }, '⚡ Partie rapide avec l\'IA'),
+        cfg.ai ? h('div.stack', { style: { maxWidth: 'none', marginTop: '.6rem' } }, aiTheme,
+          h('div.row', null, aiCount, aiDiff, h('label.row', null, aiTf, 'Ajouter des Vrai/Faux')), aiBtn, aiErr, h('p.ai-warn', null, K.AI_WARN))
+          : h('p.muted', null, 'IA non configurée sur le serveur (clé ANTHROPIC_API_KEY manquante dans .env).')),
+    ));
 
     async function quickAI() {
       aiErr.textContent = '';
@@ -154,8 +156,14 @@
   }
 
   /* -------------------- rendu de la partie -------------------- */
+  let lastPhase = null;
   function render() {
     if (!st) return;
+    if (lastPhase !== null && st.phase !== lastPhase) {
+      if (drawerKind) closeDrawer();
+      if (st.phase !== 'podium') document.querySelectorAll('canvas').forEach(c => c.remove());
+    }
+    lastPhase = st.phase;
     renderBar();
     if (drawerKind) openDrawer(drawerKind);
     const key = [st.pin, st.phase, st.qIndex, st.paused, st.locked, st.qCount,
@@ -165,6 +173,10 @@
     lastKey = key;
     clearInterval(tick);
     $('#gyro').classList.toggle('hidden', st.phase !== 'question' || st.paused);
+    let corner = document.getElementById('pin-corner');
+    if (!corner) { corner = h('div#pin-corner.pin-corner'); document.body.append(corner); }
+    corner.textContent = `${(cfg.publicUrl || location.origin).replace(/^https?:\/\//, '')} · PIN ${st.pin.replace(/(\d{3})(\d+)/, '$1 $2')}`;
+    corner.classList.toggle('hidden', st.phase === 'lobby' || st.phase === 'podium' || st.locked);
     main.replaceChildren((views[st.phase] || views.lobby)());
     updateLive();
   }
@@ -223,7 +235,8 @@
         h('div.hq-mid', null, timer,
           h('div', { style: { textAlign: 'center', opacity: .8 } }, `${st.qIndex + 1} / ${st.qCount}`, q.points === 'double' ? h('div', null, '⚡ x2') : null),
           h('div.answered-box', null, h('span#answered', null, st.answered), h('small', null, K.t('answers')), h('small#connected', null, `sur ${st.connected}`))),
-        answersGrid(q, false));
+        answersGrid(q, false),
+        st.paused ? h('div.pause-banner', null, '⏸ PAUSE') : null);
     },
     reveal() {
       const q = st.question;
@@ -238,8 +251,8 @@
       const correctN = st.players.filter(p => p.last && p.last.correct).length;
       return h('div', { style: { display: 'flex', flexDirection: 'column', flex: 1 } },
         h('div.hq-head', null, h('div.hq-text', null, q.text)),
-        h('div', { style: { textAlign: 'center', margin: '.3rem 0 1rem', opacity: .9 } },
-          `${correctN} bonne${correctN > 1 ? 's' : ''} réponse${correctN > 1 ? 's' : ''} sur ${st.players.length} joueur${st.players.length > 1 ? 's' : ''}`),
+        h('div.reveal-stat', null, h('b', null, (st.players.length ? Math.round(correctN / st.players.length * 100) : 0) + ' %'),
+          ` de bonnes réponses (${correctN} sur ${st.players.length})`),
         chart, h('div', { style: { height: '1rem' } }), answersGrid(q, true));
     },
     leaderboard() {
@@ -293,7 +306,10 @@
         [4200, () => { p2.classList.add('on'); K.beep(659, .25, 'triangle', .07); }],
         [5600, () => { drum.textContent = '🥁 Et le grand vainqueur est…'; for (let i = 0; i < 14; i++) setTimeout(() => K.beep(110 + (i % 2) * 20, .06, 'square', .04), i * 90); }],
         [7200, () => {
-          p1.classList.add('on'); drum.textContent = p[0] ? `🎉 Bravo ${p[0].name} !` : '';
+          p1.classList.add('on');
+          if (!p[0] || p[0].score === 0) { drum.textContent = '😅 Personne n\'a marqué de points… on révise et on recommence !'; return; }
+          const tied = p.filter(x => x.score === p[0].score).map(x => x.name);
+          drum.textContent = tied.length > 1 ? `🎉 Ex æquo : ${tied.join(' et ')} !` : `🎉 Bravo ${p[0].name} !`;
           K.confetti(6000);
           if (K.theme === 'gendarmerie') K.siren(2); else [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => K.beep(f, .3, 'triangle', .07), i * 150));
         }],
@@ -331,7 +347,7 @@
       kids.push(B('+10 s', 'host:addTime', 'ghost', { seconds: 10 }), B('−5 s', 'host:addTime', 'ghost', { seconds: -5 }));
       kids.push(h('button.btn.ghost', { onclick: timerDialog }, '⏱ Chrono'));
     }
-    if (ph !== 'podium' && ph !== 'lobby') kids.push(B('⏭ Passer', 'host:skip', 'ghost', null, { title: 'Passer cette question sans points (S)' }));
+    if (live) kids.push(B('⏭ Passer', 'host:skip', 'ghost', null, { title: 'Passer cette question sans points (S)' }));
     if (ph === 'lobby') kids.push(h('button.btn.ghost', { onclick: () => send('host:lock', { locked: !st.locked }) }, st.locked ? '🔓 Déverrouiller' : '🔒 Verrouiller'));
     if (nextLabel) kids.push(h('button.btn.white', { onclick: () => send('host:next'), disabled: ph === 'lobby' && !st.players.length || null, title: 'Espace' }, nextLabel));
     kids.push(h('button.btn.ghost', { onclick: () => toggleDrawer('questions') }, '☰ Questions'));
@@ -342,7 +358,8 @@
     kids.push(h('button.btn.ghost', { onclick: () => { K.muted = !K.muted; store.set('muted', K.muted); renderBar(); } }, K.muted ? '🔇' : '🔊'));
     if (ph !== 'podium' && ph !== 'lobby') kids.push(h('button.btn.red', { onclick: () => { if (confirm('Terminer la partie et afficher le podium ?')) send('host:podium'); } }, '🏁 Fin'));
     if (ph === 'podium') {
-      kids.push(h('button.btn.green', { onclick: () => send('host:restart') }, '🔁 Rejouer (mêmes joueurs)'));
+      if (st.report) kids.push(h('button.btn.white', { onclick: exportCsv }, '📥 Résultats (Excel)'));
+      kids.push(h('button.btn.green', { onclick: () => { if (confirm('Relancer une partie avec les mêmes joueurs ? Les scores repartent à zéro.')) send('host:restart'); } }, '🔁 Rejouer (mêmes joueurs)'));
       kids.push(h('button.btn.red', { onclick: () => { send('host:close'); store.del('hostSession'); st = null; lastKey = ''; setup(); } }, '✖ Fermer la partie'));
     }
     bar.replaceChildren(...kids);
@@ -357,6 +374,18 @@
     if (!played || confirm('Rejouer la question précédente ? Les points qu\'elle avait donnés seront retirés.')) send('host:prev');
   }
 
+  function exportCsv() {
+    const r = st.report, esc = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const lines = [['Rang', 'Joueur', 'Score', 'Bonnes réponses', ...r.questions.map((q, i) => 'Q' + (i + 1))].map(esc).join(';')];
+    for (const p of r.players) lines.push([p.rank, p.name, p.score, p.good + '/' + r.questions.length, ...p.marks].map(esc).join(';'));
+    lines.push('');
+    lines.push(['', 'Taux de réussite par question', '', '', ...r.questions.map(q => q.rate + ' %')].map(esc).join(';'));
+    lines.push('');
+    r.questions.forEach((q, i) => lines.push([('Q' + (i + 1)), q.text, q.rate + ' %'].map(esc).join(';')));
+    const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: `kahootique-${K.norm(st.title).replace(/[^a-z0-9\- ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 50)}-${new Date().toISOString().slice(0, 10)}.csv` });
+    document.body.append(a); a.click(); a.remove();
+  }
   function timerDialog() {
     const inp = h('input.input', { type: 'number', min: 1, max: 600, value: Math.ceil(K.remainingMs(st) / 1000) });
     const set = s => { send('host:setRemaining', { seconds: s }); modal.remove(); };
@@ -441,7 +470,7 @@
     if (!st || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('.modal')) return;
     if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (st.phase !== 'podium' && !(st.phase === 'lobby' && !st.players.length)) send('host:next'); }
     else if (e.key === 'p' || e.key === 'P') send(st.paused ? 'host:unpause' : 'host:pause');
-    else if ((e.key === 's' || e.key === 'S') && !(st.phase === 'lobby' && !st.players.length) && st.phase !== 'podium') send('host:skip');
+    else if ((e.key === 's' || e.key === 'S') && (st.phase === 'intro' || st.phase === 'question')) send('host:skip');
     else if ((e.key === 'z' || e.key === 'Z') && st.phase !== 'podium' && st.phase !== 'lobby') goPrev();
     else if (e.key === 'f' || e.key === 'F') fullscreen();
   });

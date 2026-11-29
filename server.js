@@ -623,7 +623,7 @@ function nextUnplayedOrPodium(g) {
   return i >= 0 ? goToQuestion(g, i) : podium(g);
 }
 function skip(g) {
-  if (g.phase === 'lobby') return goToQuestion(g, 0);
+  if (g.phase === 'lobby') return;
   if (g.phase === 'intro' || g.phase === 'question') {
     clearTimer(g);
     g.skipped.add(g.qIndex);
@@ -738,6 +738,15 @@ function hostView(g) {
       last: p.results[g.qIndex] ? { correct: p.results[g.qIndex].correct, points: p.results[g.qIndex].points } : null,
     })),
     locked: g.locked, settings: g.settings, proposals: g.proposals, ai: !!AI_KEY,
+    report: g.phase === 'podium' ? {
+      questions: g.questions.map((q, i) => {
+        const res = [...g.players.values()].map(p => p.results[i]).filter(Boolean);
+        return { text: q.text, rate: res.length ? Math.round(res.filter(r => r.correct).length / res.length * 100) : 0 };
+      }),
+      players: rk.map(({ p, rank }) => ({ name: p.name, score: p.score, rank,
+        good: Object.values(p.results).filter(r => r.correct).length,
+        marks: g.questions.map((q, i) => p.results[i] ? (p.results[i].correct ? '✔' : '✖') : '-') })),
+    } : null,
   };
 }
 function playerView(g, p) {

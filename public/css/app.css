@@ -279,3 +279,20 @@ body:has(.ptbar.show) .pqtext { top: calc(3rem + 26px); }
   .ptbar, .offline { top: 2.2rem; }
   body:has(.ptbar.show) .pgrid, body:has(.ptbar.show) .pq, body:has(.ptbar.show) .pscreen { top: calc(2.2rem + 26px); }
 }
+
+/* ---------- vidéoprojecteur : tout grossit avec l'écran ---------- */
+.qtile .btn.ghost { background: #e4e4e4; color: var(--texte); }
+.qrbox img { width: clamp(160px, 30vh, 440px); }
+.pinbox .pin { font-size: clamp(3rem, 11vh, 9rem); }
+.pinbox .lab, .pinbox .url { font-size: clamp(.9rem, 2.2vh, 1.6rem); }
+.hq-text { font-size: clamp(1.3rem, 4.2vh, 3.4rem); }
+.hans { font-size: clamp(1rem, 3.2vh, 2.4rem); min-height: clamp(4.5rem, 11vh, 9rem); }
+.timer { width: clamp(80px, 16vh, 200px); height: clamp(80px, 16vh, 200px); font-size: clamp(2rem, 7vh, 5rem); }
+.answered-box { font-size: clamp(1.6rem, 6vh, 4.5rem); }
+.answered-box small { font-size: clamp(.9rem, 2.2vh, 1.6rem); }
+.reveal-stat { text-align: center; margin: .3rem 0 1rem; font-size: clamp(1rem, 2.6vh, 1.8rem); }
+.reveal-stat b { font-size: clamp(1.8rem, 6vh, 4rem); margin-right: .4rem; }
+.pause-banner { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); background: rgba(0,0,0,.75); color: #fff; font-size: clamp(3rem, 14vh, 10rem); padding: .2em .8em; border-radius: 16px; z-index: 25; letter-spacing: .1em; }
+.pin-corner { position: fixed; left: .7rem; top: .7rem; background: rgba(0,0,0,.45); color: #fff; padding: .3rem .7rem; border-radius: 6px; font-size: clamp(.8rem, 2vh, 1.3rem); z-index: 22; }
+.hbar .btn.white { font-size: clamp(1rem, 2.2vh, 1.4rem); padding: .6rem 1.4rem; box-shadow: 0 0 0 3px #ffd23f; }
+.drawer { z-index: 30; bottom: 4.5rem; }
