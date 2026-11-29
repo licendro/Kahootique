@@ -3,7 +3,7 @@
  * Kahootique — serveur de quiz multijoueur en temps réel
  * Node + Express + Socket.IO. Les parties vivent en mémoire, les quiz dans data/quizzes.json.
  */
-require('dotenv').config({ quiet: true });
+try { require('dotenv').config({ quiet: true }); } catch { /* dotenv absent : on lit les variables du système */ }
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
