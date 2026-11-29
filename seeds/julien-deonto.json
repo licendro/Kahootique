@@ -1,6 +1,6 @@
 {
  "id": "julien-deonto",
- "title": "Quiz Déontologie - Révision - Solmeyeur",
+ "title": "Quiz Déontologie et charte du gendarme - Solmeyeur",
  "description": "Questionnaire de Solmeyeur",
  "author": "Solmeyeur",
  "questions": [
@@ -161,6 +161,312 @@
     {
      "text": "Rendre compte et se conformer à la décision de son chef",
      "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte du gendarme, art. 1 : la gendarmerie est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une force armée",
+     "correct": true
+    },
+    {
+     "text": "Une administration de l'Intérieur"
+    },
+    {
+     "text": "Un service de la Justice"
+    },
+    {
+     "text": "Une force de police civile"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte, art. 1 : le gendarme est membre à part entière de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La communauté militaire",
+     "correct": true
+    },
+    {
+     "text": "La communauté judiciaire"
+    },
+    {
+     "text": "La police nationale"
+    },
+    {
+     "text": "La fonction publique territoriale"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte, art. 2 : le gendarme adhère sans réserve…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Au code du travail"
+    },
+    {
+     "text": "Au statut général des militaires",
+     "correct": true
+    },
+    {
+     "text": "Au statut de la fonction publique"
+    },
+    {
+     "text": "Au statut des policiers"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte, art. 3 : le statut militaire ne se résume pas à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une carrière"
+    },
+    {
+     "text": "Un état juridique",
+     "correct": true
+    },
+    {
+     "text": "Un salaire"
+    },
+    {
+     "text": "Un uniforme"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte, art. 3 : quelles valeurs marquent le comportement du militaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Honneur, discipline, disponibilité, courage, abnégation",
+     "correct": true
+    },
+    {
+     "text": "Rapidité, rentabilité, autonomie, ambition, réserve"
+    },
+    {
+     "text": "Neutralité, secret, ponctualité, mobilité, tenue"
+    },
+    {
+     "text": "Obéissance, silence, force, autorité, rigueur"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Selon l'article 3 de la charte, être militaire, c'est surtout adopter un comportement marqué par le sens de l'honneur.",
+   "correct": true,
+   "time": 20
+  },
+  {
+   "type": "qcm",
+   "text": "Charte, art. 23 : sur quoi est fondé l'esprit de corps de la gendarmerie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le règlement intérieur"
+    },
+    {
+     "text": "Le grade et l'ancienneté"
+    },
+    {
+     "text": "Une histoire, des valeurs et des traditions communes",
+     "correct": true
+    },
+    {
+     "text": "La rémunération et les primes"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte, art. 23 : le gendarme est solidaire…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Uniquement des gendarmes de sa brigade"
+    },
+    {
+     "text": "Uniquement des gendarmes d'active"
+    },
+    {
+     "text": "De ses camarades d'active ou de réserve, des civils et de leurs familles",
+     "correct": true
+    },
+    {
+     "text": "Uniquement de ses supérieurs"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte, art. 23 : cette solidarité s'exprime notamment…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Lors des mutations"
+    },
+    {
+     "text": "Pendant les congés"
+    },
+    {
+     "text": "Lors des promotions"
+    },
+    {
+     "text": "Lorsqu'ils sont dans l'épreuve",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte, art. 26 : le gendarme maintient le lien avec…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les associations de commerçants"
+    },
+    {
+     "text": "Les retraités, les veuves et les orphelins de l'Arme",
+     "correct": true
+    },
+    {
+     "text": "Les anciens détenus"
+    },
+    {
+     "text": "Les élus locaux"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte, art. 26 : il contribue à la solidarité entre…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les générations",
+     "correct": true
+    },
+    {
+     "text": "Les régions"
+    },
+    {
+     "text": "Les ministères"
+    },
+    {
+     "text": "Les armées"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte, art. 26 : comment le gendarme accomplit-il son devoir de mémoire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "En visitant un musée chaque année"
+    },
+    {
+     "text": "En participant aux cérémonies en souvenir des anciens",
+     "correct": true
+    },
+    {
+     "text": "En lisant l'histoire de la gendarmerie"
+    },
+    {
+     "text": "En portant une médaille commémorative"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article de la charte fonde l'esprit de corps ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 26"
+    },
+    {
+     "text": "Article 3"
+    },
+    {
+     "text": "Article 23",
+     "correct": true
+    },
+    {
+     "text": "Article 1"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article de la charte traite du devoir de mémoire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 2"
+    },
+    {
+     "text": "Article 23"
+    },
+    {
+     "text": "Article 26",
+     "correct": true
+    },
+    {
+     "text": "Article 3"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article de la charte dit que la gendarmerie est une force armée ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 1",
+     "correct": true
+    },
+    {
+     "text": "Article 26"
+    },
+    {
+     "text": "Article 23"
+    },
+    {
+     "text": "Article 3"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Titre du chapitre 1er de la charte du gendarme ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une force armée juste et contenue",
+     "correct": true
+    },
+    {
+     "text": "Une force humaine et solidaire"
+    },
+    {
+     "text": "Une force judiciaire et impartiale"
+    },
+    {
+     "text": "Une force au service du public"
     }
    ]
   }

@@ -122,7 +122,9 @@ function waitFor(getter, pred, ms = 5000, label = '') {
   await waitFor(() => bots[0].st, s => s.phase === 'question' && s.qIndex === 0, 3000, 'q1');
   const leaked = bots.some(b => b.st.question.answers.some(a => a.correct !== undefined));
   assert.ok(!leaked); pass('la bonne réponse n\'est PAS envoyée aux joueurs pendant la question');
-  await Promise.all(bots.map((b, i) => emit(b.s, 'player:answer', { qIndex: 0, choice: i % 2 === 0 ? 0 : 1 })));
+  const goodIdx = hs.question.answers.findIndex(a => a.correct);
+  const badIdx = hs.question.answers.findIndex(a => !a.correct);
+  await Promise.all(bots.map((b, i) => emit(b.s, 'player:answer', { qIndex: 0, choice: i % 2 === 0 ? goodIdx : badIdx })));
   const again = await emit(bots[0].s, 'player:answer', { qIndex: 0, choice: 1 });
   assert.ok(again.error); pass('double réponse refusée');
   await waitFor(() => hs, s => s.phase === 'reveal', 3000, 'auto-fin quand tout le monde a répondu'); pass('question terminée automatiquement quand tous ont répondu');
@@ -131,7 +133,9 @@ function waitFor(getter, pred, ms = 5000, label = '') {
   good.forEach(b => assert.ok(b.st.me.result.correct && b.st.me.result.points > 500 && b.st.me.result.points <= 1000, JSON.stringify(b.st.me.result)));
   bots.filter((b, i) => i % 2).forEach(b => assert.strictEqual(b.st.me.result.points, 0));
   pass('scores Q1 corrects (bons: 500-1000, faux: 0)');
-  assert.deepStrictEqual(hs.distribution, [Math.ceil(N / 2), Math.floor(N / 2), 0, 0]); pass('répartition des réponses correcte');
+  { const exp = [0, 0, 0, 0]; exp[goodIdx] += Math.ceil(N / 2); exp[badIdx] += Math.floor(N / 2);
+    assert.deepStrictEqual(hs.distribution, exp); } pass('répartition des réponses correcte');
+  assert.ok(hs.question.answers[0].correct !== undefined); pass('l\'hôte connaît la bonne réponse, pas les joueurs');
 
   // classement → Q2 (double) avec pause + changement de chrono
   await emit(host, 'host:next'); await waitFor(() => hs, s => s.phase === 'leaderboard', 2000, 'lb'); pass('classement');
@@ -142,7 +146,7 @@ function waitFor(getter, pred, ms = 5000, label = '') {
   await emit(host, 'host:unpause'); await waitFor(() => hs, s => !s.paused, 1000, 'resume'); pass('pause / reprise');
   await emit(host, 'host:setRemaining', { seconds: 2 });
   await waitFor(() => hs, s => s.endsAt - s.serverNow <= 2100, 1000, 'setRemaining'); pass('chrono modifié en direct (2 s)');
-  await emit(bots[1].s, 'player:answer', { qIndex: 1, choice: 1 });
+  await emit(bots[1].s, 'player:answer', { qIndex: 1, choice: hs.question.answers.findIndex(a => a.correct) });
   await waitFor(() => hs, s => s.phase === 'reveal', 4000, 'fin chrono'); pass('fin au chrono');
   await sleep(100);
   const p1 = bots[1].st.me.result.points;

@@ -134,8 +134,9 @@
       const search = h('input.input.left', { placeholder: '🔎 Chercher un quiz (titre, auteur)…', style: { marginBottom: '.7rem' } });
       const grid = h('div.qlist');
       const draw = () => {
-        const f = search.value.trim().toLocaleLowerCase('fr');
-        const shown = qs.filter(q => !f || (q.title + ' ' + (q.author || '')).toLocaleLowerCase('fr').includes(f));
+        const f = K.norm(search.value.trim());
+        const shown = qs.filter(q => !f || K.norm(q.title + ' ' + (q.author || '')).includes(f))
+          .sort((a, b) => (mine[b.id] ? 1 : 0) - (mine[a.id] ? 1 : 0) || a.title.localeCompare(b.title, 'fr'));
         grid.replaceChildren(...shown.map(q => h('div.qtile', null,
           h('div.cover', null, q.title),
           h('div.meta', null, `${q.count} question${q.count > 1 ? 's' : ''}${q.author ? ' · par ' + q.author : ''}`, mine[q.id] ? ' · ✏️ à toi' : ''),

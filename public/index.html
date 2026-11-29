@@ -66,7 +66,21 @@
   });
   $('#av-del').addEventListener('click', () => { avatar = null; store.del('lastAvatar'); drawAvatar(); });
   $('#name').addEventListener('input', () => { if (!avatar) drawAvatar(); });
-  function showName() {
+  // une session encore valide ? on propose de reprendre au lieu de se faire refuser le pseudo
+  const sess = store.get('session', null);
+  if (sess && (!pin || pin === sess.pin)) {
+    K.emit(socket, 'game:check', { pin: sess.pin }).then(r => {
+      if (r.ok) {
+        const box = K.h('div.card.stack', { style: { textAlign: 'center' } },
+          K.h('b', null, `Tu es déjà dans la partie ${sess.pin} en tant que « ${sess.name} »`),
+          K.h('a.btn.green.big', { href: '/play' }, '↩ Reprendre la partie'),
+          K.h('button.btn.ghost.small', { onclick: () => { store.del('session'); box.remove(); } }, 'Non, rejoindre comme quelqu\'un d\'autre'));
+        document.querySelector('main').insertBefore(box, document.querySelector('#step-choice'));
+      } else store.del('session');
+    });
+  }
+  function showName(title) {
+    if (title) { const t = document.getElementById('game-title') || K.h('p#game-title', { style: { margin: '0 0 .4rem', textAlign: 'center', color: '#333' } }); t.textContent = '🎮 ' + title; $('#step-name').prepend(t); }
     $('#step-pin').classList.add('hidden');
     $('#step-name').classList.remove('hidden');
     $('#go').textContent = K.t('go');
@@ -82,14 +96,22 @@
     $('#step-name').classList.add('hidden'); $('#step-pin').classList.remove('hidden'); $('#go').textContent = K.t('enter');
   });
   // arrivée par le QR code : on va directement au choix du pseudo
-  if (pin) { showJoin(); $('#pin').value = pin; showName(); }
+  if (pin) {
+    showJoin(); $('#pin').value = pin;
+    K.emit(socket, 'game:check', { pin }).then(c => {
+      if (c.error) { err(c.error); $('#step-name').classList.add('hidden'); $('#step-pin').classList.remove('hidden'); $('#go').textContent = K.t('enter'); }
+      else showName(c.title);
+    });
+  }
 
   $('#f').addEventListener('submit', async e => {
     e.preventDefault(); err();
     if ($('#step-name').classList.contains('hidden')) {
       pin = $('#pin').value.replace(/\D/g, '');
       if (pin.length < 6) return err('Le code PIN fait 6 chiffres');
-      showName();
+      const c = await K.emit(socket, 'game:check', { pin });
+      if (c.error) return err(c.error);
+      showName(c.title);
       return;
     }
     const name = $('#name').value.trim();

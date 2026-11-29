@@ -323,11 +323,14 @@ app.get('/api/quizzes/:id', (req, res) => {
   res.json(pq);
 });
 // Mode solo : vérifie une réponse sans jamais envoyer toutes les bonnes réponses d'un coup
+const liveGameOf = id => [...games.values()].some(g => g.quizId === id && g.phase !== 'podium' && g.phase !== 'lobby' && g.players.size > 0);
 app.get('/api/quizzes/:id/check', (req, res) => {
   const q = Object.hasOwn(quizzes, req.params.id) && quizzes[req.params.id];
   if (!q) return res.status(404).json({ error: 'Quiz introuvable' });
+  if (liveGameOf(q.id)) return res.status(423).json({ error: 'Ce quiz est joué en ce moment en multijoueur : le solo reviendra à la fin de la partie.' });
   const qu = q.questions[clampInt(req.query.i, 0, q.questions.length - 1, -1)];
   if (!qu) return res.status(400).json({ error: 'Question invalide' });
+  if (req.query.c === undefined) return res.status(400).json({ error: 'Réponse manquante' });
   const c = clampInt(req.query.c, -1, qu.answers.length - 1, -1);
   res.json({ correct: c >= 0 && !!qu.answers[c].correct, good: qu.answers.map((a, i) => a.correct ? i : -1).filter(i => i >= 0) });
 });
@@ -335,6 +338,7 @@ app.get('/api/quizzes/:id/check', (req, res) => {
 app.post('/api/quizzes/:id/copy', wrap(async (req, res) => {
   const src = Object.hasOwn(quizzes, req.params.id) && quizzes[req.params.id];
   if (!src) return res.status(404).json({ error: 'Quiz introuvable' });
+  if (liveGameOf(src.id)) return res.status(423).json({ error: 'Ce quiz est joué en ce moment : réessaie après la partie.' });
   if (!hit(quizHits, ipKey(req.ip), 30, 3600000)) return res.status(429).json({ error: 'Trop de quiz créés, réessaie dans un moment.' });
   const id = rid(6), editKey = rid();
   quizzes[id] = {
@@ -466,6 +470,10 @@ function createGame(quiz, settings, hostSocket) {
     for (let i = game.questions.length - 1; i > 0; i--) { const k = crypto.randomInt(i + 1); [game.questions[i], game.questions[k]] = [game.questions[k], game.questions[i]]; }
   }
   if (game.settings.timeOverride) game.questions.forEach(q => { q.time = game.settings.timeOverride; });
+  for (const q of game.questions) {
+    if (q.type !== 'qcm') continue; // Vrai/Faux reste dans l'ordre Vrai puis Faux
+    for (let i = q.answers.length - 1; i > 0; i--) { const k = crypto.randomInt(i + 1); [q.answers[i], q.answers[k]] = [q.answers[k], q.answers[i]]; }
+  }
   games.set(pin, game);
   return game;
 }
@@ -511,6 +519,7 @@ function goToQuestion(g, i) {
     for (const { p, rank } of ranking(g)) { p.rank = rank; }
   }
   g.skipped.delete(i);
+  for (const p of g.players.values()) if (p.lockedQ === i) p.lockedQ = null;
   g.qIndex = i;
   g.answers = new Map();
   g.paused = false;
@@ -552,8 +561,8 @@ function recomputeStreaks(g, before) {
 /** Tout le monde (connecté) a répondu ? On termine la question juste après. */
 function checkAllAnswered(g) {
   if (g.phase !== 'question' || g.paused || g.allDone) return;
-  const c = [...g.players.values()].filter(x => x.connected);
-  if (c.length && c.every(x => g.answers.has(x.id))) { g.allDone = true; schedule(g, 400, () => endQuestion(g)); }
+  const c = [...g.players.values()].filter(x => x.connected && x.lockedQ !== g.qIndex);
+  if (g.players.size && c.every(x => g.answers.has(x.id))) { g.allDone = true; schedule(g, 400, () => endQuestion(g)); }
 }
 
 function endQuestion(g) {
@@ -749,6 +758,7 @@ function playerView(g, p) {
     me: {
       id: p.id, name: p.name, av: p.av || 0, score: p.score, rank: p.rank || 0, streak: p.streak,
       answered: !!a, choice: a ? a.choice : (r ? r.choice : null),
+      locked: g.phase === 'question' && p.lockedQ === g.qIndex,
       result: (g.phase === 'reveal' || g.phase === 'leaderboard' || g.phase === 'podium') && r ? r : null,
     },
     ahead, podium: rk, playerCount: g.players.size,
@@ -915,6 +925,15 @@ io.on('connection', socket => {
   onHost('host:close', g => closeGame(g));
 
   /* ---- joueurs ---- */
+  socket.on('game:check', (data, cb) => {
+    if (limited()) return ack(cb, { error: 'Doucement !' });
+    const g = games.get(String(data.pin || '').replace(/\D/g, ''));
+    if (!g) return ack(cb, { error: 'Aucune partie avec ce code PIN' });
+    if (g.phase === 'podium') return ack(cb, { error: 'La partie est terminée' });
+    if (g.locked) return ack(cb, { error: 'La partie est verrouillée' });
+    ack(cb, { ok: true, title: g.title, theme: g.settings.theme });
+  });
+
   socket.on('player:join', (data, cb) => {
     if (limited()) return ack(cb, { error: 'Doucement !' });
     const g = games.get(String((data && data.pin) || '').replace(/\D/g, ''));
@@ -933,6 +952,7 @@ io.on('connection', socket => {
       avatar: g.settings.allowAvatars ? parseAvatar(data && data.avatar) : null, av: 0,
     };
     if (p.avatar) p.av = 1;
+    if (g.phase === 'question') p.lockedQ = g.qIndex; // arrivé en retard : 0 point sur cette question
     g.players.set(p.id, p);
     socket.data.player = { pin: g.pin, id: p.id };
     ack(cb, { pin: g.pin, playerId: p.id, token: p.token, name });
@@ -949,9 +969,12 @@ io.on('connection', socket => {
       if (old) { old.data.player = null; old.emit('kicked', { reason: 'Connecté sur un autre appareil' }); }
     }
     p.socketId = socket.id; p.connected = true;
+    // rechargement / reconnexion pendant une question sans avoir répondu : 0 point sur celle-ci
+    if (g.phase === 'question' && !g.answers.has(p.id)) p.lockedQ = g.qIndex;
     socket.data.player = { pin: g.pin, id: p.id };
     ack(cb, { pin: g.pin, playerId: p.id, name: p.name });
     broadcast(g);
+    checkAllAnswered(g);
   });
 
   socket.on('player:answer', (data, cb) => {
@@ -963,6 +986,7 @@ io.on('connection', socket => {
     if (g.phase !== 'question' || g.paused) return ack(cb, { error: 'Trop tard !' });
     if (+data.qIndex !== g.qIndex) return ack(cb, { error: 'Question déjà passée' });
     if (g.answers.has(p.id)) return ack(cb, { error: 'Déjà répondu' });
+    if (p.lockedQ === g.qIndex) return ack(cb, { error: 'Tu es arrivé en cours de question : 0 point pour celle-ci' });
     const q = currentQ(g);
     const choice = clampInt(data.choice, 0, q.answers.length - 1, -1);
     if (choice < 0 || +data.choice !== choice) return ack(cb, { error: 'Réponse invalide' });
@@ -1037,10 +1061,10 @@ io.on('connection', socket => {
     if (p && p.socketId === socket.id) {
       p.connected = false; p.socketId = null;
       if (g.phase === 'lobby') {
-        // en salle d'attente : on laisse 20 s pour revenir avant de retirer le pseudo
+        // en salle d'attente : on laisse 3 min pour revenir (téléphone verrouillé…) avant de retirer le pseudo
         setTimeout(() => {
           if (!p.connected && g.phase === 'lobby' && g.players.get(p.id) === p) { g.players.delete(p.id); broadcast(g); }
-        }, 20000);
+        }, 180000);
       }
       broadcast(g);
       checkAllAnswered(g);

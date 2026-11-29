@@ -43,7 +43,7 @@
   init();
   async function init() {
     try { cfg = await K.api('/api/config'); } catch {}
-    if (params.get('quiz')) return startFromServer(params.get('quiz'));
+    if (params.get('quiz')) return startFromServer(params.get('quiz'), { shuffle: true });
     pick();
   }
 
@@ -59,141 +59,209 @@
       aiBtn.disabled = true; aiBtn.textContent = 'L\'IA prépare tes questions…';
       try {
         const q = await K.api('/api/ai/generate', { method: 'POST', body: { theme: aiTheme.value, count: +aiCount.value, difficulty: aiDiff.value, tf: true } });
-        play({ id: null, title: q.title, questions: q.questions, local: true });
+        play({ id: null, title: q.title, questions: q.questions, local: true }, { shuffle: false });
       } catch (e) { K.toast(e.message); aiBtn.disabled = false; aiBtn.textContent = '⚡ Générer et jouer'; }
     } }, '⚡ Générer et jouer');
+    const aiCard = cfg.ai ? h('details.card', { style: { marginTop: '1rem' } },
+      h('summary', { style: { fontWeight: 800, cursor: 'pointer' } }, '⚡ Ou un quiz sur mesure avec l\'IA'),
+      h('div.stack', { style: { maxWidth: 'none', marginTop: '.6rem' } }, aiTheme, h('div.row', null, aiCount, aiDiff), aiBtn, h('p.ai-warn', null, K.AI_WARN))) : null;
     app.replaceChildren(...[
       h('div.shead', null, h('a.btn.ghost.small', { href: '/' }, '← Accueil'),
         h('select.sel', { onchange: e => { store.set('soloTheme', e.target.value); K.setTheme(e.target.value); pick(); } },
           [['gendarmerie', '🚓 Gendarmerie'], ['classique', '🎉 Classique']].map(([v, l]) => h('option', { value: v, selected: K.theme === v || null }, l)))),
       h('div', { style: { textAlign: 'center' } }, h('div.badge-gend', null, '🎯'), h('h1.logo', null, 'Ka', h('span', null, 'hoot'), 'ique', h('small', null, 'Entraînement solo'))),
-      cfg.ai ? h('div.card', null, h('h3', { style: { marginTop: 0 } }, '⚡ Un quiz sur mesure avec l\'IA'),
-        h('div.stack', { style: { maxWidth: 'none' } }, aiTheme, h('div.row', null, aiCount, aiDiff), aiBtn, h('p.ai-warn', null, K.AI_WARN))) : null,
-      h('h2', { style: { margin: '.6rem 0 0' } }, 'Ou choisis un quiz de la communauté'),
-      search, list].filter(Boolean));
+      h('h2', { style: { margin: '.6rem 0 0' } }, 'Choisis un quiz'),
+      search, list, aiCard].filter(Boolean));
     let all = [];
+    const mine = store.get('editKeys', {});
     const draw = () => {
-      const q = search.value.trim().toLocaleLowerCase('fr');
-      const f = all.filter(x => !q || (x.title + ' ' + (x.author || '')).toLocaleLowerCase('fr').includes(q));
+      const q = K.norm(search.value.trim());
+      const f = all.filter(x => !q || K.norm(x.title + ' ' + (x.author || '')).includes(q))
+        .sort((x, y) => (mine[y.id] ? 1 : 0) - (mine[x.id] ? 1 : 0) || x.title.localeCompare(y.title, 'fr'));
       list.replaceChildren(...(f.length ? f.map(x => {
         const best = store.get('best:' + x.id, null);
+        const errs = store.get('err:' + x.id, []);
         return h('div.qtile', null, h('div.cover', null, x.title),
-          h('div.meta', null, `${x.count} question${x.count > 1 ? 's' : ''}${x.author ? ' · par ' + x.author : ''}`, best ? h('div', null, `🏅 Ton record : ${fmt(best.score)} pts (${best.good}/${best.total})`) : null),
-          h('div.acts', null, h('button.btn.green.small', { onclick: () => startFromServer(x.id) }, '▶ Jouer en solo')));
+          h('div.meta', null, `${x.count} question${x.count > 1 ? 's' : ''}${x.author ? ' · par ' + x.author : ''}`,
+            best ? h('div', null, `🏅 Ton record : ${fmt(best.score)} pts (${best.good}/${best.total})`) : null),
+          h('div.acts', null,
+            h('button.btn.green.small', { onclick: () => options(x) }, '▶ Jouer'),
+            errs.length ? h('button.btn.red.small', { onclick: () => startFromServer(x.id, { only: errs, shuffle: true }) }, `🎯 Mes erreurs (${errs.length})`) : null));
       }) : [h('p.muted', null, 'Aucun quiz ne correspond.')]));
     };
     search.addEventListener('input', draw);
     try { all = await K.api('/api/quizzes'); draw(); } catch (e) { list.replaceChildren(h('p.err', null, e.message)); }
   }
 
-  async function startFromServer(id) {
+  /* options avant de lancer : nombre de questions, mélange, sans chrono */
+  function options(x) {
+    const counts = [10, 20, 30].filter(n => n < x.count);
+    const count = h('select.sel', null, [...counts.map(n => h('option', { value: n, selected: (n === 20 || (counts.length === 1 && n === 10)) || null }, n + ' questions')),
+      h('option', { value: 0, selected: !counts.includes(20) && !(counts.length === 1) || null }, `Toutes (${x.count})`)]);
+    const shuffle = h('input', { type: 'checkbox', checked: true });
+    const noTimer = h('input', { type: 'checkbox' });
+    const modal = h('div.modal', { onclick: e => { if (e.target === modal) modal.remove(); } },
+      h('div.card', null, h('h3', { style: { marginTop: 0 } }, x.title),
+        h('label.switch', null, h('span', null, 'Nombre de questions'), count),
+        h('label.switch', null, h('span', null, 'Mélanger les questions'), shuffle),
+        h('label.switch', null, h('span', null, 'Mode révision (sans chrono)'), noTimer),
+        h('div.row', { style: { justifyContent: 'flex-end', marginTop: '.8rem' } },
+          h('button.btn.ghost', { onclick: () => modal.remove() }, 'Annuler'),
+          h('button.btn.green', { onclick: () => { modal.remove(); startFromServer(x.id, { count: +count.value, shuffle: shuffle.checked, noTimer: noTimer.checked }); } }, '▶ C\'est parti'))));
+    document.body.append(modal);
+  }
+
+  const shuffleArr = arr => { for (let i = arr.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [arr[i], arr[k]] = [arr[k], arr[i]]; } return arr; };
+
+  async function startFromServer(id, opts = {}) {
     try {
       const q = await K.api('/api/quizzes/' + encodeURIComponent(id), { headers: { 'x-edit-key': (store.get('editKeys', {})[id]) || '' } });
-      play({ id, title: q.title, questions: q.questions, local: false });
+      play({ id, title: q.title, questions: q.questions, local: false }, opts);
     } catch (e) { K.toast(e.message); pick(); }
   }
 
   /* -------------------- partie -------------------- */
-  function play(quiz) {
+  function play(quiz, opts = {}) {
     history.replaceState(null, '', quiz.id ? '/solo?quiz=' + encodeURIComponent(quiz.id) : '/solo');
-    const S = { i: 0, score: 0, streak: 0, good: 0, review: [] };
-    let timer = null;
+    // on garde l'indice d'origine de chaque question et de chaque réponse (pour la vérification serveur)
+    let qs = quiz.questions.map((q, i) => ({ ...q, _i: i, answers: q.answers.map((a, k) => ({ ...a, _k: k })) }));
+    if (opts.only) qs = qs.filter(q => opts.only.includes(q._i));
+    if (opts.shuffle !== false) shuffleArr(qs);
+    if (opts.count) qs = qs.slice(0, opts.count);
+    qs.forEach(q => { if (q.type === 'qcm') shuffleArr(q.answers); });
+    if (!qs.length) { K.toast('Rien à jouer'); return pick(); }
+    const S = { i: 0, score: 0, streak: 0, good: 0, review: [], lost: 0 };
+    let timer = null, keyHandler = null;
+    const errKey = quiz.id ? 'err:' + quiz.id : null;
+    const errSet = new Set(errKey ? store.get(errKey, []) : []);
 
-    // compte à rebours 3-2-1
     let n = 3;
     const cd = () => {
       if (n === 0) return question();
       app.replaceChildren(h('div', { style: { margin: 'auto', textAlign: 'center' } },
-        h('div.pill', null, quiz.title), h('div.count3', null, n)));
+        h('div.pill', null, quiz.title), opts.only ? h('p', null, '🎯 Tes erreurs uniquement') : null, h('div.count3', null, n)));
       K.beep(n === 1 ? 880 : 660, .12, 'triangle', .06); n--; setTimeout(cd, 800);
     };
     cd();
 
+    let scorePill = null;
     function head() {
-      const bar = h('div.bar2', null, h('div', { style: { width: (S.i / quiz.questions.length * 100) + '%' } }));
-      return [h('div.shead', null, h('button.btn.ghost.small', { onclick: () => { if (confirm('Abandonner la partie ?')) { clearInterval(timer); pick(); } } }, '✕'),
-        h('div.pill', null, `${S.i + 1} / ${quiz.questions.length}`), h('div.pill', null, `${fmt(S.score)} pts`)), bar];
+      const bar = h('div.bar2', null, h('div', { style: { width: (S.i / qs.length * 100) + '%' } }));
+      scorePill = h('div.pill', null, `${fmt(S.score)} pts`);
+      return [h('div.shead', null, h('button.btn.ghost.small', { onclick: () => { if (confirm('Abandonner la partie ?')) { clearInterval(timer); setKeys(null); history.replaceState(null, '', '/solo'); pick(); } } }, '✕'),
+        h('div.pill', null, `${S.i + 1} / ${qs.length}`), scorePill), bar];
+    }
+    function setKeys(fn) { if (keyHandler) document.removeEventListener('keydown', keyHandler); keyHandler = fn; if (fn) document.addEventListener('keydown', fn); }
+
+    async function check(q, k) {
+      if (quiz.local) {
+        const good = q.answers.map((a, i) => a.correct ? i : -1).filter(i => i >= 0);
+        return { correct: k != null && good.includes(k), good };
+      }
+      const orig = k == null ? -1 : q.answers[k]._k;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const r = await K.api(`/api/quizzes/${encodeURIComponent(quiz.id)}/check?i=${q._i}&c=${orig}`);
+          // le serveur répond en indices d'origine : on les traduit dans l'ordre affiché
+          return { correct: r.correct, good: q.answers.map((a, i) => r.good.includes(a._k) ? i : -1).filter(i => i >= 0) };
+        } catch (e) {
+          if (/joué en ce moment/.test(e.message)) return { error: e.message };
+          await new Promise(r => setTimeout(r, 1000));
+        }
+      }
+      return { error: 'Connexion perdue : cette question n\'est pas comptée.' };
     }
 
     function question() {
-      const q = quiz.questions[S.i];
+      const q = qs[S.i];
       const T = (q.time || 20) * 1000;
       const t0 = performance.now();
       let done = false;
-      const tEl = h('div.timer', null, Math.ceil(T / 1000));
+      const tEl = h('div.timer', null, opts.noTimer ? '∞' : Math.ceil(T / 1000));
       const btns = q.answers.map((a, k) => {
         const ci = q.type === 'vf' ? (k === 0 ? 1 : 0) : k;
         return h('button.pans.c' + ci, { onclick: () => answer(k) }, K.shape(ci), h('span', null, a.text));
       });
       app.replaceChildren(...head(), h('div.sq', null, q.text),
-        h('div.smid', null, tEl, q.points === 'double' ? h('div.pill', null, K.t('double')) : h('span'), h('div.pill', null, S.streak >= 2 ? '🔥 ' + S.streak : '')),
-        h('div.sgrid' + (q.answers.length === 2 ? '.vf' : ''), null, btns));
+        h('div.smid', null, tEl, q.points === 'double' ? h('div.pill', null, K.t('double')) : h('span'), S.streak >= 2 ? h('div.pill', null, '🔥 ' + S.streak) : h('span')),
+        h('div.sgrid', null, btns));
+      setKeys(e => { const i = '1234'.indexOf(e.key); if (i >= 0 && i < btns.length) answer(i); });
       let last = -1;
-      timer = setInterval(() => {
+      if (!opts.noTimer) timer = setInterval(() => {
         const rem = Math.max(0, T - (performance.now() - t0)), s = Math.ceil(rem / 1000);
         if (s !== last) { tEl.textContent = s; tEl.classList.toggle('low', s <= 5); if (s <= 5 && s > 0 && last !== -1) K.beep(s <= 3 ? 990 : 740, .06); last = s; }
         if (rem <= 0) answer(null);
       }, 100);
 
       async function answer(k) {
-        if (done) return; done = true; clearInterval(timer);
+        if (done) return; done = true; clearInterval(timer); setKeys(null);
         const ms = performance.now() - t0;
         btns.forEach(b => b.disabled = true);
-        let correct = false, good = [];
-        if (quiz.local) { good = q.answers.map((a, i) => a.correct ? i : -1).filter(i => i >= 0); correct = k != null && good.includes(k); }
-        else {
-          try { const r = await K.api(`/api/quizzes/${encodeURIComponent(quiz.id)}/check?i=${S.i}&c=${k == null ? -1 : k}`); correct = r.correct; good = r.good; }
-          catch (e) { K.toast(e.message); }
-        }
-        const mult = q.points === 'double' ? 2 : q.points === 'none' ? 0 : 1;
-        let pts = 0;
-        if (correct) {
-          S.streak++; S.good++;
-          pts = Math.round((1 - Math.min(1, ms / T) / 2) * 1000) * mult;
-          if (mult && S.streak >= 2) pts += Math.min(S.streak - 1, 5) * 100;
-          K.beep(880, .12, 'triangle', .08); K.vibrate(60);
+        const r = await check(q, k);
+        let fb;
+        if (r.error) {
+          S.lost++;
+          fb = h('div.fb.result-ko', null, h('h2', null, '📡 Oups'), h('div', null, r.error),
+            h('button.btn.white', { style: { marginTop: '.7rem' }, onclick: nextQ }, S.i + 1 < qs.length ? 'Question suivante ▶' : 'Voir mon résultat 🏆'));
         } else {
-          S.streak = 0; K.vibrate([80, 60, 80]);
-          S.review.push({ q: q.text, mine: k == null ? '(pas de réponse)' : q.answers[k].text, good: good.map(i => q.answers[i].text).join(' / ') });
+          const { correct, good } = r;
+          const mult = q.points === 'double' ? 2 : q.points === 'none' ? 0 : 1;
+          let pts = 0;
+          if (correct) {
+            S.streak++; S.good++; errSet.delete(q._i);
+            pts = opts.noTimer ? 1000 * mult : Math.round((1 - Math.min(1, ms / T) / 2) * 1000) * mult;
+            if (mult && S.streak >= 2) pts += Math.min(S.streak - 1, 5) * 100;
+            K.beep(880, .12, 'triangle', .08); K.vibrate(60);
+          } else {
+            S.streak = 0; K.vibrate([80, 60, 80]); errSet.add(q._i);
+            S.review.push({ q: q.text, mine: k == null ? '(pas de réponse)' : q.answers[k].text, good: good.map(i => q.answers[i].text).join(' / ') });
+          }
+          if (errKey) store.set(errKey, [...errSet]);
+          S.score += pts; scorePill.textContent = `${fmt(S.score)} pts`;
+          btns.forEach((b, i) => { if (good.includes(i)) b.classList.add('right'); else b.classList.add('fade'); });
+          fb = h('div.fb.' + (correct ? 'result-ok' : 'result-ko'), null,
+            h('h2', null, k == null ? K.t('none') : correct ? K.t('ok') : K.t('ko')),
+            correct ? h('div', null, `+ ${fmt(pts)} pts` + (opts.noTimer ? '' : ` · ⏱ ${(ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s`) + (S.streak >= 2 ? ` · ${K.t('streak', S.streak)}` : ''))
+              : h('div', null, 'Bonne réponse : ' + good.map(i => q.answers[i].text).join(' / ')),
+            h('button.btn.white', { style: { marginTop: '.7rem' }, onclick: nextQ }, S.i + 1 < qs.length ? 'Question suivante ▶' : 'Voir mon résultat 🏆'));
         }
-        S.score += pts;
-        btns.forEach((b, i) => { if (good.includes(i)) b.classList.add('right'); else b.classList.add('fade'); });
-        const fb = h('div.fb.' + (correct ? 'result-ok' : 'result-ko'), null,
-          h('h2', null, k == null ? K.t('none') : correct ? K.t('ok') : K.t('ko')),
-          correct ? h('div', null, `+ ${fmt(pts)} pts · ⏱ ${(ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s` + (S.streak >= 2 ? ` · ${K.t('streak', S.streak)}` : ''))
-            : h('div', null, 'Bonne réponse : ' + good.map(i => q.answers[i].text).join(' / ')),
-          h('button.btn.white', { style: { marginTop: '.7rem' }, onclick: nextQ }, S.i + 1 < quiz.questions.length ? 'Question suivante ▶' : 'Voir mon résultat 🏆'));
         app.querySelector('.smid').replaceWith(fb);
         fb.querySelector('button').focus();
+        setKeys(e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextQ(); } });
       }
     }
-    function nextQ() { S.i++; if (S.i < quiz.questions.length) question(); else end(); }
+    function nextQ() { setKeys(null); S.i++; if (S.i < qs.length) question(); else end(); }
 
     function end() {
-      const total = quiz.questions.length, pct = S.good / total;
+      const total = qs.length - S.lost, pct = total ? S.good / total : 0;
       const grades = ['Général 👑', 'Colonel', 'Capitaine', 'Adjudant', 'Gendarme', 'Gendarme adjoint 2e classe'];
       const g = pct >= .95 ? 0 : pct >= .8 ? 1 : pct >= .65 ? 2 : pct >= .5 ? 3 : pct >= .3 ? 4 : 5;
-      let record = false;
-      if (quiz.id) {
+      let msgRecord = null;
+      // record seulement sur une partie complète normale (pas « mes erreurs », pas un extrait)
+      if (quiz.id && !opts.only && !opts.count && !opts.noTimer) {
         const best = store.get('best:' + quiz.id, null);
-        if (!best || S.score > best.score) { store.set('best:' + quiz.id, { score: S.score, good: S.good, total }); record = !!best || true; }
+        if (!best) { store.set('best:' + quiz.id, { score: S.score, good: S.good, total }); msgRecord = '📌 Premier score enregistré'; }
+        else if (S.score > best.score) { store.set('best:' + quiz.id, { score: S.score, good: S.good, total }); msgRecord = '🏅 Nouveau record perso !'; }
       }
       if (pct >= .8) K.confetti(5000);
       if (K.theme === 'gendarmerie' && pct >= .8) K.siren(2);
+      const wrongIdx = [...errSet];
       app.replaceChildren(
         h('div', { style: { textAlign: 'center', marginTop: '1rem' } },
           h('div.big-emoji.pop', null, pct >= .8 ? '🏆' : pct >= .5 ? '👍' : '📚'),
           h('h2', null, `${S.good} / ${total} bonnes réponses`),
           h('div.pill', { style: { display: 'inline-block', fontSize: '1.6rem' } }, fmt(S.score) + ' pts'),
-          record && quiz.id ? h('p', null, '🏅 Nouveau record perso !') : null,
+          msgRecord ? h('p', null, msgRecord) : null,
+          S.lost ? h('p.muted', null, `${S.lost} question(s) non comptée(s) à cause du réseau`) : null,
           K.theme === 'gendarmerie' ? h('p', null, h('span.grade', null, 'Grade obtenu : ' + grades[g])) : null,
           h('p.muted', null, pct >= .8 ? 'Excellent, tu es prêt pour l\'éval 💪' : pct >= .5 ? 'Pas mal ! Revois les erreurs ci-dessous.' : 'Révise les réponses ci-dessous et retente ta chance.')),
         S.review.length ? h('h3', null, `À revoir (${S.review.length})`) : h('p', { style: { textAlign: 'center' } }, 'Aucune erreur, sans faute ! 🎯'),
         ...S.review.map(r => h('div.rev', null, h('b', null, r.q), h('div', { style: { color: '#c00' } }, '✖ Ta réponse : ' + r.mine), h('div', { style: { color: '#1a7f1a' } }, '✔ Bonne réponse : ' + r.good))),
         h('div.stack', { style: { maxWidth: 'none', marginTop: '.8rem' } },
-          h('button.btn.green.big', { onclick: () => play(quiz) }, '🔁 Rejouer ce quiz'),
+          quiz.id && wrongIdx.length ? h('button.btn.red.big', { onclick: () => play(quiz, { only: wrongIdx, shuffle: true }) }, `🎯 Rejouer mes erreurs (${wrongIdx.length})`) : null,
+          h('button.btn.green.big', { onclick: () => play(quiz, opts) }, '🔁 Rejouer'),
           quiz.id ? h('a.btn.white', { href: '/host?quiz=' + encodeURIComponent(quiz.id), style: { textAlign: 'center', textDecoration: 'none' } }, '🖥️ Le lancer en multijoueur') : null,
-          h('button.btn.ghost', { onclick: pick }, 'Choisir un autre quiz')));
+          h('button.btn.ghost', { onclick: () => { history.replaceState(null, '', '/solo'); pick(); } }, 'Choisir un autre quiz')));
     }
   }
 })();
