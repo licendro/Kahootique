@@ -1,7 +1,7 @@
 {
  "id": "sic-gendarmerie",
- "title": "SIC - Radio, RUBIS, NEO, caméras et fichiers",
- "description": "Procédure radio, alphabet, RUBIS, RRF, NEO, caméras-piétons et fichiers",
+ "title": "SIC - Radio, RUBIS, TPH700, NEO, caméras et fichiers",
+ "description": "Procédure radio, alphabet, RUBIS, TPH700, détresse, CORG, RRF, NEO, caméras et fichiers",
  "author": "Julien Merceron",
  "questions": [
   {
@@ -1089,6 +1089,258 @@
     {
      "text": "Les images, sans le son",
      "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le TPH700, c'est :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un poste radio portatif Tetrapol",
+     "correct": true
+    },
+    {
+     "text": "Un terminal NEO"
+    },
+    {
+     "text": "Une caméra-piéton"
+    },
+    {
+     "text": "Un poste radio de véhicule"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui fabrique les postes TPH700 et TPH900 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Motorola"
+    },
+    {
+     "text": "Airbus",
+     "correct": true
+    },
+    {
+     "text": "Thales"
+    },
+    {
+     "text": "Samsung"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le TPH900 par rapport au TPH700 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "C'est la génération plus récente",
+     "correct": true
+    },
+    {
+     "text": "C'est la version police"
+    },
+    {
+     "text": "C'est la version pour véhicule"
+    },
+    {
+     "text": "C'est l'ancien modèle"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Sur le poste radio, la touche pour parler s'appelle :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La touche tactique"
+    },
+    {
+     "text": "La touche de détresse"
+    },
+    {
+     "text": "L'alternat",
+     "correct": true
+    },
+    {
+     "text": "Le collationnement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Bonne façon de passer un message :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Parler puis appuyer sur l'alternat"
+    },
+    {
+     "text": "Garder l'alternat appuyé pour écouter"
+    },
+    {
+     "text": "Appuyer sur l'alternat, attendre, puis parler",
+     "correct": true
+    },
+    {
+     "text": "Appuyer et parler en même temps, très vite"
+    }
+   ],
+   "explanation": "On appuie, on laisse une petite seconde pour ne pas couper le début, on parle, puis on relâche pour écouter."
+  },
+  {
+   "type": "vf",
+   "text": "Tant que tu gardes l'alternat appuyé, tu peux entendre les autres.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "Alternat appuyé = tu émets et la fréquence est occupée. Relâche pour écouter."
+  },
+  {
+   "type": "qcm",
+   "text": "Le bouton de détresse (appel d'urgence) sert à :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Appeler un collègue précis"
+    },
+    {
+     "text": "Couper la radio"
+    },
+    {
+     "text": "Changer de groupe de communication"
+    },
+    {
+     "text": "Alerter en priorité le centre opérationnel",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quand utiliser le bouton de détresse ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Pour demander un renseignement fichier"
+    },
+    {
+     "text": "Danger grave et impossible de parler normalement",
+     "correct": true
+    },
+    {
+     "text": "Quand la batterie est faible"
+    },
+    {
+     "text": "Pour signaler la fin de patrouille"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "L'appel de détresse passe en priorité sur les autres communications.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie CORG ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Commandement opérationnel régional de gendarmerie"
+    },
+    {
+     "text": "Cellule d'organisation et de renfort du groupement"
+    },
+    {
+     "text": "Centre opérationnel de radio de la gendarmerie"
+    },
+    {
+     "text": "Centre d'opérations et de renseignement de la gendarmerie",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le CORG, c'est notamment :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le service qui répare les radios"
+    },
+    {
+     "text": "Le chef de la brigade"
+    },
+    {
+     "text": "Le fichier des personnes recherchées"
+    },
+    {
+     "text": "Le centre qui reçoit les 17 et engage les patrouilles",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Hors couverture des relais, deux postes peuvent parler en :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Mode fichier"
+    },
+    {
+     "text": "Mode direct (poste à poste)",
+     "correct": true
+    },
+    {
+     "text": "Mode conférence"
+    },
+    {
+     "text": "Mode avion"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Pourquoi verrouiller le clavier du poste radio ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Éviter les appels ou réglages involontaires",
+     "correct": true
+    },
+    {
+     "text": "Économiser le réseau RUBIS"
+    },
+    {
+     "text": "Empêcher le chiffrement"
+    },
+    {
+     "text": "Bloquer l'appel de détresse"
     }
    ]
   }

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f4b">
+<title>Kahootique - Fiches de cours</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2346178f%22/%3E%3Cpath d=%22M16 6 L26 24 L6 24 Z%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  .fiche { max-width: 760px; margin: 0 auto; padding: 1rem 1rem 3rem; display: flex; flex-direction: column; gap: .8rem; }
+  .fhead a, .cta a { text-decoration: none; }
+  .fhead { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+  .fiche h1 { margin: .2rem 0 0; font-size: clamp(1.5rem, 6vw, 2.2rem); text-align: center; }
+  .fiche .intro { text-align: center; opacity: .85; font-weight: 600; margin: 0; }
+  details.sec { background: #fff; color: var(--texte); border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.25); overflow: hidden; animation: fadeUp .4s var(--ease) both; }
+  details.sec summary { list-style: none; cursor: pointer; padding: 1rem 1.1rem; font-size: 1.1rem; display: flex; align-items: center; gap: .6rem; }
+  details.sec summary::-webkit-details-marker { display: none; }
+  details.sec summary::after { content: "▾"; margin-left: auto; transition: transform .2s; }
+  details.sec[open] summary::after { transform: rotate(180deg); }
+  details.sec .in { padding: 0 1.1rem 1.1rem; font-weight: 600; line-height: 1.5; }
+  .in ul { margin: .3rem 0; padding-left: 1.2rem; } .in li { margin: .25rem 0; }
+  .in b { color: #0b1f4b; }
+  .tbl { width: 100%; border-collapse: collapse; margin: .4rem 0; font-size: .95rem; }
+  .tbl td, .tbl th { border-bottom: 1px solid #eee; padding: .4rem .3rem; text-align: left; vertical-align: top; }
+  .tbl th { background: #f3f5fb; }
+  .retiens { background: #fff8d6; color: #4a3b00; border-radius: 10px; padding: .6rem .8rem; margin-top: .6rem; }
+  .abc { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: .3rem; margin: .4rem 0; }
+  .abc span { background: #eef2fb; border-radius: 8px; padding: .3rem .5rem; font-size: .9rem; }
+  .abc b { color: #c9a227; margin-right: .3rem; }
+  .cta { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin-top: .4rem; }
+  .src { font-size: .78rem; opacity: .7; font-weight: 600; text-align: center; }
+</style>
+</head>
+<body class="theme-gend">
+<div class="bg-shapes"><i></i><i></i></div>
+<main class="fiche">
+  <div class="fhead">
+    <a class="btn ghost small" href="/" onclick="event.preventDefault();location.assign('/')">← Accueil</a>
+    <a class="btn green small" href="/solo?quiz=sic-gendarmerie">🎯 Quiz SIC</a>
+  </div>
+  <h1>📡 Fiche SIC</h1>
+  <p class="intro">Systèmes d'information et de communication : l'essentiel en 5 minutes. Touche un titre pour l'ouvrir.</p>
+
+  <details class="sec" open>
+    <summary>📻 1. La procédure radio</summary>
+    <div class="in">
+      <p>But : se comprendre <b>vite</b> et <b>sans erreur</b>, avec des mots qui ont le même sens pour tous les militaires.</p>
+      <p>Un message doit être :</p>
+      <ul>
+        <li><b>Complet</b> : pas besoin de redemander une info.</li>
+        <li><b>Clair</b> : pas d'erreur possible.</li>
+        <li><b>Concis</b> : on n'encombre pas la fréquence.</li>
+      </ul>
+      <p><b>Discipline d'alternat</b> : chacun parle à son tour.</p>
+      <table class="tbl">
+        <tr><th>Mot</th><th>Ça veut dire</th></tr>
+        <tr><td><b>« Parlez »</b></td><td>J'ai fini, j'attends ta réponse.</td></tr>
+        <tr><td><b>« Attendez »</b></td><td>J'ai compris, je vais répondre.</td></tr>
+        <tr><td><b>« Collationnez »</b></td><td>Répète mot à mot pour vérifier que tu as compris.</td></tr>
+        <tr><td><b>« Terminé »</b></td><td>Fin de la communication, plus rien à dire.</td></tr>
+      </table>
+      <div class="retiens">⚠️ Même si c'est chiffré : <b>jamais d'info confidentielle à la radio</b>.</div>
+    </div>
+  </details>
+
+  <details class="sec">
+    <summary>🔤 2. L'alphabet et les chiffres</summary>
+    <div class="in">
+      <p>On annonce d'abord <b>« J'épelle »</b>, puis chaque lettre.</p>
+      <div class="abc">
+        <span><b>A</b>Alpha</span><span><b>B</b>Bravo</span><span><b>C</b>Charlie</span><span><b>D</b>Delta</span><span><b>E</b>Echo</span><span><b>F</b>Fox-trot</span><span><b>G</b>Golf</span><span><b>H</b>Hôtel</span><span><b>I</b>India</span><span><b>J</b>Juliette</span><span><b>K</b>Kilo</span><span><b>L</b>Lima</span><span><b>M</b>Mike</span><span><b>N</b>November</span><span><b>O</b>Oscar</span><span><b>P</b>Papa</span><span><b>Q</b>Quebec</span><span><b>R</b>Roméo</span><span><b>S</b>Sierra</span><span><b>T</b>Tango</span><span><b>U</b>Uniform</span><span><b>V</b>Victor</span><span><b>W</b>Whisky</span><span><b>X</b>X-ray</span><span><b>Y</b>Yankee</span><span><b>Z</b>Zoulou</span>
+      </div>
+      <p>Exemple : DURAND = Delta Uniform Roméo Alpha November Delta.</p>
+      <table class="tbl">
+        <tr><th>Chiffre</th><th>On dit</th><th>Chiffre</th><th>On dit</th></tr>
+        <tr><td>0</td><td>zéro</td><td>5</td><td>trois et deux</td></tr>
+        <tr><td>1</td><td>un tout seul</td><td>6</td><td>deux fois trois</td></tr>
+        <tr><td>2</td><td>un et un</td><td>7</td><td>quatre et trois</td></tr>
+        <tr><td>3</td><td>deux et un</td><td>8</td><td>deux fois quatre</td></tr>
+        <tr><td>4</td><td>deux fois deux</td><td>9</td><td>cinq et quatre</td></tr>
+      </table>
+      <div class="retiens">💡 Astuce : c'est toujours une petite addition ou multiplication qui donne le chiffre.</div>
+    </div>
+  </details>
+
+  <details class="sec">
+    <summary>📡 3. RUBIS, le réseau radio</summary>
+    <div class="in">
+      <ul>
+        <li><b>RUBIS</b> = Réseau unifié basé sur l'intégration des services.</li>
+        <li>Programme lancé en <b>1986</b>, lancement officiel le <b>23 septembre 1993 à Rouen</b>.</li>
+        <li>Réseau <b>numérique</b> (technologie Tetrapol) de la <b>gendarmerie départementale</b>.</li>
+        <li>Couvre <b>toute la métropole, Corse comprise</b>.</li>
+        <li>Géré au niveau de chaque <b>groupement</b> (département).</li>
+        <li><b>Chiffrement automatique</b> : un poste extérieur ne peut pas écouter.</li>
+        <li><b>Itinérance</b> : le même poste marche partout.</li>
+        <li>Postes fixes, portatifs et mobiles. Conférence, renvoi et transfert d'appel.</li>
+        <li>Relié à d'autres réseaux par les valises <b>IBIS</b>, <b>DESC</b> et <b>GATEPRO</b>.</li>
+      </ul>
+      <table class="tbl">
+        <tr><th>Réseau</th><th>Pour qui / quoi</th></tr>
+        <tr><td>DIAMANT</td><td>Ancien réseau analogique de la gendarmerie départementale (avant RUBIS)</td></tr>
+        <tr><td>SAPHIR</td><td>Ancien réseau pour consulter les fichiers</td></tr>
+        <tr><td>ACROPOL</td><td>Police nationale (sur l'INPT)</td></tr>
+        <tr><td>ANTARES</td><td>Secours, pompiers (sur l'INPT)</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="sec">
+    <summary>🎙️ 3 bis. Le poste radio (TPH700 / TPH900)</summary>
+    <div class="in">
+      <ul>
+        <li><b>TPH700</b> : poste radio <b>portatif</b> Tetrapol fabriqué par <b>Airbus</b>, qui fonctionne sur RUBIS. Le <b>TPH900</b> est la génération plus récente.</li>
+        <li><b>Alternat</b> = la touche pour parler. On <b>appuie</b>, on attend une petite seconde, on <b>parle</b>, puis on <b>relâche</b> pour écouter.</li>
+        <li>Alternat appuyé = tu émets et tu n'entends personne : ne bloque pas la fréquence.</li>
+        <li><b>Verrouille le clavier</b> pour éviter les appels involontaires.</li>
+        <li>Hors couverture des relais : <b>mode direct</b>, poste à poste.</li>
+      </ul>
+      <div class="retiens">🆘 <b>Bouton de détresse</b> (appel d'urgence) : il alerte <b>en priorité</b> le centre opérationnel. À utiliser en cas de <b>danger grave</b>, quand tu ne peux pas passer un message normalement.</div>
+      <p><b>CORG</b> = Centre d'opérations et de renseignement de la gendarmerie : il reçoit les appels au <b>17</b> et engage les patrouilles par radio.</p>
+      <p class="src" style="text-align:left">📌 Les <b>indicatifs radio</b> et les <b>codes</b> (statuts, groupes de communication) dépendent de ton groupement : apprends ceux de ton cours.</p>
+    </div>
+  </details>
+
+  <details class="sec">
+    <summary>🚀 4. Le RRF, la radio de demain</summary>
+    <div class="in">
+      <ul>
+        <li><b>RRF</b> = Réseau radio du futur.</li>
+        <li>Fonctionne sur les réseaux <b>4G / 5G</b> des opérateurs, en prioritaire et chiffré.</li>
+        <li>Concrètement : un smartphone avec une carte SIM RRF et l'appli <b>Syrius</b>.</li>
+        <li>Doit remplacer à terme <b>RUBIS et l'INPT</b>, pour tous les acteurs de la sécurité et du secours.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="sec">
+    <summary>📱 5. NEO, le smartphone du gendarme</summary>
+    <div class="in">
+      <ul>
+        <li><b>NEO</b> = Nouvel équipement opérationnel (NEOGEND en gendarmerie).</li>
+        <li>Testé dès 2014, déployé en <b>2017</b> (NEO 1), renouvelé avec <b>NEO 2</b> en 2022.</li>
+        <li>Système sécurisé <b>SECDROID</b>. « Bleuir » un NEO = lui installer ce système.</li>
+        <li>En contrôle : on <b>scanne la bande MRZ</b> des papiers d'identité et on consulte les fichiers sur place.</li>
+      </ul>
+      <table class="tbl">
+        <tr><th>Sigle</th><th>Ce que c'est</th></tr>
+        <tr><td><b>FPR</b></td><td>Fichier des personnes recherchées</td></tr>
+        <tr><td><b>FOVeS</b></td><td>Fichier des objets et véhicules signalés</td></tr>
+        <tr><td><b>FNPC</b></td><td>Fichier national des permis de conduire</td></tr>
+        <tr><td><b>TAJ</b></td><td>Traitement des antécédents judiciaires</td></tr>
+        <tr><td><b>BDSP</b></td><td>Base de données de sécurité publique</td></tr>
+        <tr><td><b>LRPGN</b></td><td>Logiciel de rédaction des procédures de la gendarmerie</td></tr>
+        <tr><td><b>PULSAR</b></td><td>Intranet de gestion des services (patrouilles, horaires)</td></tr>
+      </table>
+      <div class="retiens">⚠️ On consulte un fichier <b>uniquement pour le service</b> : chaque consultation est tracée.</div>
+    </div>
+  </details>
+
+  <details class="sec">
+    <summary>🎥 6. Les caméras-piétons</summary>
+    <div class="in">
+      <ul>
+        <li>Texte : <b>article L241-1 du CSI</b>, depuis la loi du <b>3 juin 2016</b>.</li>
+        <li><b>3 buts</b> : prévenir les incidents, constater les infractions (preuves), former les agents.</li>
+        <li>Portée <b>de façon visible</b>, avec un <b>signal visuel</b> quand ça enregistre.</li>
+        <li><b>Pas d'enregistrement permanent</b> : on déclenche quand un incident arrive ou risque d'arriver.</li>
+        <li>On <b>prévient la personne</b>, sauf si c'est matériellement impossible (par exemple une personne trop ivre pour comprendre).</li>
+        <li>Images gardées <b>1 mois</b>, sauf besoin d'une enquête.</li>
+      </ul>
+      <div class="retiens">🚓 Caméras <b>embarquées</b> dans les véhicules : <b>images sans le son</b>.</div>
+    </div>
+  </details>
+
+  <div class="cta">
+    <a class="btn green" href="/solo?quiz=sic-gendarmerie">🎯 Je m'entraîne sur le quiz SIC</a>
+  </div>
+  <p class="src">Sources : gendarmerie.interieur.gouv.fr, CNIL, ministère de l'Intérieur, Digischool. Vérifie toujours avec ton cours de l'école.</p>
+</main>
+<script src="/js/common.js"></script>
+</body>
+</html>
