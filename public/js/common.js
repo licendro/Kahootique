@@ -103,13 +103,24 @@
     muted: false,
     vibrate(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch {} },
   };
+  let silent = null;
   const unlock = () => {
     try {
+      // iPhone : sans ça, le bouton « silencieux » coupe tous les sons du site
+      if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback';
+      if (!silent) {
+        silent = new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');
+        silent.loop = true; silent.volume = 0.01; silent.setAttribute('playsinline', '');
+      }
+      if (silent.paused) silent.play().catch(() => {});
       K._ac = K._ac || new (window.AudioContext || window.webkitAudioContext)();
-      if (K._ac.state === 'suspended') K._ac.resume();
+      if (K._ac.state !== 'running') K._ac.resume();
+      // un son vide joué pendant le geste débloque l'audio sur Safari
+      const b = K._ac.createBuffer(1, 1, 22050), src = K._ac.createBufferSource();
+      src.buffer = b; src.connect(K._ac.destination); src.start(0);
     } catch {}
   };
-  ['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, unlock, { capture: true, passive: true }));
+  ['pointerdown', 'keydown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, unlock, { capture: true, passive: true }));
   K.AI_WARN = '⚠️ Chaque génération IA coûte de vrais euros à Julien : un kebab en moins à chaque clic 🥙. Utilise les quiz existants quand tu peux !';
   window.K = K;
   /* fond animé : des formes Kahoot (triangle, losange, rond, carré) qui flottent doucement */
@@ -118,11 +129,11 @@
     const bg = document.querySelector('.bg-shapes');
     if (!bg || bg.dataset.fl) return;
     bg.dataset.fl = 1;
-    for (let i = 0; i < 9; i++) {
-      const sz = 60 + Math.random() * 140;
+    for (let i = 0; i < 6; i++) {
+      const sz = 120 + Math.random() * 200;
       const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       el.setAttribute('viewBox', '0 0 100 100'); el.setAttribute('class', 'fl'); el.innerHTML = shapes[i % 4];
-      el.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random() * 95}%;top:${Math.random() * 95}%;--d:${14 + Math.random() * 16}s;--x:${(Math.random() - .5) * 160}px;--y:${(Math.random() - .5) * 160}px;--r:${(Math.random() - .5) * 120}deg;animation-delay:-${Math.random() * 10}s`;
+      el.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random() * 95}%;top:${Math.random() * 95}%;--d:${30 + Math.random() * 20}s;--x:${(Math.random() - .5) * 160}px;--y:${(Math.random() - .5) * 160}px;--r:${(Math.random() - .5) * 120}deg;animation-delay:-${Math.random() * 10}s`;
       bg.append(el);
     }
   };
@@ -142,8 +153,12 @@
       ready: 'Préparez vos papiers…', double: '⚡ Prime de risque : points doublés',
       sent: 'Déposition enregistrée', waitOthers: 'Les autres sont encore en audition…',
       pause: 'Pause café ☕ (réglementaire)',
-      ok: 'Procédure validée', ko: 'PV dressé !', none: 'Délit de fuite !',
-      okSub: 'Bon pour une citation à l\'ordre de la brigade', koSub: 'Outrage à la bonne réponse', noneSub: 'Pas de réponse = refus d\'obtempérer',
+      ok: ['Procédure validée ✅', 'Bien vu, brigadier !', 'Dans le mille 🎯', 'Affaire élucidée 🕵️', 'Propre, net, sans bavure', 'Le parquet valide 👌', 'Du travail de pro', 'Mission accomplie 🫡'],
+      ko: ['Raté !', 'Erreur de procédure 😬', 'Classé sans suite', 'Mauvaise piste…', 'Vice de procédure !', 'Le parquet refuse 🙅'],
+      none: ['Trop tard !', 'Délit de fuite ! 🏃', 'Absent à l\'appel', 'Le chrono a gagné ⏱️'],
+      okSub: ['Ton chef de brigade veut te voir… pour te féliciter', 'Inscription au tableau d\'honneur en cours', 'Les collègues prennent des notes', 'Même l\'IGGN n\'a rien à redire', 'Café offert par la brigade ☕', 'Continue comme ça et c\'est la médaille 🎖️'],
+      koSub: ['Pas grave, on refait la procédure à la prochaine', 'Même les meilleurs OPJ se trompent', 'Une petite révision et ça passe', 'Le cours t\'attend au foyer 📚', 'Ça reste entre nous, promis 🤫', 'On respire et on y retourne'],
+      noneSub: ['Pas de réponse = pas de points', 'Même au hasard, ça peut rapporter', 'La prochaine fois, on fonce !', 'Le chrono n\'attend personne'],
       streak: n => `🔥 Série de ${n} - avancement en vue`,
       top5: '🎖️ Inscrit au tableau d\'avancement (top 5)',
       podiumWin: 'Médaille de la défense… du quiz', podiumOther: 'Rompez ! La prochaine sera la bonne 💪',
@@ -161,8 +176,12 @@
       propose: '➕ Proposer une question',
       ready: 'Prépare-toi !', double: '⚡ Points doublés',
       sent: 'Réponse envoyée !', waitOthers: 'On attend les autres…', pause: 'Pause',
-      ok: 'Correct', ko: 'Incorrect', none: 'Temps écoulé !',
-      okSub: '', koSub: 'Ça arrive aux meilleurs', noneSub: 'Pas de réponse',
+      ok: ['Correct !', 'Bien joué !', 'Dans le mille 🎯', 'Trop fort 💪', 'Yes !'],
+      ko: ['Raté !', 'Presque…', 'Pas cette fois', 'Oups 😬'],
+      none: ['Trop tard !', 'Temps écoulé ⏱️'],
+      okSub: ['Continue comme ça', 'Tu chauffes !', 'Rien ne t\'arrête'],
+      koSub: ['Ça arrive aux meilleurs', 'La prochaine est pour toi', 'On se reprend !'],
+      noneSub: ['Pas de réponse', 'Même au hasard, ça peut rapporter'],
       streak: n => `🔥 Série de ${n}`, top5: '🏅 Tu es dans le top 5 !',
       podiumWin: 'Sur le podium, respect !', podiumOther: 'Bien joué, la prochaine sera la bonne 💪',
       stay: 'Reste sur cette page : si l\'animateur relance, tu rejoues automatiquement.',
@@ -175,7 +194,8 @@
     K.theme = TXT[t] ? t : 'gendarmerie';
     document.body.classList.toggle('theme-gend', K.theme === 'gendarmerie');
   };
-  K.t = (key, ...a) => { const v = TXT[K.theme][key]; return typeof v === 'function' ? v(...a) : v; };
+  K.seed = 0; // fixe le choix de phrase pour un même écran (évite qu'elle change à chaque rafraîchissement)
+  K.t = (key, ...a) => { let v = TXT[K.theme][key]; if (Array.isArray(v)) v = v[Math.abs(K.seed | 0) % v.length]; return typeof v === 'function' ? v(...a) : v; };
   K.grade = (rank, score, total) => {
     const g = TXT[K.theme].grades; if (!g || !rank) return null;
     if (score === 0) return g[g.length - 1];

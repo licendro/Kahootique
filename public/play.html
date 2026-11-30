@@ -166,6 +166,7 @@
   function resultScreen(lb) {
     const r = st.me.result;
     const ok = r && r.correct;
+    K.seed = (st.qIndex || 0) * 7 + (st.me && st.me.name ? st.me.name.length : 0);
     document.body.classList.add(ok ? 'result-ok' : 'result-ko');
     if (!lb) { if (ok) { K.beep(880, .12, 'triangle', .08); setTimeout(() => K.beep(1175, .16, 'triangle', .08), 110); K.vibrate(60); K.confetti && K.confetti(1400); } else { K.beep(220, .25, 'sawtooth', .05); K.vibrate([80, 60, 80]); } }
     const kids = [

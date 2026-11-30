@@ -225,7 +225,7 @@
           S.score += pts; scorePill.textContent = `${fmt(S.score)} pts`;
           btns.forEach((b, i) => { if (good.includes(i)) b.classList.add('right'); else b.classList.add('fade'); });
           fb = h('div.fb.' + (correct ? 'result-ok' : 'result-ko'), null,
-            h('h2', null, k == null ? K.t('none') : correct ? K.t('ok') : K.t('ko')),
+            (K.seed = S.i * 7 + (S.score || 0), h('h2', null, k == null ? K.t('none') : correct ? K.t('ok') : K.t('ko'))),
             correct ? h('div', null, `+ ${fmt(pts)} pts` + (opts.noTimer ? '' : ` · ⏱ ${(ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s`) + (S.streak >= 2 ? ` · ${K.t('streak', S.streak)}` : ''))
               : h('div', null, 'Bonne réponse : ' + good.map(i => q.answers[i].text).join(' / ')),
             h('button.btn.white', { style: { marginTop: '.7rem' }, onclick: nextQ }, S.i + 1 < qs.length ? 'Question suivante ▶' : 'Voir mon résultat 🏆'));
