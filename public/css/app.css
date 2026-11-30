@@ -526,3 +526,4 @@ a.btn { text-decoration: none; }
 }
 @keyframes tapeOff { to { transform: rotate(40deg) translate(10px, -6px); opacity: 0; } }
 #step-choice > .btn:not(.fall) { animation-fill-mode: backwards !important; }
+#step-choice > .btn:nth-child(6) { --tilt: 1.6deg; }

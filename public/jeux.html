@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a2f73">
+<title>Kahootique - Épreuves pratiques</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2346178f%22/%3E%3Cpath d=%22M16 6 L26 24 L6 24 Z%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  #app { max-width: 720px; margin: 0 auto; padding: 1rem 1rem 3rem; display: flex; flex-direction: column; gap: .8rem; min-height: 100dvh; }
+  .jhead .btn { white-space: nowrap; }
+  .jhead { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .jtitle { text-align: center; margin: .2rem 0; font-size: clamp(1.5rem, 6vw, 2.2rem); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .jsub { text-align: center; margin: 0; opacity: .85; }
+  .cat { margin-top: .4rem; }
+  .cat h2 { margin: .2rem 0 .5rem; font-size: 1.15rem; }
+  .cat .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
+  .gbtn { background: #fff; color: var(--texte); border: 0; border-radius: 8px; padding: .8rem .6rem; text-align: left; font: inherit; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.25); display: flex; gap: .5rem; align-items: center; font-weight: 800; }
+  .gbtn:active { transform: translateY(4px); box-shadow: none; }
+  .gbtn .e { font-size: 1.6rem; }
+  .gbtn small { display: block; color: #777; font-weight: 700; font-size: .75rem; }
+  .gbtn .best { color: #26890c; }
+  .panel { background: #fff; color: var(--texte); border-radius: 8px; padding: 1rem; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
+  .panel h3 { margin: 0 0 .4rem; }
+  .steps { display: flex; flex-direction: column; gap: .45rem; }
+  .step { border: 0; border-radius: 6px; padding: .75rem .8rem; font: inherit; font-weight: 800; text-align: left; cursor: pointer; background: #eef2fb; color: #1a2f73; box-shadow: inset 0 -4px rgba(0,0,0,.1); display: flex; gap: .6rem; align-items: center; animation: popIn .25s ease-out both; }
+  .step .n { background: #1a2f73; color: #fff; border-radius: 6px; min-width: 1.8rem; height: 1.8rem; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .step.picked { background: #1368ce; color: #fff; } .step.picked .n { background: #fff; color: #1368ce; }
+  .step.good { background: #26890c; color: #fff; } .step.bad { background: #e21b3c; color: #fff; }
+  .step.good .n, .step.bad .n { background: #fff; color: #222; }
+  .lbl { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; opacity: .7; margin: .5rem 0 .2rem; }
+  .choice { border: 0; border-radius: 6px; padding: .85rem .9rem; font: inherit; font-weight: 800; text-align: left; cursor: pointer; color: #fff; box-shadow: inset 0 -5px rgba(0,0,0,.22); animation: popIn .25s ease-out both; }
+  .choice:nth-child(1) { background: #e21b3c; } .choice:nth-child(2) { background: #1368ce; } .choice:nth-child(3) { background: #d89e00; } .choice:nth-child(4) { background: #26890c; }
+  .choice.dim { opacity: .3; } .choice.win { outline: 4px solid #fff; outline-offset: -4px; }
+  .fb { border-radius: 8px; padding: .7rem .9rem; font-weight: 800; animation: popIn .25s ease-out both; }
+  .fb.ok { background: #d9f7d0; color: #145c06; } .fb.ko { background: #ffd9df; color: #8a0d22; }
+  .prog { display: flex; justify-content: space-between; align-items: center; font-weight: 900; }
+  .scene { width: 100%; max-width: 420px; margin: 0 auto; display: block; touch-action: manipulation; }
+  .scene .hit { fill: rgba(255,255,255,.001); cursor: pointer; }
+  .scene .hit.good { fill: rgba(38,137,12,.55); } .scene .hit.bad { fill: rgba(226,27,60,.55); }
+  .rtimer { height: 10px; border-radius: 5px; background: #e6e6e6; overflow: hidden; }
+  .rtimer div { height: 100%; background: #e21b3c; width: 100%; transform-origin: left; }
+  .final { text-align: center; }
+  .final .big { font-size: 3.4rem; margin: .2rem 0; }
+  .note { font-size: .78rem; opacity: .75; text-align: center; font-weight: 700; }
+</style>
+</head>
+<body class="theme-gend">
+<div class="bg-shapes"></div>
+<div class="tricolor"></div>
+<main id="app"></main>
+<script src="/js/common.js"></script>
+<script src="/js/jeux-data.js"></script>
+<script>
+(() => {
+  const { h, store } = K;
+  const app = document.getElementById('app');
+  const J = window.JEUX;
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const okSound = () => { K.beep(880, .1, 'triangle', .07); setTimeout(() => K.beep(1175, .14, 'triangle', .07), 100); K.vibrate && K.vibrate(40); };
+  const koSound = () => { K.beep(200, .25, 'sawtooth', .05); K.vibrate && K.vibrate([70, 50, 70]); };
+  const best = (id, v) => { const b = store.get('jeu:' + id, null); if (v != null && (b == null || v > b)) store.set('jeu:' + id, v); return store.get('jeu:' + id, null); };
+  const top = (titre) => h('div.jhead', null,
+    h('button.btn.ghost.small', { onclick: menu }, '← Jeux'),
+    h('b', null, titre));
+
+  /* ------------------------- menu ------------------------- */
+  function menu() {
+    const tile = (g, type, total) => {
+      const b = best(g.id);
+      return h('button.gbtn', { onclick: () => start(type, g) }, h('span.e', null, g.emoji),
+        h('span', null, g.titre, h('small', null, b == null ? 'Pas encore joué' : h('span.best', null, `Record : ${b}/${total}`))));
+    };
+    const R = J.reflexe;
+    app.replaceChildren(
+      h('div.jhead', null, h('a.btn.ghost.small', { href: '/' }, '← Accueil'), h('span')),
+      h('h1.jtitle', null, '🏋️ Épreuves pratiques'),
+      h('p.jsub', null, 'Des mini-jeux pour réviser MSAA, MAAA, contrôle routier, menottage…'),
+      h('section.cat', null, h('h2', null, '🔢 Remets dans l\'ordre'), h('div.grid', null, ...J.ordre.map(g => tile(g, 'ordre', g.etapes.length)))),
+      h('section.cat', null, h('h2', null, '🛣️ Scénarios à choix'), h('div.grid', null, ...J.scenario.map(g => tile(g, 'scenario', g.etapes.length)))),
+      h('section.cat', null, h('h2', null, '🎯 Touche au bon endroit'), h('div.grid', null, ...J.zone.map(g => tile(g, 'zone', g.questions.length)))),
+      h('section.cat', null, h('h2', null, '⚡ Réflexe chrono'), h('div.grid', null, tile({ id: 'reflexe', titre: 'Quelle réponse ? (4 s)', emoji: '⚡' }, 'reflexe', R.cas.length))),
+      h('p.note', null, '⚠️ Méthodes générales : vérifie toujours avec les cours de l\'école.'));
+    window.scrollTo(0, 0);
+  }
+
+  function start(type, g) { ({ ordre, scenario, zone, reflexe })[type](g); window.scrollTo(0, 0); }
+
+  function finish(g, score, total, titre, msg) {
+    const pct = score / total;
+    best(g.id, score);
+    if (pct === 1) { K.confetti && K.confetti(1800); okSound(); }
+    app.replaceChildren(top(titre),
+      h('div.panel.final', null,
+        h('div.big', null, pct === 1 ? '🎖️' : pct >= .6 ? '👍' : '📚'),
+        h('h2', { style: { margin: 0 } }, `${score} / ${total}`),
+        h('p', null, pct === 1 ? 'Parfait, rien à redire mon adjudant !' : pct >= .6 ? 'Pas mal ! Encore un tour pour le sans-faute ?' : 'On révise et on recommence 💪'),
+        msg ? h('div.fb.ok', { style: { textAlign: 'left' } }, '💡 ', msg) : null,
+        h('div.row', { style: { justifyContent: 'center', gap: '.5rem', marginTop: '.8rem', flexWrap: 'wrap' } },
+          h('button.btn.green', { onclick: () => start(g._type, g) }, '🔁 Rejouer'),
+          h('button.btn', { onclick: menu }, '📋 Autres jeux'))));
+  }
+
+  /* ------------------------- 1. remets dans l'ordre ------------------------- */
+  function ordre(g) {
+    g._type = 'ordre';
+    const pool = shuffle(g.etapes.map((t, i) => ({ t, i })));
+    const picked = [];
+    const draw = () => {
+      const done = picked.length === g.etapes.length;
+      app.replaceChildren(top(g.emoji + ' ' + g.titre),
+        h('div.panel', null,
+          h('h3', null, g.consigne),
+          h('p', { style: { margin: '0 0 .4rem', fontSize: '.85rem', opacity: .7 } }, 'Touche les étapes dans l\'ordre. Touche une étape choisie pour la retirer.'),
+          h('div.lbl', null, `Ton ordre (${picked.length}/${g.etapes.length})`),
+          h('div.steps', null, ...picked.map((s, k) => h('button.step.picked', { onclick: () => { picked.splice(k, 1); pool.push(s); draw(); } }, h('span.n', null, k + 1), s.t))),
+          pool.length ? h('div.lbl', null, 'Étapes à placer') : null,
+          h('div.steps', null, ...pool.map((s, k) => h('button.step', { onclick: () => { pool.splice(k, 1); picked.push(s); K.beep(600 + picked.length * 60, .05, 'triangle', .04); draw(); } }, h('span.n', null, '?'), s.t))),
+          done ? h('button.btn.green.big', { style: { width: '100%', marginTop: '.8rem' }, onclick: check }, '✅ Valider') : null));
+    };
+    const check = () => {
+      const score = picked.filter((s, k) => s.i === k).length;
+      score === g.etapes.length ? okSound() : koSound();
+      app.replaceChildren(top(g.emoji + ' ' + g.titre),
+        h('div.panel', null,
+          h('h3', null, score === g.etapes.length ? '✅ Tout est dans le bon ordre !' : `${score} / ${g.etapes.length} bien placées`),
+          h('div.lbl', null, 'Ton ordre'),
+          h('div.steps', null, ...picked.map((s, k) => h('div.step.' + (s.i === k ? 'good' : 'bad'), null, h('span.n', null, k + 1), s.t))),
+          score < g.etapes.length ? h('div.lbl', null, 'Le bon ordre') : null,
+          score < g.etapes.length ? h('div.steps', null, ...g.etapes.map((t, k) => h('div.step', null, h('span.n', null, k + 1), t))) : null,
+          h('button.btn.green.big', { style: { width: '100%', marginTop: '.8rem' }, onclick: () => finish(g, score, g.etapes.length, g.emoji + ' ' + g.titre, g.apres) }, 'Voir le résultat ▸')));
+      window.scrollTo(0, 0);
+    };
+    draw();
+  }
+
+  /* ------------------------- 2. scénario à choix ------------------------- */
+  function scenario(g) {
+    g._type = 'scenario';
+    let i = 0, score = 0;
+    const step = () => {
+      const e = g.etapes[i];
+      const choices = shuffle(e.c);
+      const box = h('div.steps');
+      const fbBox = h('div');
+      choices.forEach(c => box.append(h('button.choice', { onclick: ev => {
+        [...box.children].forEach(b => { b.disabled = true; b.classList.add('dim'); });
+        const win = choices.findIndex(x => x.ok);
+        box.children[win].classList.remove('dim'); box.children[win].classList.add('win');
+        if (c.ok) { score++; okSound(); } else { koSound(); ev.currentTarget.classList.remove('dim'); }
+        fbBox.replaceChildren(h('div.fb.' + (c.ok ? 'ok' : 'ko'), null, (c.ok ? '✅ ' : '❌ ') + c.fb),
+          h('button.btn.green.big', { style: { width: '100%', marginTop: '.6rem' }, onclick: () => { i++; i < g.etapes.length ? step() : finish(g, score, g.etapes.length, g.emoji + ' ' + g.titre); } }, i + 1 < g.etapes.length ? 'Suite ▸' : 'Résultat ▸'));
+      } }, c.t)));
+      app.replaceChildren(top(g.emoji + ' ' + g.titre),
+        h('div.prog', null, h('span', null, `Étape ${i + 1}/${g.etapes.length}`), h('span', null, `✅ ${score}`)),
+        h('div.panel', null, h('h3', { style: { marginBottom: '.7rem' } }, e.t), box, fbBox));
+      window.scrollTo(0, 0);
+    };
+    step();
+  }
+
+  /* ------------------------- 3. touche au bon endroit ------------------------- */
+  const SCENES = {
+    route: `<svg viewBox="0 0 300 380" class="scene">
+      <rect width="300" height="380" fill="#5b6270"/>
+      <rect x="242" y="0" width="58" height="380" fill="#7f9b5a"/><text x="271" y="200" fill="#fff" font-size="11" font-weight="800" text-anchor="middle" transform="rotate(90 271 200)">ACCOTEMENT</text>
+      <line x1="62" y1="0" x2="62" y2="380" stroke="#fff" stroke-width="4" stroke-dasharray="18 14"/>
+      <text x="31" y="30" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">CIRCU-</text><text x="31" y="41" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">LATION</text><text x="31" y="62" fill="#fff" font-size="20" text-anchor="middle">⬆</text>
+      <g transform="translate(126 60)"><rect width="74" height="130" rx="16" fill="#e8e8e8" stroke="#333" stroke-width="3"/><rect x="10" y="28" width="54" height="26" rx="6" fill="#8fb3d9"/><rect x="10" y="88" width="54" height="22" rx="6" fill="#8fb3d9"/><circle cx="20" cy="64" r="7" fill="#d33"/>x cx="80" cy="366" r="6" fill="#d33"/><text x="90" y="370" font-size="11" fill="#fff" font-weight="800">= place du conducteur</text>
+      <g transform="translate(126 260)"><rect width="74" height="110" rx="14" fill="#1a2f73" stroke="#0b1840" stroke-width="3"/><rect x="10" y="12" width="54" height="22" rx="6" fill="#8fb3d9"/><rect x="18" y="45" width="38" height="10" rx="3" fill="#1368ce"/><text x="37" y="80" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">GENDARMERIE</text></g>
+      <rect class="hit" data-z="avant" x="116" y="8" width="94" height="48" rx="8"/>
+      <rect class="hit" data-z="portiere" x="92" y="100" width="32" height="34" rx="8"/>
+      <rect class="hit" data-z="retrait" x="92" y="140" width="32" height="40" rx="8"/>
+      <rect class="hit" data-z="route" x="4" y="90" width="54" height="110" rx="8"/>
+      <rect class="hit" data-z="couv" x="204" y="140" width="36" height="46" rx="8"/>
+      <rect class="hit" data-z="milieu" x="126" y="200" width="74" height="52" rx="8"/>
+      <g font-size="15" text-anchor="middle" pointer-events="none" opacity=".8" fill="#fff"><text x="163" y="37">①</text><text x="108" y="123">②</text><text x="108" y="166">③</text><text x="31" y="150">④</text><text x="222" y="168">⑤</text><text x="163" y="231">⑥</text></g>
+    </svg>`,
+    corps: `<svg viewBox="0 0 220 380" class="scene">
+      <g fill="#f1c9a5" stroke="#8a5a3c" stroke-width="3">
+        <circle cx="110" cy="45" r="30"/><rect x="98" y="72" width="24" height="18"/>
+        <rect x="70" y="88" width="80" height="110" rx="18"/>
+        <rect x="38" y="92" width="28" height="120" rx="13"/><rect x="154" y="92" width="28" height="120" rx="13"/>
+        <rect x="76" y="196" width="30" height="160" rx="14"/><rect x="114" y="196" width="30" height="160" rx="14"/></g>
+      <rect class="hit" data-z="tete" x="78" y="12" width="64" height="62" rx="30"/>
+      <rect class="hit" data-z="cou" x="92" y="72" width="36" height="20"/>
+      <rect class="hit" data-z="thorax" x="70" y="92" width="80" height="104" rx="18"/>
+      <rect class="hit" data-z="bras" x="32" y="90" width="38" height="126" rx="14"/><rect class="hit" data-z="bras" x="150" y="90" width="38" height="126" rx="14"/>
+      <rect class="hit" data-z="jambes" x="72" y="198" width="76" height="162" rx="14"/>
+    </svg>`,
+    voiture: `<svg viewBox="0 0 240 340" class="scene">
+      <rect x="40" y="10" width="160" height="320" rx="40" fill="#1a2f73" stroke="#0b1840" stroke-width="4"/>
+      <rect x="58" y="30" width="124" height="40" rx="10" fill="#8fb3d9"/><text x="120" y="56" fill="#0b1840" font-size="11" font-weight="900" text-anchor="middle">AVANT ▲</text>
+      <g fill="#cfd6e6" stroke="#0b1840" stroke-width="2"><rect x="62" y="90" width="50" height="70" rx="10"/><rect x="128" y="90" width="50" height="70" rx="10"/><rect x="62" y="190" width="50" height="70" rx="10"/><rect x="128" y="190" width="50" height="70" rx="10"/></g>
+      <circle cx="87" cy="118" r="13" fill="none" stroke="#333" stroke-width="4"/><text x="87" y="152" font-size="9" font-weight="900" text-anchor="middle">conducteur</text>
+      <rect x="58" y="282" width="124" height="30" rx="8" fill="#8fb3d9"/>
+      <rect class="hit" data-z="avg" x="62" y="90" width="50" height="70" rx="10"/><rect class="hit" data-z="avd" x="128" y="90" width="50" height="70" rx="10"/>
+      <rect class="hit" data-z="arg" x="62" y="190" width="50" height="70" rx="10"/><rect class="hit" data-z="ard" x="128" y="190" width="50" height="70" rx="10"/>
+    </svg>`,
+  };
+  function zone(g) {
+    g._type = 'zone';
+    let i = 0, score = 0;
+    const step = () => {
+      const q = g.questions[i];
+      const wrap = h('div'); wrap.innerHTML = SCENES[g.scene];
+      const svg = wrap.firstElementChild;
+      const fbBox = h('div');
+      let done = false;
+      svg.querySelectorAll('.hit').forEach(el => el.addEventListener('click', () => {
+        if (done) return; done = true;
+        const good = q.ok.includes(el.dataset.z);
+        svg.querySelectorAll('.hit').forEach(x => { if (q.ok.includes(x.dataset.z)) x.classList.add('good'); });
+        if (!good) el.classList.add('bad');
+        good ? (score++, okSound()) : koSound();
+        fbBox.replaceChildren(h('div.fb.' + (good ? 'ok' : 'ko'), null, (good ? '✅ ' : '❌ ') + q.fb),
+          h('button.btn.green.big', { style: { width: '100%', marginTop: '.6rem' }, onclick: () => { i++; i < g.questions.length ? step() : finish(g, score, g.questions.length, g.emoji + ' ' + g.titre); } }, i + 1 < g.questions.length ? 'Suite ▸' : 'Résultat ▸'));
+      }));
+      app.replaceChildren(top(g.emoji + ' ' + g.titre),
+        h('div.prog', null, h('span', null, `Question ${i + 1}/${g.questions.length}`), h('span', null, `✅ ${score}`)),
+        h('div.panel', null, h('h3', null, q.t), svg, fbBox));
+      window.scrollTo(0, 0);
+    };
+    step();
+  }
+
+  /* ------------------------- 4. réflexe chrono ------------------------- */
+  function reflexe(g) {
+    g._type = 'reflexe';
+    const R = J.reflexe, cas = shuffle(R.cas), T = 4000;
+    let i = 0, score = 0, timer = null, stopTick = null;
+    const step = () => {
+      const c = cas[i];
+      const bar = h('div'), box = h('div.steps'), fbBox = h('div');
+      let done = false;
+      const t0 = performance.now();
+      const answer = k => {
+        if (done) return; done = true; clearInterval(timer); if (stopTick) stopTick();
+        [...box.children].forEach((b, j) => { b.disabled = true; b.classList.add('dim'); if (j === c.ok) { b.classList.remove('dim'); b.classList.add('win'); } });
+        const good = k === c.ok;
+        if (k != null && !good) box.children[k].classList.remove('dim');
+        good ? (score++, okSound()) : koSound();
+        fbBox.replaceChildren(h('div.fb.' + (good ? 'ok' : 'ko'), null, (good ? '✅ ' : k == null ? '⏱️ Trop tard ! ' : '❌ ') + c.fb),
+          h('button.btn.green.big', { style: { width: '100%', marginTop: '.6rem' }, onclick: () => { i++; i < cas.length ? step() : finish(g, score, cas.length, '⚡ Réflexe chrono'); } }, i + 1 < cas.length ? 'Suivante ▸' : 'Résultat ▸'));
+      };
+      R.choix.forEach((label, k) => box.append(h('button.choice', { onclick: () => answer(k) }, label)));
+      app.replaceChildren(top('⚡ Réflexe chrono'),
+        h('div.prog', null, h('span', null, `Situation ${i + 1}/${cas.length}`), h('span', null, `✅ ${score}`)),
+        h('div.panel', null, h('div.rtimer', null, bar), h('h3', { style: { margin: '.7rem 0' } }, c.t), box, fbBox));
+      timer = setInterval(() => { const r = Math.max(0, 1 - (performance.now() - t0) / T); bar.style.transform = `scaleX(${r})`; if (r <= 0) answer(null); }, 50);
+      stopTick = K.startTicker(() => done || !bar.isConnected ? false : Math.max(0, T - (performance.now() - t0)));
+      window.scrollTo(0, 0);
+    };
+    step();
+  }
+
+  menu();
+})();
+</script>
+</body>
+</html>
