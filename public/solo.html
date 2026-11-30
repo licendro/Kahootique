@@ -31,6 +31,7 @@
 <main class="solo" id="app"></main>
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/common.js"></script>
+<script src="/js/fun.js"></script>
 <script>
 (function () {
   const { $, h, store } = K;
@@ -173,6 +174,7 @@
     }
 
     function question() {
+      if (K.maybeScare && K.maybeScare(S.i, question)) return;
       const q = qs[S.i];
       const T = (q.time || 20) * 1000;
       const t0 = performance.now();

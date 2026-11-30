@@ -487,3 +487,21 @@ body.theme-gend .home-btn.host { background: #d89e00; color: #1a1a1a; }
 body.result-ok { background: #26890c !important; } body.result-ko { background: #e21b3c !important; }
 a.btn { text-decoration: none; }
 .logo small { text-shadow: none; transform: rotate(2deg); }
+
+/* ---------- blagues : screamer et araignée ---------- */
+.scare { position: fixed; inset: 0; z-index: 9999; background: #000; display: flex; align-items: center; justify-content: center; }
+.scare-face { animation: scareIn .12s ease-out both, scareShake .09s .12s infinite; }
+@keyframes scareIn { from { transform: scale(.2); } to { transform: scale(1.15); } }
+@keyframes scareShake { 0% { transform: scale(1.15) translate(0,0) rotate(0); } 25% { transform: scale(1.15) translate(-8px,6px) rotate(-2deg); } 50% { transform: scale(1.15) translate(7px,-5px) rotate(2deg); } 75% { transform: scale(1.15) translate(-5px,-7px) rotate(-1deg); } 100% { transform: scale(1.15) translate(0,0); } }
+.scare.calm { background: #1a2f73; padding: 1.5rem; }
+.scare-msg { text-align: center; max-width: 360px; animation: popIn .3s ease-out both; }
+.spider { position: fixed; top: 0; z-index: 80; width: 64px; transform: translateY(-120px); transition: transform 2.4s cubic-bezier(.3,.7,.3,1); cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+.spider.down { transform: translateY(calc(18vh + 40px)); }
+.spider .thread { position: absolute; bottom: 60px; left: 50%; width: 1.5px; height: 100vh; background: rgba(255,255,255,.55); }
+.spider .body { width: 64px; height: 52px; animation: sway 2.2s ease-in-out infinite alternate; transform-origin: 50% 0; }
+.spider .legs path { animation: wiggle .35s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+.spider .legs .l2, .spider .legs .l4 { animation-delay: .17s; }
+@keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes wiggle { to { transform: rotate(5deg); } }
+.spider.squash .body { animation: none; transform: scale(1.4, .25); opacity: 0; transition: transform .25s, opacity .6s .3s; }
+.spider.squash .thread { display: none; }
