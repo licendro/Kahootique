@@ -505,3 +505,24 @@ a.btn { text-decoration: none; }
 @keyframes wiggle { to { transform: rotate(5deg); } }
 .spider.squash .body { animation: none; transform: scale(1.4, .25); opacity: 0; transition: transform .25s, opacity .6s .3s; }
 .spider.squash .thread { display: none; }
+
+/* ---------- accueil : cases scotchées de travers qui tombent au clic ---------- */
+#step-choice > .btn { position: relative; transform: rotate(var(--tilt, 0deg)); transform-origin: var(--pivot, 50% 0); }
+#step-choice > .btn:active:not(.fall) { transform: rotate(var(--tilt, 0deg)) translateY(3px) !important; }
+#step-choice > .btn:nth-child(1) { --tilt: -2.2deg; } #step-choice > .btn:nth-child(2) { --tilt: 1.8deg; } #step-choice > .btn:nth-child(3) { --tilt: -1.4deg; }
+#step-choice > .btn:nth-child(4) { --tilt: 1.2deg; } #step-choice > .btn:nth-child(5) { --tilt: -1deg; }
+.tape { position: absolute; top: -11px; width: 62px; height: 22px; background: rgba(255,248,200,.72); box-shadow: 0 1px 2px rgba(0,0,0,.25); z-index: 2; pointer-events: none;
+  clip-path: polygon(3% 8%, 12% 0, 22% 9%, 33% 1%, 45% 8%, 56% 0, 68% 9%, 79% 1%, 90% 8%, 100% 2%, 97% 50%, 100% 98%, 88% 91%, 77% 100%, 65% 92%, 54% 100%, 42% 91%, 30% 99%, 19% 92%, 8% 100%, 0 94%, 3% 50%); }
+.tape.l { left: 10px; transform: rotate(-14deg); } .tape.r { right: 10px; transform: rotate(12deg); }
+.btn.ghost .tape { width: 46px; height: 18px; top: -9px; }
+/* chute : un bout de scotch lâche, la case pivote puis tombe */
+#step-choice > .btn.fall { animation: fallDown .75s cubic-bezier(.55,0,.9,.4) forwards !important; z-index: 5; pointer-events: none; }
+#step-choice > .btn.fall .tape.r { animation: tapeOff .3s forwards; }
+@keyframes fallDown {
+  0% { transform: rotate(var(--tilt, 0deg)); }
+  30% { transform: rotate(calc(var(--tilt, 0deg) - 14deg)); }
+  45% { transform: rotate(calc(var(--tilt, 0deg) - 10deg)); }
+  100% { transform: translateY(110vh) rotate(-38deg); opacity: .9; }
+}
+@keyframes tapeOff { to { transform: rotate(40deg) translate(10px, -6px); opacity: 0; } }
+#step-choice > .btn:not(.fall) { animation-fill-mode: backwards !important; }

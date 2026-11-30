@@ -44,7 +44,32 @@
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/common.js"></script>
 <script src="/js/fun.js"></script>
-<script>K.spider();</script>
+<script>
+K.spider();
+/* cases scotchées : on ajoute les bouts de scotch, et au clic la case tombe avant d'ouvrir le menu */
+(function () {
+  const box = document.getElementById('step-choice');
+  const btns = [...box.children].filter(el => el.classList.contains('btn'));
+  btns.forEach(b => {
+    b.style.setProperty('--pivot', '12% 0');
+    b.insertAdjacentHTML('afterbegin', '<span class="tape l"></span><span class="tape r"></span>');
+    b.addEventListener('click', e => {
+      if (b.dataset.go) { delete b.dataset.go; return; } // 2e passage : on laisse faire l'action normale
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (b.classList.contains('fall')) return;
+      K.beep(520, .06, 'triangle', .05); setTimeout(() => K.beep(160, .25, 'sine', .07), 650);
+      b.classList.add('fall');
+      setTimeout(() => {
+        b.dataset.go = '1';
+        if (b.tagName === 'A') location.href = b.href; else b.click();
+        setTimeout(() => b.classList.remove('fall'), 300); // au retour, la case est revenue à sa place
+      }, 700);
+    }, true);
+  });
+  // retour arrière du navigateur : on remet les cases en place
+  window.addEventListener('pageshow', () => btns.forEach(b => b.classList.remove('fall')));
+})();
+</script>
 <script>
 (function () {
   const { $, store } = K;
