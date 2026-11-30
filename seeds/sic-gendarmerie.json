@@ -1,0 +1,1096 @@
+{
+ "id": "sic-gendarmerie",
+ "title": "SIC - Radio, RUBIS, NEO, caméras et fichiers",
+ "description": "Procédure radio, alphabet, RUBIS, RRF, NEO, caméras-piétons et fichiers",
+ "author": "Julien Merceron",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Que signifie SIC ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sécurité des informations classifiées"
+    },
+    {
+     "text": "Service d'interconnexion des communications"
+    },
+    {
+     "text": "Systèmes d'information et de communication",
+     "correct": true
+    },
+    {
+     "text": "Système intégré de commandement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Les 3 qualités d'un message radio ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Court, codé, chiffré"
+    },
+    {
+     "text": "Clair, calme, cohérent"
+    },
+    {
+     "text": "Complet, chiffré, collationné"
+    },
+    {
+     "text": "Complet, clair, concis",
+     "correct": true
+    }
+   ],
+   "explanation": "Complet pour éviter les demandes complémentaires, clair pour éviter les erreurs, concis pour ne pas encombrer la fréquence."
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire « Parlez » à la radio ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "J'ai compris, je vais répondre"
+    },
+    {
+     "text": "J'ai fini, j'attends votre réponse",
+     "correct": true
+    },
+    {
+     "text": "La communication est terminée"
+    },
+    {
+     "text": "Répétez votre message"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire « Attendez » à la radio ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Répétez plus lentement"
+    },
+    {
+     "text": "Ne parlez plus, fréquence prioritaire"
+    },
+    {
+     "text": "J'ai compris, je vais répondre",
+     "correct": true
+    },
+    {
+     "text": "J'ai fini, à vous de parler"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire « Collationnez » ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Transmettez le message à toutes les unités"
+    },
+    {
+     "text": "Répétez mot à mot le message reçu",
+     "correct": true
+    },
+    {
+     "text": "Résumez le message en quelques mots"
+    },
+    {
+     "text": "Notez le message par écrit"
+    }
+   ],
+   "explanation": "Le collationnement sert à vérifier que le message a été bien compris."
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire « Terminé » ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Je coupe ma radio"
+    },
+    {
+     "text": "Message reçu et compris"
+    },
+    {
+     "text": "Transmission close, rien d'autre à dire",
+     "correct": true
+    },
+    {
+     "text": "J'ai fini, j'attends votre réponse"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le principe « chacun parle à son tour » s'appelle :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le collationnement"
+    },
+    {
+     "text": "La procédure d'appel"
+    },
+    {
+     "text": "La priorité d'écoute"
+    },
+    {
+     "text": "La discipline d'alternat",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Grâce au chiffrement, on peut passer des infos confidentielles à la radio sans retenue.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "La règle reste de ne pas transmettre d'informations confidentielles par radio, même si les échanges sont chiffrés."
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle mention précède l'alphabet phonétique ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Message codé »"
+    },
+    {
+     "text": "« J'épelle »",
+     "correct": true
+    },
+    {
+     "text": "« Je collationne »"
+    },
+    {
+     "text": "« Attention »"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En alphabet phonétique, D se dit :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "David"
+    },
+    {
+     "text": "Denver"
+    },
+    {
+     "text": "Delta",
+     "correct": true
+    },
+    {
+     "text": "Dakar"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En alphabet phonétique, K se dit :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Kilowatt"
+    },
+    {
+     "text": "Kappa"
+    },
+    {
+     "text": "Kansas"
+    },
+    {
+     "text": "Kilo",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En alphabet phonétique, Q se dit :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Quintal"
+    },
+    {
+     "text": "Quebec",
+     "correct": true
+    },
+    {
+     "text": "Québec-Ville"
+    },
+    {
+     "text": "Quatre"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En alphabet phonétique, W se dit :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "William"
+    },
+    {
+     "text": "Washington"
+    },
+    {
+     "text": "Wagram"
+    },
+    {
+     "text": "Whisky",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En alphabet phonétique, Z se dit :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Zurich"
+    },
+    {
+     "text": "Zéro"
+    },
+    {
+     "text": "Zoulou",
+     "correct": true
+    },
+    {
+     "text": "Zèbre"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Comment épeler DURAND ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Delta Uniform Roméo Alpha Nancy Delta"
+    },
+    {
+     "text": "Delta Union Roméo Alpha November Delta"
+    },
+    {
+     "text": "Delta Uniform Roméo Alpha November Delta",
+     "correct": true
+    },
+    {
+     "text": "David Uniform Roméo Alpha November David"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le chiffre 7 se dit à la radio :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Deux fois trois"
+    },
+    {
+     "text": "Six et un"
+    },
+    {
+     "text": "Cinq et deux"
+    },
+    {
+     "text": "Quatre et trois",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le chiffre 9 se dit à la radio :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Cinq et quatre",
+     "correct": true
+    },
+    {
+     "text": "Trois fois trois"
+    },
+    {
+     "text": "Six et trois"
+    },
+    {
+     "text": "Huit et un"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le chiffre 4 se dit à la radio :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Deux fois deux",
+     "correct": true
+    },
+    {
+     "text": "Deux et deux"
+    },
+    {
+     "text": "Trois et un"
+    },
+    {
+     "text": "Quatre tout seul"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie RUBIS ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Réseau unique de la brigade et de l'information"
+    },
+    {
+     "text": "Réseau unifié basé sur l'intégration des services",
+     "correct": true
+    },
+    {
+     "text": "Réseau universel de base intégré et sécurisé"
+    },
+    {
+     "text": "Radio unifiée de brigade et d'intervention sécurisée"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En quelle année est lancé le programme RUBIS ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2008"
+    },
+    {
+     "text": "1986",
+     "correct": true
+    },
+    {
+     "text": "1993"
+    },
+    {
+     "text": "1978"
+    }
+   ],
+   "explanation": "Le programme est lancé en 1986 ; le réseau est officiellement lancé en 1993 à Rouen."
+  },
+  {
+   "type": "qcm",
+   "text": "Où le réseau RUBIS a-t-il été officiellement lancé en 1993 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Lyon"
+    },
+    {
+     "text": "Rosny-sous-Bois"
+    },
+    {
+     "text": "Paris"
+    },
+    {
+     "text": "Rouen",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "RUBIS est surtout le réseau de :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La gendarmerie départementale",
+     "correct": true
+    },
+    {
+     "text": "La police nationale"
+    },
+    {
+     "text": "La gendarmerie mobile uniquement"
+    },
+    {
+     "text": "Les sapeurs-pompiers"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "RUBIS couvre :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La métropole sauf la Corse"
+    },
+    {
+     "text": "Toute la métropole, Corse comprise",
+     "correct": true
+    },
+    {
+     "text": "Uniquement les zones rurales"
+    },
+    {
+     "text": "Seulement les grandes villes"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "À quel niveau RUBIS est-il géré au quotidien ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Compagnie"
+    },
+    {
+     "text": "Brigade"
+    },
+    {
+     "text": "Région"
+    },
+    {
+     "text": "Groupement (département)",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Sur RUBIS, le chiffrement des communications est :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Réservé aux OPJ"
+    },
+    {
+     "text": "Automatique",
+     "correct": true
+    },
+    {
+     "text": "Inexistant"
+    },
+    {
+     "text": "Activé à la demande du chef"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Un poste extérieur au réseau RUBIS peut écouter les conversations.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "Les échanges sont chiffrés : impossible de les écouter depuis un poste extérieur au réseau."
+  },
+  {
+   "type": "qcm",
+   "text": "Quelles valises relient RUBIS à d'autres réseaux ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "ACROPOL, ANTARES et INPT"
+    },
+    {
+     "text": "IBIS, DESC et GATEPRO",
+     "correct": true
+    },
+    {
+     "text": "SAPHIR, CORAIL et DIAMANT"
+    },
+    {
+     "text": "NEO, PULSAR et BDSP"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle technologie radio numérique utilise RUBIS ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Wi-Fi tactique"
+    },
+    {
+     "text": "TETRA"
+    },
+    {
+     "text": "GSM 2G"
+    },
+    {
+     "text": "Tetrapol",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel réseau a précédé RUBIS pour consulter les fichiers ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "SAPHIR",
+     "correct": true
+    },
+    {
+     "text": "DIAMANT"
+    },
+    {
+     "text": "CORAIL NG"
+    },
+    {
+     "text": "ACROPOL"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel était le réseau analogique de la gendarmerie départementale avant RUBIS ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "DIAMANT",
+     "correct": true
+    },
+    {
+     "text": "CORAIL"
+    },
+    {
+     "text": "SAPHIR"
+    },
+    {
+     "text": "ANTARES"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Réseau radio de la police nationale (sur l'INPT) :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "ANTARES"
+    },
+    {
+     "text": "RUBIS"
+    },
+    {
+     "text": "CORAIL NG"
+    },
+    {
+     "text": "ACROPOL",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Réseau radio des services de secours (sur l'INPT) :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "ACROPOL"
+    },
+    {
+     "text": "ANTARES",
+     "correct": true
+    },
+    {
+     "text": "RUBIS"
+    },
+    {
+     "text": "SAPHIR"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Avec RUBIS, l'itinérance permet d'utiliser le même poste partout.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie RRF ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Réseau rénové de la force"
+    },
+    {
+     "text": "Réseau radio de France"
+    },
+    {
+     "text": "Radio rapide des forces"
+    },
+    {
+     "text": "Réseau radio du futur",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le RRF doit remplacer à terme :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "RUBIS et l'INPT",
+     "correct": true
+    },
+    {
+     "text": "Uniquement le 17"
+    },
+    {
+     "text": "Uniquement RUBIS"
+    },
+    {
+     "text": "Les réseaux des opérateurs"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le RRF fonctionne sur :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les satellites militaires"
+    },
+    {
+     "text": "Des relais analogiques"
+    },
+    {
+     "text": "Les réseaux 4G/5G des opérateurs",
+     "correct": true
+    },
+    {
+     "text": "La fibre uniquement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Sur le RRF, l'application de radiocommunication s'appelle :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Neogend"
+    },
+    {
+     "text": "Tchap"
+    },
+    {
+     "text": "Syrius",
+     "correct": true
+    },
+    {
+     "text": "Pulsar"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie NEO ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Nouvel environnement d'organisation"
+    },
+    {
+     "text": "Numérique en opération"
+    },
+    {
+     "text": "Nouvel équipement opérationnel",
+     "correct": true
+    },
+    {
+     "text": "Nouveau équipement d'observation"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En quelle année les premiers NEO sont-ils déployés à grande échelle ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2014"
+    },
+    {
+     "text": "2022"
+    },
+    {
+     "text": "2017",
+     "correct": true
+    },
+    {
+     "text": "2020"
+    }
+   ],
+   "explanation": "Projet lancé et expérimenté dès 2014, puis déploiement de NEO 1 en 2017."
+  },
+  {
+   "type": "qcm",
+   "text": "Système d'exploitation sécurisé des NEO :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "SECDROID",
+     "correct": true
+    },
+    {
+     "text": "iOS"
+    },
+    {
+     "text": "Android standard"
+    },
+    {
+     "text": "Linux GendBuntu"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "« Bleuir » un NEO, c'est :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le connecter au 17"
+    },
+    {
+     "text": "Le peindre aux couleurs de la gendarmerie"
+    },
+    {
+     "text": "L'attribuer à un gendarme"
+    },
+    {
+     "text": "Lui installer le système sécurisé",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En contrôle, le NEO permet de scanner :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La bande MRZ des papiers d'identité",
+     "correct": true
+    },
+    {
+     "text": "Les empreintes digitales"
+    },
+    {
+     "text": "L'iris de la personne"
+    },
+    {
+     "text": "La puce de la carte bancaire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Fichier des personnes recherchées :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "FPR",
+     "correct": true
+    },
+    {
+     "text": "TAJ"
+    },
+    {
+     "text": "FNPC"
+    },
+    {
+     "text": "FOVeS"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie FOVeS ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Fichier des objets et véhicules signalés",
+     "correct": true
+    },
+    {
+     "text": "Fichier des objets volés et suspects"
+    },
+    {
+     "text": "Fichier officiel des véhicules saisis"
+    },
+    {
+     "text": "Fichier opérationnel des véhicules et sinistres"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le fichier des permis de conduire s'appelle :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "TAJ"
+    },
+    {
+     "text": "SIV"
+    },
+    {
+     "text": "FNPC",
+     "correct": true
+    },
+    {
+     "text": "FPR"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Base de données utilisée pour le renseignement de sécurité publique :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "FAED"
+    },
+    {
+     "text": "PULSAR"
+    },
+    {
+     "text": "BDSP",
+     "correct": true
+    },
+    {
+     "text": "TAJ"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Logiciel de rédaction des procédures de la gendarmerie :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "PULSAR"
+    },
+    {
+     "text": "BDSP"
+    },
+    {
+     "text": "LRPGN",
+     "correct": true
+    },
+    {
+     "text": "LRPPN"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Outil intranet de gestion des services (patrouilles, horaires) :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "PULSAR",
+     "correct": true
+    },
+    {
+     "text": "BDSP"
+    },
+    {
+     "text": "NEO"
+    },
+    {
+     "text": "LRPGN"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Article qui encadre les caméras-piétons :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Article 78-2 du CPP"
+    },
+    {
+     "text": "L435-1 du CSI"
+    },
+    {
+     "text": "R434-14 du CSI"
+    },
+    {
+     "text": "L241-1 du CSI",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Les caméras-piétons sont autorisées depuis la loi du :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "3 juin 2016",
+     "correct": true
+    },
+    {
+     "text": "25 mai 2021"
+    },
+    {
+     "text": "13 août 2004"
+    },
+    {
+     "text": "27 janvier 2017"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle n'est PAS une finalité des caméras-piétons ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Former les agents"
+    },
+    {
+     "text": "Surveiller les gendarmes en permanence",
+     "correct": true
+    },
+    {
+     "text": "Constater les infractions"
+    },
+    {
+     "text": "Prévenir les incidents"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "L'enregistrement par caméra-piéton est permanent pendant tout le service.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "Il est déclenché quand un incident se produit ou risque de se produire."
+  },
+  {
+   "type": "qcm",
+   "text": "Comment la personne sait-elle qu'on filme ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un signal visuel + information orale",
+     "correct": true
+    },
+    {
+     "text": "Aucune information n'est due"
+    },
+    {
+     "text": "Un formulaire à signer"
+    },
+    {
+     "text": "Uniquement si elle le demande"
+    }
+   ],
+   "explanation": "Port visible, signal visuel spécifique, et information des personnes sauf impossibilité matérielle."
+  },
+  {
+   "type": "qcm",
+   "text": "Durée de conservation des images (hors enquête) :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1 mois",
+     "correct": true
+    },
+    {
+     "text": "6 mois"
+    },
+    {
+     "text": "7 jours"
+    },
+    {
+     "text": "1 an"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Les caméras embarquées dans les véhicules enregistrent :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rien sans l'accord du conducteur"
+    },
+    {
+     "text": "Le son uniquement"
+    },
+    {
+     "text": "Les images et le son"
+    },
+    {
+     "text": "Les images, sans le son",
+     "correct": true
+    }
+   ]
+  }
+ ]
+}
