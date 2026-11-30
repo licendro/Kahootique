@@ -175,9 +175,9 @@ window.JEUX = {
     {
       id: 'z-controle', titre: 'Placement au contrôle routier', emoji: '🚗', scene: 'route',
       questions: [
-        { t: 'Touche la place du gendarme qui parle au conducteur.', ok: ['retrait'], fb: 'En retrait de la portière conducteur, derrière le montant : il voit l\'habitacle et ne prend pas la portière.' },
-        { t: 'Touche la place du binôme en couverture.', ok: ['couv'], fb: 'Côté passager, légèrement en retrait : il surveille l\'habitacle sans être dans l\'axe de son collègue.' },
-        { t: 'Touche un endroit où il ne faut JAMAIS se tenir.', ok: ['avant', 'milieu'], fb: 'Devant le véhicule (il peut redémarrer) ou entre les deux véhicules (tu peux être écrasé si l\'un d\'eux est percuté).' },
+        { t: 'Touche la place du gendarme qui contrôle et parle au conducteur.', ok: ['montant'], fb: 'Côté conducteur, au milieu du véhicule, au niveau du montant central : en retrait de la portière, il voit l\'habitacle et ne prend pas la portière.' },
+        { t: 'Touche la place du binôme en couverture.', ok: ['arriere'], fb: 'Derrière le véhicule contrôlé, côté passager : il surveille l\'habitacle et la circulation en restant hors de l\'axe de son collègue.' },
+        { t: 'Touche un endroit où il ne faut JAMAIS se tenir.', ok: ['avant', 'milieu', 'route'], fb: 'Devant le véhicule (il peut redémarrer), entre les deux véhicules (risque d\'être écrasé) ou sur la voie de circulation.' },
       ],
     },
     {
