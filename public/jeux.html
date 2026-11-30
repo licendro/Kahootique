@@ -266,7 +266,13 @@
     step();
   }
 
-  menu();
+  // accès anticipé : /jeux?beta=1 (mémorisé sur le téléphone)
+  if (new URLSearchParams(location.search).get('beta') === '1') store.set('beta', true);
+  if (!store.get('beta', false)) {
+    app.replaceChildren(h('div.jhead', null, h('a.btn.ghost.small', { href: '/' }, '← Accueil'), h('span')),
+      h('div.panel.final', { style: { marginTop: '18vh' } }, h('div.big', null, '🔒'), h('h2', { style: { margin: 0 } }, 'Arrive bientôt !'),
+        h('p', null, 'Les mini-jeux d\'épreuves pratiques sont en cours de préparation. Patience, le P3 y travaille 💪')));
+  } else menu();
 })();
 </script>
 </body>

@@ -16,7 +16,7 @@
     <button class="btn big home-btn join" id="b-join" type="button"><span class="ic">📱</span><span><b>Rejoindre une partie</b><small>J'ai un code PIN</small></span></button>
     <a class="btn big home-btn host" href="/host"><span class="ic">🖥️</span><span><b>Héberger une partie</b><small>Écran principal : quiz prêts, IA, QR code</small></span></a>
  <a class="btn big home-btn solo" href="/solo"><span class="ic">🎯</span><span><b>Jouer en solo</b><small>S'entraîner seul sur n'importe quel quiz</small></span></a>
-    <a class="btn ghost" href="/jeux" style="text-align:center;text-decoration:none">🏋️ Épreuves pratiques (mini-jeux)</a>
+    <a class="btn ghost locked" href="/jeux" style="text-align:center;text-decoration:none">🔒 Épreuves pratiques <span class="soon">Arrive bientôt</span></a>
     <a class="btn ghost" href="/cours" style="text-align:center;text-decoration:none">📖 Fiches de cours (SIC)</a>
     <a class="btn ghost" href="/create" style="text-align:center;text-decoration:none">✏️ Créer ou modifier un quiz</a>
   </div>
@@ -53,8 +53,14 @@ K.spider();
   const btns = [...box.children].filter(el => el.classList.contains('btn'));
   btns.forEach(b => {
     b.style.setProperty('--pivot', '12% 0');
-    b.insertAdjacentHTML('afterbegin', '<span class="tape l"></span><span class="tape r"></span>');
     b.addEventListener('click', e => {
+      if (b.classList.contains('locked') && !K.store.get('beta', false)) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        K.beep(180, .15, 'square', .05); K.vibrate && K.vibrate(60);
+        K.toast('🔒 Les épreuves pratiques arrivent bientôt !', 2200);
+        return;
+      }
       if (b.dataset.go) { delete b.dataset.go; return; } // 2e passage : on laisse faire l'action normale
       e.preventDefault(); e.stopImmediatePropagation();
       if (b.classList.contains('fall')) return;
