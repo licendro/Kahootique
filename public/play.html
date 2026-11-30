@@ -120,8 +120,9 @@
       const grid = h('div.pgrid' + (q.nAnswers === 2 ? (q.type === 'vf' ? '.vf' : '.two') : '') + (q.text ? '.withtext' : ''));
       for (let i = 0; i < q.nAnswers; i++) {
         const a = q.answers && q.answers[i];
-        grid.append(h('button.pans.c' + (q.type === 'vf' ? (i === 0 ? 1 : 0) : i), {
+        grid.append(h('button.pans.enter.c' + (q.type === 'vf' ? (i === 0 ? 1 : 0) : i), {
           'aria-label': a && a.text ? a.text : 'Réponse ' + (i + 1),
+          style: { animationDelay: i * 70 + 'ms' },
           onclick: () => answer(i),
         }, q.type === 'vf' ? K.shape(i === 0 ? 1 : 0) : K.shape(i), showText && a ? h('span', null, a.text) : null));
       }
@@ -166,7 +167,7 @@
     const r = st.me.result;
     const ok = r && r.correct;
     document.body.classList.add(ok ? 'result-ok' : 'result-ko');
-    if (!lb) { if (ok) { K.beep(880, .12, 'triangle', .08); K.vibrate(60); } else K.vibrate([80, 60, 80]); }
+    if (!lb) { if (ok) { K.beep(880, .12, 'triangle', .08); setTimeout(() => K.beep(1175, .16, 'triangle', .08), 110); K.vibrate(60); K.confetti && K.confetti(1400); } else { K.beep(220, .25, 'sawtooth', .05); K.vibrate([80, 60, 80]); } }
     const kids = [
       h('h2.pop', { style: { fontSize: '2.2rem', margin: 0 } }, !r || r.choice == null ? K.t('none') : ok ? K.t('ok') : K.t('ko')),
       h('div.big-emoji.pop', null, ok ? '✔️' : (!r || r.choice == null) ? '🏃' : '🚨'),

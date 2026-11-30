@@ -78,6 +78,28 @@
         o.start(); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur); o.stop(ac.currentTime + dur + 0.02);
       } catch {}
     },
+    /* tic-tac du chrono : 1 tic par seconde, puis de plus en plus vite à la fin, et un gong à zéro.
+       getMs() renvoie le temps restant en ms, null en pause, false pour arrêter. Renvoie une fonction pour l'arrêter. */
+    startTicker(getMs) {
+      let stopped = false, n = 0, ended = false, timer = null;
+      const loop = () => {
+        if (stopped) return;
+        const ms = getMs();
+        if (ms === false) return;
+        if (ms == null) { timer = setTimeout(loop, 200); return; }
+        if (ms <= 0) {
+          if (!ended) { ended = true; K.beep(330, .35, 'triangle', .09); setTimeout(() => K.beep(220, .55, 'triangle', .09), 160); }
+          return;
+        }
+        const low = ms <= 5000, crit = ms <= 3000;
+        const tock = n++ % 2;
+        K.beep(crit ? (tock ? 1250 : 1500) : low ? (tock ? 1050 : 1300) : (tock ? 700 : 900), crit ? .05 : .035, 'square', crit ? .07 : low ? .055 : .035);
+        const gap = ms > 10000 ? 1000 : ms > 5000 ? 500 : ms > 3000 ? 330 : 200;
+        timer = setTimeout(loop, Math.min(gap, Math.max(60, ms)));
+      };
+      timer = setTimeout(loop, 250);
+      return () => { stopped = true; clearTimeout(timer); };
+    },
     muted: false,
     vibrate(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch {} },
   };
@@ -90,6 +112,21 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, unlock, { capture: true, passive: true }));
   K.AI_WARN = '⚠️ Chaque génération IA coûte de vrais euros à Julien : un kebab en moins à chaque clic 🥙. Utilise les quiz existants quand tu peux !';
   window.K = K;
+  /* fond animé : des formes Kahoot (triangle, losange, rond, carré) qui flottent doucement */
+  const shapes = ['<polygon points="50,6 96,92 4,92"/>', '<polygon points="50,2 98,50 50,98 2,50"/>', '<circle cx="50" cy="50" r="46"/>', '<rect x="8" y="8" width="84" height="84" rx="10"/>'];
+  const fillBg = () => {
+    const bg = document.querySelector('.bg-shapes');
+    if (!bg || bg.dataset.fl) return;
+    bg.dataset.fl = 1;
+    for (let i = 0; i < 9; i++) {
+      const sz = 60 + Math.random() * 140;
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      el.setAttribute('viewBox', '0 0 100 100'); el.setAttribute('class', 'fl'); el.innerHTML = shapes[i % 4];
+      el.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random() * 95}%;top:${Math.random() * 95}%;--d:${14 + Math.random() * 16}s;--x:${(Math.random() - .5) * 160}px;--y:${(Math.random() - .5) * 160}px;--r:${(Math.random() - .5) * 120}deg;animation-delay:-${Math.random() * 10}s`;
+      bg.append(el);
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fillBg); else fillBg();
 })();
 
 /* ---------- Thèmes : « gendarmerie » (par défaut) et « classique » ---------- */

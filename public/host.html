@@ -61,7 +61,7 @@
   function musicFor(phase) {
     const o = store.get('hostOpts2', {});
     Music.set(o.musicUrl === undefined ? (cfg.musicUrl || '') : o.musicUrl);
-    const on = phase === 'lobby' || phase === 'leaderboard' || ((phase === 'question' || phase === 'intro') && o.musicQuestions);
+    const on = phase === 'lobby'; // la musique ne joue que dans la salle d'attente
     if (on) Music.play(); else Music.pause();
   }
   const send = async (ev, data) => { const r = await K.emit(socket, ev, data); if (r.error) K.toast(r.error); return r; };
@@ -89,7 +89,7 @@
   socket.on('answers', a => {
     if (!st) return;
     st.answered = a.answered; st.connected = a.connected;
-    const el = $('#answered'); if (el) el.textContent = a.answered;
+    const el = $('#answered'); if (el) { if (el.textContent != a.answered) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } el.textContent = a.answered; }
     const ec = $('#connected'); if (ec) ec.textContent = `sur ${a.connected}`;
     { const ids = new Set(a.ids); st.players.forEach(p => p.answered = ids.has(p.id)); }
     if (drawerKind === 'players' || drawerKind === 'answered') openDrawer(drawerKind);
@@ -223,18 +223,16 @@
     let testing = false;
     const test = h('button.btn.ghost.small', { type: 'button', onclick: () => { Music.set(url.value.trim()); testing = !testing; if (testing) { Music.play(); test.textContent = '⏸ Stop'; } else { Music.pause(); test.textContent = '▶ Tester'; } } }, '▶ Tester');
     const vol = h('input', { type: 'range', min: 0, max: 100, value: Music.vol, oninput: e => Music.setVol(+e.target.value) });
-    const dq = h('input', { type: 'checkbox', checked: opts.musicQuestions || null, onchange: e => { opts.musicQuestions = e.target.checked; store.set('hostOpts2', opts); } });
     return h('div', { style: { borderTop: '1px solid #eee', paddingTop: '.6rem', marginTop: '.4rem' } },
       h('b', null, '🎵 Musique d\'attente'),
       h('div.row', { style: { margin: '.4rem 0' } }, url),
       h('div.row', null, test, h('a.btn.ghost.small', { href: 'https://www.youtube.com/results?search_query=kyrie+des+gueux', target: '_blank', rel: 'noopener' }, '🔎 Trouver le Kyrie des gueux sur YouTube'),
         h('label.row', null, '🔈', vol)),
-      h('label.switch', null, h('span', null, 'Musique aussi pendant les questions'), dq),
-      h('p.muted', { style: { fontSize: '.8rem', margin: '.2rem 0 0' } }, 'Sur YouTube, ouvre la vidéo, appuie sur « Partager » et colle le lien ici. Elle tourne en boucle dans la salle d\'attente et entre les questions.'));
+      h('p.muted', { style: { fontSize: '.8rem', margin: '.2rem 0 0' } }, 'Sur YouTube, ouvre la vidéo, appuie sur « Partager » et colle le lien ici. Elle tourne en boucle dans la salle d\'attente uniquement. Pendant les questions, c\'est le tic-tac du chrono.'));
   }
 
   /* -------------------- rendu de la partie -------------------- */
-  let lastPhase = null;
+  let lastPhase = null, stopTick = null;
   function render() {
     if (!st) return;
     if (lastPhase !== null && st.phase !== lastPhase) {
@@ -250,13 +248,13 @@
       st.question && st.question.time, st.duration, st.explainShown, st.question && st.question.explanation].join('|');
     if (key === lastKey) { updateLive(); return; }
     lastKey = key;
-    clearInterval(tick);
+    clearInterval(tick); if (stopTick) { stopTick(); stopTick = null; }
     $('#gyro').classList.toggle('hidden', st.phase !== 'question' || st.paused);
     let corner = document.getElementById('pin-corner');
     if (!corner) { corner = h('div#pin-corner.pin-corner'); document.body.append(corner); }
     corner.textContent = `${(cfg.publicUrl || location.origin).replace(/^https?:\/\//, '')} · PIN ${st.pin.replace(/(\d{3})(\d+)/, '$1 $2')}`;
     corner.classList.toggle('hidden', !(st.phase === 'question' || st.phase === 'intro') || st.locked);
-    main.replaceChildren((views[st.phase] || views.lobby)());
+    const v = (views[st.phase] || views.lobby)(); v.classList.add('view-in'); main.replaceChildren(v);
     updateLive();
   }
   function updateLive() {
@@ -297,20 +295,23 @@
     },
     question() {
       const q = st.question;
-      const timer = h('div.timer', null, '');
+      const num = h('span'), timer = h('div.timer', null, num);
+      const total = Math.max(1, st.duration || q.time * 1000);
       let lastS = -1;
       const upd = () => {
-        const s = Math.ceil(K.remainingMs(st) / 1000);
+        const ms = K.remainingMs(st), s = Math.ceil(ms / 1000);
+        timer.style.setProperty('--p', Math.max(0, Math.min(1, ms / total)));
         if (s !== lastS) {
-          timer.textContent = st.paused ? '⏸' : s;
+          num.textContent = st.paused ? '⏸' : s;
           timer.classList.toggle('low', !st.paused && s <= 5);
-          if (!st.paused && s <= 5 && s > 0 && lastS !== -1) K.beep(s <= 3 ? 990 : 740, .07);
+          if (lastS !== -1 && !st.paused) { timer.classList.remove('bump'); void timer.offsetWidth; timer.classList.add('bump'); }
           lastS = s;
         }
       };
       upd(); tick = setInterval(upd, 100);
+      if (!st.paused) stopTick = K.startTicker(() => !timer.isConnected ? false : (st && st.phase === 'question' && !st.paused) ? K.remainingMs(st) : null);
       return h('div', { style: { display: 'flex', flexDirection: 'column', flex: 1 } },
-        h('div.hq-head', null, h('div.hq-text', null, q.text)),
+        h('div.hq-head', null, h('div.hq-text.drop', null, q.text)),
         h('div.hq-mid', null, timer,
           h('div', { style: { textAlign: 'center', opacity: .8 } }, `${st.qIndex + 1} / ${st.qCount}`, q.points === 'double' ? h('div', null, '⚡ x2') : null),
           h('div.answered-box', null, h('span#answered', null, st.answered), h('small', null, K.t('answers')), h('small#connected', null, `sur ${st.connected}`))),
@@ -410,7 +411,7 @@
   function answersGrid(q, reveal) {
     return h('div.hgrid', null, q.answers.map((a, i) => {
       const ci = q.type === 'vf' ? (i === 0 ? 1 : 0) : i;
-      return h('div.hans.c' + ci + (reveal && !a.correct ? '.wrong' : ''), null, K.shape(ci), h('span', null, a.text),
+      return h('div.hans.c' + ci + (reveal ? (a.correct ? '.right' : '.wrong') : '.enter'), { style: { animationDelay: (reveal ? 0 : i * 90) + 'ms' } }, K.shape(ci), h('span', null, a.text),
         reveal && a.correct ? h('span.tick', null, '✔') : null);
     }));
   }
