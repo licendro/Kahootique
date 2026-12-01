@@ -497,10 +497,11 @@
      "text": "Fouille le véhicule en même temps"
     },
     {
-     "text": "Assure la couverture et la sécurité",
+     "text": "Assure l'appui : il surveille et reste prêt à intervenir",
      "correct": true
     }
-   ]
+   ],
+   "explanation": "L'appui est « fixe et permanent » (PACA) : il surveille, reste prêt à intervenir et gère l'environnement. La « couverture » est un autre élément (ex. contrôle de véhicule en poste fixe : arrêt-contrôle, appui, couverture)."
   },
   {
    "type": "qcm",
@@ -704,23 +705,24 @@
   },
   {
    "type": "qcm",
-   "text": "Dans le code couleur de vigilance (Cooper), le niveau attendu en service est…",
+   "text": "En patrouille, sans aucune menace apparente, on est en code…",
    "time": 20,
    "answers": [
     {
-     "text": "Jaune (vigilance détendue)",
+     "text": "Orange"
+    },
+    {
+     "text": "Rouge"
+    },
+    {
+     "text": "Jaune",
      "correct": true
     },
     {
-     "text": "Rouge (action)"
-    },
-    {
-     "text": "Orange (alerte)"
-    },
-    {
-     "text": "Blanc (détendu)"
+     "text": "Rouge feu"
     }
-   ]
+   ],
+   "explanation": "Codes d'alerte - jaune : aucune menace apparente. Orange : menace présumée, non identifiée. Rouge : menace actuelle, identifiée. Rouge feu : agression en cours."
   },
   {
    "type": "qcm",

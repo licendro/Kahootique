@@ -46,23 +46,24 @@
   },
   {
    "type": "qcm",
-   "text": "L'emploi de la force doit toujours respecter…",
+   "text": "Hors usage des armes, l'emploi de la force doit être…",
    "time": 20,
    "answers": [
     {
-     "text": "La nécessité absolue et la stricte proportionnalité",
+     "text": "Gradué et précédé de deux sommations"
+    },
+    {
+     "text": "Autorisé au préalable par un OPJ"
+    },
+    {
+     "text": "Nécessaire et proportionné",
      "correct": true
     },
     {
-     "text": "La gradation et la sommation"
-    },
-    {
-     "text": "La nécessité et la légitime défense"
-    },
-    {
-     "text": "La proportionnalité et l'ordre du chef"
+     "text": "Réservé aux cas de légitime défense"
     }
-   ]
+   ],
+   "explanation": "R434-18 du CSI : la force seulement si c'est nécessaire, et de façon proportionnée. « Absolue nécessité » et « stricte proportionnalité », c'est pour l'usage des armes (L435-1)."
   },
   {
    "type": "qcm",
@@ -418,43 +419,66 @@
   },
   {
    "type": "qcm",
-   "text": "Quelles zones du corps faut-il éviter lors d'une frappe ou d'un contrôle, car elles peuvent causer des lésions graves ?",
+   "text": "Zone rouge (interdite sauf nécessité vitale) : quelles parties du corps ?",
    "time": 20,
    "answers": [
     {
-     "text": "Épaules et omoplates"
+     "text": "Thorax, dos et ventre"
     },
     {
-     "text": "Cuisses et bras"
-    },
-    {
-     "text": "Tête, cou et colonne vertébrale",
+     "text": "Tête, cou et nuque",
      "correct": true
     },
     {
-     "text": "Mollets et fessiers"
+     "text": "Bras, jambes et fessiers"
+    },
+    {
+     "text": "Mains, genoux et pieds"
     }
-   ]
+   ],
+   "explanation": "Zones de percussion - rouge : tête, cou, nuque (interdite sauf nécessité vitale). Orange : tronc, dos, parties génitales. Verte : bras, jambes, fessiers (à privilégier)."
   },
   {
    "type": "qcm",
-   "text": "Quelles zones sont généralement privilégiées pour contrôler un adversaire avec un minimum de risques ?",
+   "text": "Zone verte (à privilégier) : quelles parties du corps ?",
    "time": 20,
    "answers": [
     {
-     "text": "Le cou"
+     "text": "Tête et nuque"
     },
     {
-     "text": "Les membres (bras, jambes)",
+     "text": "Thorax et ventre"
+    },
+    {
+     "text": "Dos et parties génitales"
+    },
+    {
+     "text": "Bras, jambes et fessiers",
+     "correct": true
+    }
+   ],
+   "explanation": "Zones de percussion - rouge : tête, cou, nuque (interdite sauf nécessité vitale). Orange : tronc, dos, parties génitales. Verte : bras, jambes, fessiers (à privilégier)."
+  },
+  {
+   "type": "qcm",
+   "text": "Zone orange : quelles parties du corps ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Tronc, dos et parties génitales",
      "correct": true
     },
     {
-     "text": "Le thorax"
+     "text": "Tête, cou et nuque"
     },
     {
-     "text": "La nuque"
+     "text": "Bras et avant-bras"
+    },
+    {
+     "text": "Cuisses et mollets"
     }
-   ]
+   ],
+   "explanation": "Zones de percussion - rouge : tête, cou, nuque (interdite sauf nécessité vitale). Orange : tronc, dos, parties génitales. Verte : bras, jambes, fessiers (à privilégier)."
   },
   {
    "type": "qcm",
@@ -531,10 +555,11 @@
      "text": "Interroge les témoins"
     },
     {
-     "text": "Assure la couverture et la sécurité",
+     "text": "Assure l'appui : il surveille et reste prêt à intervenir",
      "correct": true
     }
-   ]
+   ],
+   "explanation": "L'appui est « fixe et permanent » (PACA) : il surveille, reste prêt à intervenir et gère l'environnement. La « couverture » est un autre élément (ex. contrôle de véhicule en poste fixe : arrêt-contrôle, appui, couverture)."
   },
   {
    "type": "qcm",

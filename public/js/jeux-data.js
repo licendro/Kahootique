@@ -1,214 +1,824 @@
-/* Contenu des mini-jeux d'épreuves pratiques.
-   ⚠️ Méthodes générales : à faire valider avec les cours de l'école (les fiches peuvent varier). */
+/* Kahootique — épreuves pratiques (version 2).
+   Contenu classé par épreuve : une fiche express + des mini-jeux (ordre, scénario, zone, réflexe).
+   Sources : textes de loi (CSI, CPP, code pénal, code de la route), service-public.fr,
+   mémento « Tactique d'intervention » (FTI) et fiches IP d'élèves.
+   Les lignes qui commencent par ⚠️ n'ont pas pu être vérifiées : à confirmer avec les cours de l'école. */
 window.JEUX = {
-  ordre: [
+  epreuves: [
+    /* ===================================================================== */
     {
-      id: 'menottage', titre: 'Le menottage', emoji: '🔗',
-      consigne: 'Remets les étapes du menottage dans l\'ordre.',
-      etapes: [
-        'Annoncer l\'interpellation et donner des ordres clairs',
-        'Maîtriser les bras de la personne',
-        'Poser les menottes, mains dans le dos',
-        'Contrôler le serrage',
-        'Bloquer les menottes (double verrouillage)',
-        'Faire la palpation de sécurité',
-        'Redresser la personne et la surveiller en permanence',
+      id: "ip", emoji: "🧭", titre: "Bases de l'intervention", court: "Bases IP", sigle: "FGIP · IP", couleur: "#1368ce",
+      resume: "Intervention graduée, codes d'alerte, PACA, REST, CRIC, zones, triangulation",
+      sources: ["CSI : R434-18, L435-1", "Mémento « Tactique d'intervention » (FTI)", "Fiches IP d'élèves"],
+      fiche: [
+        { t: "Le triptyque", l: [
+          "Toute intervention doit réunir **sécurité**, **efficacité** et **légalité**.",
+          "La plus petite cellule d'intervention : **2 militaires**.",
+        ] },
+        { t: "Force et arme : les conditions", l: [
+          "**Force** (R434-18 CSI) : seulement si elle est **nécessaire**, et **proportionnée** au but à atteindre ou à la menace.",
+          "**Arme** (L435-1 CSI) : **absolue nécessité** et **stricte proportionnalité**.",
+          "Annoncer « Gendarmerie ! », c'est déjà de la médiation : on cherche d'abord à désamorcer.",
+        ] },
+        { t: "L'intervention graduée (4 niveaux)", l: [
+          "**1. Sans contact physique** : dialoguer, contrôler et enjoindre, escorter, éblouir.",
+          "**2. Moyens corporels** : neutraliser la vision, la mobilité, les vecteurs d'agression.",
+          "**3. AFI / MFI** (PIE, GAI, BPT…) : quand la coercition physique est insuffisante ou impossible.",
+          "**4. Arme à feu** : cadre de L435-1 et de la légitime défense.",
+          "On adapte le niveau à la menace : on peut monter ou redescendre, sans passer forcément par chaque marche.",
+        ] },
+        { t: "Les codes d'alerte", l: [
+          "🟡 **Jaune** : aucune menace apparente.",
+          "🟠 **Orange** : menace présumée, non identifiée.",
+          "🔴 **Rouge** : menace actuelle, identifiée.",
+          "🔥 **Rouge feu** : agression en cours.",
+          "Contrôle d'individu = **jaune** · accompagnement = **orange** · interpellation = **rouge**.",
+        ] },
+        { t: "PACA", l: [
+          "**P – Protection** : individuelle, collective, naturelle, artificielle.",
+          "**A – Attitudes** : attente, abordage, contact, contact rapproché, contact feu.",
+          "**C – Communication** : verbale, tactile, gestuelle…",
+          "**A – Appui** : **fixe et permanent**.",
+        ] },
+        { t: "REST", l: [
+          "**R** : Respecter les fondamentaux.",
+          "**E** : Éviter d'exposer inutilement du personnel.",
+          "**S** : Si les fondamentaux ne peuvent pas être respectés : dynamiser l'action.",
+          "**T** : Traiter de zone de danger en zone de danger.",
+        ] },
+        { t: "SON et CRIC", l: [
+          "**SON** (avant une interception) : **S**écurité, **O**pportunité, **N**écessité.",
+          "**CRIC** (choisir le mode d'action) : **C**apacité à maîtriser l'adversaire et son environnement · **R**apport effectif / superficie des lieux · **I**ndividu recherché, localisé ou non · **C**ontraintes particulières (cadre légal).",
+          "Objectif localisé → **action en force**. Objectif non localisé → **action en souplesse**.",
+        ] },
+        { t: "Les zones de sécurité", l: [
+          "**ZO – zone d'observation** : contact verbal, visuel, auditif, olfactif. On peut encore rompre le contact.",
+          "**ZCP – zone de contact physique** : un coup de pied (ou de MFI) peut atteindre l'autre sans bouger les appuis.",
+          "**ZI – zone intime** : saisie à bras-le-corps, coups de coude et de genou.",
+        ] },
+        { t: "La triangulation", l: [
+          "Contrôleur (**C**) et appui (**A**) à environ **100°**, **jamais alignés**.",
+          "L'appui voit le dos de l'individu sans être vu.",
+          "Triangulation double : on ajoute un appui-couverture (**AC**).",
+        ] },
+        { t: "Contrôle d'un individu à pied", l: [
+          "**Contrôleur** : demande poliment une pièce d'identité, garde la distance de contrôle, surveille les mains, prend les documents avec la main côté arme, recule pour vérifier, rend les documents depuis la ZO.",
+          "**Appui** : vigilant, prêt à intervenir pour le contrôleur, gère l'environnement.",
+        ] },
+        { t: "AUR (attitude universelle de riposte)", l: [
+          "Pieds écartés de la largeur des épaules, pied côté arme en arrière.",
+          "De trois quarts, genoux fléchis, mains disponibles.",
+        ] },
       ],
-      apres: 'On contrôle le serrage AVANT de bloquer. Et une personne menottée ne reste jamais à plat ventre : risque d\'asphyxie positionnelle.',
-    },
-    {
-      id: 'graduation', titre: 'La réponse graduée (MSAA)', emoji: '📶',
-      consigne: 'Du plus doux au plus fort : remets les niveaux de réponse dans l\'ordre.',
-      etapes: [
-        'Présence et attitude (se montrer, être identifiable)',
-        'Dialogue et persuasion',
-        'Injonctions fermes',
-        'Contrainte physique à mains nues',
-        'Moyens de force intermédiaire (GAI, BPT, PIE)',
-        'Arme à feu (absolue nécessité, stricte proportionnalité)',
+      jeux: [
+        { type: "ordre", id: "ip-graduee", titre: "L'intervention graduée", emoji: "📶",
+          consigne: "Du moins fort au plus fort : remets les 4 niveaux dans l'ordre.",
+          etapes: [
+            "Dialoguer, contrôler et enjoindre, escorter, éblouir",
+            "Neutraliser la vision, la mobilité, les vecteurs d'agression",
+            "AFI / MFI : la coercition physique ne suffit pas",
+            "Arme à feu",
+          ],
+          apres: "Niveau 1 sans contact, 2 corporel, 3 AFI/MFI, 4 arme à feu. On adapte le niveau à la menace, on peut monter ou redescendre." },
+        { type: "reflexe", id: "ip-niveau", titre: "Quel niveau d'intervention ?", emoji: "⚡", T: 6000,
+          choix: ["1 · Sans contact", "2 · Corporel", "3 · AFI / MFI", "4 · Arme à feu"],
+          cas: [
+            { t: "Un conducteur énervé crie, mais reste assis dans sa voiture.", ok: 0, fb: "Niveau 1 : on dialogue et on enjoint, aucun contact n'est nécessaire." },
+            { t: "Tu accompagnes jusqu'au véhicule une personne calme, sans la toucher.", ok: 0, fb: "Escorter fait partie du niveau 1 (sans contact physique)." },
+            { t: "De nuit, tu éblouis avec ta lampe un individu qui s'approche.", ok: 0, fb: "Éblouir : niveau 1, toujours sans contact." },
+            { t: "Pendant le menottage, l'individu tire sur ses bras pour se dégager, sans arme.", ok: 1, fb: "Niveau 2 : force par moyens corporels, pour contrôler sa mobilité." },
+            { t: "Un voleur te bouscule pour s'enfuir : tu le saisis et tu l'amènes au sol.", ok: 1, fb: "Niveau 2 : contrainte à mains nues, proportionnée." },
+            { t: "Un individu très costaud, en crise, se met en garde : la contrainte à mains nues serait trop risquée.", ok: 2, fb: "Niveau 3 : la coercition physique est insuffisante ou impossible, une AFI/MFI (PIE, GAI…) peut être proportionnée." },
+            { t: "Un homme ivre et violent frappe ton binôme ; à deux, vous n'arrivez pas à le maîtriser à mains nues.", ok: 2, fb: "Niveau 3 : la coercition physique ne suffit plus." },
+            { t: "Un homme fonce sur ton collègue avec un couteau, à 3 mètres : impossible de l'arrêter autrement.", ok: 3, fb: "Niveau 4 : atteinte imminente à la vie, absolue nécessité (L435-1, 1°)." },
+            { t: "Un individu tire sur la patrouille avec un fusil.", ok: 3, fb: "Niveau 4 : agression armée en cours." },
+          ] },
+        { type: "reflexe", id: "ip-alerte", titre: "Quel code d'alerte ?", emoji: "🚦", T: 5000,
+          choix: ["🟡 Jaune", "🟠 Orange", "🔴 Rouge", "🔥 Rouge feu"],
+          cas: [
+            { t: "Patrouille en ville, tout est calme.", ok: 0, fb: "Jaune : aucune menace apparente." },
+            { t: "Contrôle d'identité d'un passant coopératif.", ok: 0, fb: "Un contrôle d'individu se fait en code jaune." },
+            { t: "Tu accompagnes une personne jusqu'au véhicule de service.", ok: 1, fb: "Accompagnement = code orange." },
+            { t: "Un individu garde une main cachée dans sa poche et refuse de la sortir.", ok: 1, fb: "Orange : menace présumée, pas encore identifiée." },
+            { t: "Bruit suspect dans un entrepôt qui devrait être vide.", ok: 1, fb: "Orange : on présume une menace sans l'avoir identifiée." },
+            { t: "Interpellation d'un individu recherché pour violences.", ok: 2, fb: "Interpellation = code rouge." },
+            { t: "Un homme sort un couteau et le brandit vers vous, à 8 mètres.", ok: 2, fb: "Rouge : menace actuelle et identifiée." },
+            { t: "Un individu ouvre le feu sur votre véhicule.", ok: 3, fb: "Rouge feu : agression en cours." },
+            { t: "Ton binôme est au sol et se fait frapper.", ok: 3, fb: "Rouge feu : l'agression est en cours." },
+          ] },
+        { type: "zone", id: "ip-zones", titre: "Zones et triangulation", emoji: "🎯", scene: "zones",
+          questions: [
+            { t: "Il peut te saisir à bras-le-corps ou te frapper du coude ou du genou : touche cette zone.", ok: ["zi"], fb: "Zone intime (ZI) : saisies, coups de coude et de genou." },
+            { t: "Un coup de pied (ou de bâton) peut t'atteindre sans qu'il bouge ses appuis : touche cette zone.", ok: ["zcp"], fb: "Zone de contact physique (ZCP)." },
+            { t: "Tu l'observes et tu peux encore rompre le contact : touche cette zone.", ok: ["zo"], fb: "Zone d'observation (ZO) : contact verbal, visuel, auditif, olfactif." },
+            { scene: "triangle", t: "Ton binôme (C) contrôle l'individu. Touche UNE bonne place pour toi, l'appui.", ok: ["p2", "p5"], fb: "Triangulation : environ 100° avec le contrôleur, jamais aligné. Tu vois son dos sans être vu." },
+            { scene: "triangle", t: "Touche une place où tu serais ALIGNÉ avec le contrôleur.", ok: ["p1", "p4"], fb: "Derrière l'individu ou derrière le contrôleur : même axe, risque de tir fratricide ou d'être masqué." },
+            { t: "Le contrôle est fini : depuis quelle zone le contrôleur rend-il les papiers ?", ok: ["zo"], fb: "Il rend les documents depuis la ZO." },
+          ] },
+        { type: "scenario", id: "ip-individu", titre: "Contrôle d'un individu à pied", emoji: "🚶",
+          etapes: [
+            { t: "Avant d'intercepter un individu, tu analyses la situation. Avec quel sigle ?", c: [
+              { t: "SON : Sécurité, Opportunité, Nécessité", ok: true, fb: "C'est l'analyse à faire avant une interception." },
+              { t: "VEP : Vérification, Environnement, Protection", fb: "VEP, c'est après un tir (séquence de feu)." },
+              { t: "PARA : Position, Acquisition, Respiration, Action", fb: "PARA, c'est la technique de tir." },
+            ] },
+            { t: "Ton binôme est le contrôleur. Où te places-tu ?", c: [
+              { t: "En appui, à environ 100° de lui, jamais aligné", ok: true, fb: "Triangulation : tu vois le dos de l'individu sans être vu." },
+              { t: "Juste derrière ton binôme, pour le protéger", fb: "Vous êtes alignés : tu es masqué et tu ne peux pas intervenir." },
+              { t: "Derrière l'individu, face à ton binôme", fb: "Aligné de l'autre côté : en cas de tir, vous êtes l'un en face de l'autre." },
+            ] },
+            { t: "Le contrôleur demande les papiers. L'individu fouille dans ses poches. Tu…", c: [
+              { t: "Surveilles ses mains qui disparaissent et réapparaissent", ok: true, fb: "Ce sont les mains qui sont dangereuses : on ne les quitte pas des yeux." },
+              { t: "En profites pour regarder les passants", fb: "Plus tard : pour l'instant, ses mains sont cachées." },
+              { t: "T'approches pour l'aider à chercher", fb: "Non : tu quittes ta place d'appui et tu entres dans sa zone." },
+            ] },
+            { t: "Il tend sa carte d'identité. Le contrôleur…", c: [
+              { t: "La prend avec la main côté arme, puis recule pour la vérifier", ok: true, fb: "C'est la méthode de la fiche « contrôle d'individu »." },
+              { t: "S'avance tout près de lui pour la lire", fb: "Non : on garde la distance de contrôle et on recule pour vérifier." },
+              { t: "Lui demande de la poser par terre et se baisse pour la ramasser", fb: "Non : il se met en position de faiblesse, à portée de l'individu." },
+            ] },
+            { t: "Le contrôle est terminé. Le contrôleur rend les papiers…", c: [
+              { t: "Depuis la zone d'observation (ZO)", ok: true, fb: "Il garde ses distances jusqu'au bout." },
+              { t: "En lui serrant la main", fb: "Non : il entrerait dans la zone intime." },
+              { t: "En les glissant dans sa poche", fb: "Non : zone intime, et ce n'est pas correct." },
+            ] },
+            { t: "Pendant tout le contrôle, l'appui doit…", c: [
+              { t: "Rester vigilant, prêt à intervenir, et gérer l'environnement", ok: true, fb: "C'est exactement sa mission." },
+              { t: "Retourner au véhicule pour préparer le PV", fb: "Non : l'appui ne laisse jamais son binôme seul." },
+              { t: "Discuter avec les passants pour les rassurer", fb: "Non : il reste concentré sur l'individu et l'environnement." },
+            ] },
+          ] },
+        { type: "ordre", id: "ip-paca", titre: "PACA", emoji: "🧱",
+          consigne: "Remets les 4 piliers de PACA dans l'ordre.",
+          etapes: [
+            "Protection : individuelle, collective, naturelle, artificielle",
+            "Attitudes : attente, abordage, contact, contact rapproché, contact feu",
+            "Communication : verbale, tactile, gestuelle",
+            "Appui : fixe et permanent",
+          ],
+          apres: "La plus petite cellule d'intervention, c'est 2 militaires." },
+        { type: "ordre", id: "ip-rest", titre: "REST", emoji: "🛡️",
+          consigne: "Remets les 4 lettres de REST dans l'ordre.",
+          etapes: [
+            "Respecter les fondamentaux",
+            "Éviter d'exposer inutilement du personnel",
+            "Si les fondamentaux ne peuvent pas être respectés : dynamiser l'action",
+            "Traiter de zone de danger en zone de danger",
+          ] },
+        { type: "ordre", id: "ip-cric", titre: "CRIC", emoji: "🧩",
+          consigne: "Remets les 4 lettres du CRIC dans l'ordre.",
+          etapes: [
+            "Capacité à maîtriser l'adversaire et son environnement",
+            "Rapport effectif / superficie des lieux",
+            "Individu recherché : localisé ou non",
+            "Contraintes particulières (cadre légal)",
+          ],
+          apres: "Le CRIC sert à choisir le mode d'action : objectif localisé → action en force ; non localisé → action en souplesse." },
       ],
-      apres: 'On n\'est pas obligé de passer par toutes les marches : on s\'adapte à la menace, avec nécessité et proportionnalité.',
     },
+
+    /* ===================================================================== */
     {
-      id: 'controle', titre: 'Le contrôle routier', emoji: '🚗',
-      consigne: 'Remets dans l\'ordre le déroulé d\'un contrôle routier.',
-      etapes: [
-        'Choisir un lieu sûr et visible pour arrêter le véhicule',
-        'Faire signe au conducteur de s\'arrêter',
-        'Garer le véhicule de service en protection, en retrait',
-        'Approcher par l\'arrière en observant l\'habitacle',
-        'Se présenter et annoncer le motif du contrôle',
-        'Demander les documents (permis, carte grise, assurance)',
-        'Vérifier les documents et consulter les fichiers',
+      id: "msaa", emoji: "✋", titre: "MSAA", sigle: "Maîtrise sans arme de l'adversaire", couleur: "#26890c",
+      resume: "Zones de percussion, menottage, palpation, asphyxie positionnelle",
+      sources: ["CSI : R434-16, R434-18", "CPP : 73, 803", "Code pénal : 122-4 à 122-7", "Fiches IP d'élèves"],
+      fiche: [
+        { t: "Le cadre légal", l: [
+          "**R434-18 CSI** : la force seulement si elle est **nécessaire**, et **proportionnée**.",
+          "**122-5 CP** : légitime défense (riposte nécessaire, concomitante, proportionnée). **122-6** : présomption de légitime défense. **122-7** : état de nécessité. **122-4** : autorisation de la loi, commandement de l'autorité légitime.",
+          "**73 CPP** : toute personne peut appréhender l'auteur d'un crime ou d'un délit flagrant puni d'emprisonnement.",
+          "**803 CPP** : menottes seulement si la personne est **dangereuse** pour autrui ou pour elle-même, ou **susceptible de fuir**. Jamais systématique.",
+        ] },
+        { t: "Les zones de percussion", l: [
+          "🔴 **Rouge** : tête, cou, nuque → **interdite**, sauf nécessité vitale.",
+          "🟠 **Orange** : tronc (thorax, ventre), dos, parties génitales → juste l'intensité **nécessaire pour obtenir la reddition**.",
+          "🟢 **Verte** : bras, jambes, fessiers → **à privilégier**.",
+        ] },
+        { t: "La palpation de sécurité", l: [
+          "**R434-16 CSI** : mesure de **sûreté**, **jamais systématique**, pour vérifier que la personne ne porte pas d'objet dangereux. À l'abri du regard du public quand c'est possible.",
+          "Par une personne de **même sexe**, **par-dessus les vêtements**, toujours **sous appui**.",
+          "Qualités : complète, méthodique, minutieuse, sans agressivité, stable, vigilante.",
+          "Déroulé : injonctions → rester en ZO → aborder par l'arrière → contrôler le coude → palper.",
+          "4 types : sans menottage · debout menotté sans appui vertical · debout avec appui vertical (variante à genoux) · allongé.",
+          "La palpation n'est **pas une fouille** (la fouille est une mesure d'enquête, assimilée à une perquisition).",
+        ] },
+        { t: "Le menottage", l: [
+          "**Dans le dos** : permet les gestes techniques de contrôle. **Devant** : moins dégradant, mais la personne garde plus de liberté de mouvement.",
+          "**Debout, sans appui vertical** : 1. appui en place et injonctions, en position de contact · 2. l'appui se déplace pour vérifier le dos · 3. ranger son arme, verrouiller la bride · 4. aborder par l'arrière, main réactive en protection, saisir les mains · 5. poser les menottes.",
+          "**Au sol** (ventre au sol, la personne obéit, sous appui) : aborder · saisir le poignet, tendre le bras · contrôler le bras entre tes jambes · fléchir bras et poignet dans le dos, menotter · palper (lombaires et avant-bras d'abord, puis bascule d'un côté puis de l'autre) · relever (assis ou debout).",
+          "Ensuite : contrôler le serrage, bloquer (double verrouillage), surveiller en permanence.",
+        ] },
+        { t: "L'asphyxie positionnelle", l: [
+          "Facteurs de risque : excitation aiguë, alcool ou drogue, épuisement, problème respiratoire, atteinte du système nerveux.",
+          "Signes d'alerte : il résiste, respire difficilement, s'agite.",
+          "Position ventrale **seulement le temps de maîtriser**, puis on redresse (assis ou sur le côté) et on surveille.",
+        ] },
+        { t: "Après l'interpellation", l: [
+          "La personne est sous ta protection : la préserver de toute violence et de tout traitement dégradant.",
+          "On **rend compte** de tout usage de la force.",
+          "Interdit de diffuser l'image d'une personne menottée identifiable sans son accord.",
+        ] },
       ],
-      apres: 'Pendant tout le contrôle, le binôme reste en couverture : il surveille l\'habitacle et la circulation.',
+      jeux: [
+        { type: "zone", id: "msaa-percussion", titre: "Les zones de percussion", emoji: "🧍", scene: "corps",
+          questions: [
+            { t: "Zone ROUGE : touches-en une.", ok: ["tete", "cou", "nuque"], fb: "Rouge : tête, cou, nuque. Interdite, sauf nécessité vitale." },
+            { t: "Zone VERTE : touches-en une.", ok: ["bras", "jambes", "fessiers"], fb: "Verte : bras, jambes, fessiers. À privilégier." },
+            { t: "Zone ORANGE : touches-en une.", ok: ["tronc", "dos"], fb: "Orange : tronc, dos, parties génitales. Juste l'intensité nécessaire pour obtenir la reddition." },
+            { t: "Tu dois frapper pour faire cesser une agression : quelle zone privilégier ?", ok: ["bras", "jambes", "fessiers"], fb: "La zone verte, toujours en premier." },
+          ] },
+        { type: "reflexe", id: "msaa-zone", titre: "Verte, orange ou rouge ?", emoji: "⚡", T: 4000,
+          choix: ["🟢 Verte", "🟠 Orange", "🔴 Rouge"],
+          cas: [
+            { t: "La cuisse", ok: 0, fb: "Les jambes : zone verte." },
+            { t: "L'avant-bras", ok: 0, fb: "Les bras : zone verte." },
+            { t: "Les fessiers", ok: 0, fb: "Les fessiers : zone verte." },
+            { t: "Le mollet", ok: 0, fb: "Les jambes : zone verte." },
+            { t: "Le thorax", ok: 1, fb: "Le tronc : zone orange." },
+            { t: "Le ventre", ok: 1, fb: "Le tronc : zone orange." },
+            { t: "Le dos", ok: 1, fb: "Le dos : zone orange." },
+            { t: "Les parties génitales", ok: 1, fb: "Zone orange." },
+            { t: "La tête", ok: 2, fb: "Zone rouge : interdite sauf nécessité vitale." },
+            { t: "La nuque", ok: 2, fb: "Zone rouge." },
+            { t: "Le cou", ok: 2, fb: "Zone rouge." },
+          ] },
+        { type: "ordre", id: "msaa-menottage-debout", titre: "Menottage debout", emoji: "🔗",
+          consigne: "Menottage debout, sans appui vertical : remets les 5 étapes dans l'ordre.",
+          etapes: [
+            "Mettre l'appui en place et donner les injonctions, en position de contact",
+            "L'appui se déplace pour vérifier le dos de l'individu",
+            "Ranger son arme et verrouiller la bride",
+            "Aborder par l'arrière, main réactive en protection, saisir les mains",
+            "Poser les menottes",
+          ],
+          apres: "Ensuite : contrôler le serrage, bloquer les menottes (double verrouillage), palper et surveiller en permanence." },
+        { type: "ordre", id: "msaa-menottage-sol", titre: "Menottage au sol", emoji: "⬇️",
+          consigne: "La personne est ventre au sol et obéit. Remets les étapes dans l'ordre.",
+          etapes: [
+            "Aborder la personne, sous appui",
+            "Saisir un poignet et tendre le bras",
+            "Contrôler ce bras entre tes jambes",
+            "Fléchir le bras et le poignet dans le dos, puis menotter",
+            "Palper d'abord les lombaires et les avant-bras",
+            "Basculer la personne d'un côté puis de l'autre pour finir la palpation",
+            "La relever, assise ou debout",
+          ],
+          apres: "La position ventrale ne dure que le temps de maîtriser : risque d'asphyxie positionnelle." },
+        { type: "ordre", id: "msaa-palpation", titre: "La palpation de sécurité", emoji: "🖐️",
+          consigne: "Remets le déroulé de la palpation dans l'ordre.",
+          etapes: [
+            "Donner les injonctions",
+            "Rester en zone d'observation (ZO)",
+            "Aborder la personne par l'arrière",
+            "Contrôler son coude",
+            "Palper par-dessus les vêtements, de façon méthodique",
+          ],
+          apres: "Toujours sous appui. Complète, méthodique, minutieuse, sans agressivité, stable et vigilante." },
+        { type: "scenario", id: "msaa-interpellation", titre: "Un individu résiste", emoji: "🤼",
+          etapes: [
+            { t: "Un homme interpellé pour un vol refuse de vous suivre, sans violence. Tu…", c: [
+              { t: "Lui parles calmement et lui expliques la situation", ok: true, fb: "Niveau 1 : on dialogue d'abord." },
+              { t: "L'amènes au sol tout de suite", fb: "Disproportionné : il n'y a aucune menace." },
+              { t: "Sors le pistolet à impulsion électrique", fb: "Niveau 3 : disproportionné à ce stade." },
+            ] },
+            { t: "Il ne veut toujours rien savoir.", c: [
+              { t: "Tu donnes des injonctions claires, courtes et audibles", ok: true, fb: "Toujours le niveau 1, mais plus ferme." },
+              { t: "Tu le laisses partir, il n'est pas violent", fb: "Non : l'interpellation doit être menée à bien." },
+              { t: "Tu le frappes pour qu'il obéisse", fb: "Non : un refus passif ne justifie pas un coup." },
+            ] },
+            { t: "Il se débat quand vous le saisissez. Où portez-vous vos gestes ?", c: [
+              { t: "Sur les bras et les jambes (zone verte)", ok: true, fb: "La zone verte est à privilégier." },
+              { t: "Au visage, pour le calmer vite", fb: "Non : tête, cou, nuque = zone rouge, interdite sauf nécessité vitale." },
+              { t: "Sur la nuque, pour le sonner", fb: "Non : zone rouge." },
+            ] },
+            { t: "Pouvez-vous le menotter ?", c: [
+              { t: "Oui, s'il est dangereux ou risque de fuir (803 CPP)", ok: true, fb: "Article 803 : dangereux pour autrui ou lui-même, ou susceptible de fuir." },
+              { t: "Oui, toute interpellation impose les menottes", fb: "Non : le menottage n'est jamais systématique." },
+              { t: "Non, seul un OPJ peut décider du menottage", fb: "Non : ce sont les critères de l'article 803 qui comptent." },
+            ] },
+            { t: "Il est menotté, ventre au sol, et il s'est calmé.", c: [
+              { t: "Tu le redresses (assis ou sur le côté) et tu le surveilles", ok: true, fb: "La position ventrale ne dure que le temps de maîtriser." },
+              { t: "Tu le laisses au sol le temps de remplir le PV", fb: "Non : risque d'asphyxie positionnelle." },
+              { t: "Tu restes à genoux sur son dos par sécurité", fb: "Surtout pas : compression du thorax, risque d'asphyxie." },
+            ] },
+            { t: "Il respire mal et s'agite de plus en plus.", c: [
+              { t: "Signe possible d'asphyxie : tu le redresses et tu alertes les secours", ok: true, fb: "Respiration difficile, agitation, résistance : signes d'alerte." },
+              { t: "Il fait semblant : tu appuies plus fort", fb: "Non : ce sont des signes d'asphyxie." },
+              { t: "Tu attends qu'il se calme tout seul", fb: "Non : il faut agir vite." },
+            ] },
+            { t: "Une fois le calme revenu, tu dois…", c: [
+              { t: "Rendre compte de l'usage de la force", ok: true, fb: "Tout usage de la force fait l'objet d'un compte rendu." },
+              { t: "Ne rien dire si personne n'est blessé", fb: "Non : on rend toujours compte." },
+              { t: "Diffuser la vidéo pour montrer que c'était justifié", fb: "Non : diffuser l'image d'une personne menottée identifiable est interdit." },
+            ] },
+          ] },
+        { type: "scenario", id: "msaa-cadre", titre: "Palpation et menottes : le cadre", emoji: "📜",
+          etapes: [
+            { t: "La palpation de sécurité, c'est…", c: [
+              { t: "Une mesure de sûreté : vérifier qu'il n'a pas d'objet dangereux", ok: true, fb: "R434-16 CSI : mesure de sûreté, jamais systématique." },
+              { t: "Une fouille pour trouver des preuves", fb: "Non : la fouille est une mesure d'enquête, assimilée à une perquisition." },
+              { t: "Un geste systématique à chaque contrôle", fb: "Non : elle n'est jamais systématique." },
+            ] },
+            { t: "Où la pratiquer, si les circonstances le permettent ?", c: [
+              { t: "À l'abri du regard du public", ok: true, fb: "C'est ce que prévoit R434-16." },
+              { t: "Au milieu de la rue, pour l'exemple", fb: "Non : on préserve la dignité de la personne." },
+              { t: "Peu importe", fb: "Non : à l'abri des regards quand c'est possible." },
+            ] },
+            { t: "Qui la pratique ?", c: [
+              { t: "Une personne de même sexe, toujours sous appui", ok: true, fb: "Même sexe, et jamais sans appui." },
+              { t: "Le plus gradé présent", fb: "Non : le critère, c'est le même sexe." },
+              { t: "N'importe qui, seul, pour aller vite", fb: "Non : jamais sans appui." },
+            ] },
+            { t: "Comment palper ?", c: [
+              { t: "Par-dessus les vêtements, de façon méthodique", ok: true, fb: "Complète, méthodique, minutieuse, sans agressivité." },
+              { t: "En glissant les mains sous les vêtements", fb: "Non : ce serait une fouille." },
+              { t: "En vidant ses poches en premier", fb: "Non : la palpation se fait par l'extérieur." },
+            ] },
+            { t: "Menottes : dans le dos ou devant ?", c: [
+              { t: "Dans le dos : ça permet les gestes techniques de contrôle", ok: true, fb: "Devant : moins dégradant, mais plus de liberté de mouvement." },
+              { t: "Devant : c'est la position standard", fb: "Non : la position enseignée, c'est dans le dos." },
+              { t: "Peu importe", fb: "Non : dans le dos, la personne est mieux contrôlée." },
+            ] },
+            { t: "Les menottes sont posées. Ensuite…", c: [
+              { t: "Je contrôle le serrage puis je bloque (double verrouillage)", ok: true, fb: "Serrage contrôlé, menottes bloquées, surveillance permanente." },
+              { t: "Je serre au maximum pour qu'il ne bouge plus", fb: "Non : un serrage trop fort blesse." },
+              { t: "Je laisse les menottes lâches pour son confort", fb: "Non : il pourrait se libérer." },
+            ] },
+          ] },
+      ],
     },
+
+    /* ===================================================================== */
     {
-      id: 'para', titre: 'PARA (technique de tir)', emoji: '🎯',
-      consigne: 'Remets les 4 temps de PARA dans l\'ordre.',
-      etapes: ['Position (AUR et prise en main ferme)', 'Acquisition de l\'objectif', 'Respiration contrôlée', 'Action du doigt sur la détente (le lâcher)'],
-      apres: 'AUR = Attitude Universelle de Riposte. L\'action du doigt est progressive et rectiligne.',
+      id: "maaa", emoji: "🔫", titre: "MAAA", sigle: "Maîtrise avec arme de l'adversaire", couleur: "#e21b3c",
+      resume: "L435-1, règles de sécurité, séquence de feu AMER → PARA → VEP",
+      sources: ["CSI : L435-1", "Code pénal : 122-5", "Code de la défense : L4123-12", "Fiches IP d'élèves (mémento IP)"],
+      fiche: [
+        { t: "Le cadre légal : L435-1 CSI", l: [
+          "En **uniforme** ou avec les **insignes** de sa qualité.",
+          "**Absolue nécessité** et **stricte proportionnalité**.",
+          "**1°** Atteinte à la vie ou à l'intégrité physique (la sienne ou celle d'autrui), ou personnes armées qui menacent.",
+          "**2°** Défendre les lieux occupés ou les personnes confiées, **après 2 sommations** à haute voix, s'il n'y a pas d'autre moyen.",
+          "**3°** Arrêter des personnes qui fuient la garde ou les investigations et qui risquent de porter atteinte à la vie dans leur fuite, **après 2 sommations**.",
+          "**4°** Immobiliser un véhicule dont le conducteur n'obéit pas à l'ordre d'arrêt, quand ses occupants risquent de porter atteinte à la vie dans leur fuite.",
+          "**5°** Empêcher la réitération, dans un temps rapproché, de meurtres ou de tentatives qui viennent d'être commis (périple meurtrier).",
+          "Aussi : **122-5 CP** (légitime défense) ; **L4123-12** du code de la défense (militaires de la gendarmerie, zones de défense hautement sensibles).",
+        ] },
+        { t: "Les règles de sécurité", l: [
+          "**1.** Une arme doit toujours être considérée comme **chargée**.",
+          "**2.** La manipulation d'une arme est **exclusive de toute autre action**.",
+          "⚠️ Règles 3 à 5 d'après des fiches d'élèves, à confirmer : 3. ne pointer l'arme que vers une menace identifiée et isolée de son environnement · 4. rester en position de contact tant que la décision de tirer n'est pas prise · 5. opérations de sécurité au départ et au retour de service, et après un tir.",
+          "Index le long de la carcasse, hors du pontet, tant que la décision de tirer n'est pas prise.",
+        ] },
+        { t: "La séquence de feu : AMER → PARA → VEP", l: [
+          "**AMER** : **A**tteinte, **M**enace, **E**nvironnement, dernier **R**ecours.",
+          "**PARA** (au milieu de la séquence) : **P**osition (AUR + prise en main ferme), **A**cquisition de l'objectif (voir la menace, interposer l'arme, adapter la visée), **R**espiration contrôlée, **A**ction du doigt sur la détente (progressive et rectiligne).",
+          "**VEP** : **V**érification (visualiser la cible et son arme), **E**nvironnement (derrière la cible, collègues, alentours), **P**rotection (personnelle, opérationnelle, juridique).",
+        ] },
+        { t: "Le départ du coup", l: [
+          "3 conditions : une **cartouche dans la chambre** + un **système de mise à feu en état** + une **action sur la détente**.",
+          "Il suffit d'en supprimer une pour que le coup ne puisse pas partir.",
+        ] },
+        { t: "Mise en sécurité de l'arme", l: [
+          "Canon dans une direction sûre, index hors de la détente → **retirer le chargeur** → **ouvrir la culasse** → **vérifier que la chambre est vide**.",
+          "On remet toujours une arme **mise en sécurité, culasse ouverte**.",
+          "Arme de poing : SIG Sauer SP 2022, calibre 9 mm.",
+        ] },
+        { t: "Le tir", l: [
+          "Prise en main : le plus haut possible sur la crosse, index hors de la détente.",
+          "Visée : aligner l'œil, les organes de visée (hausse puis guidon) et la cible.",
+          "Lâcher : pré-course, point dur, départ du coup. Respiration : tirer pendant une courte pause, après une expiration.",
+          "Tenue : garder la position et la visée un instant après le départ du coup.",
+        ] },
+        { t: "Dégainé et réaction", doute: true, l: [
+          "⚠️ Dégainé : ouverture / saisie / extraction → orientation → jonction → pointage.",
+          "⚠️ Réaction à une agression : communiquer, chercher une protection, se déplacer, riposter.",
+          "⚠️ Fondamentaux de la MAAA : connaissance, sécurité, réactivité.",
+        ] },
+        { t: "Après un usage de l'arme", l: [
+          "Porter secours si besoin et **rendre compte immédiatement**.",
+        ] },
+      ],
+      jeux: [
+        { type: "ordre", id: "maaa-sequence", titre: "La séquence de feu", emoji: "🔥",
+          consigne: "Remets les 3 temps de la séquence de feu dans l'ordre.",
+          etapes: [
+            "AMER : Atteinte, Menace, Environnement, dernier Recours",
+            "PARA : Position, Acquisition, Respiration, Action",
+            "VEP : Vérification, Environnement, Protection",
+          ],
+          apres: "PARA est au milieu : AMER avant le tir, VEP après." },
+        { type: "ordre", id: "maaa-11", titre: "La séquence de feu en 11 temps", emoji: "🧠",
+          consigne: "Le défi : remets les 11 mots de AMER + PARA + VEP dans l'ordre.",
+          etapes: [
+            "Atteinte", "Menace", "Environnement", "dernier Recours",
+            "Position", "Acquisition de l'objectif", "Respiration", "Action sur la détente",
+            "Vérification", "Environnement", "Protection",
+          ],
+          apres: "AMER (A-M-E-R) → PARA (P-A-R-A) → VEP (V-E-P). Les deux « Environnement » sont interchangeables." },
+        { type: "scenario", id: "maaa-feu", titre: "La séquence de feu en situation", emoji: "🎯",
+          etapes: [
+            { t: "Un individu armé avance vers vous. Avant de tirer, tu fais le point avec…", c: [
+              { t: "AMER : atteinte, menace, environnement, dernier recours", ok: true, fb: "AMER ouvre la séquence de feu." },
+              { t: "VEP", fb: "VEP vient après le tir." },
+              { t: "PARA", fb: "PARA, c'est le tir lui-même, au milieu de la séquence." },
+            ] },
+            { t: "Dans AMER, le R rappelle que l'arme est…", c: [
+              { t: "Le dernier recours", ok: true, fb: "On ne tire que si rien d'autre n'est possible." },
+              { t: "Le premier réflexe à avoir", fb: "Non : c'est le dernier recours." },
+              { t: "Un risque à couvrir par écrit", fb: "Non : R = dernier Recours." },
+            ] },
+            { t: "PARA, le P : la position, c'est…", c: [
+              { t: "L'AUR et une prise en main ferme", ok: true, fb: "AUR = attitude universelle de riposte." },
+              { t: "Se coucher au sol", fb: "Non : P = Position, c'est l'AUR et une prise en main ferme." },
+              { t: "Se placer derrière un collègue", fb: "Non : P = AUR + prise en main ferme." },
+            ] },
+            { t: "L'action du doigt sur la détente doit être…", c: [
+              { t: "Progressive et rectiligne", ok: true, fb: "Pré-course, point dur, départ du coup." },
+              { t: "Rapide et sèche", fb: "Non : un coup sec dévie le tir." },
+              { t: "En plusieurs petits coups", fb: "Non : une pression continue, progressive et rectiligne." },
+            ] },
+            { t: "Le coup est parti. VEP, le V : tu…", c: [
+              { t: "Visualises la cible et son arme", ok: true, fb: "Vérification : où en est la menace ?" },
+              { t: "Rengaines tout de suite", fb: "Non : on vérifie d'abord la situation." },
+              { t: "Comptes les cartouches qui te restent", fb: "Pas en premier : d'abord la menace." },
+            ] },
+            { t: "Puis le E (Environnement) : tu…", c: [
+              { t: "Regardes derrière la cible, tes collègues et les alentours", ok: true, fb: "D'autres menaces ? Des blessés ? Tes collègues ?" },
+              { t: "Regardes seulement la cible", fb: "Non : ici, c'est l'environnement qu'on contrôle." },
+              { t: "Ranges ton arme", fb: "Non : pas tant que la situation n'est pas sûre." },
+            ] },
+            { t: "Le P (Protection), et après le tir…", c: [
+              { t: "Tu te protèges, portes secours si besoin et rends compte immédiatement", ok: true, fb: "Protection personnelle, opérationnelle et juridique." },
+              { t: "Tu quittes les lieux", fb: "Non : on sécurise, on porte secours et on rend compte." },
+              { t: "Tu attends la fin du service pour en parler", fb: "Non : compte rendu immédiat." },
+            ] },
+          ] },
+        { type: "reflexe", id: "maaa-l435", titre: "L435-1 : quel cas ?", emoji: "⚖️", T: 10000,
+          choix: ["1° Atteinte / menace armée", "2° ou 3° · Après 2 sommations", "4° Véhicule", "5° Périple meurtrier", "❌ Pas d'usage de l'arme"],
+          cas: [
+            { t: "Un individu ouvre le feu sur ta patrouille.", ok: 0, fb: "1° : atteinte à la vie en cours. Toujours : absolue nécessité, stricte proportionnalité." },
+            { t: "Un homme armé d'un couteau se jette sur un passant.", ok: 0, fb: "1° : atteinte à l'intégrité physique d'autrui." },
+            { t: "Tu gardes un local ; des individus armés forcent l'entrée, et rien d'autre ne les arrête malgré tes deux sommations.", ok: 1, fb: "2° : défendre les lieux occupés ou les personnes confiées, après deux sommations à haute voix." },
+            { t: "Un gardé à vue dangereux s'échappe en menaçant de tuer ; après deux sommations, impossible de l'arrêter autrement.", ok: 1, fb: "3° : personne qui fuit la garde et risque de porter atteinte à la vie, après deux sommations." },
+            { t: "Un véhicule refuse ton ordre d'arrêt. Ses occupants, recherchés pour un braquage armé, risquent de blesser quelqu'un dans leur fuite. Seule ton arme peut l'immobiliser.", ok: 2, fb: "4° : immobiliser un véhicule dont les occupants risquent de porter atteinte à la vie dans leur fuite." },
+            { t: "Un tireur vient de tuer plusieurs personnes puis s'éloigne. Pas de menace immédiate, mais tout indique qu'il va recommencer.", ok: 3, fb: "5° : empêcher la réitération de meurtres dans un temps rapproché." },
+            { t: "Un conducteur refuse d'obtempérer pour éviter une amende, sans mettre personne en danger.", ok: 4, fb: "Le refus d'obtempérer seul ne suffit pas : il faut un risque pour la vie ou l'intégrité physique." },
+            { t: "Un individu t'insulte et te menace, mains vides, à 15 mètres.", ok: 4, fb: "Pas d'absolue nécessité : distance, dialogue, autres moyens." },
+            { t: "Un voleur à l'arraché s'enfuit en courant, sans arme.", ok: 4, fb: "Aucune atteinte à la vie à craindre : pas d'usage de l'arme." },
+          ] },
+        { type: "scenario", id: "maaa-regles", titre: "Les règles de sécurité", emoji: "🦺",
+          etapes: [
+            { t: "Un collègue te tend son arme : « T'inquiète, elle est vide. » Tu…", c: [
+              { t: "La considères comme chargée et la vérifies toi-même", ok: true, fb: "Règle 1 : une arme doit toujours être considérée comme chargée." },
+              { t: "Le crois, c'est un collègue de confiance", fb: "Non : la plupart des accidents viennent d'une arme qu'on croyait vide." },
+              { t: "Appuies sur la détente pour vérifier", fb: "Surtout pas : c'est comme ça qu'arrivent les accidents." },
+            ] },
+            { t: "Tu nettoies ton arme et ton téléphone sonne.", c: [
+              { t: "Tu interromps la manipulation avant de répondre", ok: true, fb: "Règle 2 : la manipulation d'une arme est exclusive de toute autre action." },
+              { t: "Tu réponds en continuant, tu es prudent", fb: "Non : manipuler une arme exclut toute autre action." },
+              { t: "Tu demandes à un collègue de tenir l'arme", fb: "Non : on ne fait pas circuler une arme pour répondre au téléphone." },
+            ] },
+            { t: "Pour qu'un coup parte, il faut…", c: [
+              { t: "Une cartouche dans la chambre, une mise à feu en état et une action sur la détente", ok: true, fb: "Les 3 conditions du départ du coup : enlève-en une, et le coup ne peut pas partir." },
+              { t: "Seulement un chargeur engagé", fb: "Non : il faut aussi une cartouche dans la chambre et une action sur la détente." },
+              { t: "Seulement une action sur la détente", fb: "Non : sans cartouche dans la chambre, rien ne part." },
+            ] },
+            { t: "Tu as dégainé, mais la décision de tirer n'est pas prise. Ton index est…", c: [
+              { t: "Le long de la carcasse, hors du pontet", ok: true, fb: "Tant que la décision de tirer n'est pas prise, l'index reste hors de la détente." },
+              { t: "Sur la détente, pour gagner du temps", fb: "Non : risque de tir involontaire." },
+              { t: "Dans le pontet, sans appuyer", fb: "Non : hors du pontet." },
+            ] },
+            { t: "Pour mettre l'arme en sécurité, canon dans une direction sûre, tu commences par…", c: [
+              { t: "Retirer le chargeur", ok: true, fb: "Puis on ouvre la culasse et on vérifie que la chambre est vide." },
+              { t: "Ouvrir la culasse", fb: "Non : chargeur engagé, une nouvelle cartouche repart dans la chambre quand tu refermes." },
+              { t: "Appuyer sur la détente vers le sol", fb: "Surtout pas." },
+            ] },
+            { t: "Tu remets ton arme à l'armurerie. Elle doit être…", c: [
+              { t: "Mise en sécurité, culasse ouverte", ok: true, fb: "On remet toujours une arme mise en sécurité, culasse ouverte." },
+              { t: "Chargeur engagé, c'est plus rapide", fb: "Non : on retire le chargeur et on vérifie la chambre." },
+              { t: "Peu importe, l'armurier vérifiera", fb: "Non : c'est à toi de la mettre en sécurité." },
+            ] },
+          ] },
+        { type: "ordre", id: "maaa-securite", titre: "Mettre l'arme en sécurité", emoji: "🔒",
+          consigne: "Remets les gestes dans l'ordre.",
+          etapes: [
+            "Canon dans une direction sûre, index hors de la détente",
+            "Retirer le chargeur",
+            "Ouvrir la culasse",
+            "Vérifier que la chambre est vide",
+          ],
+          apres: "Le chargeur d'abord : si tu ouvres la culasse chargeur engagé, une cartouche repart dans la chambre en refermant." },
+        { type: "ordre", id: "maaa-degaine", titre: "Le dégainé", emoji: "⏱️",
+          consigne: "Remets les 4 temps du dégainé dans l'ordre.",
+          etapes: ["Ouverture, saisie et extraction", "Orientation", "Jonction des mains", "Pointage"],
+          apres: "⚠️ D'après des fiches d'élèves : vérifie l'intitulé exact avec ton moniteur." },
+      ],
     },
+
+    /* ===================================================================== */
     {
-      id: 'amer', titre: 'AMER', emoji: '⚖️',
-      consigne: 'Remets les lettres d\'AMER dans l\'ordre.',
-      etapes: ['Atteinte', 'Menace', 'Environnement', 'Recours (dernier recours)'],
-      apres: 'L\'arme reste le DERNIER recours.',
+      id: "fti", emoji: "🚔", titre: "FTI", sigle: "Formation tactique d'intervention", couleur: "#d89e00",
+      resume: "Contrôle de véhicule, placement, barrage, transport, contrôle d'identité",
+      sources: ["Mémento « Tactique d'intervention » (FTI)", "CPP : 78-2, 78-3, 78-6, 803, D.290, D.291", "CSI : R434-16"],
+      fiche: [
+        { t: "Contrôle de véhicule en poste fixe", l: [
+          "3 éléments : **arrêt et contrôle** · **appui** · **couverture**.",
+          "4 phases : **interception** → **abordage** → **contrôle** → **remise en circulation**.",
+        ] },
+        { t: "Choisir le lieu", l: [
+          "Ne pas gêner la circulation ; une aire où le véhicule peut se **dégager complètement**.",
+          "Des **liaisons radio** qui passent ; un poste ni repéré trop tôt, ni trop tard.",
+          "De nuit : lieu **éclairé** et **signalé**, personnel avec ses **équipements de protection** (gilet).",
+        ] },
+        { t: "Les règles de sécurité", l: [
+          "Jamais seul. On **n'entre jamais dans l'habitacle**.",
+          "Jamais **devant** le véhicule, ni **entre les deux véhicules** (marche arrière possible).",
+          "Toujours pouvoir **sortir de l'axe** du véhicule. Attention au « stop and go » (faux arrêt, puis fuite).",
+          "La sécurité prime sur le contrôle.",
+        ] },
+        { t: "Le placement", doute: true, l: [
+          "**Contrôleur** : côté conducteur, au niveau du **montant milieu**, en retrait de la portière : le conducteur doit se tourner pour le voir.",
+          "**Appui** : à l'**arrière** du véhicule contrôlé, **côté passager**, jamais dans l'axe du contrôleur.",
+          "⚠️ Placement exact (et place de la couverture) à confirmer avec ta fiche FTI.",
+        ] },
+        { t: "Contrôle de véhicule code rouge", doute: true, l: [
+          "Éléments : abordage, prise en compte du conducteur, bascule, injonctions, appui, extraction, gestion de l'environnement.",
+          "Tir fichant, secteurs de tir.",
+          "⚠️ L'ordre exact des étapes est à confirmer avec ta fiche.",
+        ] },
+        { t: "Le barrage", l: [
+          "Dans l'ordre : **pré-signalisation** → **contrôle** → **obstacle** → **intervention – régulation** → **intervention – pré-signalisation**.",
+          "Panneaux « HALTE GENDARMERIE », projecteurs. Moyens d'arrêt : herse…",
+          "Le feu n'est ouvert **que sur ordre du chef de barrage**, vers l'**extérieur** du barrage.",
+        ] },
+        { t: "Transfèrements et extractions", l: [
+          "**Transfèrement** (D.290 CPP) : conduite d'un détenu, sous escorte, d'un établissement pénitentiaire à un autre. Administratifs, judiciaires ou militaires.",
+          "**Extraction** (D.291 CPP) : sortie d'un détenu sous escorte (comparution, soins…). Judiciaires ou administratives.",
+        ] },
+        { t: "Transport d'une personne menottée", l: [
+          "Avant : palpation vérifiée, arrière du véhicule vérifié. Après : on revérifie la banquette.",
+          "On protège sa tête en la faisant monter. Douleur au poignet : on s'arrête en sécurité pour vérifier le serrage.",
+          "⚠️ Place à l'arrière côté passager, escorte à côté d'elle derrière le conducteur : à confirmer avec ta fiche.",
+        ] },
+        { t: "Contrôle et vérification d'identité", l: [
+          "**78-2 CPP** : contrôle d'identité par un OPJ, ou **sur son ordre et sous sa responsabilité** par les APJ et APJA.",
+          "**78-3 CPP** : vérification d'identité décidée par un **OPJ**, **4 heures maximum**.",
+          "**78-6 CPP** : l'APJA peut relever l'identité d'un contrevenant pour dresser le PV.",
+          "**R434-16 CSI** : pas de tutoiement ; aucune caractéristique physique comme critère (sauf signalement précis) ; pas de palpation sauf circonstance particulière.",
+        ] },
+      ],
+      jeux: [
+        { type: "zone", id: "fti-placement", titre: "Placement au contrôle de véhicule", emoji: "🚗", scene: "route",
+          questions: [
+            { t: "Tu es le contrôleur : touche ta place pour parler au conducteur.", ok: ["montant"], fb: "Côté conducteur, au niveau du montant milieu, en retrait de la portière : il doit se tourner pour te voir et ne peut pas t'ouvrir la portière dessus." },
+            { t: "Touche la place de l'appui.", ok: ["arriere"], fb: "Derrière le véhicule contrôlé, côté passager : hors de l'axe du contrôleur, il surveille l'habitacle et l'environnement." },
+            { t: "Touche un endroit où il ne faut JAMAIS se tenir.", ok: ["avant", "milieu", "route"], fb: "Devant le véhicule (il peut démarrer), entre les deux véhicules (une marche arrière et tu es coincé) ou sur la voie de circulation." },
+            { t: "Touche la place où le conducteur peut t'ouvrir la portière dessus.", ok: ["portiere"], fb: "Collé à la portière avant : tu prends la portière et tu es à portée de main." },
+          ] },
+        { type: "ordre", id: "fti-phases", titre: "Les 4 phases du contrôle", emoji: "🔢",
+          consigne: "Contrôle de véhicule : remets les 4 phases dans l'ordre.",
+          etapes: ["Interception", "Abordage du véhicule", "Contrôle", "Remise en circulation"],
+          apres: "En poste fixe : un élément d'arrêt et de contrôle, un élément d'appui, un élément de couverture." },
+        { type: "scenario", id: "fti-vehicule", titre: "Contrôle de véhicule de nuit", emoji: "🌙",
+          etapes: [
+            { t: "Vous installez un poste de contrôle. Quel lieu choisir ?", c: [
+              { t: "Une aire où le véhicule peut se dégager entièrement, sans gêner la circulation", ok: true, fb: "Avec des liaisons radio qui passent, et un poste ni repéré trop tôt ni trop tard." },
+              { t: "Juste après un virage, pour surprendre", fb: "Non : les usagers vous découvrent trop tard, c'est dangereux pour tout le monde." },
+              { t: "Sur la voie de circulation, c'est plus rapide", fb: "Non : vous exposez l'équipage et les usagers." },
+            ] },
+            { t: "Il fait nuit. Il faut…", c: [
+              { t: "Un lieu éclairé et signalé, et vos équipements de protection", ok: true, fb: "De nuit : éclairage, signalisation, gilet." },
+              { t: "Éteindre les gyrophares pour rester discrets", fb: "Non : le poste doit être signalé." },
+              { t: "Rien de spécial", fb: "Non : de nuit, éclairage, signalisation et protection sont indispensables." },
+            ] },
+            { t: "La voiture est arrêtée. Le contrôleur approche…", c: [
+              { t: "Par l'arrière, côté conducteur, et s'arrête au niveau du montant milieu", ok: true, fb: "Le conducteur doit se tourner pour le voir." },
+              { t: "Par l'avant, pour voir les mains du conducteur", fb: "Non : jamais devant le véhicule, il peut démarrer." },
+              { t: "Directement collé à la portière conducteur", fb: "Non : la portière peut s'ouvrir sur lui." },
+            ] },
+            { t: "Et l'appui ?", c: [
+              { t: "À l'arrière côté passager, jamais dans l'axe du contrôleur", ok: true, fb: "Il surveille l'habitacle, les passagers et l'environnement." },
+              { t: "Entre les deux véhicules, pour être au plus près", fb: "Non : une marche arrière et il est écrasé." },
+              { t: "Dans le véhicule de service, pour consulter les fichiers", fb: "Non : on ne laisse jamais le contrôleur seul." },
+            ] },
+            { t: "Le conducteur ne trouve pas ses papiers et te propose de chercher toi-même dans la boîte à gants.", c: [
+              { t: "Tu refuses : on n'entre jamais dans l'habitacle", ok: true, fb: "Règle de sécurité : jamais dans l'habitacle." },
+              { t: "Tu te penches à l'intérieur pour l'aider", fb: "Non : tu es à sa merci (portière, vitre, démarrage)." },
+              { t: "Tu ouvres la portière passager pour aller plus vite", fb: "Non : on n'entre pas dans l'habitacle." },
+            ] },
+            { t: "La voiture s'arrête… puis redémarre brusquement quand tu approches.", c: [
+              { t: "C'est un « stop and go » : tu sors de l'axe du véhicule", ok: true, fb: "Toujours pouvoir sortir de l'axe : la sécurité prime." },
+              { t: "Tu te mets devant pour l'arrêter", fb: "Surtout pas : tu te fais renverser." },
+              { t: "Tu t'accroches à la portière", fb: "Non : tu risques d'être traîné." },
+            ] },
+            { t: "Le contrôle est fini. Dernière phase ?", c: [
+              { t: "La remise en circulation, en sécurité", ok: true, fb: "Interception, abordage, contrôle, remise en circulation." },
+              { t: "Le laisser repartir, peu importe comment", fb: "Non : la remise en circulation est une phase à part entière." },
+              { t: "Lui faire faire demi-tour sur la voie", fb: "Non : c'est dangereux." },
+            ] },
+          ] },
+        { type: "ordre", id: "fti-barrage", titre: "Le barrage", emoji: "🚧",
+          consigne: "Remets les éléments du barrage dans l'ordre.",
+          etapes: ["Pré-signalisation", "Contrôle", "Obstacle", "Intervention – régulation", "Intervention – pré-signalisation"],
+          apres: "Le feu n'est ouvert que sur ordre du chef de barrage, vers l'extérieur du barrage." },
+        { type: "scenario", id: "fti-transport", titre: "Transport d'une personne menottée", emoji: "🚓",
+          etapes: [
+            { t: "Avant de la faire monter dans le véhicule, tu…", c: [
+              { t: "Vérifies la palpation et l'arrière du véhicule", ok: true, fb: "Rien de dangereux sur elle, rien de caché dans le véhicule." },
+              { t: "La fais monter tout de suite, on gagne du temps", fb: "Non : un objet oublié peut devenir une arme." },
+              { t: "Retires les menottes pour qu'elle soit à l'aise", fb: "Non : les menottes restent si elles sont justifiées (803 CPP)." },
+            ] },
+            { t: "En la faisant entrer dans le véhicule…", c: [
+              { t: "Tu protèges sa tête avec ta main", ok: true, fb: "Mains menottées, elle ne peut pas se protéger." },
+              { t: "Tu la pousses rapidement à l'intérieur", fb: "Non : risque de blessure, et contraire à la dignité." },
+              { t: "Tu la laisses se débrouiller", fb: "Non : tu restes responsable de sa sécurité." },
+            ] },
+            { t: "Pendant le trajet, elle se plaint d'une douleur au poignet.", c: [
+              { t: "Vous vous arrêtez en sécurité pour vérifier le serrage", ok: true, fb: "On vérifie et on ajuste si besoin." },
+              { t: "Tu ignores, elle exagère", fb: "Non : un serrage trop fort peut blesser." },
+              { t: "Tu retires les menottes en roulant", fb: "Non : jamais en roulant." },
+            ] },
+            { t: "Arrivés à la brigade, la personne est descendue. Tu…", c: [
+              { t: "Revérifies la banquette arrière", ok: true, fb: "Elle a pu y cacher ou y jeter un objet pendant le trajet." },
+              { t: "Laisses le véhicule tel quel", fb: "Non : on vérifie l'arrière après chaque transport." },
+              { t: "La laisses seule dans le couloir le temps de garer la voiture", fb: "Non : surveillance permanente." },
+            ] },
+          ] },
+        { type: "zone", id: "fti-voiture", titre: "Le menotté dans le véhicule", emoji: "💺", scene: "voiture",
+          questions: [
+            { t: "Où installer la personne menottée ?", ok: ["ard"], fb: "À l'arrière, côté passager : en diagonale du conducteur, elle ne peut pas l'atteindre facilement." },
+            { t: "Où se place le gendarme d'escorte ?", ok: ["arg"], fb: "À côté d'elle, derrière le conducteur, pour la surveiller pendant tout le trajet." },
+          ] },
+        { type: "scenario", id: "fti-identite", titre: "Le contrôle d'identité", emoji: "🪪",
+          etapes: [
+            { t: "Quel article encadre le contrôle d'identité ?", c: [
+              { t: "L'article 78-2 du CPP", ok: true, fb: "78-2 : contrôle d'identité. 78-3 : vérification d'identité." },
+              { t: "L'article 803 du CPP", fb: "Non : 803, ce sont les menottes." },
+              { t: "L'article L435-1 du CSI", fb: "Non : L435-1, c'est l'usage des armes." },
+            ] },
+            { t: "En tant qu'APJA, tu contrôles une identité…", c: [
+              { t: "Sur l'ordre et sous la responsabilité d'un OPJ", ok: true, fb: "Les APJ et APJA agissent sur l'ordre et sous la responsabilité d'un OPJ." },
+              { t: "De ta propre initiative, sans limite", fb: "Non : sous la responsabilité d'un OPJ." },
+              { t: "Jamais, c'est réservé aux OPJ", fb: "Non : tu peux le faire sur l'ordre d'un OPJ." },
+            ] },
+            { t: "Pendant le contrôle, tu t'adresses à la personne…", c: [
+              { t: "En la vouvoyant", ok: true, fb: "R434-16 CSI : pas de tutoiement." },
+              { t: "En la tutoyant pour détendre l'ambiance", fb: "Non : le tutoiement est exclu." },
+              { t: "Peu importe", fb: "Non : vouvoiement obligatoire." },
+            ] },
+            { t: "Pour choisir qui contrôler, tu peux te fonder sur…", c: [
+              { t: "Un signalement précis qui motive le contrôle", ok: true, fb: "Jamais sur une caractéristique physique, sauf signalement précis." },
+              { t: "La couleur de peau ou la tenue", fb: "Non : interdit par R434-16." },
+              { t: "Ton intuition", fb: "Non : il faut un motif prévu par la loi." },
+            ] },
+            { t: "Une palpation pendant un contrôle d'identité ?", c: [
+              { t: "Seulement en cas de circonstance particulière", ok: true, fb: "R434-16 : pas de palpation, sauf circonstance particulière." },
+              { t: "Systématique", fb: "Non : jamais systématique." },
+              { t: "Interdite dans tous les cas", fb: "Non : possible si une circonstance particulière l'exige." },
+            ] },
+            { t: "La personne ne peut pas justifier de son identité. Qui décide d'une vérification d'identité ?", c: [
+              { t: "Un OPJ, pour 4 heures maximum (78-3)", ok: true, fb: "Vérification d'identité : OPJ, 4 h maximum." },
+              { t: "Toi, pour 24 heures", fb: "Non : un OPJ, 4 h maximum." },
+              { t: "Le maire", fb: "Non : un OPJ." },
+            ] },
+          ] },
+      ],
     },
+
+    /* ===================================================================== */
     {
-      id: 'vep', titre: 'VEP', emoji: '👀',
-      consigne: 'Remets les lettres de VEP dans l\'ordre.',
-      etapes: ['Vérification (cible et arme)', 'Environnement (derrière, collègues)', 'Protection'],
-      apres: 'On regarde toujours ce qu\'il y a derrière la cible et où sont ses collègues.',
-    },
-    {
-      id: 'rest', titre: 'REST', emoji: '🛡️',
-      consigne: 'Remets les lettres de REST dans l\'ordre.',
-      etapes: ['Respecter les fondamentaux', 'Éviter d\'exposer inutilement du personnel', 'Si les fondamentaux ne sont pas respectés : dynamiser l\'action', 'Traiter de zone de danger en zone de danger'],
+      id: "route", emoji: "🛣️", titre: "Contrôle routier", court: "Routier", sigle: "Amendes · alcool · stupéfiants", couleur: "#46178f",
+      resume: "Classes d'amendes, contravention ou délit, dépistage alcool et stupéfiants",
+      sources: ["Code de la route", "Code de procédure pénale (amendes forfaitaires, 78-6)", "service-public.fr (peines vérifiées en 2026)"],
+      fiche: [
+        { t: "Les amendes forfaitaires", table: {
+          head: ["Classe", "Minorée", "Normale", "Majorée"],
+          rows: [["1re", "—", "11 €", "33 €"], ["2e", "22 €", "35 €", "75 €"], ["3e", "45 €", "68 €", "180 €"], ["4e", "90 €", "135 €", "375 €"]],
+        }, l: [
+          "**Minorée** : si on paie vite. Pas de minorée pour la 1re classe ni pour le stationnement.",
+          "**Majorée** : si on paie en retard.",
+          "**5e classe** : pas d'amende forfaitaire ; jusqu'à **1 500 €** (3 000 € en récidive).",
+        ] },
+        { t: "Alcool au volant", l: [
+          "**Dépistage** (éthylotest) ≠ **vérification** (éthylomètre ou prise de sang).",
+          "Seuil : **0,25 mg/L d'air expiré** (0,5 g/L de sang). Permis probatoire et transport en commun : **0,10 mg/L** (0,2 g/L).",
+          "De 0,25 à moins de 0,40 mg/L : **contravention de 4e classe**, 135 €, 6 points.",
+          "**0,40 mg/L ou plus** (0,8 g/L), ou ivresse manifeste : **délit**, jusqu'à **3 ans et 9 000 €**, 6 points.",
+          "**Refus** des vérifications : **délit**.",
+          "Rétention du permis possible : 72 h (jusqu'à 120 h en attente d'analyses), puis le préfet peut le suspendre.",
+        ] },
+        { t: "Stupéfiants au volant", l: [
+          "Dépistage : **test salivaire**. Vérification : **prélèvement salivaire** analysé en labo, ou **prise de sang**.",
+          "**Aucun taux toléré** : l'usage suffit.",
+          "**Délit** : jusqu'à **3 ans et 9 000 €**, 6 points (**5 ans et 15 000 €** avec de l'alcool).",
+          "Refus des vérifications : **délit**, 2 ans et 4 500 €.",
+        ] },
+        { t: "Les classiques", l: [
+          "Ceinture, téléphone tenu en main : **4e classe** (135 €), 3 points.",
+          "Feu rouge, stop : **4e classe** (135 €), 4 points.",
+        ] },
+      ],
+      jeux: [
+        { type: "reflexe", id: "route-classe", titre: "Quelle classe d'amende ?", emoji: "💶", T: 5000,
+          choix: ["1re classe", "2e classe", "3e classe", "4e classe"],
+          cas: [
+            { t: "Amende forfaitaire de 11 €", ok: 0, fb: "1re classe : 11 € (majorée 33 €), pas de minorée." },
+            { t: "Amende forfaitaire de 35 €", ok: 1, fb: "2e classe : 22 / 35 / 75 €." },
+            { t: "Amende forfaitaire de 68 €", ok: 2, fb: "3e classe : 45 / 68 / 180 €." },
+            { t: "Amende forfaitaire de 135 €", ok: 3, fb: "4e classe : 90 / 135 / 375 €." },
+            { t: "Amende minorée de 22 €", ok: 1, fb: "2e classe : 22 / 35 / 75 €." },
+            { t: "Amende minorée de 45 €", ok: 2, fb: "3e classe : 45 / 68 / 180 €." },
+            { t: "Amende minorée de 90 €", ok: 3, fb: "4e classe : 90 / 135 / 375 €." },
+            { t: "Amende majorée de 33 €", ok: 0, fb: "1re classe : 11 €, majorée 33 €." },
+            { t: "Amende majorée de 75 €", ok: 1, fb: "2e classe : 22 / 35 / 75 €." },
+            { t: "Amende majorée de 180 €", ok: 2, fb: "3e classe : 45 / 68 / 180 €." },
+            { t: "Amende majorée de 375 €", ok: 3, fb: "4e classe : 90 / 135 / 375 €." },
+            { t: "Ceinture non attachée", ok: 3, fb: "4e classe : 135 €, 3 points." },
+            { t: "Téléphone tenu en main au volant", ok: 3, fb: "4e classe : 135 €, 3 points." },
+            { t: "Feu rouge grillé", ok: 3, fb: "4e classe : 135 €, 4 points." },
+          ] },
+        { type: "reflexe", id: "route-delit", titre: "Contravention ou délit ?", emoji: "⚖️", T: 5000,
+          choix: ["📝 Contravention", "🚨 Délit"],
+          cas: [
+            { t: "0,30 mg/L d'air expiré, permis confirmé", ok: 0, fb: "De 0,25 à moins de 0,40 mg/L : contravention de 4e classe (135 €, 6 points)." },
+            { t: "0,45 mg/L d'air expiré", ok: 1, fb: "À partir de 0,40 mg/L : délit." },
+            { t: "Permis probatoire : 0,15 mg/L d'air expiré", ok: 0, fb: "Probatoire : contravention dès 0,10 mg/L ; délit à partir de 0,40 mg/L, comme tout le monde." },
+            { t: "Conducteur de bus : 0,12 mg/L d'air expiré", ok: 0, fb: "Transport en commun : contravention dès 0,10 mg/L." },
+            { t: "Refus de souffler dans l'éthylomètre", ok: 1, fb: "Refuser les vérifications est un délit." },
+            { t: "Ivresse manifeste au volant", ok: 1, fb: "Délit, mêmes peines que l'alcool à 0,40 mg/L ou plus." },
+            { t: "Conduite après usage de stupéfiants (analyse positive)", ok: 1, fb: "Délit : aucun taux toléré." },
+            { t: "Refus des vérifications de stupéfiants", ok: 1, fb: "Délit : 2 ans et 4 500 €." },
+            { t: "Téléphone tenu en main au volant", ok: 0, fb: "Contravention de 4e classe : 135 €, 3 points." },
+            { t: "Ceinture non attachée", ok: 0, fb: "Contravention de 4e classe : 135 €, 3 points." },
+          ] },
+        { type: "scenario", id: "route-alcool", titre: "Alcool au volant", emoji: "🍺",
+          etapes: [
+            { t: "Le conducteur sent l'alcool. Première étape ?", c: [
+              { t: "Le dépistage à l'éthylotest", ok: true, fb: "On dépiste d'abord ; si c'est positif, on vérifie." },
+              { t: "Directement la prise de sang", fb: "Non : on commence par le dépistage." },
+              { t: "Rien, l'odeur ne suffit pas", fb: "Non : on le dépiste." },
+            ] },
+            { t: "L'éthylotest est positif. Ensuite ?", c: [
+              { t: "La vérification : éthylomètre ou prise de sang", ok: true, fb: "L'éthylotest dépiste, l'éthylomètre mesure le taux." },
+              { t: "Le résultat de l'éthylotest suffit pour le PV", fb: "Non : l'éthylotest ne fait que dépister." },
+              { t: "On le laisse repartir doucement", fb: "Non : on vérifie le taux." },
+            ] },
+            { t: "Éthylomètre : 0,30 mg/L d'air expiré, permis confirmé.", c: [
+              { t: "Contravention de 4e classe : 135 €, 6 points", ok: true, fb: "De 0,25 à moins de 0,40 mg/L d'air expiré." },
+              { t: "Délit", fb: "Non : le délit commence à 0,40 mg/L." },
+              { t: "Rien, c'est toléré", fb: "Non : dès 0,25 mg/L, c'est sanctionné." },
+            ] },
+            { t: "Éthylomètre : 0,48 mg/L d'air expiré.", c: [
+              { t: "Délit : jusqu'à 3 ans et 9 000 €, 6 points", ok: true, fb: "À partir de 0,40 mg/L d'air (0,8 g/L de sang)." },
+              { t: "Contravention de 4e classe", fb: "Non : à partir de 0,40 mg/L, c'est un délit." },
+              { t: "Contravention de 5e classe", fb: "Non : c'est un délit." },
+            ] },
+            { t: "Jeune conducteur en permis probatoire : quel seuil ?", c: [
+              { t: "0,10 mg/L d'air expiré (0,2 g/L de sang)", ok: true, fb: "Même seuil pour les conducteurs de transport en commun." },
+              { t: "0,25 mg/L, comme tout le monde", fb: "Non : seuil abaissé à 0,10 mg/L." },
+              { t: "0,40 mg/L", fb: "Non : ça, c'est le seuil du délit." },
+            ] },
+            { t: "Le conducteur refuse de souffler dans l'éthylomètre.", c: [
+              { t: "C'est un délit", ok: true, fb: "Refuser les vérifications est un délit." },
+              { t: "C'est son droit, il repart", fb: "Non : le refus est lui-même un délit." },
+              { t: "On le force à souffler", fb: "Non : on constate le refus." },
+            ] },
+            { t: "Et son permis ?", c: [
+              { t: "Il peut être retenu sur place (72 h)", ok: true, fb: "Puis le préfet peut le suspendre." },
+              { t: "Il est confisqué définitivement", fb: "Non : rétention de 72 h, puis décision du préfet." },
+              { t: "Rien, on attend le jugement", fb: "Non : la rétention est immédiate." },
+            ] },
+          ] },
+        { type: "scenario", id: "route-stup", titre: "Stupéfiants au volant", emoji: "🌿",
+          etapes: [
+            { t: "Comment dépiste-t-on les stupéfiants au bord de la route ?", c: [
+              { t: "Par un test salivaire", ok: true, fb: "C'est le dépistage." },
+              { t: "À l'éthylotest", fb: "Non : ça, c'est pour l'alcool." },
+              { t: "En regardant seulement ses pupilles", fb: "Non : test salivaire." },
+            ] },
+            { t: "Le test est positif. Ensuite ?", c: [
+              { t: "Vérification : prélèvement salivaire analysé en labo, ou prise de sang", ok: true, fb: "Le test de dépistage ne suffit pas pour poursuivre." },
+              { t: "Le test suffit pour le PV", fb: "Non : il faut une vérification." },
+              { t: "On le laisse repartir", fb: "Non : on vérifie, et il ne reprend pas le volant." },
+            ] },
+            { t: "À partir de quelle quantité est-ce une infraction ?", c: [
+              { t: "Dès qu'il y a usage : aucun taux toléré", ok: true, fb: "Contrairement à l'alcool, pas de seuil." },
+              { t: "À partir de 0,40 mg/L", fb: "Non : ça, c'est l'alcool." },
+              { t: "Seulement s'il conduit mal", fb: "Non : l'usage suffit." },
+            ] },
+            { t: "Quelle sanction ?", c: [
+              { t: "Délit : jusqu'à 3 ans et 9 000 €, 6 points", ok: true, fb: "5 ans et 15 000 € s'il a aussi bu." },
+              { t: "Contravention de 4e classe", fb: "Non : c'est un délit." },
+              { t: "Un simple avertissement", fb: "Non : c'est un délit." },
+            ] },
+            { t: "Il refuse les vérifications.", c: [
+              { t: "C'est un délit (2 ans et 4 500 €)", ok: true, fb: "Le refus des vérifications est puni à part." },
+              { t: "C'est son droit", fb: "Non : refuser est un délit." },
+              { t: "On le laisse partir", fb: "Non : le refus est un délit." },
+            ] },
+          ] },
+      ],
     },
   ],
-
-  scenario: [
-    {
-      id: 'sc-controle', titre: 'Contrôle routier de nuit', emoji: '🌙',
-      etapes: [
-        { t: 'Vous devez arrêter une voiture pour un contrôle. Où le faire ?', c: [
-          { t: 'Sur une zone dégagée et éclairée, hors de la circulation', ok: true, fb: 'Bien : un lieu sûr et visible protège tout le monde.' },
-          { t: 'Juste après un virage, pour la surprendre', fb: 'Dangereux : les autres usagers ne vous voient pas à temps.' },
-          { t: 'Au milieu de la voie, c\'est plus rapide', fb: 'Non : tu exposes l\'équipage et les usagers.' },
-        ] },
-        { t: 'La voiture est arrêtée. Comment approches-tu ?', c: [
-          { t: 'Par l\'arrière, en restant légèrement en retrait de la portière', ok: true, fb: 'Oui : tu vois l\'habitacle et le conducteur doit se tourner pour te voir.' },
-          { t: 'Par l\'avant, pour voir ses mains', fb: 'Non : tu te mets devant le véhicule, qui peut redémarrer.' },
-          { t: 'Directement collé à la portière conducteur', fb: 'Non : il peut ouvrir la portière sur toi.' },
-        ] },
-        { t: 'Et ton binôme ?', c: [
-          { t: 'Il assure la couverture côté passager et surveille', ok: true, fb: 'C\'est son rôle : sécurité et observation.' },
-          { t: 'Il commence à fouiller le coffre', fb: 'Non : sans couverture, vous êtes vulnérables.' },
-          { t: 'Il reste dans le véhicule de service pour rédiger', fb: 'Non : le binôme reste actif en sécurité.' },
-        ] },
-        { t: 'Le conducteur sent l\'alcool. Tu…', c: [
-          { t: 'Procèdes à un dépistage de l\'imprégnation alcoolique', ok: true, fb: 'Oui : on dépiste, puis on vérifie si c\'est positif.' },
-          { t: 'Le laisses repartir avec un avertissement', fb: 'Non : un conducteur alcoolisé est un danger.' },
-          { t: 'Lui retires les clés et tu pars', fb: 'Non : il faut constater et suivre la procédure.' },
-        ] },
-        { t: 'L\'éthylotest est positif. Ensuite ?', c: [
-          { t: 'Vérification avec un éthylomètre (ou prise de sang)', ok: true, fb: 'Exact : l\'éthylotest dépiste, l\'éthylomètre mesure le taux.' },
-          { t: 'Le taux de l\'éthylotest suffit pour le PV', fb: 'Non : l\'éthylotest ne fait que dépister.' },
-          { t: 'Rien, c\'est seulement une contravention', fb: 'On ne sait pas encore : tout dépend du taux mesuré.' },
-        ] },
-      ],
-    },
-    {
-      id: 'sc-alcool', titre: 'Alcool au volant : les taux', emoji: '🍺',
-      etapes: [
-        { t: 'L\'éthylomètre indique 0,30 mg/L d\'air expiré (conducteur confirmé). C\'est…', c: [
-          { t: 'Une contravention (entre 0,25 et 0,40 mg/L)', ok: true, fb: 'Oui : de 0,25 à moins de 0,40 mg/L d\'air, c\'est une contravention.' },
-          { t: 'Un délit', fb: 'Non : le délit commence à 0,40 mg/L d\'air.' },
-          { t: 'Rien, c\'est toléré', fb: 'Non : au-dessus de 0,25 mg/L d\'air, c\'est sanctionné.' },
-        ] },
-        { t: 'L\'éthylomètre indique 0,45 mg/L d\'air expiré. C\'est…', c: [
-          { t: 'Un délit (0,40 mg/L ou plus)', ok: true, fb: 'Oui : à partir de 0,40 mg/L d\'air, c\'est un délit.' },
-          { t: 'Une contravention de 4e classe', fb: 'Non : au-dessus de 0,40 mg/L, on passe au délit.' },
-          { t: 'Une simple amende de stationnement', fb: '😅 Non.' },
-        ] },
-        { t: 'Le conducteur est en permis probatoire. Le seuil est…', c: [
-          { t: '0,10 mg/L d\'air expiré', ok: true, fb: 'Oui : en probatoire, c\'est quasiment « zéro alcool ».' },
-          { t: '0,25 mg/L d\'air expiré, comme tout le monde', fb: 'Non : les jeunes conducteurs ont un seuil plus bas.' },
-          { t: '0,40 mg/L d\'air expiré', fb: 'Non : ça, c\'est le seuil du délit.' },
-        ] },
-        { t: 'Le conducteur refuse de souffler dans l\'éthylomètre.', c: [
-          { t: 'C\'est un délit (refus de se soumettre aux vérifications)', ok: true, fb: 'Oui : le refus est puni comme la conduite en état alcoolique.' },
-          { t: 'C\'est son droit, on le laisse partir', fb: 'Non : le refus est lui-même un délit.' },
-          { t: 'On le force à souffler', fb: 'Non : on constate le refus, qui est un délit.' },
-        ] },
-      ],
-    },
-    {
-      id: 'sc-msaa', titre: 'Un individu refuse de vous suivre', emoji: '✋',
-      etapes: [
-        { t: 'Un homme interpellé pour un vol refuse de vous suivre, sans violence. Tu…', c: [
-          { t: 'Lui parles calmement et lui expliques la situation', ok: true, fb: 'Oui : le dialogue d\'abord, c\'est la base de la MSAA.' },
-          { t: 'L\'amènes au sol tout de suite', fb: 'Disproportionné : il n\'y a pas de menace.' },
-          { t: 'Sors le pistolet à impulsion électrique', fb: 'Disproportionné à ce stade.' },
-        ] },
-        { t: 'Il ne veut toujours rien savoir.', c: [
-          { t: 'Tu donnes des injonctions claires et fermes', ok: true, fb: 'Oui : on monte d\'un cran, toujours proportionné.' },
-          { t: 'Tu abandonnes et le laisses partir', fb: 'Non : l\'interpellation doit être menée à bien.' },
-          { t: 'Tu le frappes pour qu\'il obéisse', fb: 'Non : une frappe n\'est pas une réponse à un simple refus.' },
-        ] },
-        { t: 'Il se met à se débattre quand vous le saisissez.', c: [
-          { t: 'Contrainte physique mesurée, en binôme, vers le menottage', ok: true, fb: 'Oui : strictement nécessaire et proportionné.' },
-          { t: 'Coups au visage pour le calmer', fb: 'Non : on évite la tête, le cou et la colonne.' },
-          { t: 'Tu le lâches, trop risqué', fb: 'Non : on le maîtrise à deux, en sécurité.' },
-        ] },
-        { t: 'Il est menotté, au sol sur le ventre, et il s\'est calmé.', c: [
-          { t: 'Tu le redresses et le surveilles', ok: true, fb: 'Oui : à plat ventre, risque d\'asphyxie positionnelle.' },
-          { t: 'Tu le laisses au sol le temps de remplir le PV', fb: 'Non : danger d\'asphyxie, et surveillance obligatoire.' },
-          { t: 'Tu restes à genoux sur son dos par sécurité', fb: 'Surtout pas : compression du thorax.' },
-        ] },
-      ],
-    },
-    {
-      id: 'sc-transport', titre: 'Le transport d\'une personne menottée', emoji: '🚓',
-      etapes: [
-        { t: 'Avant de la faire monter dans le véhicule, tu…', c: [
-          { t: 'Vérifies la palpation et l\'arrière du véhicule', ok: true, fb: 'Oui : rien de dangereux sur elle ni dans le véhicule.' },
-          { t: 'La fais monter tout de suite, on gagne du temps', fb: 'Non : un objet oublié peut devenir une arme.' },
-          { t: 'Retires les menottes pour qu\'elle soit à l\'aise', fb: 'Non : les menottes restent si elles sont nécessaires.' },
-        ] },
-        { t: 'En la faisant entrer dans le véhicule…', c: [
-          { t: 'Tu protèges sa tête avec ta main', ok: true, fb: 'Oui : mains menottées, elle ne peut pas se protéger.' },
-          { t: 'Tu la pousses rapidement à l\'intérieur', fb: 'Non : risque de blessure, et c\'est contraire à la dignité.' },
-          { t: 'Tu la laisses se débrouiller seule', fb: 'Non : tu restes responsable de sa sécurité.' },
-        ] },
-        { t: 'Pendant le trajet, elle se plaint de douleurs au poignet.', c: [
-          { t: 'Vous vous arrêtez en sécurité pour vérifier le serrage', ok: true, fb: 'Oui : on vérifie et on ajuste si besoin.' },
-          { t: 'Tu ignores, elle exagère', fb: 'Non : un serrage trop fort peut blesser.' },
-          { t: 'Tu retires les menottes en roulant', fb: 'Non : jamais en roulant, et pas sans contrôler la situation.' },
-        ] },
-      ],
-    },
-  ],
-
-  zone: [
-    {
-      id: 'z-controle', titre: 'Placement au contrôle routier', emoji: '🚗', scene: 'route',
-      questions: [
-        { t: 'Touche la place du gendarme qui contrôle et parle au conducteur.', ok: ['montant'], fb: 'Côté conducteur, au milieu du véhicule, au niveau du montant central : en retrait de la portière, il voit l\'habitacle et ne prend pas la portière.' },
-        { t: 'Touche la place du binôme en couverture.', ok: ['arriere'], fb: 'Derrière le véhicule contrôlé, côté passager : il surveille l\'habitacle et la circulation en restant hors de l\'axe de son collègue.' },
-        { t: 'Touche un endroit où il ne faut JAMAIS se tenir.', ok: ['avant', 'milieu', 'route'], fb: 'Devant le véhicule (il peut redémarrer), entre les deux véhicules (risque d\'être écrasé) ou sur la voie de circulation.' },
-      ],
-    },
-    {
-      id: 'z-corps', titre: 'Zones de coercition', emoji: '🧍', scene: 'corps',
-      questions: [
-        { t: 'Touche une zone à ÉVITER (risque de lésions graves).', ok: ['tete', 'cou'], fb: 'Tête, cou et colonne vertébrale : à éviter.' },
-        { t: 'Touche une zone PRIVILÉGIÉE pour contrôler quelqu\'un.', ok: ['bras', 'jambes'], fb: 'Les membres (bras, jambes) : le contrôle y est le moins risqué.' },
-        { t: 'Touche la zone sur laquelle il ne faut JAMAIS rester appuyé longtemps.', ok: ['thorax'], fb: 'Le thorax : appuyer dessus empêche de respirer (asphyxie positionnelle).' },
-      ],
-    },
-    {
-      id: 'z-voiture', titre: 'Le menotté dans le véhicule', emoji: '🚓', scene: 'voiture',
-      questions: [
-        { t: 'Où installer la personne menottée ?', ok: ['ard'], fb: 'À l\'arrière, en diagonale du conducteur : il ne peut pas l\'atteindre facilement.' },
-        { t: 'Où se place le gendarme d\'escorte ?', ok: ['arg'], fb: 'À côté d\'elle à l\'arrière, pour la surveiller pendant tout le trajet.' },
-      ],
-    },
-  ],
-
-  reflexe: {
-    choix: ['Dialogue', 'Contrainte physique', 'Moyen intermédiaire', 'Arme à feu'],
-    cas: [
-      { t: 'Un conducteur s\'énerve et crie, mais reste assis dans sa voiture.', ok: 0, fb: 'Aucune menace physique : on désamorce par le dialogue.' },
-      { t: 'Une personne refuse de donner son identité mais reste calme.', ok: 0, fb: 'Pas de menace : on explique et on persuade.' },
-      { t: 'Un homme ivre refuse de quitter un bar, sans aucune violence.', ok: 0, fb: 'D\'abord le dialogue ; la contrainte seulement si c\'est nécessaire.' },
-      { t: 'Pendant le menottage, la personne tire ses bras pour se dégager, sans arme.', ok: 1, fb: 'Résistance physique sans arme : contrainte mesurée à mains nues.' },
-      { t: 'Un voleur te bouscule violemment pour s\'enfuir.', ok: 1, fb: 'On le saisit et on le maîtrise : contrainte physique proportionnée.' },
-      { t: 'Une personne menottée donne des coups de pied dans la portière du véhicule.', ok: 1, fb: 'On la contrôle physiquement pour qu\'elle ne se blesse pas et ne casse rien.' },
-      { t: 'Un individu en crise, très costaud, se met en garde et refuse tout contact malgré les injonctions.', ok: 2, fb: 'Le rapport de force rend la contrainte à mains nues risquée : un moyen intermédiaire (GAI, PIE) peut être proportionné.' },
-      { t: 'Un individu vous tire dessus avec un pistolet.', ok: 3, fb: 'Atteinte à la vie : usage de l\'arme en légitime défense (L435-1 1°), si absolument nécessaire.' },
-      { t: 'Un homme se jette sur ton collègue avec un couteau, à 2 mètres, impossible de l\'arrêter autrement.', ok: 3, fb: 'Menace immédiate pour la vie : l\'arme peut être utilisée, en absolue nécessité et stricte proportionnalité.' },
-    ],
-  },
 };

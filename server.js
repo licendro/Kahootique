@@ -337,7 +337,7 @@ const canEdit = (q, req) => {
 };
 
 app.get('/api/health', (req, res) => res.json({ ok: true, ai: !!AI_KEY, games: games.size }));
-app.get('/api/config', (req, res) => res.json({ ai: !!AI_KEY, remote: !!REMOTE_CODE, musicUrl: MUSIC_URL, times: TIMES, limits: LIMITS, publicUrl: (process.env.PUBLIC_URL || '').replace(/\/$/, '') }));
+app.get('/api/config', (req, res) => res.json({ ai: !!AI_KEY, remote: !!REMOTE_CODE, musicUrl: MUSIC_URL, times: TIMES, limits: LIMITS, publicUrl: (process.env.PUBLIC_URL || '').replace(/\/$/, ''), practiceOpen: process.env.PRATIQUE_OUVERTE === '1' }));
 
 app.get('/api/quizzes', (req, res) => {
   res.json(Object.values(quizzes).sort((a, b) => b.updatedAt - a.updatedAt).map(quizSummary));

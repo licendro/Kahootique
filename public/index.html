@@ -75,6 +75,10 @@ K.spider();
   });
   // retour arrière du navigateur : on remet les cases en place
   window.addEventListener('pageshow', () => btns.forEach(b => b.classList.remove('fall')));
+  // épreuves pratiques ouvertes (PRATIQUE_OUVERTE=1 sur le serveur, ou accès test) : on enlève le cadenas
+  const unlock = beta => { const a = box.querySelector('a.locked'); if (a) { a.classList.remove('locked'); a.textContent = '🏋️ Épreuves pratiques' + (beta ? ' (test)' : ''); } };
+  if (K.store.get('beta', false)) unlock(true);
+  else K.api('/api/config').then(c => { if (c.practiceOpen) unlock(false); }).catch(() => {});
 })();
 </script>
 <script>

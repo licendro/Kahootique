@@ -79,6 +79,7 @@ cd ~/kahootique && git pull && npm install --omit=dev && pm2 restart kahootique
 | `REMOTE_CODE` | facultatif : code secret qui ouvre la télécommande sans validation sur l'écran |
 | `MUSIC_URL` | musique d'attente par défaut (lien YouTube ou .mp3) |
 | `AI_DAILY_MAX` | nombre max d'appels IA par jour (300 par défaut) |
+| `PRATIQUE_OUVERTE` | `1` = épreuves pratiques (`/jeux`) ouvertes à tous ; sinon cadenas « Arrive bientôt » (accès test : `/jeux?beta=1`) |
 | `MAX_PLAYERS` | joueurs max par partie (200 par défaut) |
 
 Les quiz sont enregistrés dans `data/quizzes.json`. Les parties en cours sont en mémoire : un `pm2 restart` pendant une partie la coupe.

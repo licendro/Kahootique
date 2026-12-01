@@ -9,21 +9,68 @@
 <link rel="stylesheet" href="/css/app.css">
 <style>
   #app { max-width: 720px; margin: 0 auto; padding: 1rem 1rem 3rem; display: flex; flex-direction: column; gap: .8rem; min-height: 100dvh; }
-  .jhead .btn { white-space: nowrap; }
   .jhead { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .jhead .btn { white-space: nowrap; }
+  .jhead b { text-align: right; font-size: .95rem; }
   .jtitle { text-align: center; margin: .2rem 0; font-size: clamp(1.5rem, 6vw, 2.2rem); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
   .jsub { text-align: center; margin: 0; opacity: .85; }
-  .cat { margin-top: .4rem; }
-  .cat h2 { margin: .2rem 0 .5rem; font-size: 1.15rem; }
-  .cat .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
-  .gbtn { background: #fff; color: var(--texte); border: 0; border-radius: 8px; padding: .8rem .6rem; text-align: left; font: inherit; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.25); display: flex; gap: .5rem; align-items: center; font-weight: 800; }
+  .note { font-size: .78rem; opacity: .8; text-align: center; font-weight: 700; }
+
+  /* menu des épreuves */
+  .overall { background: rgba(0,0,0,.22); border-radius: 8px; padding: .6rem .8rem; font-weight: 800; text-align: center; }
+  .pbar { display: block; height: 8px; background: rgba(255,255,255,.3); border-radius: 4px; overflow: hidden; margin-top: .4rem; }
+  .pbar i { display: block; height: 100%; background: #fff; border-radius: 4px; transition: width .4s; }
+  .elist { display: flex; flex-direction: column; gap: .7rem; }
+  .ecard { border: 0; border-radius: 10px; padding: .9rem 1rem; color: #fff; font: inherit; text-align: left; cursor: pointer; display: flex; gap: .8rem; align-items: center; box-shadow: 0 5px 0 rgba(0,0,0,.28); animation: popIn .3s ease-out both; }
+  .ecard:active { transform: translateY(4px); box-shadow: none; }
+  .ecard .e { font-size: 2.3rem; flex: none; }
+  .ecard .t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .ecard .t b { font-size: 1.2rem; }
+  .ecard .t small { font-weight: 800; opacity: .9; }
+  .ecard .t .r { font-size: .8rem; opacity: .85; margin-top: .15rem; }
+  .ecard .t .cnt { font-size: .75rem; margin-top: .25rem; }
+  .ecard .go { font-size: 2rem; font-weight: 900; opacity: .8; }
+
+  /* page d'une épreuve */
+  .ehead { display: flex; gap: .8rem; align-items: center; border-radius: 10px; padding: .9rem 1rem; color: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.28); }
+  .ehead .e { font-size: 2.6rem; }
+  .ehead h1 { margin: 0; font-size: 1.5rem; }
+  .ehead p { margin: 0; font-weight: 700; opacity: .9; }
+  .fbtn { width: 100%; background: #fff !important; color: #1a2f73 !important; }
+  .sect { margin: .4rem 0 0; font-size: 1.15rem; }
+  .glist { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .6rem; }
+  .gbtn { background: #fff; color: var(--texte); border: 0; border-radius: 8px; padding: .8rem .7rem; text-align: left; font: inherit; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.25); display: flex; gap: .6rem; align-items: center; font-weight: 800; animation: popIn .25s ease-out both; }
   .gbtn:active { transform: translateY(4px); box-shadow: none; }
-  .gbtn .e { font-size: 1.6rem; }
-  .gbtn small { display: block; color: #777; font-weight: 700; font-size: .75rem; }
+  .gbtn.ok { box-shadow: 0 4px 0 #26890c; }
+  .gbtn .e { font-size: 1.7rem; flex: none; }
+  .gbtn small { display: block; color: #777; font-weight: 700; font-size: .74rem; }
   .gbtn .best { color: #26890c; }
+
+  /* fiche express */
+  .frow { display: flex; gap: .5rem; justify-content: center; }
+  .fsec { background: #fff; color: var(--texte); border-radius: 8px; box-shadow: 0 4px 0 rgba(0,0,0,.22); padding: 0 .9rem; }
+  .fsec summary { font-weight: 900; padding: .8rem 0; cursor: pointer; list-style: none; display: flex; align-items: center; gap: .4rem; }
+  .fsec summary::-webkit-details-marker { display: none; }
+  .fsec summary::before { content: '▸'; color: #1368ce; transition: transform .2s; }
+  .fsec[open] summary::before { transform: rotate(90deg); }
+  .fsec ul { margin: 0 0 .9rem; padding-left: 1.1rem; }
+  .fsec li { margin: .35rem 0; line-height: 1.4; font-weight: 600; }
+  .fsec li b { font-weight: 900; color: #1a2f73; }
+  .fsec li.warn b { color: inherit; }
+  .fsec li.warn, .src li.warn { list-style: none; margin-left: -1.1rem; background: #fff4d6; color: #6b4b00; border-radius: 6px; padding: .4rem .55rem; }
+  .doute { background: #ffd23f; color: #4a3600; font-size: .68rem; border-radius: 999px; padding: .1rem .5rem; font-weight: 900; }
+  .ftable { width: 100%; border-collapse: collapse; margin: .2rem 0 .6rem; font-size: .92rem; }
+  .ftable th, .ftable td { border: 1px solid #dde3ee; padding: .4rem .3rem; text-align: center; }
+  .ftable th { background: #eef2fb; }
+  .ftable td:first-child { font-weight: 900; }
+  .src ul { margin: .3rem 0; padding-left: 1.1rem; font-size: .88rem; }
+  .src p { margin: .4rem 0 0; font-size: .82rem; }
+
+  /* jeux */
   .panel { background: #fff; color: var(--texte); border-radius: 8px; padding: 1rem; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
   .panel h3 { margin: 0 0 .4rem; }
   .steps { display: flex; flex-direction: column; gap: .45rem; }
+  .steps.two { display: grid; grid-template-columns: 1fr 1fr; }
   .step { border: 0; border-radius: 6px; padding: .75rem .8rem; font: inherit; font-weight: 800; text-align: left; cursor: pointer; background: #eef2fb; color: #1a2f73; box-shadow: inset 0 -4px rgba(0,0,0,.1); display: flex; gap: .6rem; align-items: center; animation: popIn .25s ease-out both; }
   .step .n { background: #1a2f73; color: #fff; border-radius: 6px; min-width: 1.8rem; height: 1.8rem; display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .step.picked { background: #1368ce; color: #fff; } .step.picked .n { background: #fff; color: #1368ce; }
@@ -31,19 +78,23 @@
   .step.good .n, .step.bad .n { background: #fff; color: #222; }
   .lbl { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; opacity: .7; margin: .5rem 0 .2rem; }
   .choice { border: 0; border-radius: 6px; padding: .85rem .9rem; font: inherit; font-weight: 800; text-align: left; cursor: pointer; color: #fff; box-shadow: inset 0 -5px rgba(0,0,0,.22); animation: popIn .25s ease-out both; }
-  .choice:nth-child(1) { background: #e21b3c; } .choice:nth-child(2) { background: #1368ce; } .choice:nth-child(3) { background: #d89e00; } .choice:nth-child(4) { background: #26890c; }
-  .choice.dim { opacity: .3; } .choice.win { outline: 4px solid #fff; outline-offset: -4px; }
+  .choice:nth-child(1) { background: #e21b3c; } .choice:nth-child(2) { background: #1368ce; } .choice:nth-child(3) { background: #d89e00; } .choice:nth-child(4) { background: #26890c; } .choice:nth-child(5) { background: #864cbf; }
+  .choice.dim { opacity: .3; animation: none; } .choice.win { outline: 4px solid #fff; outline-offset: -4px; }
+  .steps.two .choice { text-align: center; padding: 1.1rem .5rem; font-size: 1.05rem; }
   .fb { border-radius: 8px; padding: .7rem .9rem; font-weight: 800; animation: popIn .25s ease-out both; }
   .fb.ok { background: #d9f7d0; color: #145c06; } .fb.ko { background: #ffd9df; color: #8a0d22; }
   .prog { display: flex; justify-content: space-between; align-items: center; font-weight: 900; }
   .scene { width: 100%; max-width: 420px; margin: 0 auto; display: block; touch-action: manipulation; }
   .scene .hit { fill: rgba(255,255,255,.001); cursor: pointer; }
   .scene .hit.good { fill: rgba(38,137,12,.55); } .scene .hit.bad { fill: rgba(226,27,60,.55); }
+  .scene .hit.rv-r { fill: rgba(226,27,60,.55); } .scene .hit.rv-o { fill: rgba(245,140,0,.6); } .scene .hit.rv-v { fill: rgba(38,137,12,.5); }
+  .scene .hit.picked-ok { stroke: #fff; stroke-width: 5; } .scene .hit.picked-ko { stroke: #111; stroke-width: 5; stroke-dasharray: 7 5; }
+  .scene .rv { opacity: 0; transition: opacity .3s; } .scene.revealed .rv { opacity: 1; }
   .rtimer { height: 10px; border-radius: 5px; background: #e6e6e6; overflow: hidden; }
   .rtimer div { height: 100%; background: #e21b3c; width: 100%; transform-origin: left; }
   .final { text-align: center; }
   .final .big { font-size: 3.4rem; margin: .2rem 0; }
-  .note { font-size: .78rem; opacity: .75; text-align: center; font-weight: 700; }
+  .record { display: inline-block; background: #ffd23f; color: #4a3600; border-radius: 999px; padding: .15rem .7rem; font-weight: 900; margin-top: .3rem; }
 </style>
 </head>
 <body class="theme-gend">
@@ -56,111 +107,200 @@
 (() => {
   const { h, store } = K;
   const app = document.getElementById('app');
-  const J = window.JEUX;
+  const EP = window.JEUX.epreuves;
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const okSound = () => { K.beep(880, .1, 'triangle', .07); setTimeout(() => K.beep(1175, .14, 'triangle', .07), 100); K.vibrate && K.vibrate(40); };
   const koSound = () => { K.beep(200, .25, 'sawtooth', .05); K.vibrate && K.vibrate([70, 50, 70]); };
-  const best = (id, v) => { const b = store.get('jeu:' + id, null); if (v != null && (b == null || v > b)) store.set('jeu:' + id, v); return store.get('jeu:' + id, null); };
-  const top = (titre) => h('div.jhead', null,
-    h('button.btn.ghost.small', { onclick: menu }, '← Jeux'),
-    h('b', null, titre));
+  const TYPES = { ordre: '🔢 Remets dans l\'ordre', scenario: '🛣️ Scénario', zone: '🎯 Touche au bon endroit', reflexe: '⚡ Réflexe chrono' };
+  const total = g => g.type === 'zone' ? g.questions.length : g.type === 'reflexe' ? g.cas.length : g.etapes.length;
+  const best = (id, v) => { const b = store.get('jeu2:' + id, null); if (v != null && (b == null || v > b)) store.set('jeu2:' + id, v); return store.get('jeu2:' + id, null); };
+  const perfect = g => best(g.id) === total(g);
+  const rich = s => String(s).split(/\*\*(.+?)\*\*/).map((p, i) => i % 2 ? h('b', null, p) : p);
+  const big = (label, onclick, cls = 'green') => h('button.btn.big.' + cls, { style: { width: '100%', marginTop: '.6rem' }, onclick }, label);
 
-  /* ------------------------- menu ------------------------- */
-  function menu() {
-    const tile = (g, type, total) => {
-      const b = best(g.id);
-      return h('button.gbtn', { onclick: () => start(type, g) }, h('span.e', null, g.emoji),
-        h('span', null, g.titre, h('small', null, b == null ? 'Pas encore joué' : h('span.best', null, `Record : ${b}/${total}`))));
-    };
-    const R = J.reflexe;
-    app.replaceChildren(
-      h('div.jhead', null, h('a.btn.ghost.small', { href: '/' }, '← Accueil'), h('span')),
-      h('h1.jtitle', null, '🏋️ Épreuves pratiques'),
-      h('p.jsub', null, 'Des mini-jeux pour réviser MSAA, MAAA, contrôle routier, menottage…'),
-      h('section.cat', null, h('h2', null, '🔢 Remets dans l\'ordre'), h('div.grid', null, ...J.ordre.map(g => tile(g, 'ordre', g.etapes.length)))),
-      h('section.cat', null, h('h2', null, '🛣️ Scénarios à choix'), h('div.grid', null, ...J.scenario.map(g => tile(g, 'scenario', g.etapes.length)))),
-      h('section.cat', null, h('h2', null, '🎯 Touche au bon endroit'), h('div.grid', null, ...J.zone.map(g => tile(g, 'zone', g.questions.length)))),
-      h('section.cat', null, h('h2', null, '⚡ Réflexe chrono'), h('div.grid', null, tile({ id: 'reflexe', titre: 'Quelle réponse ? (4 s)', emoji: '⚡' }, 'reflexe', R.cas.length))),
-      h('p.note', null, '⚠️ Méthodes générales : vérifie toujours avec les cours de l\'école.'));
+  // une seule activité à la fois (chrono du réflexe…) : on l'arrête quand on change d'écran
+  let stopCurrent = null;
+  const stopActivity = () => { if (stopCurrent) { const f = stopCurrent; stopCurrent = null; f(); } };
+
+  /* ------------------------- navigation (#e=…, #f=…, #j=…) ------------------------- */
+  const go = hash => { if (location.hash === hash || (hash === '#' && !location.hash)) route(); else location.hash = hash; };
+  const findGame = id => { for (const e of EP) { const g = e.jeux.find(x => x.id === id); if (g) return { e, g }; } return null; };
+  function route() {
+    stopActivity();
+    const p = new URLSearchParams(location.hash.slice(1));
+    const E = id => EP.find(e => e.id === id);
+    if (p.get('j') && findGame(p.get('j'))) { const r = findGame(p.get('j')); play(r.e, r.g); }
+    else if (p.get('f') && E(p.get('f'))) fiche(E(p.get('f')));
+    else if (p.get('e') && E(p.get('e'))) epreuve(E(p.get('e')));
+    else menu();
     window.scrollTo(0, 0);
   }
 
-  function start(type, g) { ({ ordre, scenario, zone, reflexe })[type](g); window.scrollTo(0, 0); }
+  /* ------------------------- menu des épreuves ------------------------- */
+  function menu() {
+    const all = EP.flatMap(e => e.jeux), nOk = all.filter(perfect).length;
+    app.replaceChildren(
+      h('div.jhead', null, h('a.btn.ghost.small', { href: '/' }, '← Accueil'), h('span')),
+      h('h1.jtitle', null, '🏋️ Épreuves pratiques'),
+      h('p.jsub', null, 'Pour chaque épreuve : une fiche express, puis des mini-jeux.'),
+      h('div.overall', null, `🏅 ${nOk} / ${all.length} jeux réussis sans faute`, h('span.pbar', null, h('i', { style: { width: (100 * nOk / all.length) + '%' } }))),
+      h('div.elist', null, ...EP.map((e, k) => {
+        const d = e.jeux.filter(perfect).length;
+        return h('button.ecard', { style: `background:${e.couleur};animation-delay:${k * 60}ms`, onclick: () => go('#e=' + e.id) },
+          h('span.e', null, e.emoji),
+          h('span.t', null, h('b', null, e.titre), h('small', null, e.sigle), h('span.r', null, e.resume),
+            h('span.pbar', null, h('i', { style: { width: (100 * d / e.jeux.length) + '%' } })),
+            h('small.cnt', null, `${d} / ${e.jeux.length} jeux réussis`)),
+          h('span.go', null, '›'));
+      })),
+      h('p.note', null, '⚠️ Fait à partir des textes officiels et de fiches d\'élèves. Ce qui n\'est pas vérifié est marqué « à confirmer » : vérifie toujours avec les cours de l\'école.'));
+  }
 
-  function finish(g, score, total, titre, msg) {
-    const pct = score / total;
+  /* ------------------------- page d'une épreuve ------------------------- */
+  function epreuve(e) {
+    app.replaceChildren(
+      h('div.jhead', null, h('button.btn.ghost.small', { onclick: () => go('#') }, '← Épreuves'), h('span')),
+      h('div.ehead', { style: `background:${e.couleur}` }, h('div.e', null, e.emoji), h('div', null, h('h1', null, e.titre), h('p', null, e.sigle))),
+      h('button.btn.big.fbtn', { onclick: () => go('#f=' + e.id) }, '📖 Fiche express : l\'essentiel à savoir'),
+      h('h2.sect', null, '🎮 Les jeux'),
+      h('div.glist', null, ...e.jeux.map((g, k) => {
+        const b = best(g.id), t = total(g);
+        return h('button.gbtn' + (b === t ? '.ok' : ''), { style: { animationDelay: (k * 40) + 'ms' }, onclick: () => go('#j=' + g.id) },
+          h('span.e', null, g.emoji),
+          h('span', null, g.titre, h('small', null, TYPES[g.type]),
+            h('small', null, b == null ? 'Pas encore joué' : h('span.best', null, (b === t ? '✅ ' : '') + `Record : ${b}/${t}`))));
+      })));
+  }
+
+  /* ------------------------- fiche express ------------------------- */
+  function fiche(e) {
+    const all = open => () => app.querySelectorAll('details.fsec').forEach(d => { d.open = open; });
+    app.replaceChildren(
+      h('div.jhead', null, h('button.btn.ghost.small', { onclick: () => go('#e=' + e.id) }, '← ' + (e.court || e.titre)), h('span')),
+      h('h1.jtitle', null, '📖 ' + e.titre),
+      h('p.jsub', null, e.sigle),
+      h('div.frow', null, h('button.btn.small.ghost', { onclick: all(true) }, 'Tout ouvrir'), h('button.btn.small.ghost', { onclick: all(false) }, 'Tout fermer')),
+      ...e.fiche.map((s, k) => h('details.fsec', { open: k === 0 },
+        h('summary', null, s.t, s.doute ? h('span.doute', null, 'à confirmer') : null),
+        s.table ? h('table.ftable', null,
+          h('thead', null, h('tr', null, ...s.table.head.map(x => h('th', null, x)))),
+          h('tbody', null, ...s.table.rows.map(r => h('tr', null, ...r.map(x => h('td', null, x)))))) : null,
+        h('ul', null, ...s.l.map(line => h('li' + (line.startsWith('⚠️') ? '.warn' : ''), null, ...rich(line)))))),
+      h('div.panel.src', null, h('b', null, '📚 Sources'),
+        h('ul', null, ...e.sources.map(s => h('li', null, s))),
+        h('p', null, '⚠️ = pas encore vérifié : à confirmer avec tes cours.')),
+      big('🎮 S\'entraîner sur ' + e.titre, () => go('#e=' + e.id)));
+  }
+
+  /* ------------------------- lancement d'un jeu ------------------------- */
+  function play(e, g) {
+    stopActivity();
+    const head = () => h('div.jhead', null, h('button.btn.ghost.small', { onclick: () => go('#e=' + e.id) }, '← ' + (e.court || e.titre)), h('b', null, g.emoji + ' ' + g.titre));
+    ({ ordre, scenario, zone, reflexe })[g.type](e, g, head);
+    window.scrollTo(0, 0);
+  }
+
+  function finish(e, g, score, n, head, msg) {
+    stopActivity();
+    const before = best(g.id), pct = score / n;
     best(g.id, score);
     if (pct === 1) { K.confetti && K.confetti(1800); okSound(); }
-    app.replaceChildren(top(titre),
+    app.replaceChildren(head(),
       h('div.panel.final', null,
         h('div.big', null, pct === 1 ? '🎖️' : pct >= .6 ? '👍' : '📚'),
-        h('h2', { style: { margin: 0 } }, `${score} / ${total}`),
-        h('p', null, pct === 1 ? 'Parfait, rien à redire mon adjudant !' : pct >= .6 ? 'Pas mal ! Encore un tour pour le sans-faute ?' : 'On révise et on recommence 💪'),
-        msg ? h('div.fb.ok', { style: { textAlign: 'left' } }, '💡 ', msg) : null,
+        h('h2', { style: { margin: 0 } }, `${score} / ${n}`),
+        before != null && score > before ? h('span.record', null, '⭐ Nouveau record !') : null,
+        h('p', null, pct === 1 ? 'Sans faute, rien à redire !' : pct >= .6 ? 'Pas mal ! Encore un tour pour le sans-faute ?' : 'Relis la fiche express, puis retente 💪'),
+        msg ? h('div.fb.' + (msg.startsWith('⚠️') ? 'ko' : 'ok'), { style: { textAlign: 'left' } }, msg.startsWith('⚠️') ? '' : '💡 ', msg) : null,
         h('div.row', { style: { justifyContent: 'center', gap: '.5rem', marginTop: '.8rem', flexWrap: 'wrap' } },
-          h('button.btn.green', { onclick: () => start(g._type, g) }, '🔁 Rejouer'),
-          h('button.btn', { onclick: menu }, '📋 Autres jeux'))));
+          h('button.btn.green', { onclick: () => play(e, g) }, '🔁 Rejouer'),
+          h('button.btn', { onclick: () => go('#f=' + e.id) }, '📖 Fiche'),
+          h('button.btn', { onclick: () => go('#e=' + e.id) }, '📋 Autres jeux'))));
+    window.scrollTo(0, 0);
   }
 
   /* ------------------------- 1. remets dans l'ordre ------------------------- */
-  function ordre(g) {
-    g._type = 'ordre';
+  function ordre(e, g, head) {
     const pool = shuffle(g.etapes.map((t, i) => ({ t, i })));
     const picked = [];
     const draw = () => {
       const done = picked.length === g.etapes.length;
-      app.replaceChildren(top(g.emoji + ' ' + g.titre),
+      app.replaceChildren(head(),
         h('div.panel', null,
           h('h3', null, g.consigne),
-          h('p', { style: { margin: '0 0 .4rem', fontSize: '.85rem', opacity: .7 } }, 'Touche les étapes dans l\'ordre. Touche une étape choisie pour la retirer.'),
+          h('p', { style: { margin: '0 0 .4rem', fontSize: '.85rem', opacity: .7 } }, 'Touche les étapes dans l\'ordre. Touche une étape déjà choisie pour la retirer.'),
           h('div.lbl', null, `Ton ordre (${picked.length}/${g.etapes.length})`),
           h('div.steps', null, ...picked.map((s, k) => h('button.step.picked', { onclick: () => { picked.splice(k, 1); pool.push(s); draw(); } }, h('span.n', null, k + 1), s.t))),
           pool.length ? h('div.lbl', null, 'Étapes à placer') : null,
           h('div.steps', null, ...pool.map((s, k) => h('button.step', { onclick: () => { pool.splice(k, 1); picked.push(s); K.beep(600 + picked.length * 60, .05, 'triangle', .04); draw(); } }, h('span.n', null, '?'), s.t))),
-          done ? h('button.btn.green.big', { style: { width: '100%', marginTop: '.8rem' }, onclick: check }, '✅ Valider') : null));
+          done ? big('✅ Valider', check) : null));
     };
     const check = () => {
-      const score = picked.filter((s, k) => s.i === k).length;
-      score === g.etapes.length ? okSound() : koSound();
-      app.replaceChildren(top(g.emoji + ' ' + g.titre),
+      // on compare le texte : deux étapes identiques (ex. « Environnement ») sont interchangeables
+      const okAt = k => picked[k].t === g.etapes[k];
+      const score = picked.filter((s, k) => okAt(k)).length, n = g.etapes.length;
+      score === n ? okSound() : koSound();
+      app.replaceChildren(head(),
         h('div.panel', null,
-          h('h3', null, score === g.etapes.length ? '✅ Tout est dans le bon ordre !' : `${score} / ${g.etapes.length} bien placées`),
+          h('h3', null, score === n ? '✅ Tout est dans le bon ordre !' : `${score} / ${n} bien placées`),
           h('div.lbl', null, 'Ton ordre'),
-          h('div.steps', null, ...picked.map((s, k) => h('div.step.' + (s.i === k ? 'good' : 'bad'), null, h('span.n', null, k + 1), s.t))),
-          score < g.etapes.length ? h('div.lbl', null, 'Le bon ordre') : null,
-          score < g.etapes.length ? h('div.steps', null, ...g.etapes.map((t, k) => h('div.step', null, h('span.n', null, k + 1), t))) : null,
-          h('button.btn.green.big', { style: { width: '100%', marginTop: '.8rem' }, onclick: () => finish(g, score, g.etapes.length, g.emoji + ' ' + g.titre, g.apres) }, 'Voir le résultat ▸')));
+          h('div.steps', null, ...picked.map((s, k) => h('div.step.' + (okAt(k) ? 'good' : 'bad'), null, h('span.n', null, k + 1), s.t))),
+          score < n ? h('div.lbl', null, 'Le bon ordre') : null,
+          score < n ? h('div.steps', null, ...g.etapes.map((t, k) => h('div.step', null, h('span.n', null, k + 1), t))) : null,
+          big('Voir le résultat ▸', () => finish(e, g, score, n, head, g.apres))));
       window.scrollTo(0, 0);
     };
     draw();
   }
 
   /* ------------------------- 2. scénario à choix ------------------------- */
-  function scenario(g) {
-    g._type = 'scenario';
+  function scenario(e, g, head) {
     let i = 0, score = 0;
     const step = () => {
-      const e = g.etapes[i];
-      const choices = shuffle(e.c);
-      const box = h('div.steps');
-      const fbBox = h('div');
+      const s = g.etapes[i];
+      const choices = shuffle(s.c);
+      const box = h('div.steps'), fbBox = h('div');
       choices.forEach(c => box.append(h('button.choice', { onclick: ev => {
         [...box.children].forEach(b => { b.disabled = true; b.classList.add('dim'); });
         const win = choices.findIndex(x => x.ok);
         box.children[win].classList.remove('dim'); box.children[win].classList.add('win');
         if (c.ok) { score++; okSound(); } else { koSound(); ev.currentTarget.classList.remove('dim'); }
-        fbBox.replaceChildren(h('div.fb.' + (c.ok ? 'ok' : 'ko'), null, (c.ok ? '✅ ' : '❌ ') + c.fb),
-          h('button.btn.green.big', { style: { width: '100%', marginTop: '.6rem' }, onclick: () => { i++; i < g.etapes.length ? step() : finish(g, score, g.etapes.length, g.emoji + ' ' + g.titre); } }, i + 1 < g.etapes.length ? 'Suite ▸' : 'Résultat ▸'));
+        fbBox.replaceChildren(h('div.fb.' + (c.ok ? 'ok' : 'ko'), { style: { marginTop: '.6rem' } }, (c.ok ? '✅ ' : '❌ ') + c.fb),
+          big(i + 1 < g.etapes.length ? 'Suite ▸' : 'Résultat ▸', () => { i++; i < g.etapes.length ? step() : finish(e, g, score, g.etapes.length, head); }));
       } }, c.t)));
-      app.replaceChildren(top(g.emoji + ' ' + g.titre),
+      app.replaceChildren(head(),
         h('div.prog', null, h('span', null, `Étape ${i + 1}/${g.etapes.length}`), h('span', null, `✅ ${score}`)),
-        h('div.panel', null, h('h3', { style: { marginBottom: '.7rem' } }, e.t), box, fbBox));
+        h('div.panel', null, h('h3', { style: { marginBottom: '.7rem' } }, s.t), box, fbBox));
       window.scrollTo(0, 0);
     };
     step();
   }
 
   /* ------------------------- 3. touche au bon endroit ------------------------- */
+  const pin = (z, x, y, n) => `<circle class="hit" data-z="${z}" cx="${x}" cy="${y}" r="21"/><g pointer-events="none"><circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="#1a2f73" stroke-width="3"/><text x="${x}" y="${y + 5}" font-size="14" font-weight="900" fill="#1a2f73" text-anchor="middle">${n}</text></g>`;
+  // individu vu de dessus, qui regarde vers le bas
+  const person = (x, y) => `<g pointer-events="none"><ellipse cx="${x}" cy="${y}" rx="22" ry="12" fill="#3b4a6b"/><circle cx="${x}" cy="${y}" r="9" fill="#f1c9a5" stroke="#8a5a3c" stroke-width="1.5"/><path d="M${x - 4} ${y + 8} L${x} ${y + 15} L${x + 4} ${y + 8} Z" fill="#8a5a3c"/></g>`;
+  const disk = (R, r) => { const c = (q) => `M${150 - q} 150a${q} ${q} 0 1 0 ${2 * q} 0a${q} ${q} 0 1 0 ${-2 * q} 0Z`; return c(R) + (r ? c(r) : ''); };
+  const body = (cx, dos) => `
+    <text x="${cx}" y="14" font-size="12" font-weight="900" fill="#1a2f73" text-anchor="middle">${dos ? 'DOS' : 'FACE'}</text>
+    <g fill="#f1c9a5" stroke="#8a5a3c" stroke-width="2.5">
+      <rect x="${cx - 64}" y="94" width="22" height="128" rx="11"/><rect x="${cx + 42}" y="94" width="22" height="128" rx="11"/>
+      <rect x="${cx - 34}" y="204" width="30" height="170" rx="13"/><rect x="${cx + 4}" y="204" width="30" height="170" rx="13"/>
+      <rect x="${cx - 38}" y="88" width="76" height="120" rx="16"/><rect x="${cx - 11}" y="70" width="22" height="22"/>
+      <circle cx="${cx}" cy="48" r="26"/></g>
+    <rect x="${cx - 38}" y="190" width="76" height="42" rx="9" fill="#1a2f73"/>
+    ${dos
+      ? `<path d="M${cx - 26} 50 A26 26 0 1 1 ${cx + 26} 50 L${cx + 21} 64 Q${cx} 72 ${cx - 21} 64 Z" fill="#5a3b26"/>
+         <line x1="${cx}" y1="98" x2="${cx}" y2="186" stroke="#c99a76" stroke-width="2.5"/>
+         <path d="M${cx} 196 V230 M${cx - 30} 226 Q${cx - 15} 236 ${cx - 2} 228 M${cx + 30} 226 Q${cx + 15} 236 ${cx + 2} 228" stroke="#3a5199" stroke-width="2" fill="none"/>`
+      : `<circle cx="${cx - 9}" cy="45" r="3" fill="#5a3b26"/><circle cx="${cx + 9}" cy="45" r="3" fill="#5a3b26"/><path d="M${cx - 8} 58 q8 6 16 0" stroke="#5a3b26" stroke-width="2.5" fill="none"/>`}
+    <circle class="hit" data-z="tete" cx="${cx}" cy="48" r="28"/>
+    <rect class="hit" data-z="${dos ? 'nuque' : 'cou'}" x="${cx - 13}" y="72" width="26" height="17"/>
+    <rect class="hit" data-z="${dos ? 'dos' : 'tronc'}" x="${cx - 38}" y="89" width="76" height="${dos ? 103 : 143}" rx="10"/>
+    ${dos ? `<rect class="hit" data-z="fessiers" x="${cx - 38}" y="192" width="76" height="40" rx="8"/>` : ''}
+    <rect class="hit" data-z="bras" x="${cx - 66}" y="92" width="26" height="132" rx="11"/><rect class="hit" data-z="bras" x="${cx + 40}" y="92" width="26" height="132" rx="11"/>
+    <rect class="hit" data-z="jambes" x="${cx - 36}" y="232" width="72" height="146" rx="12"/>`;
+
   const SCENES = {
     route: `<svg viewBox="0 0 300 400" class="scene">
       <rect width="300" height="400" fill="#5b6270"/>
@@ -184,22 +324,10 @@
       <rect x="131" y="284" width="14" height="6" rx="2" fill="#ffe066"/><rect x="175" y="284" width="14" height="6" rx="2" fill="#ffe066"/>
       <rect x="133" y="300" width="54" height="18" rx="5" fill="#8fb3d9"/><rect x="141" y="325" width="38" height="9" rx="3" fill="#1368ce"/>
       <text x="160" y="362" fill="#fff" font-size="8.5" font-weight="900" text-anchor="middle">GENDARMERIE</text>
-      <circle cx="96" cy="390" r="0"/>
       <circle cx="12" cy="14" r="5" fill="none" stroke="#d33" stroke-width="3"/><text x="21" y="18" font-size="10" fill="#fff" font-weight="800">= volant</text>
-      <circle class="hit" data-z="avant" cx="160" cy="38" r="20"/><circle class="hit" data-z="montant" cx="103" cy="150" r="20"/><circle class="hit" data-z="portiere" cx="103" cy="112" r="20"/><circle class="hit" data-z="arriere" cx="214" cy="224" r="20"/><circle class="hit" data-z="milieu" cx="160" cy="252" r="20"/><circle class="hit" data-z="route" cx="35" cy="150" r="20"/><circle cx="160" cy="38" r="13" fill="#fff" stroke="#1a2f73" stroke-width="3" pointer-events="none"/><text x="160" y="43" font-size="14" font-weight="900" fill="#1a2f73" text-anchor="middle" pointer-events="none">1</text><circle cx="103" cy="150" r="13" fill="#fff" stroke="#1a2f73" stroke-width="3" pointer-events="none"/><text x="103" y="155" font-size="14" font-weight="900" fill="#1a2f73" text-anchor="middle" pointer-events="none">2</text><circle cx="103" cy="112" r="13" fill="#fff" stroke="#1a2f73" stroke-width="3" pointer-events="none"/><text x="103" y="117" font-size="14" font-weight="900" fill="#1a2f73" text-anchor="middle" pointer-events="none">3</text><circle cx="214" cy="224" r="13" fill="#fff" stroke="#1a2f73" stroke-width="3" pointer-events="none"/><text x="214" y="229" font-size="14" font-weight="900" fill="#1a2f73" text-anchor="middle" pointer-events="none">4</text><circle cx="160" cy="252" r="13" fill="#fff" stroke="#1a2f73" stroke-width="3" pointer-events="none"/><text x="160" y="257" font-size="14" font-weight="900" fill="#1a2f73" text-anchor="middle" pointer-events="none">5</text><circle cx="35" cy="150" r="13" fill="#fff" stroke="#1a2f73" stroke-width="3" pointer-events="none"/><text x="35" y="155" font-size="14" font-weight="900" fill="#1a2f73" text-anchor="middle" pointer-events="none">6</text>
+      ${pin('avant', 160, 38, 1)}${pin('montant', 103, 150, 2)}${pin('portiere', 103, 112, 3)}${pin('arriere', 214, 224, 4)}${pin('milieu', 160, 252, 5)}${pin('route', 35, 150, 6)}
     </svg>`,
-    corps: `<svg viewBox="0 0 220 380" class="scene">
-      <g fill="#f1c9a5" stroke="#8a5a3c" stroke-width="3">
-        <circle cx="110" cy="45" r="30"/><rect x="98" y="72" width="24" height="18"/>
-        <rect x="70" y="88" width="80" height="110" rx="18"/>
-        <rect x="38" y="92" width="28" height="120" rx="13"/><rect x="154" y="92" width="28" height="120" rx="13"/>
-        <rect x="76" y="196" width="30" height="160" rx="14"/><rect x="114" y="196" width="30" height="160" rx="14"/></g>
-      <rect class="hit" data-z="tete" x="78" y="12" width="64" height="62" rx="30"/>
-      <rect class="hit" data-z="cou" x="92" y="72" width="36" height="20"/>
-      <rect class="hit" data-z="thorax" x="70" y="92" width="80" height="104" rx="18"/>
-      <rect class="hit" data-z="bras" x="32" y="90" width="38" height="126" rx="14"/><rect class="hit" data-z="bras" x="150" y="90" width="38" height="126" rx="14"/>
-      <rect class="hit" data-z="jambes" x="72" y="198" width="76" height="162" rx="14"/>
-    </svg>`,
+    corps: `<svg viewBox="0 0 320 384" class="scene">${body(85, false)}${body(235, true)}</svg>`,
     voiture: `<svg viewBox="0 0 240 340" class="scene">
       <rect x="40" y="10" width="160" height="320" rx="40" fill="#1a2f73" stroke="#0b1840" stroke-width="4"/>
       <rect x="58" y="30" width="124" height="40" rx="10" fill="#8fb3d9"/><text x="120" y="56" fill="#0b1840" font-size="11" font-weight="900" text-anchor="middle">AVANT ▲</text>
@@ -209,26 +337,52 @@
       <rect class="hit" data-z="avg" x="62" y="90" width="50" height="70" rx="10"/><rect class="hit" data-z="avd" x="128" y="90" width="50" height="70" rx="10"/>
       <rect class="hit" data-z="arg" x="62" y="190" width="50" height="70" rx="10"/><rect class="hit" data-z="ard" x="128" y="190" width="50" height="70" rx="10"/>
     </svg>`,
+    zones: `<svg viewBox="0 0 300 300" class="scene">
+      <circle cx="150" cy="150" r="140" fill="#dfe9f8" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>
+      <circle cx="150" cy="150" r="92" fill="#c6d8f4" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>
+      <circle cx="150" cy="150" r="46" fill="#a8c3ee" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>
+      ${person(150, 150)}
+      <path class="hit" data-z="zo" fill-rule="evenodd" d="${disk(140, 92)}"/>
+      <path class="hit" data-z="zcp" fill-rule="evenodd" d="${disk(92, 46)}"/>
+      <path class="hit" data-z="zi" d="${disk(46)}"/>
+      <g class="rv" font-size="12" font-weight="900" fill="#1a2f73" text-anchor="middle" pointer-events="none">
+        <text x="150" y="36">ZO · observation</text><text x="150" y="86">ZCP · contact physique</text><text x="150" y="128">ZI · intime</text></g>
+    </svg>`,
+    triangle: `<svg viewBox="0 0 300 330" class="scene">
+      <rect width="300" height="330" rx="14" fill="#e9eef7"/>
+      <path d="M150 140 L279.9 215 A150 150 0 0 1 20.1 215 Z" fill="rgba(226,27,60,.13)"/>
+      <text x="150" y="236" font-size="10" font-weight="800" fill="#b3001b" text-anchor="middle">champ de vision de l'individu</text>
+      ${person(150, 140)}
+      <text x="150" y="120" font-size="10" font-weight="900" fill="#3b4a6b" text-anchor="middle">INDIVIDU</text>
+      <circle cx="150" cy="262" r="15" fill="#1368ce" stroke="#fff" stroke-width="3"/><text x="150" y="267" fill="#fff" font-weight="900" font-size="14" text-anchor="middle">C</text>
+      <text x="10" y="322" font-size="10" font-weight="800" fill="#1a2f73">C = contrôleur</text>
+      ${pin('p1', 150, 40, 1)}${pin('p2', 262, 120, 2)}${pin('p3', 205, 272, 3)}${pin('p4', 150, 312, 4)}${pin('p5', 38, 120, 5)}
+    </svg>`,
   };
-  function zone(g) {
-    g._type = 'zone';
+  const REVEAL = { corps: { tete: 'r', cou: 'r', nuque: 'r', tronc: 'o', dos: 'o', bras: 'v', jambes: 'v', fessiers: 'v' } };
+
+  function zone(e, g, head) {
     let i = 0, score = 0;
     const step = () => {
-      const q = g.questions[i];
-      const wrap = h('div'); wrap.innerHTML = SCENES[g.scene];
+      const q = g.questions[i], sc = q.scene || g.scene, map = REVEAL[sc];
+      const wrap = h('div'); wrap.innerHTML = SCENES[sc];
       const svg = wrap.firstElementChild;
       const fbBox = h('div');
       let done = false;
       svg.querySelectorAll('.hit').forEach(el => el.addEventListener('click', () => {
         if (done) return; done = true;
         const good = q.ok.includes(el.dataset.z);
-        svg.querySelectorAll('.hit').forEach(x => { if (q.ok.includes(x.dataset.z)) x.classList.add('good'); });
-        if (!good) el.classList.add('bad');
+        svg.querySelectorAll('.hit').forEach(x => {
+          if (map) x.classList.add('rv-' + map[x.dataset.z]);
+          else if (q.ok.includes(x.dataset.z)) x.classList.add('good');
+        });
+        el.classList.add(map ? (good ? 'picked-ok' : 'picked-ko') : (good ? 'good' : 'bad'));
+        svg.classList.add('revealed');
         good ? (score++, okSound()) : koSound();
-        fbBox.replaceChildren(h('div.fb.' + (good ? 'ok' : 'ko'), null, (good ? '✅ ' : '❌ ') + q.fb),
-          h('button.btn.green.big', { style: { width: '100%', marginTop: '.6rem' }, onclick: () => { i++; i < g.questions.length ? step() : finish(g, score, g.questions.length, g.emoji + ' ' + g.titre); } }, i + 1 < g.questions.length ? 'Suite ▸' : 'Résultat ▸'));
+        fbBox.replaceChildren(h('div.fb.' + (good ? 'ok' : 'ko'), { style: { marginTop: '.6rem' } }, (good ? '✅ ' : '❌ ') + q.fb),
+          big(i + 1 < g.questions.length ? 'Suite ▸' : 'Résultat ▸', () => { i++; i < g.questions.length ? step() : finish(e, g, score, g.questions.length, head); }));
       }));
-      app.replaceChildren(top(g.emoji + ' ' + g.titre),
+      app.replaceChildren(head(),
         h('div.prog', null, h('span', null, `Question ${i + 1}/${g.questions.length}`), h('span', null, `✅ ${score}`)),
         h('div.panel', null, h('h3', null, q.t), svg, fbBox));
       window.scrollTo(0, 0);
@@ -237,42 +391,52 @@
   }
 
   /* ------------------------- 4. réflexe chrono ------------------------- */
-  function reflexe(g) {
-    g._type = 'reflexe';
-    const R = J.reflexe, cas = shuffle(R.cas), T = 4000;
-    let i = 0, score = 0, timer = null, stopTick = null;
+  function reflexe(e, g, head) {
+    const cas = shuffle(g.cas), T = g.T || 5000;
+    let i = 0, score = 0;
     const step = () => {
       const c = cas[i];
-      const bar = h('div'), box = h('div.steps'), fbBox = h('div');
-      let done = false;
+      const bar = h('div'), box = h('div.steps' + (g.choix.length === 2 ? '.two' : '')), fbBox = h('div');
+      let done = false, timer = null, stopTick = null;
       const t0 = performance.now();
+      const halt = () => { done = true; clearInterval(timer); if (stopTick) stopTick(); };
+      stopCurrent = halt;
       const answer = k => {
-        if (done) return; done = true; clearInterval(timer); if (stopTick) stopTick();
+        if (done) return; halt(); stopCurrent = null;
         [...box.children].forEach((b, j) => { b.disabled = true; b.classList.add('dim'); if (j === c.ok) { b.classList.remove('dim'); b.classList.add('win'); } });
         const good = k === c.ok;
         if (k != null && !good) box.children[k].classList.remove('dim');
         good ? (score++, okSound()) : koSound();
-        fbBox.replaceChildren(h('div.fb.' + (good ? 'ok' : 'ko'), null, (good ? '✅ ' : k == null ? '⏱️ Trop tard ! ' : '❌ ') + c.fb),
-          h('button.btn.green.big', { style: { width: '100%', marginTop: '.6rem' }, onclick: () => { i++; i < cas.length ? step() : finish(g, score, cas.length, '⚡ Réflexe chrono'); } }, i + 1 < cas.length ? 'Suivante ▸' : 'Résultat ▸'));
+        fbBox.replaceChildren(h('div.fb.' + (good ? 'ok' : 'ko'), { style: { marginTop: '.6rem' } }, (good ? '✅ ' : k == null ? '⏱️ Trop tard ! ' : '❌ ') + c.fb),
+          big(i + 1 < cas.length ? 'Suivante ▸' : 'Résultat ▸', () => { i++; i < cas.length ? step() : finish(e, g, score, cas.length, head); }));
       };
-      R.choix.forEach((label, k) => box.append(h('button.choice', { onclick: () => answer(k) }, label)));
-      app.replaceChildren(top('⚡ Réflexe chrono'),
+      g.choix.forEach((label, k) => box.append(h('button.choice', { onclick: () => answer(k) }, label)));
+      app.replaceChildren(head(),
         h('div.prog', null, h('span', null, `Situation ${i + 1}/${cas.length}`), h('span', null, `✅ ${score}`)),
         h('div.panel', null, h('div.rtimer', null, bar), h('h3', { style: { margin: '.7rem 0' } }, c.t), box, fbBox));
-      timer = setInterval(() => { const r = Math.max(0, 1 - (performance.now() - t0) / T); bar.style.transform = `scaleX(${r})`; if (r <= 0) answer(null); }, 50);
+      timer = setInterval(() => {
+        if (!bar.isConnected) { halt(); return; }
+        const r = Math.max(0, 1 - (performance.now() - t0) / T); bar.style.transform = `scaleX(${r})`; if (r <= 0) answer(null);
+      }, 50);
       stopTick = K.startTicker(() => done || !bar.isConnected ? false : Math.max(0, T - (performance.now() - t0)));
       window.scrollTo(0, 0);
     };
     step();
   }
 
-  // accès anticipé : /jeux?beta=1 (mémorisé sur le téléphone)
-  if (new URLSearchParams(location.search).get('beta') === '1') store.set('beta', true);
-  if (!store.get('beta', false)) {
-    app.replaceChildren(h('div.jhead', null, h('a.btn.ghost.small', { href: '/' }, '← Accueil'), h('span')),
-      h('div.panel.final', { style: { marginTop: '18vh' } }, h('div.big', null, '🔒'), h('h2', { style: { margin: 0 } }, 'Arrive bientôt !'),
-        h('p', null, 'Les mini-jeux d\'épreuves pratiques sont en cours de préparation. Patience, le P3 y travaille 💪')));
-  } else menu();
+  /* ------------------------- accès ------------------------- */
+  // accès anticipé : /jeux?beta=1 (mémorisé sur le téléphone), ou PRATIQUE_OUVERTE=1 côté serveur
+  const locked = () => app.replaceChildren(h('div.jhead', null, h('a.btn.ghost.small', { href: '/' }, '← Accueil'), h('span')),
+    h('div.panel.final', { style: { marginTop: '18vh' } }, h('div.big', null, '🔒'), h('h2', { style: { margin: 0 } }, 'Arrive bientôt !'),
+      h('p', null, 'Les mini-jeux d\'épreuves pratiques sont en cours de préparation. Patience, le P3 y travaille 💪')));
+  (async () => {
+    if (new URLSearchParams(location.search).get('beta') === '1') store.set('beta', true);
+    let open = store.get('beta', false);
+    if (!open) { try { open = !!(await K.api('/api/config')).practiceOpen; } catch {} }
+    if (!open) return locked();
+    window.addEventListener('hashchange', route);
+    route();
+  })();
 })();
 </script>
 </body>
