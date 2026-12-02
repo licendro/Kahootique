@@ -7,6 +7,7 @@
     if (q === 'ancien') localStorage.removeItem('kq:design');
     if (localStorage.getItem('kq:design') === 'k2') {
       document.documentElement.classList.add('k2');
+      if (sessionStorage.getItem('k2drop')) { sessionStorage.removeItem('k2drop'); document.documentElement.classList.add('k2-drop'); }
       document.write('<link rel="stylesheet" href="/css/k2.css">');
       // ambiance hiver sur tout le site : neige, guirlande ; pas de screamer
       document.addEventListener('DOMContentLoaded', () => {

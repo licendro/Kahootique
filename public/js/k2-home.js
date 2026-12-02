@@ -99,8 +99,42 @@
   const sub = K.h('div.k2-sub.hidden', null, K.h('div.k2-subhead', null, K.h('button.btn.ghost.small', { type: 'button', onclick: () => { sub.classList.add('hidden'); grid.classList.remove('hidden'); } }, '← Menu'), K.h('b', null, '🟣 Quiz Kahoot')));
   [join, host, solo, create].forEach(b => { b.classList.remove('ghost'); sub.append(b); });
   create.classList.add('home-btn', 'create'); create.style.textAlign = 'left'; create.innerHTML = '<span class="ic">✏️</span><span><b>Créer un quiz</b><small>Ou modifier un des tiens</small></span>';
-  tQuiz.addEventListener('click', () => { grid.classList.add('hidden'); sub.classList.remove('hidden'); });
+  tQuiz.addEventListener('click', () => charge(tQuiz, () => { try { sessionStorage.removeItem('k2drop'); } catch {} grid.classList.add('hidden'); sub.classList.remove('hidden'); sub.classList.remove('k2-fall'); void sub.offsetWidth; sub.classList.add('k2-fall'); }));
   const grid = K.h('div.k2-grid', null, tFiches, tJeux, tCartes, tQuiz);
+  // le sanglier fonce dans la case, puis la page suivante tombe du ciel
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function charge(target, go) {
+    if (reduce || document.querySelector('.k2-charge')) return go();
+    const r = target.getBoundingClientRect();
+    const fromLeft = r.left + r.width / 2 > innerWidth / 2;
+    const el = K.h('div.k2-charge', { html: BOAR });
+    const size = Math.min(170, innerWidth * .42);
+    Object.assign(el.style, { width: size + 'px', top: (r.top + r.height / 2 - size / 2) + 'px', left: '0px' });
+    document.body.append(el);
+    const startX = fromLeft ? -size - 20 : innerWidth + 20, hitX = fromLeft ? r.left - size * .55 : r.right - size * .45;
+    const face = fromLeft ? 1 : -1;
+    K.beep(90, .5, 'sawtooth', .05);
+    const run = el.animate([
+      { transform: `translateX(${startX}px) perspective(500px) rotateY(${-35 * face}deg) scale(.6)` },
+      { transform: `translateX(${(startX + hitX) / 2}px) translateY(-18px) perspective(500px) rotateY(${-25 * face}deg) scale(.85)`, offset: .5 },
+      { transform: `translateX(${hitX}px) perspective(500px) rotateY(${-10 * face}deg) scale(1.05)` },
+    ], { duration: 520, easing: 'cubic-bezier(.55,0,.9,.4)', fill: 'forwards' });
+    run.onfinish = () => {
+      K.beep(70, .3, 'square', .09); K.vibrate && K.vibrate([60, 30, 120]);
+      target.animate([{ transform: 'none' }, { transform: `translateX(${18 * face}px) rotate(${6 * face}deg) scale(.94)` }, { transform: `translateX(${-8 * face}px) rotate(${-3 * face}deg)` }, { transform: 'none' }], { duration: 380 });
+      for (let i = 0; i < 9; i++) {
+        const d = K.h('i.k2-dust'); d.style.left = (fromLeft ? r.left : r.right) + 'px'; d.style.top = (r.top + r.height / 2) + 'px'; document.body.append(d);
+        d.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: .9 }, { transform: `translate(${(Math.random() - .5) * 160}px, ${(Math.random() - .7) * 140}px) scale(1.6)`, opacity: 0 }], { duration: 600, easing: 'ease-out' }).onfinish = () => d.remove();
+      }
+      el.animate([{ transform: `translateX(${hitX}px) scale(1.05)` }, { transform: `translateX(${hitX - 40 * face}px) translateY(-30px) rotate(${-15 * face}deg) scale(1)` }], { duration: 300, fill: 'forwards' });
+      setTimeout(() => { try { sessionStorage.setItem('k2drop', '1'); } catch {} go(); setTimeout(() => el.remove(), 400); }, 330);
+    };
+  }
+  [tFiches, tJeux].forEach(t => t.addEventListener('click', e => {
+    if (e.defaultPrevented) return;
+    e.preventDefault(); charge(t, () => { location.href = t.href; });
+  }));
+  [host, solo, create].forEach(t => t.addEventListener('click', e => { e.preventDefault(); charge(t, () => { location.href = t.href; }); }));
   [...box.children].forEach(el => el.remove());
   box.append(grid, sub);
   // le lien direct /?pin=… ou « Rejoindre » depuis un QR code reste géré par la page

@@ -126,12 +126,6 @@ html.k2 .k2-lights i:nth-child(odd) { margin-top: 10px; }
 html.k2 .k2-boar { width: 132px; filter: drop-shadow(0 0 18px rgba(255,200,120,.35)); }
 html.k2 .k2-t, html.k2 .k2t { box-shadow: inset 0 -6px rgba(0,0,0,.25), 0 0 0 0 transparent !important; }
 
-/* transitions de page douces (navigateurs récents), plus d'effets d'entrée brusques */
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: vtOut .22s ease-in both; }
-::view-transition-new(root) { animation: vtIn .3s ease-out both; }
-@keyframes vtOut { to { opacity: 0; transform: scale(.98); } }
-@keyframes vtIn { from { opacity: 0; transform: translateY(14px); } }
 html.k2 .logo, html.k2 .view-in, html.k2 .home-btn { animation: none; }
 html.k2 .k2t { animation: popIn .35s ease-out both; }
 
@@ -177,3 +171,14 @@ html.k2 { background: #0b3d1a; }
 html.k2 body { min-height: 100%; background-attachment: scroll !important; }
 html.k2 .k2-ans:disabled { color: #fff; cursor: default; }
 html.k2 .k2-ans.win { opacity: 1 !important; }
+
+/* le sanglier qui fonce + la page qui tombe */
+.k2-charge { position: fixed; z-index: 95; pointer-events: none; filter: drop-shadow(0 12px 10px rgba(0,0,0,.45)); transform-style: preserve-3d; }
+.k2-charge svg { width: 100%; display: block; animation: gallop .13s infinite alternate; }
+@keyframes gallop { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-7px) rotate(2deg); } }
+.k2-dust { position: fixed; z-index: 94; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(#fff, rgba(255,255,255,0)); pointer-events: none; }
+html.k2-drop main, html.k2-drop #app { animation: pageDrop .75s cubic-bezier(.2,1.3,.5,1) both; transform-origin: 50% 0; }
+html.k2-drop body { animation: thud .35s .6s both; }
+@keyframes pageDrop { 0% { transform: translateY(-105vh) rotate(-5deg); } 70% { transform: translateY(12px) rotate(1deg); } 100% { transform: none; } }
+@keyframes thud { 0%, 100% { transform: none; } 30% { transform: translateY(6px); } 60% { transform: translateY(-3px); } }
+html.k2 .k2-sub.k2-fall { animation: pageDrop .6s cubic-bezier(.2,1.3,.5,1) both; }
