@@ -5,59 +5,76 @@ import {
   ConeGeometry, BoxGeometry, TorusGeometry, HemisphereLight, DirectionalLight, Vector3, Color, SRGBColorSpace,
 } from 'three';
 
-const mat = (c, o = {}) => new MeshStandardMaterial({ color: new Color(c), flatShading: true, roughness: .85, metalness: 0, ...o });
+const mat = (c, o = {}) => new MeshStandardMaterial({ color: new Color(c), roughness: .8, metalness: 0, ...o });
 const M = {
-  fur: mat('#5a3820'), dark: mat('#2e1b0e'), belly: mat('#6e4a2c'), snout: mat('#d99a92'), nose: mat('#b7716a'),
-  tusk: mat('#fff6dc', { roughness: .4 }), hoof: mat('#151515'), eyeW: mat('#ffffff', { roughness: .3 }), eyeB: mat('#111111', { roughness: .2 }),
-  green: mat('#1f8a3a'), white: mat('#f4f4f4'), red: mat('#c62828'), redD: mat('#9c1e1e'),
+  fur: mat('#6b4426'), furL: mat('#8a5a34'), dark: mat('#2b190c', { roughness: 1 }), belly: mat('#7d5636'),
+  snout: mat('#c98a78', { roughness: .6 }), nose: mat('#8f4f48', { roughness: .4 }), tusk: mat('#fff4d8', { roughness: .25 }),
+  hoof: mat('#1a1410', { roughness: .5 }), eyeW: mat('#fff8e6', { roughness: .2 }), iris: mat('#e8a21a', { roughness: .2, emissive: new Color('#3a2400') }),
+  pupil: mat('#0c0c0c', { roughness: .1 }), green: mat('#1f8a3a'), greenD: mat('#176b2d'), white: mat('#f5f5f5'), red: mat('#c62828'), redD: mat('#8e1c1c'),
 };
+const S = (r, w = 28, h = 20) => new SphereGeometry(r, w, h);
 const add = (parent, geo, m, pos = [0, 0, 0], rot = [0, 0, 0], scale = [1, 1, 1]) => {
-  const o = new Mesh(geo, m); o.position.set(...pos); o.rotation.set(...rot); o.scale.set(...scale); o.castShadow = false; parent.add(o); return o;
+  const o = new Mesh(geo, m); o.position.set(...pos); o.rotation.set(...rot); o.scale.set(...scale); parent.add(o); return o;
 };
 
 /** Construit le sanglier, tourné vers +X. Renvoie { root, legs[], head, body } */
 export function buildBoar() {
   const root = new Group(), body = new Group(); root.add(body);
-  add(body, new SphereGeometry(1, 9, 7), M.fur, [0, 1.25, 0], [0, 0, 0], [1.55, 1.0, .92]);
-  add(body, new SphereGeometry(1, 8, 6), M.dark, [.55, 1.6, 0], [0, 0, -.2], [.95, .85, .8]); // garrot puissant
-  add(body, new SphereGeometry(1, 8, 6), M.belly, [0, .95, 0], [0, 0, 0], [1.25, .55, .75]);
-  // crête de poils sur le dos
-  for (let i = 0; i < 7; i++) add(body, new ConeGeometry(.12, .42, 4), M.dark, [1.05 - i * .33, 2.35 - Math.abs(i - 1.5) * .09, 0], [0, 0, -.35 + i * .07]);
-  // queue
-  add(body, new CylinderGeometry(.04, .06, .55, 5), M.dark, [-1.62, 1.45, 0], [0, 0, .9]);
-  add(body, new ConeGeometry(.1, .2, 5), M.dark, [-1.85, 1.65, 0], [0, 0, .9]);
-
-  // tête
-  const head = new Group(); head.position.set(1.55, 1.45, 0); head.rotation.z = -.18; body.add(head);
-  add(head, new SphereGeometry(.78, 9, 7), M.fur, [0, 0, 0], [0, 0, 0], [1.15, .95, .9]);
-  add(head, new CylinderGeometry(.33, .42, .62, 8), M.snout, [.85, -.18, 0], [0, 0, Math.PI / 2]);
-  add(head, new CylinderGeometry(.34, .34, .06, 10), M.nose, [1.17, -.18, 0], [0, 0, Math.PI / 2]);
-  for (const z of [-.12, .12]) add(head, new SphereGeometry(.06, 6, 5), M.dark, [1.2, -.18, z]);
-  for (const s of [-1, 1]) {
-    // défenses, yeux, sourcils, oreilles
-    add(head, new ConeGeometry(.075, .55, 6), M.tusk, [.78, -.12, s * .38], [s * .35, 0, -.55]);
-    add(head, new SphereGeometry(.13, 8, 6), M.eyeW, [.5, .26, s * .42]);
-    add(head, new SphereGeometry(.075, 6, 5), M.eyeB, [.6, .25, s * .45]);
-    add(head, new BoxGeometry(.34, .08, .12), M.dark, [.52, .44, s * .4], [s * .35, 0, -.45]);
-    add(head, new ConeGeometry(.2, .45, 4), M.dark, [-.25, .75, s * .45], [s * .5, 0, .35]);
+  // corps : arrière plus fin, avant massif (silhouette de sanglier)
+  add(body, S(1), M.fur, [-.2, 1.25, 0], [0, 0, .08], [1.35, .9, .85]);
+  add(body, S(1), M.fur, [.65, 1.42, 0], [0, 0, -.15], [1.0, 1.05, .95]);
+  add(body, S(1), M.belly, [.1, .95, 0], [0, 0, 0], [1.2, .5, .72]);
+  // crinière : touffes le long du dos et du cou
+  for (let i = 0; i < 16; i++) {
+    const x = 1.25 - i * .19, y = 2.28 - Math.pow((i - 3) / 9, 2) * .55;
+    add(body, new ConeGeometry(.09, .38 + (i < 8 ? .12 : 0), 6), M.dark, [x, y, (i % 2 ? .06 : -.06)], [(i % 2 ? .25 : -.25), 0, -.5 + i * .04]);
   }
-  // cicatrice sur l'œil droit
-  add(head, new BoxGeometry(.05, .4, .03), mat('#c98b7a'), [.55, .3, .5], [0, 0, .5]);
-  // bonnet du P3 + écharpe de Noël
-  add(head, new SphereGeometry(.62, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), M.green, [-.05, .45, 0], [0, 0, .15], [1.05, .95, 1.05]);
-  add(head, new TorusGeometry(.6, .12, 6, 14), M.white, [-.02, .5, 0], [Math.PI / 2, .15, 0], [1.05, 1.05, 1]);
-  add(head, new SphereGeometry(.17, 7, 6), M.white, [-.12, 1.08, 0]);
-  add(body, new TorusGeometry(.62, .16, 6, 14), M.red, [1.05, 1.35, 0], [0, Math.PI / 2, -.5]);
-  add(body, new BoxGeometry(.18, .6, .3), M.redD, [1.15, .9, .45], [0, 0, .2]);
+  add(body, new CylinderGeometry(.035, .05, .5, 8), M.dark, [-1.5, 1.45, 0], [0, 0, 1.0]);
+  add(body, new ConeGeometry(.09, .22, 8), M.dark, [-1.73, 1.62, 0], [0, 0, 1.0]);
 
-  // pattes avec pivot à l'épaule
+  // tête : grosse, en coin, groin allongé
+  const head = new Group(); head.position.set(1.65, 1.5, 0); head.rotation.z = -.22; body.add(head);
+  add(head, S(.82), M.fur, [0, 0, 0], [0, 0, 0], [1.15, 1.0, .95]);
+  add(head, S(.5), M.furL, [.15, -.35, .45], [0, 0, 0], [1, .8, .6]); // joues
+  add(head, S(.5), M.furL, [.15, -.35, -.45], [0, 0, 0], [1, .8, .6]);
+  add(head, new CylinderGeometry(.26, .5, 1.0, 24), M.snout, [.95, -.2, 0], [0, 0, -Math.PI / 2]);
+  add(head, new CylinderGeometry(.27, .27, .1, 24), M.nose, [1.46, -.2, 0], [0, 0, Math.PI / 2]);
+  for (const z of [-.1, .1]) add(head, S(.055, 10, 8), M.pupil, [1.52, -.2, z], [0, 0, 0], [.6, 1.3, 1]);
+  for (const sd of [-1, 1]) {
+    // défenses courbes
+    const tusk = new Mesh(new TorusGeometry(.26, .055, 10, 16, Math.PI * .75), M.tusk);
+    tusk.position.set(1.02, -.12, sd * .36); tusk.rotation.set(0, 0, -.3); head.add(tusk);
+    add(head, new ConeGeometry(.055, .14, 10), M.tusk, [1.0, .16, sd * .36], [0, 0, -.6]);
+    // yeux ambre, regard dur
+    add(head, S(.15, 16, 12), M.eyeW, [.55, .24, sd * .5], [0, 0, 0], [1, .85, .7]);
+    add(head, S(.1, 14, 10), M.iris, [.64, .23, sd * .55]);
+    add(head, S(.055, 10, 8), M.pupil, [.7, .23, sd * .58]);
+    add(head, new BoxGeometry(.42, .1, .16), M.dark, [.55, .42, sd * .48], [sd * .25, 0, -.5]);
+    // oreilles
+    add(head, new ConeGeometry(.22, .5, 12), M.fur, [-.3, .78, sd * .45], [sd * .55, 0, .45]);
+    add(head, new ConeGeometry(.13, .3, 12), M.snout, [-.27, .76, sd * .49], [sd * .55, 0, .45]);
+  }
+  add(head, new BoxGeometry(.05, .42, .03), mat('#d9a08f'), [.55, .3, .64], [0, 0, .55]); // cicatrice
+  // bonnet tricoté du P3, un peu penché
+  const hat = new Group(); hat.position.set(-.1, .55, 0); hat.rotation.set(.12, 0, .25); head.add(hat);
+  add(hat, new SphereGeometry(.62, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M.green, [0, 0, 0], [0, 0, 0], [1.0, 1.05, 1.0]);
+  add(hat, new TorusGeometry(.6, .13, 12, 32), M.white, [0, .02, 0], [Math.PI / 2, 0, 0]);
+  add(hat, S(.18, 16, 12), M.white, [0, .72, 0]);
+  // écharpe de Noël
+  add(body, new TorusGeometry(.66, .17, 12, 32), M.red, [1.2, 1.42, 0], [0, Math.PI / 2, -.45]);
+  add(body, new BoxGeometry(.2, .65, .32), M.redD, [1.25, .95, .5], [0, 0, .25]);
+
+  // pattes fuselées, pivot à l'épaule
   const legs = [];
-  for (const [x, z] of [[.85, .45], [.85, -.45], [-.85, .42], [-.85, -.42]]) {
+  for (const [x, z, front] of [[.95, .42, 1], [.95, -.42, 1], [-.9, .38, 0], [-.9, -.38, 0]]) {
     const pivot = new Group(); pivot.position.set(x, 1.0, z); body.add(pivot);
-    add(pivot, new CylinderGeometry(.17, .12, .85, 6), M.fur, [0, -.42, 0]);
-    add(pivot, new BoxGeometry(.24, .16, .24), M.hoof, [.03, -.88, 0]);
+    add(pivot, new CylinderGeometry(front ? .22 : .2, .11, .9, 14), front ? M.fur : M.dark, [0, -.42, 0]);
+    add(pivot, new CylinderGeometry(.12, .14, .16, 12), M.hoof, [.02, -.92, 0]);
     legs.push(pivot);
   }
+  // ombre douce au sol
+  const sh = add(root, new CylinderGeometry(1.9, 1.9, .01, 32), new MeshStandardMaterial({ color: 0x000000, transparent: true, opacity: .22 }), [0, .02, 0]);
+  sh.scale.set(1, 1, .55);
   root.userData = { legs, head, body };
   return root;
 }
@@ -91,8 +108,8 @@ function hero(container) {
   canvas.style.cssText = `width:${size}px;height:${size * 1.05}px;display:block`;
   const { renderer, scene, camera } = makeScene(canvas, size, size * 1.05, 30);
   const boar = buildBoar(); scene.add(boar);
-  camera.position.set(.6, 2.3, 8.6); camera.lookAt(.2, 1.3, 0);
-  boar.position.x = -.1;
+  camera.position.set(1.2, 2.4, 8.4); camera.lookAt(.3, 1.35, 0);
+  boar.position.x = -.45;
   let hop = 0, spin = 0, visible = true;
   container.replaceChildren(canvas);
   container.addEventListener('click', () => { hop = 1; spin = 1; });
@@ -103,7 +120,7 @@ function hero(container) {
     if (!visible || document.hidden) return;
     const t = (now - t0) / 1000;
     const { body, head, legs } = boar.userData;
-    boar.rotation.y = -.75 + Math.sin(t * .7) * .35 + spin * Math.PI * 2;
+    boar.rotation.y = -1.0 + Math.sin(t * .6) * .3 + spin * Math.PI * 2;
     body.scale.y = 1 + Math.sin(t * 2.2) * .02;
     head.rotation.z = -.18 + Math.sin(t * 1.3) * .08;
     if (hop > 0) { hop = Math.max(0, hop - .035); boar.position.y = Math.sin((1 - hop) * Math.PI) * .9; legs.forEach((l, i) => l.rotation.z = Math.sin((1 - hop) * Math.PI) * (i < 2 ? -.6 : .6)); }
