@@ -12,6 +12,9 @@
       // ambiance hiver sur tout le site : neige, guirlande ; pas de screamer
       document.addEventListener('DOMContentLoaded', () => {
         if (window.K) K.maybeScare = () => false;
+        // précharge le sanglier 3D (mis en cache sur le téléphone par le service worker)
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+        if (!window.Boar3D && !document.getElementById('boar3d')) { const sc = document.createElement('script'); sc.id = 'boar3d'; sc.src = '/js/boar3d.min.js'; sc.async = true; document.head.append(sc); }
         const snow = document.createElement('div'); snow.className = 'k2-snow'; snow.setAttribute('aria-hidden', 'true');
         let h = '';
         for (let i = 0; i < 34; i++) h += `<i style="left:${Math.random() * 100}%;--s:${3 + Math.random() * 6}px;--d:${7 + Math.random() * 9}s;animation-delay:-${Math.random() * 16}s;--x:${(Math.random() - .5) * 80}px"></i>`;

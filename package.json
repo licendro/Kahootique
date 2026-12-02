@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node tests/sim.js",
-    "bots": "node tests/bots.js"
+    "bots": "node tests/bots.js",
+    "build:3d": "esbuild src3d/boar3d.js --bundle --minify --format=iife --target=es2019 --outfile=public/js/boar3d.min.js --legal-comments=eof"
   },
   "engines": {
     "node": ">=18"
@@ -19,5 +20,9 @@
     "qrcode": "^1.5.4",
     "socket.io": "^4.8.4",
     "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
   }
 }

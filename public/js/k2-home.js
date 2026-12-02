@@ -47,6 +47,8 @@
   const hero = K.h('div.k2-hero', null, K.h('div.k2-boar', { html: BOAR }), K.h('div.k2-bubble', null, PHRASES[Math.random() * PHRASES.length | 0]));
   head.prepend(hero);
   const boar = hero.firstChild, bubble = hero.lastChild;
+  const go3d = () => { if (!window.Boar3D || boar.classList.contains('is3d')) return; boar.classList.add('is3d'); window.Boar3D.hero(boar); setTimeout(() => window.Boar3D.warm(), 300); };
+  if (window.Boar3D) go3d(); else addEventListener('boar3d', go3d);
   const chatBtn = K.h('button.btn.small.k2-chatbtn', { type: 'button' }, '💬 Parler au sanglier');
   hero.after(chatBtn);
   const hist = [];
@@ -105,6 +107,21 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function charge(target, go) {
     if (reduce || document.querySelector('.k2-charge')) return go();
+    if (window.Boar3D) {
+      if (charge.busy) return; charge.busy = true;
+      const r3 = target.getBoundingClientRect(), dir = r3.left + r3.width / 2 > innerWidth / 2 ? 1 : -1;
+      K.beep(90, .5, 'sawtooth', .05);
+      window.Boar3D.charge(r3, () => {
+        K.beep(70, .3, 'square', .09); K.vibrate && K.vibrate([60, 30, 120]);
+        target.animate([{ transform: 'none' }, { transform: `translateX(${18 * dir}px) rotate(${6 * dir}deg) scale(.94)` }, { transform: `translateX(${-8 * dir}px) rotate(${-3 * dir}deg)` }, { transform: 'none' }], { duration: 380 });
+        for (let i = 0; i < 10; i++) {
+          const d = K.h('i.k2-dust'); d.style.left = (dir > 0 ? r3.left : r3.right) + 'px'; d.style.top = (r3.top + r3.height / 2) + 'px'; document.body.append(d);
+          d.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: .9 }, { transform: `translate(${(Math.random() - .5) * 160}px, ${(Math.random() - .7) * 140}px) scale(1.6)`, opacity: 0 }], { duration: 600, easing: 'ease-out' }).onfinish = () => d.remove();
+        }
+        setTimeout(() => { charge.busy = false; try { sessionStorage.setItem('k2drop', '1'); } catch {} go(); }, 320);
+      });
+      return;
+    }
     const r = target.getBoundingClientRect();
     const fromLeft = r.left + r.width / 2 > innerWidth / 2;
     const el = K.h('div.k2-charge', { html: BOAR });
