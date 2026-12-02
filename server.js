@@ -354,7 +354,9 @@ app.post('/api/boar', wrap(async (req, res) => {
   const hist = (Array.isArray(b.history) ? b.history : []).slice(-6)
     .map(h => (h && h.from === 'me' ? 'Élève : ' : 'Sanglier : ') + String(h && h.text || '').slice(0, 400)).join('\n');
   const text = await askClaude(BOAR_SYSTEM, (hist ? 'Conversation jusqu\'ici :\n' + hist + '\n\n' : '') + 'Élève : ' + msg + '\nSanglier :', 300);
-  res.json({ reply: text.trim().slice(0, 700) });
+  const reply = String(text || '').trim().slice(0, 700);
+  if (!reply) console.error('[boar] réponse IA vide');
+  res.json({ reply: reply || 'Groin… ma réponse s\'est perdue dans la forêt. Repose ta question ?' });
 }));
 app.get('/api/health', (req, res) => res.json({ ok: true, ai: !!AI_KEY, games: games.size }));
 app.get('/api/config', (req, res) => res.json({ ai: !!AI_KEY, remote: !!REMOTE_CODE, musicUrl: MUSIC_URL, times: TIMES, limits: LIMITS, publicUrl: (process.env.PUBLIC_URL || '').replace(/\/$/, ''), practiceOpen: process.env.PRATIQUE_OUVERTE === '1' }));

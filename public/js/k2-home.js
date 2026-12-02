@@ -67,8 +67,9 @@
     const wait = K.h('div.k2-msg.boar.typing', null, 'Groin…'); log.append(wait);
     try {
       const r = await fetch('/api/boar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: msg, history: hist.slice(-6) }) });
-      const j = await r.json(); wait.remove();
-      const rep = j.reply || j.error || 'Groin… je n\'ai pas compris.';
+      const raw = await r.text(); wait.remove();
+      let j = {}; try { j = JSON.parse(raw); } catch {}
+      const rep = j.reply || j.error || (r.status === 404 ? 'Groin… le serveur n\'est pas à jour (pm2 restart kahootique).' : `Groin… souci serveur (code ${r.status}). Réessaie.`);
       say('boar', rep); hist.push({ from: 'me', text: msg }, { from: 'boar', text: rep });
       boar.classList.remove('hop'); void boar.offsetWidth; boar.classList.add('hop');
     } catch { wait.remove(); say('boar', 'Groin… la connexion a lâché, réessaie.'); }
