@@ -1,4 +1,16 @@
 /* Kahootique - outils partagés */
+/* Nouveau design en aperçu : /nouveau l'active sur l'appareil, /ancien revient en arrière */
+(function () {
+  try {
+    const q = new URLSearchParams(location.search).get('design');
+    if (q === 'nouveau') localStorage.setItem('kq:design', 'k2');
+    if (q === 'ancien') localStorage.removeItem('kq:design');
+    if (localStorage.getItem('kq:design') === 'k2') {
+      document.documentElement.classList.add('k2');
+      document.write('<link rel="stylesheet" href="/css/k2.css">');
+    }
+  } catch {}
+})();
 (function () {
   const SHAPES = [
     '<svg class="shape" viewBox="0 0 32 32"><path d="M16 4 L29 27 L3 27 Z"/></svg>',

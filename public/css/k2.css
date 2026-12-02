@@ -1,0 +1,72 @@
+/* Kahootique — nouveau design « vrai Kahoot » (aperçu : /nouveau, retour : /ancien).
+   Chargé après app.css, uniquement quand <html class="k2">. Les textes gendarmerie restent, le style gendarmerie part. */
+html.k2 {
+  --violet: #46178f; --violet-2: #25076b; --violet-3: #864cbf;
+  --rouge: #e21b3c; --bleu: #1368ce; --jaune: #d89e00; --vert: #26890c;
+  --or: #ffd23f;
+}
+html.k2 body, html.k2 body.theme-gend {
+  --violet: #46178f; --violet-2: #25076b; --violet-3: #864cbf;
+  background: #46178f !important; color: #fff; font-weight: 800;
+}
+html.k2 body.light, html.k2 body.light.theme-gend { background: #f2f2f2 !important; color: #333; }
+
+/* plus de bandeau tricolore, gyrophare, insigne */
+html.k2 body.theme-gend::before, html.k2 .tricolor, html.k2 .gyro, html.k2 .badge-gend { display: none !important; }
+
+/* fond : grandes formes Kahoot qui tournent lentement */
+html.k2 .bg-shapes .fl { opacity: .07 !important; fill: #fff; }
+html.k2 .bg-shapes i { background: rgba(255,255,255,.05) !important; }
+
+/* logo */
+html.k2 .logo { color: #fff; transform: none; letter-spacing: -2px; font-weight: 900; text-shadow: 0 5px 0 rgba(0,0,0,.25); }
+html.k2 .logo span { color: #fff !important; }
+html.k2 .logo small { letter-spacing: 0; text-shadow: none; opacity: .85; }
+html.k2 .topnav .logo { color: #46178f; text-shadow: none; }
+html.k2 .topnav .logo span { color: #46178f !important; }
+
+/* boutons : gros, plats, avec le petit relief Kahoot en bas */
+html.k2 .btn { border-radius: 6px; font-weight: 900; box-shadow: inset 0 -5px rgba(0,0,0,.25) !important; }
+html.k2 .btn:active { transform: translateY(2px); box-shadow: inset 0 -2px rgba(0,0,0,.25) !important; }
+html.k2 .btn.ghost { background: rgba(255,255,255,.16); color: #fff; box-shadow: none !important; }
+html.k2 .light .btn.ghost, html.k2 .card .btn.ghost, html.k2 .drawer .btn.ghost, html.k2 .qcard .btn.ghost { background: #e9e9e9; color: #333; }
+html.k2 .btn.green, html.k2 .btn.vert { background: #26890c; }
+
+/* accueil : 4 tuiles aux couleurs des réponses Kahoot */
+html.k2 .home-btn { border-radius: 8px; box-shadow: inset 0 -6px rgba(0,0,0,.25) !important; color: #fff !important; }
+html.k2 .home-btn::after { display: none; }
+html.k2 .home-btn.join { background: #e21b3c !important; }
+html.k2 .home-btn.host { background: #1368ce !important; }
+html.k2 .home-btn.solo { background: #d89e00 !important; }
+html.k2 #step-choice > a.btn.ghost:not(.home-btn) { background: #fff; color: #46178f !important; box-shadow: inset 0 -5px rgba(0,0,0,.15) !important; }
+html.k2 #step-choice > a[href="/jeux"]:not(.locked) { background: #26890c; color: #fff !important; }
+html.k2 .soon { background: #46178f; color: #fff; }
+html.k2 .card { border-radius: 8px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+html.k2 .input { border: 3px solid #ddd; border-radius: 6px; font-weight: 900; }
+html.k2 .input:focus { border-color: #46178f; outline: none; }
+html.k2 .disclaimer { opacity: .75; }
+
+/* partie : chrono violet, PIN blanc, classement doré Kahoot */
+html.k2 .timer, html.k2 body.theme-gend .timer { background: #864cbf; border: 0; --ring: #fff; }
+html.k2 .pinbox, html.k2 body.theme-gend .pinbox { border-top: 0; border-radius: 8px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+html.k2 .pinbox .pin { color: #333; }
+html.k2 .lbrow:first-of-type, html.k2 body.theme-gend .lbrow:first-of-type { background: #ffd23f; color: #333; }
+html.k2 .sbrow.first, html.k2 body.theme-gend .sbrow.first { background: #ffd23f; }
+html.k2 .pod.p1 .block, html.k2 body.theme-gend .pod.p1 .block { background: #ffd23f; color: #333; }
+html.k2 .pod .block { background: #864cbf; }
+html.k2 .grade, html.k2 body.theme-gend .grade { background: #fff; color: #46178f; }
+html.k2 .progress div, html.k2 body.theme-gend .progress div { background: #fff; }
+html.k2 .hq-text, html.k2 .intro .qn { border-radius: 8px; box-shadow: 0 6px 0 rgba(0,0,0,.2); }
+html.k2 .pans, html.k2 .hans { border-radius: 8px; box-shadow: inset 0 -8px rgba(0,0,0,.25); }
+html.k2 .pans .shape, html.k2 .hans .shape { filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
+html.k2 .ptop, html.k2 .pbot { font-weight: 900; }
+
+/* éditeur et listes de quiz */
+html.k2 .qtile { border-radius: 8px; box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+html.k2 .tabs button.on { background: #46178f; }
+
+/* épreuves pratiques et fiches */
+html.k2 .ecard, html.k2 .ehead, html.k2 .gbtn, html.k2 .fsec, html.k2 .panel { border-radius: 8px; }
+html.k2 .fbtn { color: #46178f !important; }
+html.k2 .fsec li b { color: #46178f; }
+html.k2 .overall { background: rgba(0,0,0,.2); }
