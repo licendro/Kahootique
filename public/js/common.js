@@ -8,6 +8,17 @@
     if (localStorage.getItem('kq:design') === 'k2') {
       document.documentElement.classList.add('k2');
       document.write('<link rel="stylesheet" href="/css/k2.css">');
+      // ambiance hiver sur tout le site : neige, guirlande ; pas de screamer
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.K) K.maybeScare = () => false;
+        const snow = document.createElement('div'); snow.className = 'k2-snow'; snow.setAttribute('aria-hidden', 'true');
+        let h = '';
+        for (let i = 0; i < 34; i++) h += `<i style="left:${Math.random() * 100}%;--s:${3 + Math.random() * 6}px;--d:${7 + Math.random() * 9}s;animation-delay:-${Math.random() * 16}s;--x:${(Math.random() - .5) * 80}px"></i>`;
+        snow.innerHTML = h;
+        const lights = document.createElement('div'); lights.className = 'k2-lights'; lights.setAttribute('aria-hidden', 'true');
+        lights.innerHTML = '<i></i>'.repeat(14);
+        document.body.append(snow, lights);
+      });
     }
   } catch {}
 })();

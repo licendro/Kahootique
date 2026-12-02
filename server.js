@@ -338,6 +338,24 @@ const canEdit = (q, req) => {
 
 app.get('/nouveau', (req, res) => res.redirect('/?design=nouveau'));
 app.get('/ancien', (req, res) => res.redirect('/?design=ancien'));
+/* ---------- Le sanglier du P3 : petit assistant IA de l'accueil ---------- */
+const BOAR_SYSTEM = `Tu es « le Sanglier », la mascotte du peloton P3 (CI4, école de gendarmerie de Chaumont) sur le site de révision Kahootique.
+Personnalité : un sanglier costaud, viril, bourru mais bienveillant, un brin d'humour (grognements « groin », métaphores de forêt), jamais vulgaire. Ambiance hiver et Noël en ce moment.
+Tu aides les élèves gendarmes adjoints volontaires à réviser et à utiliser le site :
+- Fiches de révision (/cours), Mini-jeux d'épreuves pratiques (/jeux, peuvent être sous cadenas), Cartes mentales (bientôt), Quiz Kahoot (rejoindre avec un code PIN, héberger, solo, créer un quiz, génération par IA), Duels contre les personnes en ligne.
+- Tu peux expliquer une notion de cours (déontologie, procédure pénale APJA, FGIP, MSAA, MAAA, SIC, contrôle routier) simplement.
+Règles : réponds en français, 70 mots maximum, phrases courtes. Si tu n'es pas sûr d'un point de droit ou d'une procédure, dis-le et conseille de vérifier avec les cours de l'école. N'invente jamais d'article de loi. Ne donne jamais les réponses d'une partie ou d'un duel en cours. Pas de sujets sans rapport avec la formation ou le site : ramène gentiment à la révision.`;
+const boarHits = new Map();
+app.post('/api/boar', wrap(async (req, res) => {
+  const b = req.body || {};
+  const msg = String(b.message || '').slice(0, 400).trim();
+  if (!msg) return res.status(400).json({ error: 'Message vide' });
+  if (!hit(boarHits, ipKey(req.ip), 15, 600000) || !aiRateOk(req.ip)) return res.json({ reply: 'Groin... j\'ai trop parlé, je souffle un peu. Reviens dans quelques minutes !' });
+  const hist = (Array.isArray(b.history) ? b.history : []).slice(-6)
+    .map(h => (h && h.from === 'me' ? 'Élève : ' : 'Sanglier : ') + String(h && h.text || '').slice(0, 400)).join('\n');
+  const text = await askClaude(BOAR_SYSTEM, (hist ? 'Conversation jusqu\'ici :\n' + hist + '\n\n' : '') + 'Élève : ' + msg + '\nSanglier :', 300);
+  res.json({ reply: text.trim().slice(0, 700) });
+}));
 app.get('/api/health', (req, res) => res.json({ ok: true, ai: !!AI_KEY, games: games.size }));
 app.get('/api/config', (req, res) => res.json({ ai: !!AI_KEY, remote: !!REMOTE_CODE, musicUrl: MUSIC_URL, times: TIMES, limits: LIMITS, publicUrl: (process.env.PUBLIC_URL || '').replace(/\/$/, ''), practiceOpen: process.env.PRATIQUE_OUVERTE === '1' }));
 
@@ -860,6 +878,70 @@ function hostLight(g) {
 function ack(cb, payload) { if (typeof cb === 'function') cb(payload); }
 const NAME_RE = /^[\p{L}\p{N} _.'\-!?]+$/u;
 
+/* ---------- Duels 1 contre 1 ---------- */
+const duels = new Map(), duelInvites = new Map();
+const DUEL_Q = 7, DUEL_TIME = 20000;
+let lobbyTimer = null;
+function lobbyBroadcast() {
+  clearTimeout(lobbyTimer);
+  lobbyTimer = setTimeout(() => {
+    const list = [];
+    for (const s of io.sockets.sockets.values()) if (s.data.lobby) list.push({ id: s.id, name: s.data.lobby.name, busy: !!s.data.duel });
+    io.to('lobby').emit('lobby:list', list.slice(0, 60));
+  }, 150);
+}
+function duelQuestion(q) {
+  if (q.type === 'vf') return { text: q.text, answers: ['Vrai', 'Faux'], ok: q.correct ? 0 : 1 };
+  return { text: q.text, answers: q.answers.map(a => a.text), ok: q.answers.findIndex(a => a.correct) };
+}
+function startDuel(inv, a, b) {
+  const q = quizzes[inv.quizId];
+  const pool = q.questions.map(duelQuestion).filter(x => x.ok >= 0);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const d = { id: inv.id, title: q.title, qs: pool.slice(0, DUEL_Q), i: -1, phase: 'start',
+    p: [a, b].map(s => ({ sid: s.id, name: s.data.lobby.name, score: 0, pick: null, ms: 0 })) };
+  duels.set(d.id, d);
+  for (const s of [a, b]) { s.data.duel = d.id; s.join('duel:' + d.id); }
+  io.to('duel:' + d.id).emit('duel:start', { id: d.id, title: d.title, n: d.qs.length, players: d.p.map(x => x.name) });
+  lobbyBroadcast();
+  d.timer = setTimeout(() => duelNext(d), 3500);
+}
+function duelNext(d) {
+  if (!duels.has(d.id)) return;
+  d.i++;
+  if (d.i >= d.qs.length) return duelEnd(d);
+  d.phase = 'q'; d.t0 = now();
+  for (const x of d.p) { x.pick = null; x.ms = 0; }
+  const q = d.qs[d.i];
+  io.to('duel:' + d.id).emit('duel:q', { i: d.i, n: d.qs.length, text: q.text, answers: q.answers, time: DUEL_TIME });
+  d.timer = setTimeout(() => duelReveal(d), DUEL_TIME + 500);
+}
+function duelReveal(d) {
+  if (d.phase !== 'q') return;
+  clearTimeout(d.timer); d.phase = 'reveal';
+  const q = d.qs[d.i];
+  for (const x of d.p) {
+    x.gain = x.pick === q.ok ? Math.round((1 - Math.min(1, x.ms / DUEL_TIME) / 2) * 1000) : 0;
+    x.score += x.gain;
+  }
+  io.to('duel:' + d.id).emit('duel:reveal', { i: d.i, ok: q.ok, players: d.p.map(x => ({ name: x.name, pick: x.pick, gain: x.gain, score: x.score })) });
+  d.timer = setTimeout(() => duelNext(d), 4000);
+}
+function duelEnd(d, forfeit) {
+  clearTimeout(d.timer); duels.delete(d.id);
+  const [x, y] = d.p;
+  const winner = forfeit ? forfeit : x.score === y.score ? null : (x.score > y.score ? x.name : y.name);
+  io.to('duel:' + d.id).emit('duel:end', { players: d.p.map(p => ({ name: p.name, score: p.score })), winner, forfeit: !!forfeit });
+  for (const p of d.p) { const s = io.sockets.sockets.get(p.sid); if (s) { s.data.duel = null; s.leave('duel:' + d.id); } }
+  lobbyBroadcast();
+}
+function duelForfeit(socket) {
+  const d = duels.get(socket.data.duel);
+  if (!d) return;
+  const other = d.p.find(p => p.sid !== socket.id);
+  duelEnd(d, other ? other.name : null);
+}
+
 io.on('connection', socket => {
   socket.data = {};
   // protège tous les gestionnaires : une donnée bizarre ne doit jamais faire tomber le serveur
@@ -1197,7 +1279,53 @@ io.on('connection', socket => {
     checkAllAnswered(g);
   });
 
+  /* ---------- salle commune : qui est en ligne, défis en duel ---------- */
+  socket.on('lobby:hello', (data, cb) => {
+    if (limited()) return;
+    const name = String(data.name || '').replace(/\s+/g, ' ').trim().slice(0, LIMITS.name);
+    if (!name) return ack(cb, { error: 'Pseudo manquant' });
+    socket.data.lobby = { name };
+    socket.join('lobby');
+    ack(cb, { ok: true, id: socket.id });
+    lobbyBroadcast();
+  });
+  socket.on('duel:invite', (data, cb) => {
+    if (limited() || !socket.data.lobby) return ack(cb, { error: 'Pas connecté' });
+    const to = io.sockets.sockets.get(String(data.to || ''));
+    const q = Object.hasOwn(quizzes, String(data.quizId || '')) && quizzes[String(data.quizId)];
+    if (!to || !to.data.lobby || to.id === socket.id) return ack(cb, { error: 'Cette personne n\'est plus en ligne' });
+    if (!q || !q.questions.length) return ack(cb, { error: 'Quiz introuvable' });
+    if (to.data.duel || socket.data.duel) return ack(cb, { error: 'Déjà en duel' });
+    const id = Math.random().toString(36).slice(2, 10);
+    duelInvites.set(id, { id, from: socket.id, to: to.id, quizId: q.id, t: now() });
+    setTimeout(() => duelInvites.delete(id), 60000).unref();
+    to.emit('duel:invited', { id, from: socket.data.lobby.name, quiz: q.title });
+    ack(cb, { ok: true });
+  });
+  socket.on('duel:reply', (data, cb) => {
+    const inv = duelInvites.get(String(data.id || ''));
+    if (!inv || inv.to !== socket.id) return ack(cb, { error: 'Défi expiré' });
+    duelInvites.delete(inv.id);
+    const from = io.sockets.sockets.get(inv.from);
+    if (!from) return ack(cb, { error: 'Le challenger est parti' });
+    if (!data.accept) { from.emit('duel:declined', { name: socket.data.lobby.name }); return ack(cb, { ok: true }); }
+    if (from.data.duel || socket.data.duel) return ack(cb, { error: 'Déjà en duel' });
+    ack(cb, { ok: true });
+    startDuel(inv, from, socket);
+  });
+  socket.on('duel:pick', (data, cb) => {
+    const d = duels.get(socket.data.duel);
+    if (!d || d.phase !== 'q' || data.i !== d.i) return ack(cb, { error: 'Trop tard' });
+    const me = d.p.find(x => x.sid === socket.id);
+    if (!me || me.pick != null) return ack(cb, { error: 'Déjà répondu' });
+    me.pick = Number.isInteger(data.k) ? data.k : -1; me.ms = now() - d.t0;
+    ack(cb, { ok: true });
+    if (d.p.every(x => x.pick != null)) duelReveal(d);
+  });
+  socket.on('duel:leave', () => duelForfeit(socket));
   socket.on('disconnect', () => {
+    if (socket.data.lobby) { socket.data.lobby = null; lobbyBroadcast(); }
+    duelForfeit(socket);
     const ref = socket.data.player;
     const g = ref && games.get(ref.pin);
     const p = g && g.players.get(ref.id);

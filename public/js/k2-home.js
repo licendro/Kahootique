@@ -5,23 +5,33 @@
   const $ = s => box.querySelector(s);
   const join = $('#b-join'), host = $('a[href="/host"]'), solo = $('a[href="/solo"]'), create = $('a[href="/create"]'), jeux = $('a[href="/jeux"]');
 
-  const BOAR = `<svg class="boar" viewBox="0 0 200 190" aria-hidden="true">
-    <ellipse cx="100" cy="182" rx="62" ry="7" fill="rgba(0,0,0,.25)"/>
-    <path d="M38 62 L22 18 L66 44 Z" fill="#5a3a22"/><path d="M162 62 L178 18 L134 44 Z" fill="#5a3a22"/>
-    <path d="M40 56 L31 30 L58 46 Z" fill="#d98c8c"/><path d="M160 56 L169 30 L142 46 Z" fill="#d98c8c"/>
-    <path d="M100 30 C150 30 176 70 172 112 C168 156 136 176 100 176 C64 176 32 156 28 112 C24 70 50 30 100 30 Z" fill="#7a5032"/>
-    <path d="M78 34 l8 -14 l6 14 l8 -16 l6 16 l8 -14 l4 16" fill="none" stroke="#3e2716" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M46 44 Q100 0 154 44 L150 56 Q100 34 50 56 Z" fill="#1f8a3a"/><rect x="52" y="48" width="96" height="9" rx="4" fill="#0f5a24"/>
-    <text x="100" y="38" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" font-family="Montserrat,sans-serif">P3</text>
-    <g class="eyes"><ellipse cx="72" cy="86" rx="11" ry="13" fill="#fff"/><ellipse cx="128" cy="86" rx="11" ry="13" fill="#fff"/>
-      <circle cx="75" cy="89" r="6" fill="#1b1b1b"/><circle cx="125" cy="89" r="6" fill="#1b1b1b"/><circle cx="77" cy="86" r="2" fill="#fff"/><circle cx="127" cy="86" r="2" fill="#fff"/></g>
-    <path d="M58 70 L84 76 M142 70 L116 76" stroke="#3e2716" stroke-width="5" stroke-linecap="round"/>
-    <ellipse cx="100" cy="128" rx="36" ry="26" fill="#e6a3a3" stroke="#b86f6f" stroke-width="3"/>
-    <ellipse cx="88" cy="128" rx="6" ry="9" fill="#8a4646"/><ellipse cx="112" cy="128" rx="6" ry="9" fill="#8a4646"/>
-    <path d="M66 140 Q58 120 66 104 Q70 124 76 140 Z" fill="#fffbe8" stroke="#c9b98a" stroke-width="2"/>
-    <path d="M134 140 Q142 120 134 104 Q130 124 124 140 Z" fill="#fffbe8" stroke="#c9b98a" stroke-width="2"/>
-    <path d="M84 158 Q100 168 116 158" fill="none" stroke="#3e2716" stroke-width="4" stroke-linecap="round"/>
+  const BOAR = `<svg class="boar" viewBox="0 0 220 214" aria-hidden="true">
+    <ellipse cx="110" cy="206" rx="70" ry="7" fill="rgba(0,0,0,.3)"/>
+    <path d="M40 70 L18 22 L72 50 Z" fill="#3b2414"/><path d="M180 70 L202 22 L148 50 Z" fill="#3b2414"/>
+    <path d="M42 62 L31 36 L60 52 Z" fill="#b56d5c"/><path d="M178 62 L189 36 L160 52 Z" fill="#b56d5c"/>
+    <path d="M110 34 C168 34 196 76 192 122 C189 160 160 186 110 186 C60 186 31 160 28 122 C24 76 52 34 110 34 Z" fill="#5b3820"/>
+    <path d="M44 118 C40 150 70 182 110 184 C150 182 180 150 176 118 C166 140 140 150 110 150 C80 150 54 140 44 118 Z" fill="#4a2c18"/>
+    <g class="eyes">
+      <ellipse cx="80" cy="96" rx="11" ry="9" fill="#fff"/><ellipse cx="140" cy="96" rx="11" ry="9" fill="#fff"/>
+      <circle cx="83" cy="98" r="5.5" fill="#1b1b1b"/><circle cx="137" cy="98" r="5.5" fill="#1b1b1b"/>
+      <circle cx="85" cy="96" r="1.8" fill="#fff"/><circle cx="139" cy="96" r="1.8" fill="#fff"/></g>
+    <path d="M60 80 L96 90 L94 97 L62 88 Z M160 80 L124 90 L126 97 L158 88 Z" fill="#24150a"/>
+    <path d="M146 74 L136 108 M152 78 L142 110" stroke="#c98b7a" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="110" cy="134" rx="40" ry="27" fill="#d99a92" stroke="#9c5a52" stroke-width="3"/>
+    <ellipse cx="97" cy="134" rx="7" ry="10" fill="#6e3030"/><ellipse cx="123" cy="134" rx="7" ry="10" fill="#6e3030"/>
+    <path d="M70 150 Q56 126 66 96 Q76 124 84 150 Z" fill="#fffbe8" stroke="#bfae7c" stroke-width="2.5"/>
+    <path d="M150 150 Q164 126 154 96 Q144 124 136 150 Z" fill="#fffbe8" stroke="#bfae7c" stroke-width="2.5"/>
+    <path d="M92 166 Q112 172 128 160" fill="none" stroke="#24150a" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M40 176 Q110 206 180 176 L186 196 Q110 222 34 196 Z" fill="#c62828"/>
+    <path d="M60 184 L58 200 M84 190 L83 206 M110 192 L110 208 M136 190 L137 206 M160 184 L162 200" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <path d="M150 192 L172 212 L182 196 Z" fill="#a91f1f"/>
+    <path d="M48 52 Q110 -14 172 52 Z" fill="#1f8a3a"/>
+    <path d="M70 30 L78 40 M94 18 L98 32 M126 18 L122 32 M150 30 L142 40" stroke="#16702e" stroke-width="5" stroke-linecap="round"/>
+    <rect x="40" y="46" width="140" height="20" rx="10" fill="#f4f4f4"/>
+    <text x="110" y="61.5" font-size="14" font-weight="900" fill="#146c2e" text-anchor="middle" font-family="Montserrat,sans-serif">P3</text>
+    <circle cx="110" cy="10" r="12" fill="#f4f4f4"/>
   </svg>`;
+  K.spider = () => {}; // en hiver, pas d'araignée
   const PHRASES = [
     'Groin groin ! Bienvenue au P3. On révise quoi aujourd\'hui ?',
     'Salut l\'élève gendarme ! Une fiche, un jeu ou un quiz ?',
@@ -29,11 +39,41 @@
     'Une révision par jour, et le BPT ne te fait plus peur 💪',
     'Grouik ! Choisis ta méthode, je surveille 👀',
     'Pas de note pourrie cette semaine, c\'est un ordre du sanglier.',
+    'Il caille dehors, mais ici on révise au chaud ❄️',
+    'Avant Noël, on bosse. Après, on mange la dinde 🦃',
+    'Touche-moi pour me poser une question. J\'ai réponse à tout… presque.',
   ];
   const head = document.querySelector('.badge-gend').parentElement;
   const hero = K.h('div.k2-hero', null, K.h('div.k2-boar', { html: BOAR }), K.h('div.k2-bubble', null, PHRASES[Math.random() * PHRASES.length | 0]));
   head.prepend(hero);
   const boar = hero.firstChild, bubble = hero.lastChild;
+  const chatBtn = K.h('button.btn.small.k2-chatbtn', { type: 'button' }, '💬 Parler au sanglier');
+  hero.after(chatBtn);
+  const hist = [];
+  const log = K.h('div.k2-log'), input = K.h('input.input.left', { maxlength: 400, placeholder: 'Pose ta question…', 'aria-label': 'Question au sanglier' });
+  const send = K.h('button.btn.green', { type: 'submit' }, 'Envoyer');
+  const chat = K.h('form.card.k2-chat.hidden', null, K.h('div.k2-chathead', null, K.h('b', null, '🐗 Le Sanglier du P3'), K.h('button.btn.ghost.small', { type: 'button', onclick: () => { chat.classList.add('hidden'); chatBtn.classList.remove('hidden'); } }, '✕')), log, K.h('div.k2-chatrow', null, input, send));
+  chatBtn.after(chat);
+  const say = (from, text) => { log.append(K.h('div.k2-msg.' + from, null, text)); log.scrollTop = log.scrollHeight; };
+  chatBtn.addEventListener('click', () => {
+    chat.classList.remove('hidden'); chatBtn.classList.add('hidden');
+    if (!log.children.length) say('boar', 'Groin. Pose-moi une question sur le site ou sur un cours, je te réponds en deux coups de défense.');
+    setTimeout(() => input.focus(), 50);
+  });
+  chat.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = input.value.trim(); if (!msg || send.disabled) return;
+    input.value = ''; say('me', msg); send.disabled = true;
+    const wait = K.h('div.k2-msg.boar.typing', null, 'Groin…'); log.append(wait);
+    try {
+      const r = await fetch('/api/boar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: msg, history: hist.slice(-6) }) });
+      const j = await r.json(); wait.remove();
+      const rep = j.reply || j.error || 'Groin… je n\'ai pas compris.';
+      say('boar', rep); hist.push({ from: 'me', text: msg }, { from: 'boar', text: rep });
+      boar.classList.remove('hop'); void boar.offsetWidth; boar.classList.add('hop');
+    } catch { wait.remove(); say('boar', 'Groin… la connexion a lâché, réessaie.'); }
+    send.disabled = false;
+  });
   boar.addEventListener('click', () => {
     boar.classList.remove('hop'); void boar.offsetWidth; boar.classList.add('hop');
     K.beep(140, .12, 'sawtooth', .06); setTimeout(() => K.beep(110, .16, 'sawtooth', .06), 130); K.vibrate && K.vibrate(40);

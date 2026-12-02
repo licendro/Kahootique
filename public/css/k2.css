@@ -107,3 +107,73 @@ html.k2 .k2-subhead { display: flex; align-items: center; justify-content: space
 html.k2 .k2-sub .home-btn { transform: none !important; }
 html.k2 .k2-sub .home-btn.create { background: #fff !important; color: #146c2e !important; }
 html.k2 .k2-sub .hidden, html.k2 .k2-grid.hidden, html.k2 .k2-sub.hidden { display: none !important; }
+
+/* ===== Hiver / Noël ===== */
+html.k2 body, html.k2 body.theme-gend {
+  background: radial-gradient(ellipse at 50% -10%, rgba(255,196,110,.35) 0%, transparent 45%), radial-gradient(circle at 50% 0%, #1f8a3a 0%, #146c2e 45%, #0b3d1a 100%) fixed !important;
+}
+html.k2 .k2-snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+html.k2 .k2-snow i { position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .85; animation: snow var(--d) linear infinite; }
+@keyframes snow { to { transform: translate(var(--x), 105vh); } }
+html.k2 main, html.k2 #app { position: relative; z-index: 2; }
+html.k2 .k2-lights { position: fixed; top: 0; left: 0; right: 0; height: 26px; display: flex; justify-content: space-around; z-index: 3; pointer-events: none;
+  background: radial-gradient(ellipse 60% 18px at 50% 0, transparent 70%, transparent) ; border-top: 3px solid #0b3d1a; }
+html.k2 .k2-lights i { width: 10px; height: 15px; border-radius: 50% 50% 45% 45%; margin-top: 6px; animation: twinkle 1.6s infinite alternate; }
+html.k2 .k2-lights i:nth-child(4n+1) { background: #ff4d4d; } html.k2 .k2-lights i:nth-child(4n+2) { background: #ffd23f; animation-delay: .4s; }
+html.k2 .k2-lights i:nth-child(4n+3) { background: #4dd0ff; animation-delay: .8s; } html.k2 .k2-lights i:nth-child(4n) { background: #fff; animation-delay: 1.2s; }
+html.k2 .k2-lights i:nth-child(odd) { margin-top: 10px; }
+@keyframes twinkle { from { opacity: .35; box-shadow: none; } to { opacity: 1; box-shadow: 0 0 10px 3px currentColor; } }
+html.k2 .k2-boar { width: 132px; filter: drop-shadow(0 0 18px rgba(255,200,120,.35)); }
+html.k2 .k2-t, html.k2 .k2t { box-shadow: inset 0 -6px rgba(0,0,0,.25), 0 0 0 0 transparent !important; }
+
+/* transitions de page douces (navigateurs récents), plus d'effets d'entrée brusques */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vtOut .22s ease-in both; }
+::view-transition-new(root) { animation: vtIn .3s ease-out both; }
+@keyframes vtOut { to { opacity: 0; transform: scale(.98); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(14px); } }
+html.k2 .logo, html.k2 .view-in, html.k2 .home-btn { animation: none; }
+html.k2 .k2t { animation: popIn .35s ease-out both; }
+
+/* chat avec le sanglier */
+html.k2 .k2-chatbtn { background: #fff; color: #146c2e; margin: -.2rem auto .6rem; display: block; }
+html.k2 .k2-chat { width: 100%; max-width: 460px; margin: 0 auto .8rem; text-align: left; display: flex; flex-direction: column; gap: .5rem; }
+html.k2 .k2-chat.hidden, html.k2 .k2-chatbtn.hidden { display: none; }
+html.k2 .k2-chathead { display: flex; justify-content: space-between; align-items: center; }
+html.k2 .k2-log { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: .4rem; }
+html.k2 .k2-msg { padding: .5rem .7rem; border-radius: 12px; font-size: .92rem; font-weight: 700; max-width: 88%; line-height: 1.35; }
+html.k2 .k2-msg.boar { background: #e7f4ea; color: #12381c; align-self: flex-start; }
+html.k2 .k2-msg.me { background: #146c2e; color: #fff; align-self: flex-end; }
+html.k2 .k2-msg.typing { opacity: .6; }
+html.k2 .k2-chatrow, html.k2 .k2-row { display: flex; gap: .5rem; align-items: center; }
+html.k2 .k2-chatrow .input { flex: 1; font-size: 16px; }
+
+/* en ligne + duels */
+html.k2 .k2-online { width: 100%; text-align: left; display: flex; flex-direction: column; gap: .6rem; margin-top: .8rem; }
+html.k2 .k2-small { font-size: .82rem; font-weight: 600; opacity: .75; margin: 0; }
+html.k2 .k2-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #2ecc40; box-shadow: 0 0 0 4px rgba(46,204,64,.25); animation: twinkle 1.2s infinite alternate; }
+html.k2 .k2-people { display: flex; flex-direction: column; gap: .45rem; }
+html.k2 .k2-person { display: flex; align-items: center; gap: .6rem; background: #f3f7f4; border-radius: 10px; padding: .4rem .5rem; }
+html.k2 .k2-person span:not(.avatar) { flex: 1; font-weight: 900; }
+html.k2 .k2-defy { background: #e21b3c; }
+html.k2 .k2-online form .input { flex: 1; font-size: 16px; }
+html.k2 .k2-modal { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 1rem; animation: popIn .2s both; }
+html.k2 .k2-modal .card { width: min(420px, 100%); text-align: center; }
+html.k2 .k2-modal select { font-size: 16px; }
+html.k2 .k2-big { font-size: 3.6rem; text-align: center; }
+html.k2 .k2-duel { position: fixed; inset: 0; z-index: 70; background: linear-gradient(#146c2e, #0b3d1a); color: #fff; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .8rem; }
+html.k2 .k2-duelhead { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-top: 1.2rem; }
+html.k2 .k2-stage { max-width: 640px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: .7rem; text-align: center; }
+html.k2 .k2-q { background: #fff; color: #222; border-radius: 10px; padding: 1rem; margin: 0; font-size: 1.25rem; }
+html.k2 .k2-answers { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+html.k2 .k2-ans { border: 0; border-radius: 10px; color: #fff; font: inherit; font-weight: 900; font-size: 1rem; min-height: 90px; padding: .6rem; box-shadow: inset 0 -6px rgba(0,0,0,.25); cursor: pointer; }
+html.k2 .k2-ans.dim { opacity: .3; } html.k2 .k2-ans.win { outline: 5px solid #fff; } html.k2 .k2-ans.mine { outline: 4px dashed #fff; }
+html.k2 .k2-scores { display: flex; flex-direction: column; gap: .4rem; }
+html.k2 .k2-scores > div { background: #fff; color: #222; border-radius: 8px; padding: .6rem .8rem; display: flex; gap: .5rem; align-items: center; }
+html.k2 .k2-scores .k2-sc { margin-left: auto; font-weight: 900; }
+html.k2 .k2-duel .rtimer { height: 10px; border-radius: 5px; background: rgba(255,255,255,.25); overflow: hidden; }
+html.k2 .k2-duel .rtimer div { height: 100%; background: #ffd23f; transform-origin: left; }
+html.k2 { background: #0b3d1a; }
+html.k2 body { min-height: 100%; background-attachment: scroll !important; }
+html.k2 .k2-ans:disabled { color: #fff; cursor: default; }
+html.k2 .k2-ans.win { opacity: 1 !important; }
