@@ -42,7 +42,7 @@
           let box = document.getElementById('yt-box');
           if (!box) { box = h('div#yt-box', { style: { position: 'fixed', width: '1px', height: '1px', left: '-10px', top: '-10px', overflow: 'hidden' } }, h('div#yt-player')); document.body.append(box); }
           this.yt = new YT.Player('yt-player', { videoId: id, playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: id, playsinline: 1 },
-            events: { onReady: () => { this.ytReady = true; this.yt.setVolume(this.vol); if (this.want) this.yt.playVideo(); },
+            events: { onReady: () => { this.ytReady = true; this.yt.setVolume(this.vol); if (this.want) { this.yt.playVideo(); this.verify(); } },
                       onStateChange: e => { if (e.data === 0) { this.yt.seekTo(0); this.yt.playVideo(); } },
                       onError: () => K.toast('Musique : cette vidéo YouTube ne peut pas être lue ici (intégration bloquée par son auteur). Essaie un autre lien.', 6000) } });
         };
@@ -53,11 +53,24 @@
         this.audio.onerror = () => K.toast('Musique : fichier illisible (il faut un lien YouTube ou un .mp3)', 5000);
       }
     },
-    play() { this.want = true; if (K.muted) return; if (this.yt && this.ytReady) this.yt.playVideo(); if (this.audio) this.audio.play().catch(() => {}); },
-    pause() { this.want = false; if (this.yt && this.ytReady) this.yt.pauseVideo(); if (this.audio) this.audio.pause(); },
+    play() {
+      this.want = true; if (K.muted) return;
+      if (this.yt && this.ytReady) { this.yt.playVideo(); this.verify(); }
+      if (this.audio) this.audio.play().then(() => this.chip(false)).catch(() => this.chip(true));
+    },
+    pause() { this.want = false; this.chip(false); if (this.yt && this.ytReady) this.yt.pauseVideo(); if (this.audio) this.audio.pause(); },
+    // le navigateur bloque le son tant qu'on n'a pas cliqué sur la page (ex. après un rechargement) : on propose un bouton
+    verify() { clearTimeout(this._v); this._v = setTimeout(() => { const ok = this.yt && this.ytReady && this.yt.getPlayerState && this.yt.getPlayerState() === 1; this.chip(this.want && !ok); }, 1500); },
+    chip(show) {
+      const c = document.getElementById('music-unlock');
+      if (!show || K.muted) { if (c) c.remove(); return; }
+      if (!c) document.body.append(h('button#music-unlock.btn', { type: 'button', onclick: () => { this.chip(false); this.play(); } }, '🔊 Lancer la musique'));
+    },
     setVol(v) { this.vol = v; store.set('musicVol', v); if (this.yt && this.ytReady) this.yt.setVolume(v); if (this.audio) this.audio.volume = v / 100; },
     stopAll() { try { if (this.yt) this.yt.destroy(); } catch {} this.yt = null; this.ytReady = false; const b = document.getElementById('yt-box'); if (b) b.remove(); if (this.audio) { this.audio.pause(); this.audio = null; } },
   };
+  // n'importe quel clic sur la page débloque la musique si elle attendait
+  document.addEventListener('pointerdown', () => { if (document.getElementById('music-unlock')) setTimeout(() => Music.play(), 0); }, true);
   function musicFor(phase) {
     const o = store.get('hostOpts2', {});
     Music.set(o.musicUrl === undefined ? (cfg.musicUrl || '') : o.musicUrl);

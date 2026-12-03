@@ -2,7 +2,7 @@
    (npm run build:3d). Expose window.Boar3D = { hero(container), charge(rect, done) }. */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, MeshStandardMaterial, SphereGeometry, CylinderGeometry,
-  ConeGeometry, BoxGeometry, TorusGeometry, HemisphereLight, DirectionalLight, Vector3, Color, SRGBColorSpace,
+  ConeGeometry, BoxGeometry, TorusGeometry, HemisphereLight, DirectionalLight, Vector3, Color, SRGBColorSpace, Box3, Sphere,
 } from 'three';
 
 const mat = (c, o = {}) => new MeshStandardMaterial({ color: new Color(c), roughness: .8, metalness: 0, ...o });
@@ -103,13 +103,19 @@ function animateRun(boar, t, speed = 22) {
 
 /** Le sanglier d'accueil : tourne un peu, respire, saute quand on le touche */
 function hero(container) {
-  const size = container.clientWidth || 140;
+  const w = container.clientWidth || 180, h = Math.round(w * .9);
   const canvas = document.createElement('canvas');
-  canvas.style.cssText = `width:${size}px;height:${size * 1.05}px;display:block`;
-  const { renderer, scene, camera } = makeScene(canvas, size, size * 1.05, 30);
-  const boar = buildBoar(); scene.add(boar);
-  camera.position.set(1.2, 2.4, 8.4); camera.lookAt(.3, 1.35, 0);
-  boar.position.x = -.45;
+  canvas.style.cssText = `width:${w}px;height:${h}px;display:block`;
+  const { renderer, scene, camera } = makeScene(canvas, w, h, 30);
+  // le sanglier tourne autour de son propre centre, et la caméra est reculée pour qu'il tienne
+  // entièrement dans le cadre quel que soit l'angle (sphère englobante + marge pour le saut)
+  const boar = buildBoar(), pivot = new Group();
+  const sphere = new Box3().setFromObject(boar).getBoundingSphere(new Sphere());
+  boar.position.set(-sphere.center.x, -sphere.center.y, -sphere.center.z);
+  pivot.add(boar); scene.add(pivot);
+  const r = sphere.radius + .1, fov = camera.fov * Math.PI / 180;
+  const fit = Math.max(r / Math.sin(fov / 2), r / Math.sin(Math.atan(Math.tan(fov / 2) * camera.aspect)));
+  camera.position.set(0, fit * .27, fit * .93); camera.lookAt(0, .15, 0);
   let hop = 0, spin = 0, visible = true;
   container.replaceChildren(canvas);
   container.addEventListener('click', () => { hop = 1; spin = 1; });
@@ -120,10 +126,10 @@ function hero(container) {
     if (!visible || document.hidden) return;
     const t = (now - t0) / 1000;
     const { body, head, legs } = boar.userData;
-    boar.rotation.y = -1.0 + Math.sin(t * .6) * .3 + spin * Math.PI * 2;
+    pivot.rotation.y = -1.0 + Math.sin(t * .6) * .3 + spin * Math.PI * 2;
     body.scale.y = 1 + Math.sin(t * 2.2) * .02;
-    head.rotation.z = -.18 + Math.sin(t * 1.3) * .08;
-    if (hop > 0) { hop = Math.max(0, hop - .035); boar.position.y = Math.sin((1 - hop) * Math.PI) * .9; legs.forEach((l, i) => l.rotation.z = Math.sin((1 - hop) * Math.PI) * (i < 2 ? -.6 : .6)); }
+    head.rotation.z = -.22 + Math.sin(t * 1.3) * .08;
+    if (hop > 0) { hop = Math.max(0, hop - .035); pivot.position.y = Math.sin((1 - hop) * Math.PI) * .7; legs.forEach((l, i) => l.rotation.z = Math.sin((1 - hop) * Math.PI) * (i < 2 ? -.6 : .6)); }
     if (spin > 0) spin = Math.max(0, spin - .03);
     renderer.render(scene, camera);
   };

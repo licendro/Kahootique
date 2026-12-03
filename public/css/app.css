@@ -551,3 +551,5 @@ a.btn { text-decoration: none; }
 .kq-restart { top: 40%; flex-direction: column; text-align: center; background: #1a2f73; color: #fff; padding: 1.2rem; }
 .kq-restart span { font-weight: 600; opacity: .85; font-size: .9rem; }
 @keyframes kqBarIn { from { opacity: 0; transform: translate(-50%, 20px) scale(.95); } }
+#music-unlock { position: fixed; left: 1rem; bottom: calc(var(--hbar, 0px) + 1rem); z-index: 150; background: #26890c; animation: musicPulse 1.4s ease-in-out infinite; }
+@keyframes musicPulse { 50% { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(38,137,12,.25); } }

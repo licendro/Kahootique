@@ -107,6 +107,7 @@
     <div class="grid">
       <section class="box"><h2>📡 En direct</h2><div class="kpis">
         ${kpi(S.online, 'connectés')}${kpi(S.games.length, 'parties')}${kpi(S.duels.length, 'duels')}</div>
+        ${S.online ? `<p class="muted">Temps réel : ${S.transports.websocket || 0} en WebSocket${S.transports.polling ? `, <b style="color:#b45309">${S.transports.polling} en mode secours</b> (connexion plus lente : vérifie que nginx transmet « Upgrade » et « Connection »)` : ' ✅'}</p>` : ''}
         <p class="muted">${S.lobby.length ? 'En ligne sur l\'accueil : ' + S.lobby.map(p => esc(p.name) + (p.busy ? ' ⚔️' : '')).join(', ') : 'Personne sur l\'accueil (nouveau design).'}</p></section>
       <section class="box"><h2>🖥️ Serveur</h2><div class="kpis">
         ${kpi(mb(S.mem.rss), 'mémoire du site')}${kpi(Math.round(sysUsed * 100) + ' %', 'RAM du VPS')}${kpi(S.sys.load.toFixed(2), 'charge CPU')}</div>

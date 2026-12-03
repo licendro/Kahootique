@@ -183,4 +183,12 @@ html.k2-drop body { animation: thud .35s .6s both; }
 @keyframes thud { 0%, 100% { transform: none; } 30% { transform: translateY(6px); } 60% { transform: translateY(-3px); } }
 html.k2 .k2-sub.k2-fall { animation: pageDrop .6s cubic-bezier(.2,1.3,.5,1) both; }
 
-html.k2 .k2-boar.is3d { width: 150px; animation: boarIn .8s cubic-bezier(.3,1.6,.5,1) both; filter: drop-shadow(0 0 22px rgba(255,200,120,.4)); }
+html.k2 .k2-boar.is3d { width: 190px; animation: boarIn .8s cubic-bezier(.3,1.6,.5,1) both; filter: drop-shadow(0 0 22px rgba(255,200,120,.4)); }
+
+/* ordinateur : sanglier plus grand, blocs centrés à la même largeur que le menu */
+@media (min-width: 820px) {
+  html.k2 .k2-boar.is3d { width: 250px; }
+  html.k2 .k2-grid { max-width: 640px; margin: 0 auto; }
+  html.k2 .k2t { min-height: 170px; }
+}
+html.k2 .k2-online, html.k2 .k2-chat { max-width: 640px; margin-left: auto; margin-right: auto; }

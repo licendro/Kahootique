@@ -540,7 +540,7 @@ app.get('/api/admin/status', admin(async (req, res) => {
   res.json({
     build: site.build, version: await updater.current().catch(() => null), started: STARTED, now: Date.now(),
     mem: { rss: mem.rss, heap: mem.heapUsed }, sys: { free: os.freemem(), total: os.totalmem(), load: os.loadavg()[0], cpus: os.cpus().length },
-    online: sockets.length, lobby: sockets.filter(x => x.data.lobby).map(x => ({ name: x.data.lobby.name, busy: !!x.data.duel })),
+    online: sockets.length, transports: sockets.reduce((t, x) => { const n = x.conn && x.conn.transport ? x.conn.transport.name : '?'; t[n] = (t[n] || 0) + 1; return t; }, {}), lobby: sockets.filter(x => x.data.lobby).map(x => ({ name: x.data.lobby.name, busy: !!x.data.duel })),
     games: [...games.values()].map(g => ({ pin: g.pin, title: g.title, players: g.players.size, online: [...g.players.values()].filter(p => p.socketId).length, phase: g.phase, q: g.qIndex + 1, n: g.questions.length, host: !!g.hostSocketId, idle: Date.now() - g.lastActivity })),
     duels: [...duels.values()].map(d => ({ players: d.p.map(x => `${x.name} (${x.score})`), title: d.title, q: d.i + 1, n: d.qs.length })),
     ai: { enabled: !!AI_KEY, model: AI_MODEL, today: aiDay.d === new Date().toISOString().slice(0, 10) ? aiDay.n : 0, max: AI_DAILY },

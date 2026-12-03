@@ -155,6 +155,8 @@
     beep(freq = 660, dur = 0.08, type = 'square', vol = 0.05) {
       try {
         if (K.muted) return;
+        // pas encore touché la page : le navigateur interdit le son, on n'essaie même pas
+        if (!K._ac && navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
         K._ac = K._ac || new (window.AudioContext || window.webkitAudioContext)();
         if (K._ac.state === 'suspended') K._ac.resume();
         const ac = K._ac, o = ac.createOscillator(), g = ac.createGain();
