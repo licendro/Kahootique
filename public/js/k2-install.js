@@ -35,4 +35,15 @@
     box.parentNode.insertBefore(b, box);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+  // proposé automatiquement une seule fois par appareil (après le choix du pseudo)
+  const once = () => {
+    try { if (localStorage.getItem('kq:installAsked')) return; } catch { return; }
+    const t = setInterval(() => {
+      if (document.querySelector('.k2-modal')) return; // on attend que la fenêtre du pseudo soit fermée
+      clearInterval(t);
+      try { localStorage.setItem('kq:installAsked', '1'); } catch {}
+      open();
+    }, 1500);
+  };
+  setTimeout(once, 2500);
 })();
