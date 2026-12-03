@@ -1,0 +1,468 @@
+{
+ "id": "p3-apja",
+ "title": "P3 - APJA : procédure",
+ "description": "Fait à partir des fiches du P3 - à vérifier avec tes cours",
+ "author": "Le Sanglier du P3",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Les 3 éléments de l’infraction :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Légal, matériel, moral",
+     "correct": true
+    },
+    {
+     "text": "Légal, pénal, civil"
+    },
+    {
+     "text": "Matériel, humain, social"
+    },
+    {
+     "text": "Écrit, oral, moral"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article pose la classification tripartite ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. 111-1 du Code pénal",
+     "correct": true
+    },
+    {
+     "text": "Art. 122-5 CP"
+    },
+    {
+     "text": "Art. 78-1 CPP"
+    },
+    {
+     "text": "Art. 21 CPP"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un délit est jugé par…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le tribunal correctionnel",
+     "correct": true
+    },
+    {
+     "text": "Le tribunal de police"
+    },
+    {
+     "text": "La cour d’assises"
+    },
+    {
+     "text": "Le conseil de discipline"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La cour criminelle départementale juge les crimes punis de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "15 à 20 ans",
+     "correct": true
+    },
+    {
+     "text": "Plus de 20 ans"
+    },
+    {
+     "text": "Moins de 10 ans"
+    },
+    {
+     "text": "La perpétuité"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un retard au travail est une faute…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Disciplinaire",
+     "correct": true
+    },
+    {
+     "text": "Pénale"
+    },
+    {
+     "text": "Civile"
+    },
+    {
+     "text": "Criminelle"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire TALC ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Tenue, Attitude, Langage, Comportement",
+     "correct": true
+    },
+    {
+     "text": "Temps, Action, Lieu, Contexte"
+    },
+    {
+     "text": "Tact, Accueil, Loyauté, Calme"
+    },
+    {
+     "text": "Tenue, Arme, Lampe, Carnet"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Sous la direction de qui est la police judiciaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le procureur de la République",
+     "correct": true
+    },
+    {
+     "text": "Le préfet"
+    },
+    {
+     "text": "Le commandant de brigade"
+    },
+    {
+     "text": "Le maire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "L’enquête préliminaire est prévue aux articles…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "75 à 78 CPP",
+     "correct": true
+    },
+    {
+     "text": "53 à 74 CPP"
+    },
+    {
+     "text": "111-1 CP"
+    },
+    {
+     "text": "63-6 CPP"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "En préliminaire, la perquisition nécessite…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une autorisation",
+     "correct": true
+    },
+    {
+     "text": "Rien du tout"
+    },
+    {
+     "text": "L’accord du maire"
+    },
+    {
+     "text": "Un mandat d’arrêt"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le 2nd degré de juridiction, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La cour d’appel",
+     "correct": true
+    },
+    {
+     "text": "Le tribunal de police"
+    },
+    {
+     "text": "La cour criminelle départementale"
+    },
+    {
+     "text": "Le tribunal correctionnel"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Interdit en main courante :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les violences intrafamiliales",
+     "correct": true
+    },
+    {
+     "text": "Un différend de voisinage"
+    },
+    {
+     "text": "Un objet trouvé"
+    },
+    {
+     "text": "Une information générale"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Principe clé de l’enquête de voisinage :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un renseignement non recueilli tout de suite est perdu",
+     "correct": true
+    },
+    {
+     "text": "Elle se fait le lendemain"
+    },
+    {
+     "text": "Elle se fait seul"
+    },
+    {
+     "text": "Elle est facultative"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que faire si l’habitant est absent ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Laisser un avis de passage",
+     "correct": true
+    },
+    {
+     "text": "Entrer quand même"
+    },
+    {
+     "text": "Abandonner"
+    },
+    {
+     "text": "Appeler le maire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Méthode pour poser les questions :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "QQOQCP",
+     "correct": true
+    },
+    {
+     "text": "AMER"
+    },
+    {
+     "text": "PIZZA"
+    },
+    {
+     "text": "VAK"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le gel des lieux sert surtout à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Conserver traces et indices",
+     "correct": true
+    },
+    {
+     "text": "Verbaliser"
+    },
+    {
+     "text": "Rassurer les voisins"
+    },
+    {
+     "text": "Faire venir la presse"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Fouille de sécurité en garde à vue :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. 63-6 CPP",
+     "correct": true
+    },
+    {
+     "text": "Art. 63-7 CPP"
+    },
+    {
+     "text": "Art. 78-2 CPP"
+    },
+    {
+     "text": "Art. 122-5 CP"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Niveau 3 de la fouille de sécurité :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Tous les vêtements sauf la dernière couche",
+     "correct": true
+    },
+    {
+     "text": "Palpation simple"
+    },
+    {
+     "text": "Remise volontaire"
+    },
+    {
+     "text": "Examen in corpore"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui fait la fouille ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une personne du même sexe",
+     "correct": true
+    },
+    {
+     "text": "N’importe quel gendarme"
+    },
+    {
+     "text": "Un médecin uniquement"
+    },
+    {
+     "text": "L’avocat"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le FNAEG concerne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les empreintes génétiques (ADN)",
+     "correct": true
+    },
+    {
+     "text": "Les empreintes digitales"
+    },
+    {
+     "text": "Les permis"
+    },
+    {
+     "text": "Les véhicules volés"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le FAED concerne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les empreintes digitales",
+     "correct": true
+    },
+    {
+     "text": "L’ADN"
+    },
+    {
+     "text": "Les armes"
+    },
+    {
+     "text": "Les personnes recherchées"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un scellé « ouvert » est utilisé pour…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un objet encombrant (véhicule, logement)",
+     "correct": true
+    },
+    {
+     "text": "Un petit objet"
+    },
+    {
+     "text": "Une trace ADN"
+    },
+    {
+     "text": "Un document"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Principe fondamental des scellés :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’inviolabilité",
+     "correct": true
+    },
+    {
+     "text": "La publicité"
+    },
+    {
+     "text": "La rapidité"
+    },
+    {
+     "text": "La gratuité"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Durée de base de la garde à vue :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "24 heures",
+     "correct": true
+    },
+    {
+     "text": "12 heures"
+    },
+    {
+     "text": "72 heures"
+    },
+    {
+     "text": "96 heures"
+    }
+   ]
+  }
+ ]
+}

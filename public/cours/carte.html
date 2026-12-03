@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b34">
+<title>Kahootique - Carte mentale</title>
+<link rel="icon" href="/icons/favicon-64.png">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  .cm { max-width: 1100px; margin: 0 auto; padding: 1rem .6rem 3rem; display: flex; flex-direction: column; gap: .6rem; }
+  .cm-top { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+  .cm h1 { margin: 0; text-align: center; font-size: clamp(1.3rem, 5vw, 2rem); }
+  .cm-map { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; align-items: start; }
+  .cm-center { grid-column: 1 / -1; justify-self: center; background: #ffd23f; color: #3b2a00; border-radius: 999px; padding: .8rem 1.4rem; font-weight: 900; text-align: center; box-shadow: 0 6px 0 rgba(0,0,0,.25); font-size: 1.1rem; }
+  .cm-br { border-radius: 16px; padding: .7rem .8rem; color: #fff; box-shadow: 0 6px 0 rgba(0,0,0,.25); position: relative; animation: popIn .35s both; cursor: pointer; }
+  .cm-br::before { content: ''; position: absolute; left: 50%; top: -.8rem; width: 3px; height: .8rem; background: rgba(255,255,255,.7); }
+  .cm-br b { display: block; font-size: 1.02rem; }
+  .cm-br ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .9rem; line-height: 1.35; }
+  .cm-br.closed ul { display: none; }
+  .cm-br small { opacity: .8; font-weight: 700; }
+  .c0 { background: #e21b3c; } .c1 { background: #1368ce; } .c2 { background: #d89e00; } .c3 { background: #26890c; } .c4 { background: #864cbf; } .c5 { background: #0aa3a3; } .c6 { background: #c2410c; }
+  .cm-hint { text-align: center; font-weight: 700; opacity: .85; margin: 0; }
+</style>
+</head>
+<body class="theme-gend">
+<div class="bg-shapes"><i></i><i></i></div>
+<main class="cm" id="cm"></main>
+<script src="/js/common.js"></script>
+<script src="/cours/contenu.js"></script>
+<script>
+(() => {
+  const L = window.FICHES_CONTENU || [], code = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+  const f = L.find(x => x.code === code), { h } = K, root = document.getElementById('cm');
+  if (!f) { root.replaceChildren(h('a.btn.ghost.small', { href: '/cours?mode=carte' }, '← Cartes'), h('h1', null, 'Carte introuvable')); return; }
+  document.title = 'Kahootique - Carte ' + f.code;
+  // court : on garde le début de chaque point pour que la carte reste lisible
+  const short = t => { t = t.replace(/\s*\([^)]*\)/g, '').replace(/\.$/, ''); return t.length > 95 ? t.slice(0, 92).replace(/\s\S*$/, '') + '…' : t; };
+  let all = true;
+  const branches = [...f.sections, ...(f.pieges.length ? [['⚠️ Pièges', f.pieges]] : [])].map(([t, pts], k) => {
+    const b = h('div.cm-br.c' + (k % 7), { style: { animationDelay: k * 60 + 'ms' }, onclick: () => b.classList.toggle('closed') },
+      h('b', null, t), h('small', null, pts.length + ' point' + (pts.length > 1 ? 's' : '')), h('ul', null, ...pts.map(p => h('li', null, short(p)))));
+    return b;
+  });
+  const toggle = h('button.btn.ghost.small', { type: 'button', onclick: () => { all = !all; branches.forEach(b => b.classList.toggle('closed', !all)); toggle.textContent = all ? '🙈 Tout replier (s’entraîner)' : '👀 Tout déplier'; } }, '🙈 Tout replier (s’entraîner)');
+  root.replaceChildren(
+    h('div.cm-top', null, h('a.btn.ghost.small', { href: '/cours?mode=carte' }, '← Cartes'), toggle, h('a.btn.small', { href: '/cours/fiche?c=' + f.code }, '📖 Fiche complète')),
+    h('h1', null, '🧠 ' + f.titre),
+    h('div.cm-map', null, h('div.cm-center', null, f.code + ' — ' + f.titre, f.memo ? h('div', { style: { fontSize: '.85rem', fontWeight: 700, marginTop: '.3rem' } }, f.memo) : ''), ...branches),
+    h('p.cm-hint', null, 'Touche une branche pour la cacher / l’afficher : essaie de réciter avant de regarder.'));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b34">
+<title>Kahootique - Fiche</title>
+<link rel="icon" href="/icons/favicon-64.png">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  .fi { max-width: 760px; margin: 0 auto; padding: 1rem 1rem 3rem; display: flex; flex-direction: column; gap: .8rem; }
+  .fi-top { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+  .fi-code { align-self: center; background: #fff; color: #1a2f73; border-radius: 8px; padding: .15rem .6rem; font-weight: 900; }
+  .fi h1 { margin: 0; text-align: center; font-size: clamp(1.4rem, 5.5vw, 2.1rem); }
+  .fi .acc { text-align: center; margin: 0; font-weight: 700; opacity: .9; }
+  .fi-sec { background: #fff; color: #222; border-radius: 14px; padding: .9rem 1.1rem; box-shadow: 0 6px 0 rgba(0,0,0,.2); animation: popIn .3s both; }
+  .fi-sec h2 { margin: 0 0 .4rem; font-size: 1.1rem; color: #1a2f73; }
+  .fi-sec ul { margin: 0; padding-left: 1.2rem; line-height: 1.45; }
+  .fi-sec li { margin: .2rem 0; }
+  .fi-sec.pg { background: #fff4d6; } .fi-sec.pg h2 { color: #a35a00; }
+  .fi-sec.mm { background: #e7f7ea; } .fi-sec.mm h2 { color: #1f6b34; }
+  .fi-nav { display: flex; justify-content: space-between; gap: .5rem; }
+</style>
+</head>
+<body class="theme-gend">
+<div class="bg-shapes"><i></i><i></i></div>
+<main class="fi" id="fi"></main>
+<script src="/js/common.js"></script>
+<script src="/cours/contenu.js"></script>
+<script>
+(() => {
+  const L = window.FICHES_CONTENU || [], code = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+  const i = L.findIndex(f => f.code === code), f = L[i], { h } = K, root = document.getElementById('fi');
+  if (!f) { root.replaceChildren(h('a.btn.ghost.small', { href: '/cours' }, '← Fiches'), h('h1', null, 'Fiche introuvable')); return; }
+  document.title = 'Kahootique - ' + f.code + ' ' + f.titre;
+  const nav = (j, lab) => L[j] ? h('a.btn.ghost.small', { href: '/cours/fiche?c=' + L[j].code }, lab.replace('%', L[j].code)) : h('span');
+  root.replaceChildren(
+    h('div.fi-top', null, h('a.btn.ghost.small', { href: '/cours' }, '← Fiches'), h('span.fi-code', null, f.code + ' · ' + f.matiere), h('a.btn.small', { href: '/cours/carte?c=' + f.code }, '🧠 Carte mentale')),
+    h('h1', null, f.titre), h('p.acc', null, f.accroche),
+    ...f.sections.map(([t, pts], k) => h('section.fi-sec', { style: { animationDelay: k * 40 + 'ms' } }, h('h2', null, t), h('ul', null, ...pts.map(p => h('li', null, p))))),
+    f.pieges.length ? h('section.fi-sec.pg', null, h('h2', null, '⚠️ Pièges à éviter'), h('ul', null, ...f.pieges.map(p => h('li', null, p)))) : '',
+    f.memo ? h('section.fi-sec.mm', null, h('h2', null, '🧠 Pour retenir'), h('p', { style: { margin: 0, fontWeight: 800 } }, f.memo)) : '',
+    h('div.fi-nav', null, nav(i - 1, '← %'), nav(i + 1, '% →')));
+})();
+</script>
+</body>
+</html>

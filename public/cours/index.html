@@ -43,9 +43,12 @@
 </main>
 <script src="/js/common.js"></script>
 <script src="/js/fiches-data.js"></script>
+<script src="/cours/contenu.js"></script>
 <script>
 (() => {
-  const F = window.FICHES, list = document.getElementById('list'), q = document.getElementById('q');
+  const CARTE = new URLSearchParams(location.search).get('mode') === 'carte';
+  const C = (window.FICHES_CONTENU || []).map(f => ({ code: f.code, titre: f.titre, matiere: f.matiere, url: (CARTE ? '/cours/carte?c=' : '/cours/fiche?c=') + f.code, mots: f.mots }));
+  const F = CARTE ? C : [...C, ...window.FICHES.map(f => Object.assign({}, f, { matiere: f.matiere === 'SIC' ? 'SIC' : f.matiere }))], list = document.getElementById('list'), q = document.getElementById('q');
   // texte comparable : minuscules, sans accents ni ponctuation
   const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   // code comparable : « fpg 1 », « FPG-01 », « fpg01 » → « fpg1 »
@@ -85,6 +88,7 @@
     // Entrée : ouvre directement le meilleur résultat
     q.onkeydown = e => { if (e.key === 'Enter' && res[0]) location.href = res[0].f.url; };
   }
+  if (CARTE) { document.querySelector('h1').textContent = '🧠 Cartes mentales'; document.querySelector('.fx-sub').textContent = 'Une carte par cours : touche les branches pour t’entraîner à réciter.'; document.title = 'Kahootique - Cartes mentales'; }
   q.addEventListener('input', draw);
   drawChips(); draw();
 })();

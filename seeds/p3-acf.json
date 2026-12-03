@@ -1,0 +1,516 @@
+{
+ "id": "p3-acf",
+ "title": "P3 - ACF : route et contrôles",
+ "description": "Fait à partir des fiches du P3 - à vérifier avec tes cours",
+ "author": "Le Sanglier du P3",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Que veut dire PERARS ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Prévenir, Éduquer, Renseigner, Aider, Réprimer, Secourir",
+     "correct": true
+    },
+    {
+     "text": "Protéger, Enquêter, Rassurer, Arrêter, Réguler, Surveiller"
+    },
+    {
+     "text": "Prévenir, Enquêter, Réprimer, Aider, Renseigner, Sanctionner"
+    },
+    {
+     "text": "Patrouiller, Éduquer, Réguler, Alerter, Rendre compte, Secourir"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de temps dure la rétention du permis (cas général) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "72 heures",
+     "correct": true
+    },
+    {
+     "text": "24 heures"
+    },
+    {
+     "text": "7 jours"
+    },
+    {
+     "text": "6 mois"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui décide de la suspension administrative du permis ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le préfet",
+     "correct": true
+    },
+    {
+     "text": "Le gendarme"
+    },
+    {
+     "text": "Le procureur"
+    },
+    {
+     "text": "Le maire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un conducteur a son permis mais pas sur lui : c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une non-présentation",
+     "correct": true
+    },
+    {
+     "text": "Un défaut de permis"
+    },
+    {
+     "text": "Une conduite sans permis"
+    },
+    {
+     "text": "Une rétention"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Geste du « feu rouge » :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Perpendiculaire à l’axe, bras droit en cercle de haut en bas",
+     "correct": true
+    },
+    {
+     "text": "Face au véhicule, bras levé"
+    },
+    {
+     "text": "Dos au véhicule, sifflet"
+    },
+    {
+     "text": "Bras gauche tendu à l’horizontale"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Où se place l’élément d’appui ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Près du véhicule de service, protégé par le bloc moteur",
+     "correct": true
+    },
+    {
+     "text": "Au milieu de la chaussée"
+    },
+    {
+     "text": "Derrière le véhicule contrôlé"
+    },
+    {
+     "text": "À 200 m en amont"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Amende forfaitaire d’une contravention de 4e classe :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "135 €",
+     "correct": true
+    },
+    {
+     "text": "90 €"
+    },
+    {
+     "text": "68 €"
+    },
+    {
+     "text": "375 €"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Amende minorée de 4e classe :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "90 €",
+     "correct": true
+    },
+    {
+     "text": "45 €"
+    },
+    {
+     "text": "135 €"
+    },
+    {
+     "text": "22 €"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Amende majorée de 4e classe :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "375 €",
+     "correct": true
+    },
+    {
+     "text": "180 €"
+    },
+    {
+     "text": "750 €"
+    },
+    {
+     "text": "135 €"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "La contravention de 1re classe a une amende minorée.",
+   "time": 15,
+   "answers": [
+    {
+     "text": "Vrai"
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui ne peut pas bénéficier de l’amende forfaitaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un mineur de moins de 13 ans",
+     "correct": true
+    },
+    {
+     "text": "Un conducteur étranger"
+    },
+    {
+     "text": "Un permis probatoire"
+    },
+    {
+     "text": "Un chauffeur de bus"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le paiement immédiat est obligatoire pour…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une personne résidant hors UE",
+     "correct": true
+    },
+    {
+     "text": "Tous les excès de vitesse"
+    },
+    {
+     "text": "Le stationnement"
+    },
+    {
+     "text": "Les mineurs"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Où se trouve le CNT qui traite les PVé ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rennes",
+     "correct": true
+    },
+    {
+     "text": "Paris"
+    },
+    {
+     "text": "Lyon"
+    },
+    {
+     "text": "Chaumont"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de temps reste modifiable le message d’infraction (MIF) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "96 heures",
+     "correct": true
+    },
+    {
+     "text": "24 heures"
+    },
+    {
+     "text": "45 jours"
+    },
+    {
+     "text": "15 jours"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui peut prescrire une immobilisation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "OPJ, APJ ou APJA",
+     "correct": true
+    },
+    {
+     "text": "Seulement un OPJ"
+    },
+    {
+     "text": "Seulement le préfet"
+    },
+    {
+     "text": "Le maire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Première étape de l’immobilisation :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Retirer la carte grise",
+     "correct": true
+    },
+    {
+     "text": "Inscrire au SIV"
+    },
+    {
+     "text": "Prévenir le procureur"
+    },
+    {
+     "text": "Appeler la dépanneuse"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "On verbalise sur la vitesse…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Retenue (après la marge)",
+     "correct": true
+    },
+    {
+     "text": "Enregistrée"
+    },
+    {
+     "text": "Limitée"
+    },
+    {
+     "text": "Moyenne"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Que signifie PR ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Point de repère routier",
+     "correct": true
+    },
+    {
+     "text": "Point radar"
+    },
+    {
+     "text": "Procès-verbal rapide"
+    },
+    {
+     "text": "Poste de régulation"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Seuil d’alcool (air expiré) pour un conducteur classique :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "0,25 mg/L",
+     "correct": true
+    },
+    {
+     "text": "0,10 mg/L"
+    },
+    {
+     "text": "0,40 mg/L"
+    },
+    {
+     "text": "0,50 mg/L"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "À partir de quel taux d’air expiré est-ce un délit ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "0,40 mg/L",
+     "correct": true
+    },
+    {
+     "text": "0,25 mg/L"
+    },
+    {
+     "text": "0,50 mg/L"
+    },
+    {
+     "text": "0,80 mg/L"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Seuil sang pour un permis probatoire :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "0,20 g/L",
+     "correct": true
+    },
+    {
+     "text": "0,5 g/L"
+    },
+    {
+     "text": "0,8 g/L"
+    },
+    {
+     "text": "0 g/L"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Dépistage stupéfiants obligatoire en cas de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Accident mortel ou corporel",
+     "correct": true
+    },
+    {
+     "text": "Accident matériel"
+    },
+    {
+     "text": "Excès de vitesse"
+    },
+    {
+     "text": "Défaut d’assurance"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Quel test salivaire est cité en cours ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Drugcheck 3000",
+     "correct": true
+    },
+    {
+     "text": "Éthylomètre"
+    },
+    {
+     "text": "Alcootest 500"
+    },
+    {
+     "text": "Narcotest"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Réflexe sur un accident :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Observer – Sécuriser – Constater",
+     "correct": true
+    },
+    {
+     "text": "Constater – Verbaliser – Partir"
+    },
+    {
+     "text": "Secourir – Interpeller – Photographier"
+    },
+    {
+     "text": "Appeler – Attendre – Rendre compte"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Un accident corporel implique au moins…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une victime et un véhicule, sur une voie publique",
+     "correct": true
+    },
+    {
+     "text": "Deux véhicules"
+    },
+    {
+     "text": "Un mort"
+    },
+    {
+     "text": "Un piéton"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "La planche photo est réalisée pour tout accident.",
+   "time": 15,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux"
+    }
+   ]
+  }
+ ]
+}

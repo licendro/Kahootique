@@ -122,7 +122,9 @@ html.k2 .k2-lights i { width: 10px; height: 15px; border-radius: 50% 50% 45% 45%
 html.k2 .k2-lights i:nth-child(4n+1) { background: #ff4d4d; } html.k2 .k2-lights i:nth-child(4n+2) { background: #ffd23f; animation-delay: .4s; }
 html.k2 .k2-lights i:nth-child(4n+3) { background: #4dd0ff; animation-delay: .8s; } html.k2 .k2-lights i:nth-child(4n) { background: #fff; animation-delay: 1.2s; }
 html.k2 .k2-lights i:nth-child(odd) { margin-top: 10px; }
-@keyframes twinkle { from { opacity: .35; box-shadow: none; } to { opacity: 1; box-shadow: 0 0 10px 3px currentColor; } }
+@keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
+html.k2 .k2-lights i { box-shadow: 0 0 8px 2px currentColor; will-change: opacity; }
+html.k2 .k2-snow i { will-change: transform; }
 html.k2 .k2-boar { width: 132px; filter: drop-shadow(0 0 18px rgba(255,200,120,.35)); }
 html.k2 .k2-t, html.k2 .k2t { box-shadow: inset 0 -6px rgba(0,0,0,.25), 0 0 0 0 transparent !important; }
 
@@ -206,3 +208,5 @@ html.k2 .k2-profile .card { gap: .6rem; }
 html.k2 .k2-profile input.input { text-align: center; font-size: 18px; font-weight: 800; }
 html.k2 .k2-pfp { display: flex; justify-content: center; }
 html.k2 .k2-pfp .avatar { box-shadow: 0 0 0 4px #fff, 0 0 0 7px #1f8a3a; }
+html.k2 .k2t.carriere { grid-column: 1 / -1; background: #37474f !important; animation-delay: .32s; opacity: .85; }
+html.k2 .k2t.carriere b::after { content: ' 🔒'; }

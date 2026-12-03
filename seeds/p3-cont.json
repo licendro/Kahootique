@@ -1,0 +1,328 @@
+{
+ "id": "p3-cont",
+ "title": "P3 - Accueil, BDSP et renseignement",
+ "description": "Fait à partir des fiches du P3 - à vérifier avec tes cours",
+ "author": "Le Sanglier du P3",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "La règle des 3V :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Visuel, Vocal, Verbal",
+     "correct": true
+    },
+    {
+     "text": "Vite, Vrai, Vérifié"
+    },
+    {
+     "text": "Voir, Venir, Vaincre"
+    },
+    {
+     "text": "Vigilance, Valeur, Vertu"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Étape 3 de la réception d’un usager :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Reformuler",
+     "correct": true
+    },
+    {
+     "text": "Prendre congé"
+    },
+    {
+     "text": "Se présenter"
+    },
+    {
+     "text": "Verbaliser"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Prise de plainte :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "C’est une obligation",
+     "correct": true
+    },
+    {
+     "text": "C’est facultatif"
+    },
+    {
+     "text": "Seulement le matin"
+    },
+    {
+     "text": "Seulement pour les délits"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Avant jugement, on parle de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Mis en cause",
+     "correct": true
+    },
+    {
+     "text": "Coupable"
+    },
+    {
+     "text": "Auteur"
+    },
+    {
+     "text": "Condamné"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Avec un mineur, l’attitude est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Pédagogie, bienveillance, fermeté",
+     "correct": true
+    },
+    {
+     "text": "Indifférence"
+    },
+    {
+     "text": "Sévérité totale"
+    },
+    {
+     "text": "Familiarité"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "VIF signifie…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Violences intrafamiliales",
+     "correct": true
+    },
+    {
+     "text": "Vol avec infraction flagrante"
+    },
+    {
+     "text": "Vérification d’identité forcée"
+    },
+    {
+     "text": "Véhicule immobilisé"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le module RENS de la BDSP s’appelle…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "GIPASP",
+     "correct": true
+    },
+    {
+     "text": "SIDPP"
+    },
+    {
+     "text": "GSI"
+    },
+    {
+     "text": "LRPGN"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le module SIP s’appelle…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "SIDPP",
+     "correct": true
+    },
+    {
+     "text": "GIPASP"
+    },
+    {
+     "text": "FOVeS"
+    },
+    {
+     "text": "GSI"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une fiche « personne dangereuse » est gardée…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "10 ans",
+     "correct": true
+    },
+    {
+     "text": "2 ans"
+    },
+    {
+     "text": "1 an"
+    },
+    {
+     "text": "5 ans"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une fiche « personne vulnérable » est gardée…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2 ans",
+     "correct": true
+    },
+    {
+     "text": "10 ans"
+    },
+    {
+     "text": "6 mois"
+    },
+    {
+     "text": "20 ans"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Statut radio 5 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Arrivée sur les lieux",
+     "correct": true
+    },
+    {
+     "text": "Départ en patrouille"
+    },
+    {
+     "text": "Fin d’intervention"
+    },
+    {
+     "text": "Départ en intervention"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le CRO se rédige en…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "3 temps : arrivée, mesures, départ",
+     "correct": true
+    },
+    {
+     "text": "2 temps"
+    },
+    {
+     "text": "5 temps"
+    },
+    {
+     "text": "1 seul paragraphe"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Fichier des véhicules volés ou signalés :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "FOVeS",
+     "correct": true
+    },
+    {
+     "text": "FPR"
+    },
+    {
+     "text": "FNPC"
+    },
+    {
+     "text": "SIV"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Fichier des personnes recherchées :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "FPR",
+     "correct": true
+    },
+    {
+     "text": "FVA"
+    },
+    {
+     "text": "FAED"
+    },
+    {
+     "text": "SIV"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Les 3 critères de la radicalisation (cumulés) :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Processus progressif, idéologie extrême, violence",
+     "correct": true
+    },
+    {
+     "text": "Religion, âge, origine"
+    },
+    {
+     "text": "Colère, isolement, internet"
+    },
+    {
+     "text": "Opinion, réseau, voyage"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Pour faire remonter un signal faible :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une FRS par la voie hiérarchique",
+     "correct": true
+    },
+    {
+     "text": "Une main courante"
+    },
+    {
+     "text": "Rien, on attend"
+    },
+    {
+     "text": "Un message sur les réseaux"
+    }
+   ]
+  }
+ ]
+}

@@ -19,14 +19,15 @@
         if (window.K) K.maybeScare = () => false;
         // précharge le sanglier 3D (gardé en cache sur le téléphone par le service worker)
         if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-        if (!window.Boar3D && !document.getElementById('boar3d')) { const sc = document.createElement('script'); sc.id = 'boar3d'; sc.src = '/js/boar3d.min.js' + v; sc.async = true; document.head.append(sc); }
+        const busyPage = /^\/(play|host|solo|remote)/.test(location.pathname); // pages de jeu : rien qui consomme
+        if (!busyPage && !window.Boar3D && !document.getElementById('boar3d')) { const sc = document.createElement('script'); sc.id = 'boar3d'; sc.src = '/js/boar3d.min.js' + v; sc.async = true; document.head.append(sc); }
         const snow = document.createElement('div'); snow.className = 'k2-snow'; snow.setAttribute('aria-hidden', 'true');
         let h = '';
-        for (let i = 0; i < 34; i++) h += `<i style="left:${Math.random() * 100}%;--s:${3 + Math.random() * 6}px;--d:${7 + Math.random() * 9}s;animation-delay:-${Math.random() * 16}s;--x:${(Math.random() - .5) * 80}px"></i>`;
+        for (let i = 0; i < (matchMedia('(min-width: 820px)').matches ? 22 : 14); i++) h += `<i style="left:${Math.random() * 100}%;--s:${3 + Math.random() * 6}px;--d:${7 + Math.random() * 9}s;animation-delay:-${Math.random() * 16}s;--x:${(Math.random() - .5) * 80}px"></i>`;
         snow.innerHTML = h;
         const lights = document.createElement('div'); lights.className = 'k2-lights'; lights.setAttribute('aria-hidden', 'true');
         lights.innerHTML = '<i></i>'.repeat(14);
-        document.body.append(snow, lights);
+        document.body.append(...(busyPage ? [lights] : [snow, lights]));
       });
     }
   } catch {}
@@ -41,7 +42,6 @@
   function newVersion() {
     if (updateShown) return;
     updateShown = true;
-    if (document.hidden) return location.reload(); // personne ne regarde : on recharge directement
     const b = el('kq-update', '🆕 Le site a été mis à jour <button type="button">Recharger</button>');
     b.querySelector('button').onclick = () => location.reload();
   }

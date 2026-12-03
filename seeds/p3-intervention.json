@@ -1,0 +1,482 @@
+{
+ "id": "p3-intervention",
+ "title": "P3 - Intervention : FGIP, FTI, MSAA, MAAA",
+ "description": "Fait à partir des fiches du P3 - à vérifier avec tes cours",
+ "author": "Le Sanglier du P3",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Combien de cas d’usage des armes prévoit l’art. L435-1 CSI ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "5",
+     "correct": true
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "6"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Les sommations sont :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Halte gendarmerie ! » puis « Halte ou je fais feu ! »",
+     "correct": true
+    },
+    {
+     "text": "« Stop ! » puis « Feu ! »"
+    },
+    {
+     "text": "« Police ! » trois fois"
+    },
+    {
+     "text": "« Arrêtez-vous ! » une fois"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "AMER =",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Atteinte, Menace, Environnement, Recours",
+     "correct": true
+    },
+    {
+     "text": "Arme, Mouvement, Engagement, Riposte"
+    },
+    {
+     "text": "Alerte, Message, Équipe, Renfort"
+    },
+    {
+     "text": "Attitude, Menace, Escorte, Repli"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La riposte en légitime défense doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Nécessaire, proportionnée, simultanée",
+     "correct": true
+    },
+    {
+     "text": "Rapide, forte, durable"
+    },
+    {
+     "text": "Préparée, différée, totale"
+    },
+    {
+     "text": "Autorisée par l’OPJ"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Légitime défense :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. 122-5 CP",
+     "correct": true
+    },
+    {
+     "text": "Art. 122-7 CP"
+    },
+    {
+     "text": "Art. L435-1 CSI"
+    },
+    {
+     "text": "Art. 2 CEDH"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "État de nécessité :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. 122-7 CP",
+     "correct": true
+    },
+    {
+     "text": "Art. 122-5 CP"
+    },
+    {
+     "text": "Art. 132-75 CP"
+    },
+    {
+     "text": "Art. 78-1 CPP"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Définition de l’arme :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. 132-75 CP",
+     "correct": true
+    },
+    {
+     "text": "Art. 122-5 CP"
+    },
+    {
+     "text": "Art. L241-1 CSI"
+    },
+    {
+     "text": "Art. 111-1 CP"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Les 3 principes de l’intervention :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Discernement, nécessité, proportionnalité",
+     "correct": true
+    },
+    {
+     "text": "Force, vitesse, surprise"
+    },
+    {
+     "text": "Légalité, rapidité, efficacité"
+    },
+    {
+     "text": "Calme, distance, autorité"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "AAPC =",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Attitude, Appui, Protection, Communication",
+     "correct": true
+    },
+    {
+     "text": "Arme, Appui, Position, Contact"
+    },
+    {
+     "text": "Alerte, Approche, Palpation, Contrôle"
+    },
+    {
+     "text": "Attente, Abordage, Pression, Contact"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "VAK, pour la communication :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Visuelle, Auditive, Kinesthésique",
+     "correct": true
+    },
+    {
+     "text": "Vocale, Armée, Kaki"
+    },
+    {
+     "text": "Vue, Alerte, Konvoi"
+    },
+    {
+     "text": "Voix, Appel, Klaxon"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Si l’AAPC est impossible :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Dynamiser",
+     "correct": true
+    },
+    {
+     "text": "S’arrêter"
+    },
+    {
+     "text": "Reculer"
+    },
+    {
+     "text": "Attendre les renforts"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "PAARA, la 3e lettre « A » correspond à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Respiration",
+     "correct": true
+    },
+    {
+     "text": "Appui"
+    },
+    {
+     "text": "Alerte"
+    },
+    {
+     "text": "Arme"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Après un tir, on pense…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "SOS",
+     "correct": true
+    },
+    {
+     "text": "PIZZA"
+    },
+    {
+     "text": "TALC"
+    },
+    {
+     "text": "PERARS"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "PIZZA : le « I » veut dire…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Intervention graduée",
+     "correct": true
+    },
+    {
+     "text": "Interpellation"
+    },
+    {
+     "text": "Initiative"
+    },
+    {
+     "text": "Isolement"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Code couleur orange :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Menace présumée, arme à l’étui",
+     "correct": true
+    },
+    {
+     "text": "Pas de menace"
+    },
+    {
+     "text": "Agression en cours"
+    },
+    {
+     "text": "Menace actuelle, position de contact"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Zone d’observation :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "On peut rompre le contact sans risque",
+     "correct": true
+    },
+    {
+     "text": "On saisit l’adversaire"
+    },
+    {
+     "text": "On porte un coup de genou"
+    },
+    {
+     "text": "On menotte"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Une sécurité sur le SIG SP 2022, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un mécanisme automatique, sans action du tireur",
+     "correct": true
+    },
+    {
+     "text": "Un levier que le tireur actionne"
+    },
+    {
+     "text": "Le chargeur"
+    },
+    {
+     "text": "L’étui"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Règle d’or n°1 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une arme est toujours considérée comme chargée",
+     "correct": true
+    },
+    {
+     "text": "Toujours tirer deux fois"
+    },
+    {
+     "text": "L’index sur la détente"
+    },
+    {
+     "text": "Pointer vers le sol"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "L’index reste hors de la détente…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Tant que la décision de tirer n’est pas prise",
+     "correct": true
+    },
+    {
+     "text": "Seulement au stand"
+    },
+    {
+     "text": "Jamais"
+    },
+    {
+     "text": "Quand l’arme est à l’étui"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Danger contournable :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Je contourne",
+     "correct": true
+    },
+    {
+     "text": "Je fonce"
+    },
+    {
+     "text": "J’attends"
+    },
+    {
+     "text": "Je tire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Zone de l’attaque terroriste :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Zone exclusive",
+     "correct": true
+    },
+    {
+     "text": "Zone de soutien"
+    },
+    {
+     "text": "Zone contrôlée"
+    },
+    {
+     "text": "Zone neutre"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Où est le PMA (poste médical avancé) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Zone de soutien",
+     "correct": true
+    },
+    {
+     "text": "Zone exclusive"
+    },
+    {
+     "text": "Zone contrôlée"
+    },
+    {
+     "text": "Sur l’attaque"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Unité spécialisée d’intervention :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "GIGN",
+     "correct": true
+    },
+    {
+     "text": "PSIG"
+    },
+    {
+     "text": "BTA"
+    },
+    {
+     "text": "COB"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Face à une tuerie de masse, on négocie avant d’agir.",
+   "time": 15,
+   "answers": [
+    {
+     "text": "Vrai"
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ]
+  }
+ ]
+}

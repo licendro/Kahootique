@@ -95,16 +95,17 @@
   if (!jeuxOpen) K.api('/api/config').then(c => { jeuxOpen = !!c.practiceOpen; lockSub(); }).catch(() => {});
   lockSub();
   tJeux.addEventListener('click', e => { if (jeuxOpen) return; e.preventDefault(); tJeux.classList.remove('shake'); void tJeux.offsetWidth; tJeux.classList.add('shake'); K.toast('🔒 Les mini-jeux arrivent bientôt !', 2200); });
-  const tCartes = tile('button', 'cartes', '🧠', 'Cartes mentales', 'Arrive bientôt', { type: 'button' });
+  const tCartes = tile('a', 'cartes', '🧠', 'Cartes mentales', 'Un schéma par cours', { href: '/cours?mode=carte' });
+  const tCarriere = tile('button', 'carriere', '🎖️', 'Mode carrière', '🔒 Arrive bientôt', { type: 'button' });
   const tQuiz = tile('button', 'quiz', '🟣', 'Quiz Kahoot', 'Rejoindre, héberger, solo, créer', { type: 'button' });
-  tCartes.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); tCartes.classList.remove('shake'); void tCartes.offsetWidth; tCartes.classList.add('shake'); K.toast('🧠 Les cartes mentales arrivent bientôt !', 2200); }, true);
+  tCarriere.addEventListener('click', e => { e.preventDefault(); tCarriere.classList.remove('shake'); void tCarriere.offsetWidth; tCarriere.classList.add('shake'); K.toast('🎖️ Le mode carrière arrive bientôt !', 2200); });
 
   // sous-menu Kahoot : on y range les boutons d'origine (leurs actions restent les mêmes)
   const sub = K.h('div.k2-sub.hidden', null, K.h('div.k2-subhead', null, K.h('button.btn.ghost.small', { type: 'button', onclick: () => { sub.classList.add('hidden'); grid.classList.remove('hidden'); } }, '← Menu'), K.h('b', null, '🟣 Quiz Kahoot')));
   [join, host, solo, create].forEach(b => { b.classList.remove('ghost'); sub.append(b); });
   create.classList.add('home-btn', 'create'); create.style.textAlign = 'left'; create.innerHTML = '<span class="ic">✏️</span><span><b>Créer un quiz</b><small>Ou modifier un des tiens</small></span>';
   tQuiz.addEventListener('click', () => charge(tQuiz, () => { try { sessionStorage.removeItem('k2drop'); } catch {} grid.classList.add('hidden'); sub.classList.remove('hidden'); sub.classList.remove('k2-fall'); void sub.offsetWidth; sub.classList.add('k2-fall'); }));
-  const grid = K.h('div.k2-grid', null, tFiches, tJeux, tCartes, tQuiz);
+  const grid = K.h('div.k2-grid', null, tFiches, tJeux, tCartes, tQuiz, tCarriere);
   // le sanglier fonce dans la case, puis la page suivante tombe du ciel
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function charge(target, go) {
@@ -149,7 +150,7 @@
       setTimeout(() => { try { sessionStorage.setItem('k2drop', '1'); } catch {} go(); setTimeout(() => el.remove(), 400); }, 330);
     };
   }
-  [tFiches, tJeux].forEach(t => t.addEventListener('click', e => {
+  [tFiches, tJeux, tCartes].forEach(t => t.addEventListener('click', e => {
     if (e.defaultPrevented) return;
     e.preventDefault(); charge(t, () => { location.href = t.href; });
   }));

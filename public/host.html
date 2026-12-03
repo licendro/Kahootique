@@ -132,10 +132,11 @@
   /* -------------------- écran de préparation -------------------- */
   async function setup() {
     relay('reset');
+    const pt = document.getElementById('pin-top'); if (pt) pt.classList.add('hidden'); document.body.classList.remove('with-pin-top');
     bar.classList.add('hidden'); closeDrawer();
     try { cfg = await K.api('/api/config'); } catch {}
     const preset = new URLSearchParams(location.search).get('quiz');
-    const opts = Object.assign({ theme: 'gendarmerie' }, store.get('hostOpts2', { introSeconds: 4, showOnPhone: true, shuffle: false, autoNext: false, allowProposals: true, timeOverride: 20, allowAvatars: true }));
+    const opts = Object.assign({ theme: 'gendarmerie' }, store.get('hostOpts2', { introSeconds: 4, showOnPhone: true, shuffle: true, autoNext: false, allowProposals: true, timeOverride: 20, allowAvatars: true }));
     K.setTheme(opts.theme);
     const themeSel = h('select.sel', { onchange: e => { opts.theme = e.target.value; store.set('hostOpts2', opts); K.setTheme(opts.theme); setup(); } },
       [['gendarmerie', '🚓 Gendarmerie'], ['classique', '🎉 Classique']].map(([v, l]) => h('option', { value: v, selected: opts.theme === v || null }, l)));
@@ -187,8 +188,12 @@
       } catch (e) { K.toast(e.message); }
     }
     // réglages affichés juste avant de créer le salon
-    function start(payload, title) {
+    function start(payload, title, count) {
       return new Promise(resolve => {
+        if (opts.shuffle === undefined) opts.shuffle = true;
+        const nq = (payload.quiz && payload.quiz.questions ? payload.quiz.questions.length : count) || 0;
+        const lim = h('select.sel', { onchange: e => { opts.limit = +e.target.value; store.set('hostOpts2', opts); } },
+          [0, 5, 10, 15, 20, 25, 30, 40, 50].filter(v => !v || !nq || v < nq).map(v => h('option', { value: v, selected: (opts.limit || 0) === v || null }, v ? v + ' questions' : 'Toutes' + (nq ? ` (${nq})` : ''))));
         const go = h('button.btn.green', { style: { width: '100%', marginTop: '.8rem' } }, '🚀 Créer le salon');
         const close = () => { modal.remove(); resolve(); };
         const modal = h('div.modal', { onclick: e => { if (e.target === modal) close(); } }, h('div.card', null,
@@ -196,7 +201,8 @@
           title ? h('p.muted', { style: { margin: '0 0 .4rem' } }, title) : null,
           h('label.switch', null, h('span', null, '⏱️ Temps pour répondre à chaque question'), tov),
           h('label.switch', null, h('span', null, '👀 Lecture de la question avant les réponses'), intro),
-          chk('shuffle', '🔀 Mélanger l\'ordre des questions'),
+          h('label.switch', null, h('span', null, '🔢 Nombre de questions (tirées au hasard)'), lim),
+          chk('shuffle', '🔀 Ordre aléatoire (jamais deux fois le même)'),
           chk('showOnPhone', '📱 Afficher la question et les réponses sur les téléphones'),
           chk('autoNext', '⏩ Enchaîner tout seul (sans cliquer sur Suivant)'),
           chk('allowAvatars', '🖼️ Photos de profil autorisées'),
@@ -227,7 +233,7 @@
           h('div.cover', null, q.title),
           h('div.meta', null, `${q.count} question${q.count > 1 ? 's' : ''}${q.author ? ' · par ' + q.author : ''}`, mine[q.id] ? ' · ✏️ à toi' : ''),
           h('div.acts', null,
-            h('button.btn.green.small', { onclick: () => start({ quizId: q.id }, q.title) }, '▶ Lancer'),
+            h('button.btn.green.small', { onclick: () => start({ quizId: q.id }, q.title, q.count) }, '▶ Lancer'),
             h('a.btn.ghost.small', { href: '/solo?quiz=' + encodeURIComponent(q.id) }, '🎯 Solo'),
             mine[q.id] ? h('a.btn.ghost.small', { href: '/create?id=' + encodeURIComponent(q.id) }, 'Modifier')
               : h('button.btn.ghost.small', { title: 'Créer ta propre copie modifiable', onclick: () => duplicate(q.id) }, '⧉ Dupliquer')))));
@@ -273,10 +279,7 @@
     lastKey = key;
     clearInterval(tick); if (stopTick) { stopTick(); stopTick = null; }
     $('#gyro').classList.toggle('hidden', st.phase !== 'question' || st.paused);
-    let corner = document.getElementById('pin-corner');
-    if (!corner) { corner = h('div#pin-corner.pin-corner'); document.body.append(corner); }
-    corner.textContent = `${(cfg.publicUrl || location.origin).replace(/^https?:\/\//, '')} · PIN ${st.pin.replace(/(\d{3})(\d+)/, '$1 $2')}`;
-    corner.classList.toggle('hidden', !(st.phase === 'question' || st.phase === 'intro') || st.locked);
+    pinBar();
     const v = (views[st.phase] || views.lobby)(); v.classList.add('view-in'); main.replaceChildren(v);
     updateLive();
   }
@@ -439,6 +442,20 @@
     }));
   }
 
+  // bandeau du haut pendant la partie : QR code + adresse + PIN, toujours visibles pour rejoindre en cours de route
+  function pinBar() {
+    let bar = document.getElementById('pin-top');
+    const show = !!st && st.phase !== 'lobby' && st.phase !== 'podium' && !st.locked;
+    if (!bar) { bar = h('div#pin-top.pin-top'); document.body.append(bar); }
+    if (bar.dataset.pin !== st.pin) {
+      bar.dataset.pin = st.pin;
+      bar.replaceChildren(h('img', { src: '/api/qr.svg?pin=' + st.pin, alt: '' }),
+        h('span', null, 'Rejoins sur ', h('b', null, (cfg.publicUrl || location.origin).replace(/^https?:\/\//, '')), ' · PIN ', h('b.pin-n', null, st.pin.replace(/(\d{3})(\d+)/, '$1 $2'))));
+    }
+    bar.classList.toggle('hidden', !show);
+    document.body.classList.toggle('with-pin-top', show);
+  }
+
   /* -------------------- écran projecteur -------------------- */
   function renderScreen() {
     const key = [st.pin, st.phase, st.qIndex, st.paused, st.locked, st.qCount,
@@ -449,10 +466,7 @@
     clearInterval(tick); if (stopTick) { stopTick(); stopTick = null; }
     if (st.phase !== 'podium') document.querySelectorAll('canvas').forEach(c => c.remove());
     $('#gyro').classList.toggle('hidden', st.phase !== 'question' || st.paused);
-    let corner = document.getElementById('pin-corner');
-    if (!corner) { corner = h('div#pin-corner.pin-corner'); document.body.append(corner); }
-    corner.textContent = `${(cfg.publicUrl || location.origin).replace(/^https?:\/\//, '')} · PIN ${st.pin.replace(/(\d{3})(\d+)/, '$1 $2')}`;
-    corner.classList.toggle('hidden', !(st.phase === 'question' || st.phase === 'intro') || st.locked);
+    pinBar();
     const v = (views[st.phase] || views.lobby)(); v.classList.add('view-in'); main.replaceChildren(v);
     v.querySelectorAll('button').forEach(b => b.remove()); // aucun bouton sur le projecteur
     main.style.paddingBottom = '1rem';
@@ -460,6 +474,7 @@
   }
   function waitScreen(msg) {
     st = null; lastKey = ''; clearInterval(tick);
+    const pt = document.getElementById('pin-top'); if (pt) pt.classList.add('hidden'); document.body.classList.remove('with-pin-top');
     main.replaceChildren(h('div.wrap', { style: { textAlign: 'center', margin: 'auto' } },
       h('div', { style: { fontSize: '4rem' } }, '🖥️'), h('h1.logo', null, 'Ka', h('span', null, 'hoot'), 'ique'),
       h('p', { style: { fontSize: '1.3rem', fontWeight: 800 } }, msg)));

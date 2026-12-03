@@ -1,0 +1,322 @@
+{
+ "id": "p3-sic",
+ "title": "P3 - SIC : radio et caméra",
+ "description": "Fait à partir des fiches du P3 - à vérifier avec tes cours",
+ "author": "Le Sanglier du P3",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Comment dit-on 7 à la radio ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Quatre et trois »",
+     "correct": true
+    },
+    {
+     "text": "« Sept »"
+    },
+    {
+     "text": "« Deux fois trois »"
+    },
+    {
+     "text": "« Cinq et deux »"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Comment dit-on 9 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Cinq et quatre »",
+     "correct": true
+    },
+    {
+     "text": "« Trois fois trois »"
+    },
+    {
+     "text": "« Neuf »"
+    },
+    {
+     "text": "« Quatre et cinq »"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Comment dit-on 2 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Un et un »",
+     "correct": true
+    },
+    {
+     "text": "« Deux tout seul »"
+    },
+    {
+     "text": "« Deux »"
+    },
+    {
+     "text": "« Un plus un »"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "« Collationnez » veut dire…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Répétez mot à mot pour vérifier",
+     "correct": true
+    },
+    {
+     "text": "Terminé"
+    },
+    {
+     "text": "Attendez"
+    },
+    {
+     "text": "Je n’ai pas compris"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Meilleure réception :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Fort et clair",
+     "correct": true
+    },
+    {
+     "text": "Assez fort, lisible"
+    },
+    {
+     "text": "Faible, déformé"
+    },
+    {
+     "text": "Très faible"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Fréquence du réseau Rubis :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "80 MHz",
+     "correct": true
+    },
+    {
+     "text": "400 MHz"
+    },
+    {
+     "text": "900 MHz"
+    },
+    {
+     "text": "2,4 GHz"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Point faible du réseau Rubis :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Faible pénétration dans les bâtiments",
+     "correct": true
+    },
+    {
+     "text": "Portée faible"
+    },
+    {
+     "text": "Coût élevé"
+    },
+    {
+     "text": "Pas sécurisé"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Point fort du 400 MHz :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Excellente pénétration dans les bâtiments",
+     "correct": true
+    },
+    {
+     "text": "Très grande portée"
+    },
+    {
+     "text": "Peu de relais"
+    },
+    {
+     "text": "Grande antenne"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Portée du mode direct :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Environ 2 km",
+     "correct": true
+    },
+    {
+     "text": "Environ 50 km"
+    },
+    {
+     "text": "200 m"
+    },
+    {
+     "text": "Illimitée"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Hors couverture réseau, on lance…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un SOS DIR",
+     "correct": true
+    },
+    {
+     "text": "Un 17"
+    },
+    {
+     "text": "Une conférence"
+    },
+    {
+     "text": "Un message statut"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le mode passerelle sert à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Faire communiquer 400 MHz et 80 MHz",
+     "correct": true
+    },
+    {
+     "text": "Chiffrer"
+    },
+    {
+     "text": "Couper la radio"
+    },
+    {
+     "text": "Enregistrer"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Textes de la caméra piéton :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. L241-1 et R241-1 à R241-7 CSI",
+     "correct": true
+    },
+    {
+     "text": "Art. 122-5 CP"
+    },
+    {
+     "text": "Art. 78-2 CPP"
+    },
+    {
+     "text": "Art. L435-1 CSI"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Pré-enregistrement de la caméra :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "30 secondes",
+     "correct": true
+    },
+    {
+     "text": "5 minutes"
+    },
+    {
+     "text": "10 secondes"
+    },
+    {
+     "text": "Aucun"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Conservation des images :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1 mois",
+     "correct": true
+    },
+    {
+     "text": "1 an"
+    },
+    {
+     "text": "24 heures"
+    },
+    {
+     "text": "6 mois"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui décide du port de la caméra ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le chef de patrouille",
+     "correct": true
+    },
+    {
+     "text": "Le procureur"
+    },
+    {
+     "text": "La personne filmée"
+    },
+    {
+     "text": "Le préfet"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Il faut le consentement de la personne pour filmer.",
+   "time": 15,
+   "answers": [
+    {
+     "text": "Vrai"
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ]
+  }
+ ]
+}

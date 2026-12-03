@@ -1,0 +1,282 @@
+{
+ "id": "p3-deonto",
+ "title": "P3 - Déontologie",
+ "description": "Fait à partir des fiches du P3 - à vérifier avec tes cours",
+ "author": "Le Sanglier du P3",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "La déontologie, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les règles et devoirs d’une profession",
+     "correct": true
+    },
+    {
+     "text": "Le code pénal"
+    },
+    {
+     "text": "Le règlement de la caserne"
+    },
+    {
+     "text": "Les sanctions"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "R434-31 CSI cite…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sacrifice, discipline, disponibilité, loyalisme, neutralité",
+     "correct": true
+    },
+    {
+     "text": "Honneur, patrie"
+    },
+    {
+     "text": "Force, rapidité"
+    },
+    {
+     "text": "Liberté, égalité"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte du gendarme, art. 1 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La gendarmerie est une force armée de la communauté militaire",
+     "correct": true
+    },
+    {
+     "text": "Les valeurs du gendarme"
+    },
+    {
+     "text": "Le devoir de mémoire"
+    },
+    {
+     "text": "Le droit de grève"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Charte du gendarme, art. 26 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Solidarité entre générations et devoir de mémoire",
+     "correct": true
+    },
+    {
+     "text": "Les valeurs"
+    },
+    {
+     "text": "Le statut militaire"
+    },
+    {
+     "text": "La neutralité"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le courage en déontologie, c’est aussi…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Dire non aux pratiques illégales",
+     "correct": true
+    },
+    {
+     "text": "Obéir à tout"
+    },
+    {
+     "text": "Ne jamais parler"
+    },
+    {
+     "text": "Tout faire seul"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "R434-32 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Pas d’expression politique",
+     "correct": true
+    },
+    {
+     "text": "L’usage des armes"
+    },
+    {
+     "text": "Le tutoiement"
+    },
+    {
+     "text": "La garde à vue"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "R434-5 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’exécution des ordres",
+     "correct": true
+    },
+    {
+     "text": "La neutralité"
+    },
+    {
+     "text": "Le secret"
+    },
+    {
+     "text": "La tenue"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Tutoyer un usager, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un manquement",
+     "correct": true
+    },
+    {
+     "text": "Une tradition"
+    },
+    {
+     "text": "Recommandé"
+    },
+    {
+     "text": "Obligatoire avec les jeunes"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Conflit d’intérêts :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Des intérêts personnels influencent une décision",
+     "correct": true
+    },
+    {
+     "text": "Un désaccord avec son chef"
+    },
+    {
+     "text": "Une dispute entre collègues"
+    },
+    {
+     "text": "Un vol"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La probité, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Honnêteté, droiture, intégrité",
+     "correct": true
+    },
+    {
+     "text": "La rapidité"
+    },
+    {
+     "text": "L’autorité"
+    },
+    {
+     "text": "La force physique"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Réflexe face à une situation douteuse :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rendre compte",
+     "correct": true
+    },
+    {
+     "text": "Garder pour soi"
+    },
+    {
+     "text": "Accepter le cadeau"
+    },
+    {
+     "text": "Changer de service"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Qui contrôle aussi la déontologie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’IGGN et le Défenseur des droits",
+     "correct": true
+    },
+    {
+     "text": "Le maire"
+    },
+    {
+     "text": "La presse"
+    },
+    {
+     "text": "Personne"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Voie hiérarchique dans l’ordre :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Groupement → Compagnie → COB → chef de groupe → gendarme",
+     "correct": true
+    },
+    {
+     "text": "COB → Groupement → Compagnie"
+    },
+    {
+     "text": "Gendarme → DGGN"
+    },
+    {
+     "text": "Compagnie → Groupement → COB"
+    }
+   ]
+  },
+  {
+   "type": "vf",
+   "text": "Un petit cadeau d’un usager peut poser un problème de corruption.",
+   "time": 15,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux"
+    }
+   ]
+  }
+ ]
+}

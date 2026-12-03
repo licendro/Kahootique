@@ -1,0 +1,408 @@
+{
+ "id": "p3-img",
+ "title": "P3 - IMG : institution et militarité",
+ "description": "Fait à partir des fiches du P3 - à vérifier avec tes cours",
+ "author": "Le Sanglier du P3",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Création de la maréchaussée :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1373",
+     "correct": true
+    },
+    {
+     "text": "1791"
+    },
+    {
+     "text": "1720"
+    },
+    {
+     "text": "1921"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Naissance de la Gendarmerie nationale :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1791",
+     "correct": true
+    },
+    {
+     "text": "1373"
+    },
+    {
+     "text": "1720"
+    },
+    {
+     "text": "1871"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Maillage territorial par les brigades :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1720",
+     "correct": true
+    },
+    {
+     "text": "1791"
+    },
+    {
+     "text": "1921"
+    },
+    {
+     "text": "1373"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Création des pelotons de gendarmerie mobile :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1921",
+     "correct": true
+    },
+    {
+     "text": "1791"
+    },
+    {
+     "text": "1945"
+    },
+    {
+     "text": "1983"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Bataille de 1812 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Villodrigo",
+     "correct": true
+    },
+    {
+     "text": "Hondschoote"
+    },
+    {
+     "text": "Taguin"
+    },
+    {
+     "text": "Sébastopol"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Bataille de 1843 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Taguin",
+     "correct": true
+    },
+    {
+     "text": "Villodrigo"
+    },
+    {
+     "text": "Sébastopol"
+    },
+    {
+     "text": "Hondschoote"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le CORG est au niveau…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Départemental",
+     "correct": true
+    },
+    {
+     "text": "National"
+    },
+    {
+     "text": "Régional"
+    },
+    {
+     "text": "De la compagnie"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le PSIG est au niveau…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De la compagnie",
+     "correct": true
+    },
+    {
+     "text": "National"
+    },
+    {
+     "text": "Régional"
+    },
+    {
+     "text": "Départemental"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Principe selon lequel l’échelon supérieur peut reprendre l’action :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La subsidiarité",
+     "correct": true
+    },
+    {
+     "text": "La hiérarchie"
+    },
+    {
+     "text": "La délégation"
+    },
+    {
+     "text": "La concertation"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Les valeurs de l’art. 3 de la charte :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Honneur, discipline, disponibilité, courage, abnégation",
+     "correct": true
+    },
+    {
+     "text": "Liberté, égalité, fraternité"
+    },
+    {
+     "text": "Force, honneur, patrie"
+    },
+    {
+     "text": "Loyauté, neutralité, réserve"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "L’abnégation, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "S’effacer, jusqu’au sacrifice, pour la mission",
+     "correct": true
+    },
+    {
+     "text": "Obéir sans réfléchir"
+    },
+    {
+     "text": "Être toujours disponible"
+    },
+    {
+     "text": "Respecter les anciens"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La protection fonctionnelle est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un droit du militaire",
+     "correct": true
+    },
+    {
+     "text": "Un devoir"
+    },
+    {
+     "text": "Une sanction"
+    },
+    {
+     "text": "Une mission"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel est un DEVOIR ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le devoir de réserve",
+     "correct": true
+    },
+    {
+     "text": "Le droit de vote"
+    },
+    {
+     "text": "Les permissions"
+    },
+    {
+     "text": "La protection fonctionnelle"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Protéger et rassurer relèvent de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La prévention",
+     "correct": true
+    },
+    {
+     "text": "Le renseignement"
+    },
+    {
+     "text": "La défense"
+    },
+    {
+     "text": "La police judiciaire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le CSFM est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Inter-armées, présidé par le ministre des Armées",
+     "correct": true
+    },
+    {
+     "text": "Propre à la gendarmerie"
+    },
+    {
+     "text": "Présidé par le DGGN"
+    },
+    {
+     "text": "Un tribunal"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le DGGN au CFMG est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vice-président",
+     "correct": true
+    },
+    {
+     "text": "Président"
+    },
+    {
+     "text": "Simple membre"
+    },
+    {
+     "text": "Absent"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Le drapeau…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ne doit jamais toucher le sol",
+     "correct": true
+    },
+    {
+     "text": "Se plie en quatre"
+    },
+    {
+     "text": "Se porte à l’envers en deuil"
+    },
+    {
+     "text": "Se lave chaque semaine"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "La vidéoprotection est une protection…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Passive",
+     "correct": true
+    },
+    {
+     "text": "Active"
+    },
+    {
+     "text": "Humaine"
+    },
+    {
+     "text": "Judiciaire"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Avant chaque tir, le canon doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Déshuilé et sec",
+     "correct": true
+    },
+    {
+     "text": "Bien huilé"
+    },
+    {
+     "text": "Fermé"
+    },
+    {
+     "text": "Chargé"
+    }
+   ]
+  },
+  {
+   "type": "qcm",
+   "text": "Dernière étape de l’entretien :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Essai de bon fonctionnement",
+     "correct": true
+    },
+    {
+     "text": "Démontage"
+    },
+    {
+     "text": "Séchage"
+    },
+    {
+     "text": "Lubrification"
+    }
+   ]
+  }
+ ]
+}
