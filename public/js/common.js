@@ -311,7 +311,8 @@
   };
   K.seed = 0; // fixe le choix de phrase pour un même écran (évite qu'elle change à chaque rafraîchissement)
   K.t = (key, ...a) => { let v = TXT[K.theme][key]; if (Array.isArray(v)) v = v[Math.abs(K.seed | 0) % v.length]; return typeof v === 'function' ? v(...a) : v; };
-  K.grade = (rank, score, total) => {
+  K.grade = (rank, score, total, bitos) => {
+    if (bitos) return '🤡 Bitos';
     const g = TXT[K.theme].grades; if (!g || !rank) return null;
     if (score === 0) return g[g.length - 1];
     if (rank === 1) return g[0];

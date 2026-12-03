@@ -37,6 +37,19 @@
     else if (r.error) K.toast(r.error + ' - nouvelle tentative…', 3000), setTimeout(() => socket.connected && socket.emit('player:rejoin', session, x => { if (x && x.error === 'Session expirée') { store.del('session'); showEnd('La partie n\'existe plus.'); } }), 2500);
   });
   socket.on('disconnect', () => { ready = false; if (!kicked) offline.classList.add('show'); });
+  // anti-triche : sortir de la page pendant la partie (autre appli, sélecteur d'onglets…) est signalé à l'animateur
+  let leftAt = 0;
+  const leave = () => {
+    if (!st || !st.antiTriche || st.phase === 'lobby' || st.phase === 'podium' || kicked) return;
+    if (Date.now() - leftAt < 3000) return; leftAt = Date.now();
+    K.emit(socket, 'player:away', {}).then(r => {
+      if (r && r.warn) K.toast('⚠️ Avertissement : ne quitte pas la page pendant la partie ! La prochaine fois : -1000 points et grade Bitos.', 6000);
+      if (r && r.penalty) K.toast('🤡 Tu as quitté la page : -1000 points, grade Bitos.', 6000);
+    });
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
+  addEventListener('pagehide', leave);
+  addEventListener('blur', () => setTimeout(() => { if (!document.hasFocus()) leave(); }, 400));
   socket.on('state', s => { K.sync(s.serverNow); if (s.theme && s.theme !== K.theme) { K.setTheme(s.theme); lastKey = ''; } st = s; render(); });
   socket.on('kicked', d => { kicked = true; store.del('session'); showEnd(d.reason); socket.disconnect(); });
 
@@ -78,6 +91,7 @@
         h('div.big-emoji.pop', null, K.t('lobbyEmoji')),
         h('h2', null, K.t('lobbyTitle')),
         h('p.muted', null, K.t('lobbySub')),
+        st.antiTriche ? h('p', { style: { fontWeight: 800, color: '#ffd23f' } }, '🕵️ Anti-triche activé : ne quitte pas cette page pendant la partie (1er avertissement, puis -1000 points et grade Bitos).') : null,
         h('div.pill', null, st.title),
         h('p.muted', null, `👤 ${st.playerCount} joueur${st.playerCount > 1 ? 's' : ''} dans la partie`),
       ];
@@ -143,7 +157,7 @@
         h('div.pop', { style: { position: 'relative' } }, K.avatar(st.pin, st.me, 110), h('div', { style: { position: 'absolute', right: '-14px', bottom: '-10px', fontSize: '3rem' } }, medal)),
         h('h2', null, r ? `Tu termines ${r === 1 ? '1er' : r + 'e'} !` : 'Partie terminée'),
         h('div.pill', null, st.me.score.toLocaleString('fr-FR') + ' points'),
-        K.grade(r, st.me.score, st.playerCount) ? h('div.grade', null, 'Grade final : ' + K.grade(r, st.me.score, st.playerCount)) : null,
+        K.grade(r, st.me.score, st.playerCount, st.me.bitos) ? h('div.grade', null, 'Grade final : ' + K.grade(r, st.me.score, st.playerCount, st.me.bitos)) : null,
         r > 3 ? h('p.muted', null, K.t('podiumOther')) : h('p.muted', null, K.t('podiumWin')),
         h('p.muted', null, K.t('stay')));
     },
@@ -188,7 +202,7 @@
     }
     if (st.question && st.question.explanation) kids.push(h('div.pexpl.pop', null, '💡 ' + st.question.explanation));
     if (lb && st.me.rank && st.me.rank <= 5 && st.me.score > 0) kids.push(h('div.pill', null, K.t('top5')));
-    if (K.grade(st.me.rank, st.me.score, st.playerCount)) kids.push(h('div.grade', null, 'Grade : ' + K.grade(st.me.rank, st.me.score, st.playerCount)));
+    if (K.grade(st.me.rank, st.me.score, st.playerCount, st.me.bitos)) kids.push(h('div.grade', null, 'Grade : ' + K.grade(st.me.rank, st.me.score, st.playerCount, st.me.bitos)));
     if (st.me.rank) kids.push(h('p', null, `Tu es ${st.me.rank === 1 ? '1er 👑' : st.me.rank + 'e'}`));
     if (st.ahead) kids.push(h('p.muted', null, st.ahead.gap > 0 ? `à ${st.ahead.gap.toLocaleString('fr-FR')} pts de ${st.ahead.name}` : `à égalité avec ${st.ahead.name}`));
     return h('div.pscreen', null, kids);

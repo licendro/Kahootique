@@ -734,6 +734,7 @@ function createGame(quiz, settings, hostSocket) {
       allowProposals: settings && settings.allowProposals !== undefined ? !!settings.allowProposals : true,
       autoNext: !!(settings && settings.autoNext),
       allowAvatars: settings && settings.allowAvatars !== undefined ? !!settings.allowAvatars : true,
+      antiTriche: !!(settings && settings.antiTriche),
       timeOverride: TIMES.includes(+(settings && settings.timeOverride)) ? +settings.timeOverride : 0,
     },
     createdAt: Date.now(),
@@ -1018,7 +1019,7 @@ function hostView(g) {
     connected: [...g.players.values()].filter(p => p.connected).length,
     distribution: showDist ? distribution(g) : null,
     players: rk.map(({ p, rank }) => ({
-      id: p.id, name: p.name, av: p.av || 0, score: p.score, rank, streak: p.streak, connected: p.connected,
+      id: p.id, name: p.name, av: p.av || 0, score: p.score, rank, streak: p.streak, connected: p.connected, away: p.away || 0, bitos: !!p.bitos,
       answered: g.answers.has(p.id), prevRank: p.prevRank || 0,
       last: p.results[g.qIndex] ? { correct: p.results[g.qIndex].correct, points: p.results[g.qIndex].points } : null,
     })),
@@ -1051,12 +1052,12 @@ function playerView(g, p) {
     question: questionPublic(g, currentQ(g), false),
     endsAt: g.endsAt, duration: g.duration, paused: g.paused, remaining: g.remaining, serverNow: now(),
     me: {
-      id: p.id, name: p.name, av: p.av || 0, score: p.score, rank: p.rank || 0, streak: p.streak,
+      id: p.id, name: p.name, av: p.av || 0, score: p.score, rank: p.rank || 0, streak: p.streak, away: p.away || 0, bitos: !!p.bitos,
       answered: !!a, choice: a ? a.choice : (r ? r.choice : null),
       locked: g.phase === 'question' && p.lockedQ === g.qIndex,
       result: (g.phase === 'reveal' || g.phase === 'leaderboard' || g.phase === 'podium') && r ? r : null,
     },
-    ahead, podium: rk, playerCount: g.players.size,
+    ahead, podium: rk, playerCount: g.players.size, antiTriche: !!g.settings.antiTriche,
     allowProposals: g.settings.allowProposals && g.phase === 'lobby',
     theme: g.settings.theme,
   };
@@ -1315,6 +1316,7 @@ io.on('connection', socket => {
     if (d.showOnPhone !== undefined) g.settings.showOnPhone = !!d.showOnPhone;
     if (d.allowProposals !== undefined) g.settings.allowProposals = !!d.allowProposals;
     if (d.autoNext !== undefined) g.settings.autoNext = !!d.autoNext;
+    if (d.antiTriche !== undefined) g.settings.antiTriche = !!d.antiTriche;
     if (d.allowAvatars !== undefined) {
       g.settings.allowAvatars = !!d.allowAvatars;
       if (!g.settings.allowAvatars) for (const p of g.players.values()) { p.avatar = null; p.av = 0; }
@@ -1431,6 +1433,22 @@ io.on('connection', socket => {
     socket.emit('state', playerView(g, p));
     hostLight(g);
     checkAllAnswered(g);
+  });
+
+  // anti-triche : le joueur a quitté la page (autre appli, sélecteur d'onglets de l'iPhone…)
+  socket.on('player:away', (data, cb) => {
+    if (limited()) return ack(cb, {});
+    const ref = socket.data.player, g = ref && games.get(ref.pin), p = g && g.players.get(ref.id);
+    if (!p || !g.settings.antiTriche || g.phase === 'lobby' || g.phase === 'podium') return ack(cb, {});
+    const t = now(); if (p.awayAt && t - p.awayAt < 3000) return ack(cb, {}); p.awayAt = t;
+    p.away = (p.away || 0) + 1;
+    let msg;
+    if (p.away === 1) msg = `⚠️ ${p.name} a quitté la page (1er avertissement)`;
+    else { p.score = Math.max(0, p.score - 1000); p.bitos = true; msg = `🤡 ${p.name} a encore quitté la page : -1000 points, grade Bitos`; }
+    if (g.hostSocketId) io.to(g.hostSocketId).emit('toast', { msg });
+    for (const id of g.remotes) io.to(id).emit('toast', { msg });
+    ack(cb, { warn: p.away === 1, penalty: p.away > 1 });
+    broadcast(g);
   });
 
   socket.on('player:avatar', (data, cb) => {
