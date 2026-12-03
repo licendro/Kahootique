@@ -3,6 +3,7 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, MeshStandardMaterial, SphereGeometry, CylinderGeometry,
   ConeGeometry, BoxGeometry, TorusGeometry, HemisphereLight, DirectionalLight, Vector3, Color, SRGBColorSpace, Box3, Sphere,
+  CanvasTexture, DoubleSide, RepeatWrapping,
 } from 'three';
 
 const mat = (c, o = {}) => new MeshStandardMaterial({ color: new Color(c), roughness: .8, metalness: 0, ...o });
@@ -16,6 +17,24 @@ const S = (r, w = 28, h = 20) => new SphereGeometry(r, w, h);
 const add = (parent, geo, m, pos = [0, 0, 0], rot = [0, 0, 0], scale = [1, 1, 1]) => {
   const o = new Mesh(geo, m); o.position.set(...pos); o.rotation.set(...rot); o.scale.set(...scale); parent.add(o); return o;
 };
+
+function dossard() {
+  const W = 1024, H = 256, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#ffd400'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#1f8a3a'; g.fillRect(0, 0, W, 22); g.fillRect(0, H - 22, W, 22); // liserés verts
+  g.fillStyle = '#ffffff'; g.fillRect(0, 22, W, 10); g.fillRect(0, H - 32, W, 10); // bandes réfléchissantes
+  g.font = '900 125px Montserrat, Arial Black, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const u of [.25, .75]) {
+    g.save(); g.translate(u * W, H / 2); g.rotate(u < .5 ? Math.PI / 2 : -Math.PI / 2);
+    g.fillStyle = '#111'; g.fillText('P3', 0, 8); g.restore();
+  }
+  const tex = new CanvasTexture(cv); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4; tex.wrapS = RepeatWrapping; tex.offset.x = .25;
+  const m = new MeshStandardMaterial({ map: tex, roughness: .7, side: DoubleSide });
+  const vest = new Mesh(new CylinderGeometry(1.13, 1.06, .9, 48, 1, true), m);
+  vest.position.set(.5, 1.36, 0); vest.rotation.set(0, 0, Math.PI / 2); vest.scale.set(1, 1, 1.0);
+  return vest;
+}
 
 /** Construit le sanglier, tourné vers +X. Renvoie { root, legs[], head, body } */
 export function buildBoar() {
@@ -60,6 +79,8 @@ export function buildBoar() {
   add(hat, new SphereGeometry(.62, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M.green, [0, 0, 0], [0, 0, 0], [1.0, 1.05, 1.0]);
   add(hat, new TorusGeometry(.6, .13, 12, 32), M.white, [0, .02, 0], [Math.PI / 2, 0, 0]);
   add(hat, S(.18, 16, 12), M.white, [0, .72, 0]);
+  // dossard du P3 : chasuble fluo autour du poitrail, « P3 » sur chaque flanc
+  body.add(dossard());
   // écharpe de Noël
   add(body, new TorusGeometry(.66, .17, 12, 32), M.red, [1.2, 1.42, 0], [0, Math.PI / 2, -.45]);
   add(body, new BoxGeometry(.2, .65, .32), M.redD, [1.25, .95, .5], [0, 0, .25]);
