@@ -20,6 +20,7 @@
   .lv .st { margin-left: auto; font-size: 1.4rem; }
   .fight { display: flex; flex-direction: column; gap: .6rem; }
   .boss3d { width: min(300px, 70vw); margin: 0 auto; min-height: 200px; }
+  .bar i { margin: 0 !important; }
   .bar { width: 100%; height: 18px; background: rgba(0,0,0,.35); border-radius: 9px; overflow: hidden; } .bar i { display: block; height: 100%; background: linear-gradient(90deg, #e21b3c, #ff7043); transition: width .4s; }
   .me-bar i { background: linear-gradient(90deg, #26890c, #7ed957); }
   .quote { background: #fff; color: #222; border-radius: 12px; padding: .6rem .8rem; font-weight: 800; text-align: center; position: relative; }
@@ -28,6 +29,10 @@
   .ans .ok { outline: 4px solid #7ed957; } .ans .ko { opacity: .45; }
   .c0{background:#e21b3c}.c1{background:#1368ce}.c2{background:#d89e00}.c3{background:#26890c}
   .row2 { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+  .boss3d { position: relative; }
+  .pow { position: absolute; left: 50%; top: 30%; transform: translate(-50%,-50%) rotate(-8deg); font-weight: 900; font-size: 2.4rem; color: #ffd23f; -webkit-text-stroke: 2px #3b2a00; text-shadow: 0 4px 0 #000; pointer-events: none; animation: pow .9s ease-out forwards; white-space: nowrap; z-index: 2; }
+  @keyframes pow { 0% { transform: translate(-50%,-50%) scale(.2) rotate(-20deg); opacity: 0; } 25% { transform: translate(-50%,-50%) scale(1.25) rotate(-8deg); opacity: 1; } 100% { transform: translate(-50%,-90%) scale(1) rotate(-4deg); opacity: 0; } }
+  .quote { animation: popIn .25s both; } .quote::after { content: ''; position: absolute; top: -10px; left: 50%; border: 10px solid transparent; border-bottom-color: #fff; border-top: 0; transform: translateX(-50%); }
 </style>
 </head>
 <body class="theme-gend">
@@ -42,15 +47,15 @@
   // Les niveaux : chaque boss pose des questions d'une matière. Il faut vider sa barre de vie avant de perdre la tienne.
   const BOSSES = [
     { id: 'dupont', nom: 'Adjudante Dupont', role: 'Cadre sport', quiz: 'p3-sic', col: '#1d4ed8', hp: 6, vies: 3,
-      intro: 'On s’échauffe ! Montre-moi que la radio, tu maîtrises.', win: 'Pas mal… mais demain, footing à 6 h.', lose: 'Allez, on recommence, et sans traîner !' },
+      intro: 'On s’échauffe ! Montre-moi que la radio, tu maîtrises.', pow: 'PRRRRT !', ouch: ['Aïe ! Bon… 10 burpees pour moi.', 'Ok, ok, tu cours vite dans ta tête !', 'Mon sifflet en tremble !'], mock: ['PRRRT ! Faute ! Un tour de piste !', 'Radio, pas radiateur !', 'Allez, on lève les genoux ET le niveau !'], win: 'Pas mal… mais demain, footing à 6 h.', lose: 'Allez, on recommence, et sans traîner !' },
     { id: 'tuaire', nom: 'Chef Tuaire', role: 'Cadre sport', quiz: 'p3-cont', col: '#dc2626', hp: 7, vies: 3,
-      intro: 'Accueil du public, renseignement : on accélère le rythme.', win: 'Bien. Tu as du souffle.', lose: 'Trop lent. Encore un tour !' },
+      intro: 'Accueil du public, renseignement : on accélère le rythme.', pow: 'TOP CHRONO !', ouch: ['Pas mal… mon chrono s’est arrêté de surprise.', 'Touché ! Je retourne m’étirer.', 'Ma casquette a failli s’envoler !'], mock: ['Chrono : nul. Encore un tour !', 'On ne trottine pas, on CONNAÎT !', 'Même mes lacets savent ça !'], win: 'Bien. Tu as du souffle.', lose: 'Trop lent. Encore un tour !' },
     { id: 'jaamour', nom: 'Adjudant Jaamour', role: 'Roi des pompes', quiz: 'p3-acf', col: '#2b4c8c', hp: 8, vies: 3,
-      intro: 'Pendant que je fais mes pompes, toi tu me récites le Code de la route.', win: 'Respect. 20 pompes en ton honneur.', lose: 'Il faut réfléchir à ton engagement…' },
+      intro: 'Pendant que je fais mes pompes, toi tu me récites le Code de la route.', pow: '+20 POMPES !', ouch: ['Hmpf… j’en fais 20 de plus pour compenser.', 'Bonne réponse. Je ne transpire même pas. Presque.', 'Mes biceps sont vexés.'], mock: ['Faut réfléchir à ton engagement…', 'Mauvaise réponse : allez, 10 avec moi !', 'Même en pompes, je la sais celle-là.'], win: 'Respect. 20 pompes en ton honneur.', lose: 'Il faut réfléchir à ton engagement…' },
     { id: 'rascaniers', nom: 'Adjudant-chef Rascaniers', role: 'La classe incarnée', quiz: 'p3-apja', col: '#5b4636', hp: 9, vies: 3,
-      intro: 'La procédure, jeune homme, c’est comme un costume trois pièces : tout doit tomber juste.', win: 'Élégant. Vous avez de la tenue.', lose: 'Un peu de tenue, voyons. Recommencez.' },
+      intro: 'La procédure, jeune homme, c’est comme un costume trois pièces : tout doit tomber juste.', pow: 'TOUCHÉ, MON CHER !', ouch: ['Diantre ! Vous me froissez le gilet.', 'Fort bien. Ma moustache frémit d’émotion.', 'Je dois recoudre ma dignité.'], mock: ['Voyons… un peu de tenue, que diable.', 'Cette réponse n’est pas repassée.', '*lisse sa moustache* Recommencez, je vous prie.'], win: 'Élégant. Vous avez de la tenue.', lose: 'Un peu de tenue, voyons. Recommencez.' },
     { id: 'legay', nom: 'Major Legay', role: 'Le Big Boss — gendarme mobile', quiz: 'p3-intervention', col: '#22345e', hp: 12, vies: 3,
-      intro: 'Tu es arrivé jusqu’à moi. Intervention, armes, légitime défense : prouve-le.', win: 'Mission accomplie. Tu as gagné ta place au peloton.', lose: 'Le terrain ne pardonne pas. Retour à l’entraînement.' },
+      intro: 'Tu es arrivé jusqu’à moi. Intervention, armes, légitime défense : prouve-le.', pow: 'BOUM !', ouch: ['Mon bouclier a vu passer la bonne réponse.', 'Hmm. Tu as du répondant, gamin.', 'Pas mal… pour un débutant.'], mock: ['L’escadron entier a soupiré.', 'Visière baissée : je ne veux pas voir ça.', 'Au maintien de l’ordre, on appelle ça un recul tactique.'], win: 'Mission accomplie. Tu as gagné ta place au peloton.', lose: 'Le terrain ne pardonne pas. Retour à l’entraînement.' },
   ];
   const done = () => store.get('carriere', {});
   function menu() {
@@ -87,8 +92,12 @@
         btns.forEach(x => x.disabled = true);
         let r; try { r = await K.api(`/api/quizzes/${b.quiz}/check?i=${q._i}&c=${oi}`); } catch (e) { K.toast(e.message); btns.forEach(x => x.disabled = false); return; }
         btns.forEach((x, jj) => x.classList.add(r.good.includes(order[jj]) ? 'ok' : 'ko'));
-        if (r.correct) { hp--; boss.hit(); K.beep(660, .12, 'square', .05); } else { vies--; boss.laugh(); K.beep(160, .3, 'sawtooth', .05); K.vibrate && K.vibrate(120); }
-        upd(); setTimeout(next, 1100);
+        const pick = a => a[Math.random() * a.length | 0];
+        const pow = txt => { const e = h('div.pow', null, txt); stage.append(e); setTimeout(() => e.remove(), 950); };
+        if (r.correct) { hp--; boss.hit(); pow(pick(['PAF !', 'BIM !', 'SBAM !', 'POW !'])); quote.textContent = '« ' + pick(b.ouch) + ' »'; K.beep(660, .12, 'square', .05); setTimeout(() => K.beep(990, .1, 'square', .05), 90); }
+        else { vies--; boss.laugh(); pow(b.pow); quote.textContent = '« ' + pick(b.mock) + ' »'; K.beep(160, .3, 'sawtooth', .05); K.vibrate && K.vibrate(120); }
+        quote.style.animation = 'none'; void quote.offsetWidth; quote.style.animation = '';
+        upd(); setTimeout(next, 1700);
       } }, q.answers[oi].text));
       zone.replaceChildren(h('div.qtext', null, q.text), h('div.ans', null, ...btns));
     };

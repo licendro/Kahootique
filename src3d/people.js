@@ -66,7 +66,7 @@ function buildPerson(L) {
     const v = new Mesh(new SphereGeometry(.56, 20, 10, -Math.PI / 2.3, Math.PI / 1.15, .35, .55), new MeshStandardMaterial({ color: '#9fd3ff', transparent: true, opacity: .4 })); v.position.set(0, .5, 0); head.add(v); }
   if (L.shield) { const sh = new Group(); arms[0].add(sh); sh.position.set(-.1, -.4, .3); box(sh, .6, 1.1, .04, new MeshStandardMaterial({ color: '#cfe6ff', transparent: true, opacity: .5 })); box(sh, .44, .1, .05, mat('#fff'), 0, .32, .01); }
   if (L.big) root.scale.setScalar(L.big);
-  root.userData = { body, legs, arms, torso, head };
+  head.scale.setScalar(1.25); root.userData = { body, legs, arms, torso, head, pupils: head.children.filter(c => c.geometry && c.geometry.parameters && c.geometry.parameters.radius === .06) };
   return root;
 }
 
@@ -101,8 +101,12 @@ export function person(container, kind) {
       case 'classy': { U.body.position.y = Math.sin(t * 1.5) * .02; U.arms[1].rotation.x = -.4 - Math.sin(t * 1.2) * .1; U.arms[1].rotation.z = .35; U.head.rotation.y = Math.sin(t * .7) * .3; pivot.rotation.y = Math.sin(t * .4) * .25; break; }
       case 'boss': { U.body.position.y = Math.sin(t * 2) * .03; U.arms[1].rotation.x = -.5; U.arms[1].rotation.z = .7; U.head.rotation.y = Math.sin(t * .8) * .25; pivot.rotation.y = Math.sin(t * .5) * .2; break; }
     }
-    if (hitT > 0) { hitT = Math.max(0, hitT - .05); pivot.position.x = Math.sin(hitT * 30) * .12 * hitT; U.torso.rotation.x = -hitT * .3; }
-    if (laughT > 0) { laughT = Math.max(0, laughT - .025); U.head.rotation.x = -.3 * Math.abs(Math.sin(laughT * 20)); U.body.position.y += Math.abs(Math.sin(laughT * 25)) * .08; }
+    // la tête ballotte et le corps rebondit (style dessin animé)
+    U.head.rotation.z = Math.sin(t * 3.1) * .08; U.head.position.y = .75 + Math.abs(Math.sin(t * 3)) * .04;
+    U.pupils.forEach((pp, i) => { pp.position.x = (i ? .16 : -.16) + Math.sin(t * 1.7) * .03; });
+    const sq = 1 + Math.sin(t * 6) * .025; U.body.scale.set(1 / sq, sq, 1 / sq);
+    if (hitT > 0) { hitT = Math.max(0, hitT - .05); pivot.position.x = Math.sin(hitT * 30) * .2 * hitT; U.torso.rotation.x = -hitT * .5; U.body.scale.set(1 + hitT * .35, 1 - hitT * .3, 1 + hitT * .35); U.head.rotation.z = Math.sin(hitT * 40) * .6 * hitT; }
+    if (laughT > 0) { laughT = Math.max(0, laughT - .025); U.head.rotation.x = -.5 * Math.abs(Math.sin(laughT * 20)); U.body.position.y += Math.abs(Math.sin(laughT * 25)) * .25; U.arms[0].rotation.z = -1.2 * laughT; U.arms[1].rotation.z = 1.2 * laughT; }
     renderer.render(scene, cam);
   };
   requestAnimationFrame(loop);
