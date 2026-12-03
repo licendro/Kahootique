@@ -562,3 +562,7 @@ a.btn { text-decoration: none; }
 .kq-sondage button { font: inherit; font-weight: 800; border: 0; border-radius: 10px; padding: .55rem 1rem; cursor: pointer; background: #1f8a3a; color: #fff; }
 .kq-sondage .kq-s-later { background: #eee; color: #444; }
 .kq-sondage .kq-s-err { margin: 0; color: #c62828; font-weight: 700; font-size: .85rem; min-height: 0; }
+/* fenêtre « Projecteur » de l'animateur : rien d'autre que la partie */
+html.kq-ecran .hbar, html.kq-ecran .drawer, html.kq-ecran #music-unlock, html.kq-ecran .kq-sondage, html.kq-ecran .kq-update, html.kq-ecran .k2-me { display: none !important; }
+html.kq-ecran .name { cursor: default; }
+.ecran-hint { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 99; background: rgba(0,0,0,.7); color: #fff; padding: .5rem 1rem; border-radius: 999px; font-weight: 800; pointer-events: none; }

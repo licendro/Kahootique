@@ -23,9 +23,15 @@
   const main = $('#main'), bar = $('#bar'), drawer = $('#drawer');
   // la barre de boutons du bas ne doit jamais cacher les réponses (elle fait 1 à 4 lignes selon l'écran)
   try { new ResizeObserver(() => document.body.style.setProperty('--hbar', (bar.classList.contains('hidden') ? 0 : bar.offsetHeight) + 'px')).observe(bar); } catch {}
-  const socket = io();
+  // 2e écran : /host?ecran=1 s'ouvre depuis le bouton « Projecteur ». Il affiche la partie (QR, PIN, questions,
+  // classement…) sans aucun bouton, et reçoit tout de la fenêtre de l'animateur (même navigateur, même PC).
+  const ECRAN = new URLSearchParams(location.search).has('ecran');
+  const chan = 'BroadcastChannel' in window ? new BroadcastChannel('kq-ecran') : null;
+  const relay = (type, data) => { if (chan && !ECRAN) try { chan.postMessage({ type, data }); } catch {} };
+  const socket = ECRAN ? { on() {}, emit() {}, connected: false } : io();
+  if (ECRAN) document.documentElement.classList.add('kq-ecran');
   let st = null, lastKey = '', tick = null, drawerKind = null, cfg = { ai: false };
-  K.muted = store.get('muted', false);
+  K.muted = ECRAN ? true : store.get('muted', false); // le son reste sur l'ordinateur de l'animateur
   K.api('/api/config').then(c => { cfg = c; if (st && st.phase === 'lobby') { lastKey = ''; render(); } }).catch(() => {});
   /* ---------- musique d'attente : lien YouTube ou fichier mp3 ---------- */
   const Music = {
@@ -94,12 +100,14 @@
   });
   socket.on('disconnect', () => K.toast('Connexion perdue… reconnexion', 4000));
   socket.on('state', s => {
+    relay('state', s);
     K.sync(s.serverNow);
     if (s.settings && s.settings.theme !== K.theme) { K.setTheme(s.settings.theme); lastKey = ''; }
     if (st && st.phase === 'question' && s.phase === 'reveal' && K.theme === 'gendarmerie') K.siren(1);
     st = s; render();
   });
   socket.on('answers', a => {
+    relay('answers', a);
     if (!st) return;
     st.answered = a.answered; st.connected = a.connected;
     const el = $('#answered'); if (el) { if (el.textContent != a.answered) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } el.textContent = a.answered; }
@@ -123,6 +131,7 @@
 
   /* -------------------- écran de préparation -------------------- */
   async function setup() {
+    relay('reset');
     bar.classList.add('hidden'); closeDrawer();
     try { cfg = await K.api('/api/config'); } catch {}
     const preset = new URLSearchParams(location.search).get('quiz');
@@ -248,6 +257,7 @@
   let lastPhase = null, stopTick = null;
   function render() {
     if (!st) return;
+    if (ECRAN) { lastPhase = st.phase; return renderScreen(); }
     if (lastPhase !== null && st.phase !== lastPhase) {
       if (drawerKind) closeDrawer();
       if (st.phase !== 'podium') document.querySelectorAll('canvas').forEach(c => c.remove());
@@ -429,8 +439,64 @@
     }));
   }
 
+  /* -------------------- écran projecteur -------------------- */
+  function renderScreen() {
+    const key = [st.pin, st.phase, st.qIndex, st.paused, st.locked, st.qCount,
+      st.phase === 'lobby' ? st.players.map(p => p.id + p.connected + p.av).join(',') : '',
+      st.question && st.question.time, st.duration, st.explainShown, st.question && st.question.explanation].join('|');
+    if (key === lastKey) { updateLive(); return; }
+    lastKey = key;
+    clearInterval(tick); if (stopTick) { stopTick(); stopTick = null; }
+    if (st.phase !== 'podium') document.querySelectorAll('canvas').forEach(c => c.remove());
+    $('#gyro').classList.toggle('hidden', st.phase !== 'question' || st.paused);
+    let corner = document.getElementById('pin-corner');
+    if (!corner) { corner = h('div#pin-corner.pin-corner'); document.body.append(corner); }
+    corner.textContent = `${(cfg.publicUrl || location.origin).replace(/^https?:\/\//, '')} · PIN ${st.pin.replace(/(\d{3})(\d+)/, '$1 $2')}`;
+    corner.classList.toggle('hidden', !(st.phase === 'question' || st.phase === 'intro') || st.locked);
+    const v = (views[st.phase] || views.lobby)(); v.classList.add('view-in'); main.replaceChildren(v);
+    v.querySelectorAll('button').forEach(b => b.remove()); // aucun bouton sur le projecteur
+    main.style.paddingBottom = '1rem';
+    updateLive();
+  }
+  function waitScreen(msg) {
+    st = null; lastKey = ''; clearInterval(tick);
+    main.replaceChildren(h('div.wrap', { style: { textAlign: 'center', margin: 'auto' } },
+      h('div', { style: { fontSize: '4rem' } }, '🖥️'), h('h1.logo', null, 'Ka', h('span', null, 'hoot'), 'ique'),
+      h('p', { style: { fontSize: '1.3rem', fontWeight: 800 } }, msg)));
+  }
+  function openScreen() {
+    const w = window.open('/host?ecran=1', 'kq-ecran', 'popup,width=1280,height=760');
+    if (!w) return K.toast('La fenêtre a été bloquée : autorise les fenêtres pop-up pour ce site.', 6000);
+    K.toast('🖥️ Glisse la nouvelle fenêtre sur le vidéoprojecteur, puis clique dedans pour le plein écran.', 7000);
+  }
+  if (chan && !ECRAN) chan.onmessage = e => { if (e.data && e.data.type === 'hello') { if (st) relay('state', st); else relay('reset'); } };
+  if (ECRAN) {
+    bar.remove(); drawer.remove();
+    waitScreen('En attente de la partie… Lance-la depuis la fenêtre de l\'animateur.');
+    if (!chan) waitScreen('Ce navigateur ne gère pas le 2e écran. Utilise Chrome, Edge ou Firefox.');
+    else {
+      chan.onmessage = e => {
+        const m = e.data || {};
+        if (m.type === 'reset') return waitScreen('En attente de la partie… Lance-la depuis la fenêtre de l\'animateur.');
+        if (m.type === 'state') {
+          const s = m.data; K.sync(s.serverNow);
+          if (s.settings && s.settings.theme !== K.theme) { K.setTheme(s.settings.theme); lastKey = ''; }
+          st = s; render();
+        }
+        if (m.type === 'answers' && st) { st.answered = m.data.answered; st.connected = m.data.connected; updateLive(); }
+      };
+      chan.postMessage({ type: 'hello' });
+    }
+    // plein écran au premier clic dans la fenêtre (le navigateur exige un clic)
+    const fsHint = h('div.ecran-hint', null, '⛶ Clique n\'importe où pour passer en plein écran');
+    document.body.append(fsHint);
+    document.addEventListener('click', () => { fullscreen(); fsHint.remove(); }, { once: true });
+    addEventListener('beforeunload', () => {});
+  }
+
   /* -------------------- barre de contrôle -------------------- */
   function renderBar() {
+    if (ECRAN) return;
     bar.classList.remove('hidden');
     const ph = st.phase, live = ph === 'question' || ph === 'intro';
     const B = (label, ev, cls = 'ghost', data, extra) => h('button.btn.' + cls, { onclick: () => send(ev, data), ...(extra || {}) }, label);
@@ -453,6 +519,7 @@
     kids.push(h('button.btn.ghost', { onclick: () => toggleDrawer('players') }, '👤 ' + st.players.length));
     if (ph === 'lobby' || pc) kids.push(h('button.btn.ghost', { onclick: () => toggleDrawer('proposals') }, '💡 Propositions', pc ? h('span.badge', null, pc) : null));
     kids.push(h('button.btn.ghost', { onclick: () => toggleDrawer('settings') }, '⚙'));
+    kids.push(h('button.btn.ghost', { onclick: openScreen, title: 'Ouvrir une 2e fenêtre pour le vidéoprojecteur : tout s\'y affiche sans les boutons' }, '🖥️ Projecteur'));
     if (document.documentElement.requestFullscreen) kids.push(h('button.btn.ghost', { onclick: fullscreen, title: 'Plein écran (F)' }, '⛶'));
     kids.push(h('button.btn.ghost', { onclick: () => { K.muted = !K.muted; store.set('muted', K.muted); if (K.muted) Music.pause(); else musicFor(st.phase); renderBar(); } }, K.muted ? '🔇' : '🔊'));
     if (st.remotes) kids.push(h('button.btn.ghost', { title: 'Télécommande connectée : cliquer pour lui retirer l\'accès', onclick: () => { if (confirm('Retirer l\'accès à la télécommande ?')) send('host:remoteRevoke'); } }, '📱 ✓'));
@@ -498,6 +565,7 @@
   }
 
   async function kick(p) {
+    if (ECRAN) return;
     if (confirm(`Retirer « ${p.name} » de la partie ?`)) send('host:kick', { id: p.id });
   }
 
@@ -505,6 +573,7 @@
   function toggleDrawer(kind) { if (drawerKind === kind) closeDrawer(); else openDrawer(kind); }
   function closeDrawer() { drawerKind = null; drawer.classList.remove('open'); }
   function openDrawer(kind) {
+    if (ECRAN) return;
     if (!st) return;
     // ne pas reconstruire un panneau pendant qu'on tape dedans
     if (drawerKind === kind && drawer.contains(document.activeElement) && document.activeElement.tagName === 'INPUT' && document.activeElement.type !== 'checkbox') return;
@@ -577,6 +646,7 @@
 
   /* -------------------- clavier -------------------- */
   document.addEventListener('keydown', e => {
+    if (ECRAN) { if (e.key === 'f' || e.key === 'F') fullscreen(); return; }
     if (!st || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('.modal')) return;
     if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (st.phase !== 'podium' && !(st.phase === 'lobby' && !st.players.length)) send('host:next'); }
     else if (e.key === 'p' || e.key === 'P') send(st.paused ? 'host:unpause' : 'host:pause');
