@@ -1,6 +1,7 @@
 /* Les boss du mode carrière, en 3D low-poly (three.js). Boar3D.person(container, kind) → { hit(), laugh(), ko() } */
 import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, MeshStandardMaterial, SphereGeometry, CylinderGeometry, BoxGeometry, ConeGeometry, TorusGeometry,
   HemisphereLight, DirectionalLight, Color, SRGBColorSpace } from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 const mat = c => new MeshStandardMaterial({ color: new Color(c), roughness: .75 });
 const box = (p, w, h, d, m, x = 0, y = 0, z = 0) => { const o = new Mesh(new BoxGeometry(w, h, d), m); o.position.set(x, y, z); p.add(o); return o; };
@@ -70,6 +71,21 @@ function buildPerson(L) {
   return root;
 }
 
+const CACHE = {};
+const loader = new GLTFLoader();
+export function preload(kind, v) {
+  if (!CACHE[kind]) CACHE[kind] = new Promise((ok, ko) => loader.load('/3d/' + kind + '.glb' + (v ? '?v=' + v : ''), g => ok(g.scene), undefined, ko));
+  return CACHE[kind];
+}
+// modèle Blender → même structure que la version simple (body, legs, arms, torso, head)
+function fromGLB(scene) {
+  const g = scene.clone(true), n = x => g.getObjectByName(x);
+  g.userData = { body: n('body'), legs: [n('legL'), n('legR')], arms: [n('armL'), n('armR')], torso: n('torso'), head: n('head'),
+    pupils: ['pupille-1', 'pupille1'].map(n).filter(Boolean) };
+  g.traverse(o => { if (o.isMesh && o.material && o.material.transparent) o.material.depthWrite = false; });
+  return g;
+}
+
 export function person(container, kind) {
   const L = LOOKS[kind] || LOOKS.dupont;
   const w = container.clientWidth || 220, h = Math.round(w * 1.05);
@@ -80,11 +96,14 @@ export function person(container, kind) {
   scene.add(new HemisphereLight(0xffffff, 0x203020, 1.7));
   const sun = new DirectionalLight(0xffffff, 2); sun.position.set(2, 5, 4); scene.add(sun);
   const cam = new PerspectiveCamera(30, w / h, .1, 50);
-  const p = buildPerson(L), pivot = new Group(); pivot.add(p); scene.add(pivot);
+  let p = buildPerson(L); const pivot = new Group(); pivot.add(p); scene.add(pivot);
+  let U = p.userData;
+  // dès que le vrai modèle Blender est chargé, il remplace la figurine provisoire
+  preload(kind).then(sc => { const m = fromGLB(sc); if (!m.userData.body) return; pivot.remove(p); p = m; pivot.add(p); U = p.userData; baseHeadY = U.head.position.y; baseHeadS = U.head.scale.x; }).catch(() => {});
   const pushup = L.anim === 'pushups';
-  if (pushup) { cam.position.set(4.6, 2.2, 1.2); cam.lookAt(0, .5, 0); } else { cam.position.set(0, 1.55, 6.4); cam.lookAt(0, 1.35, 0); }
+  if (pushup) { cam.position.set(4.6, 2.2, 1.2); cam.lookAt(0, .5, 0); } else { cam.position.set(0, 1.4, 5.0); cam.lookAt(0, 1.15, 0); }
   container.replaceChildren(canvas);
-  const U = p.userData;
+  let baseHeadY = .75, baseHeadS = 1;
   let hitT = 0, laughT = 0, ko = false, koT = 0, visible = true;
   new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(container);
   const t0 = performance.now();
@@ -93,6 +112,7 @@ export function person(container, kind) {
     const t = (now - t0) / 1000;
     // remise à zéro
     U.arms.forEach(a => a.rotation.set(0, 0, 0)); U.legs.forEach(l => l.rotation.set(0, 0, 0)); U.body.position.set(0, 0, 0); U.body.rotation.set(0, 0, 0); U.head.rotation.set(0, 0, 0); U.torso.rotation.set(0, 0, 0);
+    U.body.scale.set(1, 1, 1);
     if (ko) { koT = Math.min(1, koT + .03); U.body.rotation.x = -koT * 1.45; U.body.position.y = koT * .25; U.body.position.z = -koT * .6; renderer.render(scene, cam); return; }
     switch (L.anim) {
       case 'jacks': { const k = (Math.sin(t * 6) + 1) / 2; U.arms[0].rotation.z = -k * 2.6; U.arms[1].rotation.z = k * 2.6; U.legs[0].rotation.z = -k * .35; U.legs[1].rotation.z = k * .35; U.body.position.y = Math.abs(Math.sin(t * 6)) * .12; break; }
@@ -102,8 +122,8 @@ export function person(container, kind) {
       case 'boss': { U.body.position.y = Math.sin(t * 2) * .03; U.arms[1].rotation.x = -.5; U.arms[1].rotation.z = .7; U.head.rotation.y = Math.sin(t * .8) * .25; pivot.rotation.y = Math.sin(t * .5) * .2; break; }
     }
     // la tête ballotte et le corps rebondit (style dessin animé)
-    U.head.rotation.z = Math.sin(t * 3.1) * .08; U.head.position.y = .75 + Math.abs(Math.sin(t * 3)) * .04;
-    U.pupils.forEach((pp, i) => { pp.position.x = (i ? .16 : -.16) + Math.sin(t * 1.7) * .03; });
+    U.head.rotation.z = Math.sin(t * 3.1) * .08; U.head.position.y = baseHeadY + Math.abs(Math.sin(t * 3)) * .04;
+    
     const sq = 1 + Math.sin(t * 6) * .025; U.body.scale.set(1 / sq, sq, 1 / sq);
     if (hitT > 0) { hitT = Math.max(0, hitT - .05); pivot.position.x = Math.sin(hitT * 30) * .2 * hitT; U.torso.rotation.x = -hitT * .5; U.body.scale.set(1 + hitT * .35, 1 - hitT * .3, 1 + hitT * .35); U.head.rotation.z = Math.sin(hitT * 40) * .6 * hitT; }
     if (laughT > 0) { laughT = Math.max(0, laughT - .025); U.head.rotation.x = -.5 * Math.abs(Math.sin(laughT * 20)); U.body.position.y += Math.abs(Math.sin(laughT * 25)) * .25; U.arms[0].rotation.z = -1.2 * laughT; U.arms[1].rotation.z = 1.2 * laughT; }

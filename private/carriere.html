@@ -28,6 +28,16 @@
   .ans { display: grid; gap: .5rem; } .ans button { font: inherit; font-weight: 800; color: #fff; border: 0; border-radius: 10px; padding: .9rem; text-align: left; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
   .ans .ok { outline: 4px solid #7ed957; } .ans .ko { opacity: .45; }
   .c0{background:#e21b3c}.c1{background:#1368ce}.c2{background:#d89e00}.c3{background:#26890c}
+  .map { position: relative; height: 520px; background: linear-gradient(#2f7a45, #1d5c33); border-radius: 18px; box-shadow: inset 0 0 0 4px rgba(255,255,255,.15); overflow: hidden; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .node { position: absolute; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; gap: .2rem; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+  .node .n { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 1.4rem; box-shadow: 0 5px 0 rgba(0,0,0,.35), 0 0 0 4px #fff; }
+  .node small { font-weight: 800; background: rgba(0,0,0,.45); padding: .1rem .5rem; border-radius: 999px; white-space: nowrap; font-size: .78rem; }
+  .node.done .n::after { content: '⭐'; position: absolute; top: -6px; right: -10px; font-size: 1.1rem; }
+  .me { position: absolute; transform: translate(-50%,-120%); z-index: 3; transition: left 1.6s cubic-bezier(.45,0,.55,1), top 1.6s cubic-bezier(.45,0,.55,1); filter: drop-shadow(0 6px 4px rgba(0,0,0,.4)); }
+  .me .avatar { box-shadow: 0 0 0 3px #ffd23f; }
+  .me.walk { animation: hop .32s infinite alternate; } @keyframes hop { to { margin-top: -10px; } }
+  .load { text-align: center; font-weight: 800; } .load .bar { margin-top: .3rem; } .load .bar i { background: linear-gradient(90deg, #ffd23f, #ff9800); }
   .row2 { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
   .boss3d { position: relative; }
   .pow { position: absolute; left: 50%; top: 30%; transform: translate(-50%,-50%) rotate(-8deg); font-weight: 900; font-size: 2.4rem; color: #ffd23f; -webkit-text-stroke: 2px #3b2a00; text-shadow: 0 4px 0 #000; pointer-events: none; animation: pow .9s ease-out forwards; white-space: nowrap; z-index: 2; }
@@ -58,15 +68,43 @@
       intro: 'Tu es arrivé jusqu’à moi. Intervention, armes, légitime défense : prouve-le.', pow: 'BOUM !', ouch: ['Mon bouclier a vu passer la bonne réponse.', 'Hmm. Tu as du répondant, gamin.', 'Pas mal… pour un débutant.'], mock: ['L’escadron entier a soupiré.', 'Visière baissée : je ne veux pas voir ça.', 'Au maintien de l’ordre, on appelle ça un recul tactique.'], win: 'Mission accomplie. Tu as gagné ta place au peloton.', lose: 'Le terrain ne pardonne pas. Retour à l’entraînement.' },
   ];
   const done = () => store.get('carriere', {});
-  function menu() {
-    const d = done(); let open = true;
+  // positions des niveaux sur la carte (en %)
+  const POS = [[22, 86], [70, 70], [30, 52], [72, 32], [40, 12]];
+  const myFace = () => { const av = store.get('lastAvatar', null), name = store.get('lastName', '?');
+    return av ? h('span.avatar', { style: { width: '46px', height: '46px' } }, h('img', { src: av, alt: '' })) : K.avatar(null, { name }, 46); };
+  // préchargement des 5 personnages 3D pendant qu'on regarde la carte
+  let loaded = 0, loadBox = null;
+  const loading = window.Boar3D && Promise.all(BOSSES.map(b => window.Boar3D.preload(b.id).then(() => { loaded++; if (loadBox) drawLoad(); }).catch(() => { loaded++; })));
+  function drawLoad() { if (!loadBox) return; loadBox.replaceChildren(loaded < BOSSES.length ? h('div', null, `🎬 Chargement des cadres en 3D… ${loaded}/${BOSSES.length}`, h('div.bar', null, h('i', { style: { width: loaded / BOSSES.length * 100 + '%' } }))) : h('div', null, '✅ Tous les cadres sont prêts')); }
+  function menu(from) {
+    const d = done(), cur = from !== undefined ? from : Math.min(BOSSES.length - 1, BOSSES.findIndex(b => !d[b.id]) === -1 ? BOSSES.length - 1 : BOSSES.findIndex(b => !d[b.id]));
+    const map = h('div.map');
+    const pts = POS.map(([x, y]) => `${x},${y}`).join(' ');
+    map.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke" style="stroke-width:6px"/></svg>`;
+    BOSSES.forEach((b, i) => map.append(h('button.node' + (d[b.id] ? '.done' : ''), { type: 'button', style: { left: POS[i][0] + '%', top: POS[i][1] + '%' }, onclick: () => go(i) },
+      h('span.n', { style: { background: b.col, position: 'relative' } }, i + 1), h('small', null, b.nom))));
+    const me = h('div.me', { style: { left: POS[cur][0] + '%', top: POS[cur][1] + '%' } }, myFace()); map.append(me);
+    let busy = false;
+    function go(i) {
+      if (busy) return;
+      if (i === +me.dataset.at) return fight(BOSSES[i]);
+      // l'avatar marche de case en case jusqu'au niveau choisi, puis le combat commence
+      busy = true; const path = []; let k = +me.dataset.at; const step = i > k ? 1 : -1;
+      while (k !== i) { k += step; path.push(k); }
+      me.classList.add('walk');
+      const walk = () => { const n = path.shift(); if (n === undefined) { me.classList.remove('walk'); busy = false; setTimeout(() => fight(BOSSES[i]), 250); return; }
+        me.style.left = POS[n][0] + '%'; me.style.top = POS[n][1] + '%'; me.dataset.at = n; K.beep(520 + n * 60, .08, 'triangle', .04); setTimeout(walk, 1650); };
+      walk();
+    }
+    me.dataset.at = cur;
+    loadBox = h('div.load'); drawLoad();
     root.replaceChildren(
       h('a.btn.ghost.small', { href: '/', style: { alignSelf: 'flex-start' } }, '← Accueil'),
-      h('h1', null, '🎖️ Mode carrière'), h('p.cr-sub', null, 'Bats chaque cadre pour débloquer le suivant. Le Major t’attend au bout.'),
-      ...BOSSES.map((b, i) => { const ok = open; if (!d[b.id]) open = false;
-        return h('button.lv' + (ok ? '' : '.lock'), { type: 'button', onclick: () => ok ? fight(b) : K.toast('🔒 Bats d’abord le niveau précédent', 2000) },
-          h('span.n', { style: { background: b.col } }, i + 1), h('span', null, h('b', null, b.nom), h('small', null, b.role)), h('span.st', null, d[b.id] ? '⭐' : ok ? '⚔️' : '🔒')); }),
-      Object.keys(d).length ? h('button.btn.ghost.small', { type: 'button', onclick: () => { if (confirm('Recommencer la carrière depuis le début ?')) { store.set('carriere', {}); menu(); } } }, 'Recommencer la carrière') : '');
+      h('h1', null, '🎖️ Mode carrière'), h('p.cr-sub', null, 'Touche un niveau : ton avatar y marche, puis le combat commence. Le Major t’attend au sommet.'),
+      loadBox, map,
+      Object.keys(d).length ? h('button.btn.ghost.small', { type: 'button', onclick: () => { if (confirm('Effacer les étoiles et recommencer ?')) { store.set('carriere', {}); menu(0); } } }, 'Recommencer la carrière') : '');
+    // après une victoire : l'avatar avance tout seul vers le niveau suivant
+    if (from !== undefined && from < BOSSES.length - 1 && d[BOSSES[from].id]) setTimeout(() => { busy = true; me.classList.add('walk'); me.style.left = POS[from + 1][0] + '%'; me.style.top = POS[from + 1][1] + '%'; me.dataset.at = from + 1; K.beep(700, .1, 'triangle', .05); setTimeout(() => { me.classList.remove('walk'); busy = false; }, 1650); }, 500);
   }
   async function fight(b) {
     let quiz; try { quiz = await K.api('/api/quizzes/' + b.quiz); } catch (e) { return K.toast(e.message); }
@@ -74,7 +112,7 @@
     let hp = b.hp, vies = b.vies, k = 0;
     const stage = h('div.boss3d'), hpBar = h('i', { style: { width: '100%' } }), lifeBar = h('i', { style: { width: '100%' } });
     const quote = h('div.quote', null, '« ' + b.intro + ' »'), zone = h('div.fight');
-    root.replaceChildren(h('button.btn.ghost.small', { type: 'button', style: { alignSelf: 'flex-start' }, onclick: menu }, '← Niveaux'),
+    root.replaceChildren(h('button.btn.ghost.small', { type: 'button', style: { alignSelf: 'flex-start' }, onclick: () => menu(BOSSES.indexOf(b)) }, '← Carte'),
       h('h1', null, b.nom), h('p.cr-sub', null, b.role), stage,
       h('div.row2', null, h('span', null, '👊 ' + b.nom.split(' ').pop()), h('span#hpn', null, hp + ' PV')), h('div.bar', null, hpBar),
       h('div.row2', null, h('span', null, '🫡 Toi'), h('span#vn', null, '❤️'.repeat(vies))), h('div.bar.me-bar', null, lifeBar), quote, zone);
@@ -83,9 +121,9 @@
     const upd = () => { hpBar.style.width = (hp / b.hp * 100) + '%'; lifeBar.style.width = (vies / b.vies * 100) + '%'; document.getElementById('hpn').textContent = hp + ' PV'; document.getElementById('vn').textContent = '❤️'.repeat(vies) || '💀'; };
     const next = () => {
       if (hp <= 0) { boss.ko(); quote.textContent = '« ' + b.win + ' »'; const d = done(); d[b.id] = 1; store.set('carriere', d); K.confetti && K.confetti(3000); K.beep(784, .3, 'triangle', .07);
-        return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, '🏆 Niveau réussi !'), h('button.btn.green', { type: 'button', onclick: menu }, 'Niveau suivant ▶')); }
+        return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, '🏆 Niveau réussi !'), h('button.btn.green', { type: 'button', onclick: () => menu(BOSSES.indexOf(b)) }, 'Niveau suivant ▶')); }
       if (vies <= 0) { boss.laugh(); quote.textContent = '« ' + b.lose + ' »';
-        return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, '💀 Perdu'), h('button.btn', { type: 'button', onclick: () => fight(b) }, '🔁 Retenter'), h('button.btn.ghost', { type: 'button', onclick: menu }, 'Niveaux')); }
+        return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, '💀 Perdu'), h('button.btn', { type: 'button', onclick: () => fight(b) }, '🔁 Retenter'), h('button.btn.ghost', { type: 'button', onclick: () => menu(BOSSES.indexOf(b)) }, 'Carte')); }
       const q = pool[k++ % pool.length];
       const order = q.answers.map((a, i) => i).sort(() => Math.random() - .5);
       const btns = order.map((oi, j) => h('button.c' + (j % 4), { type: 'button', onclick: async () => {
