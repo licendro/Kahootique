@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a2f73">
+<title>Kahootique - Fiches de révision</title>
+<link rel="icon" href="/icons/favicon-64.png">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  .fx { max-width: 760px; margin: 0 auto; padding: 1rem 1rem 3rem; display: flex; flex-direction: column; gap: .8rem; }
+  .fx-head { display: flex; justify-content: space-between; align-items: center; }
+  .fx h1 { text-align: center; margin: .2rem 0 0; font-size: clamp(1.6rem, 6vw, 2.3rem); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .fx-sub { text-align: center; margin: 0; opacity: .85; font-weight: 700; }
+  .fx-search { position: sticky; top: .6rem; z-index: 5; }
+  .fx-search input { width: 100%; font-size: 17px; padding: .9rem 1rem .9rem 2.8rem; border-radius: 12px; border: 3px solid transparent; font-weight: 800; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
+  .fx-search input:focus { outline: none; border-color: #ffd23f; }
+  .fx-search span { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.1rem; pointer-events: none; }
+  .fx-chips { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: center; }
+  .fx-chips button { border: 0; border-radius: 999px; padding: .4rem .8rem; font: inherit; font-weight: 800; font-size: .85rem; cursor: pointer; background: rgba(255,255,255,.18); color: #fff; }
+  .fx-chips button.on { background: #fff; color: #1a2f73; }
+  .fx-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .6rem; }
+  .fx-card { background: #fff; color: #222; border-radius: 10px; padding: .8rem .9rem; text-decoration: none; box-shadow: 0 5px 0 rgba(0,0,0,.25); display: flex; flex-direction: column; gap: .3rem; animation: popIn .25s ease-out both; }
+  .fx-card:active { transform: translateY(4px); box-shadow: none; }
+  .fx-code { align-self: flex-start; background: #1a2f73; color: #fff; border-radius: 6px; padding: .1rem .5rem; font-weight: 900; font-size: .8rem; letter-spacing: .04em; }
+  .fx-card b { font-size: 1rem; line-height: 1.25; }
+  .fx-card small { color: #777; font-weight: 700; }
+  .fx-card mark { background: #ffe680; border-radius: 3px; padding: 0 1px; }
+  .fx-empty { text-align: center; font-weight: 800; opacity: .85; }
+  .fx-count { text-align: center; font-size: .85rem; opacity: .8; font-weight: 700; margin: 0; }
+</style>
+</head>
+<body class="theme-gend">
+<div class="bg-shapes"><i></i><i></i></div>
+<main class="fx">
+  <div class="fx-head"><a class="btn ghost small" href="/">← Accueil</a><span></span></div>
+  <h1>📖 Fiches de révision</h1>
+  <p class="fx-sub">Cherche par numéro de cours (ex. FPG01) ou par mot-clé.</p>
+  <label class="fx-search"><span>🔎</span><input id="q" type="search" placeholder="FPG01, menottes, alcool…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher une fiche"></label>
+  <div class="fx-chips" id="chips"></div>
+  <p class="fx-count" id="count"></p>
+  <div class="fx-list" id="list"></div>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/fiches-data.js"></script>
+<script>
+(() => {
+  const F = window.FICHES, list = document.getElementById('list'), q = document.getElementById('q');
+  // texte comparable : minuscules, sans accents ni ponctuation
+  const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  // code comparable : « fpg 1 », « FPG-01 », « fpg01 » → « fpg1 »
+  const code = s => norm(s).replace(/ /g, '').replace(/([a-z])0+(\d)/g, '$1$2');
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let matiere = new URLSearchParams(location.search).get('m') || '';
+  const matieres = [...new Set(F.map(f => f.matiere))];
+  const chips = document.getElementById('chips');
+  const drawChips = () => { chips.innerHTML = ['', ...matieres].map(m => `<button type="button" data-m="${esc(m)}" class="${m === matiere ? 'on' : ''}">${esc(m || 'Toutes')}</button>`).join(''); };
+  chips.onclick = e => { const b = e.target.closest('button'); if (!b) return; matiere = b.dataset.m; drawChips(); draw(); };
+
+  function score(f, words, qc) {
+    const c = code(f.code);
+    let s = 0;
+    if (qc && c === qc) s += 100; else if (qc && c.startsWith(qc)) s += 60;
+    const hay = { titre: norm(f.titre), mots: norm((f.mots || []).join(' ')), mat: norm(f.matiere) };
+    for (const w of words) {
+      if (c.includes(w.replace(/ /g, ''))) s += 25;
+      if (new RegExp('\\b' + w).test(hay.titre)) s += 12; else if (hay.titre.includes(w)) s += 6;
+      if (hay.mots.includes(w)) s += 8;
+      if (hay.mat.includes(w)) s += 4;
+      if (!(c.includes(w) || hay.titre.includes(w) || hay.mots.includes(w) || hay.mat.includes(w))) return 0; // chaque mot doit trouver quelque chose
+    }
+    return s;
+  }
+  const mark = (t, words) => { let h = esc(t); for (const w of words.filter(x => x.length > 1)) h = h.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); return h; };
+  function draw() {
+    const raw = q.value.trim(), words = norm(raw).split(' ').filter(Boolean), qc = code(raw);
+    let res = F.filter(f => !matiere || f.matiere === matiere).map(f => ({ f, s: words.length ? score(f, words, qc) : 1 })).filter(x => x.s > 0);
+    if (words.length) res.sort((a, b) => b.s - a.s);
+    // en tapant sans accents, « menottage » doit trouver « Menottage » : surlignage sans accents
+    const plain = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    list.innerHTML = res.map(({ f }, i) => `<a class="fx-card" href="${esc(f.url)}" style="animation-delay:${Math.min(i, 12) * 30}ms">
+      <span class="fx-code">${esc(f.code)}</span><b>${words.length ? mark(plain(f.titre), words) : esc(f.titre)}</b><small>${esc(f.matiere)}</small></a>`).join('')
+      || `<p class="fx-empty">Aucune fiche pour « ${esc(raw)} ». Essaie un autre mot ou le numéro du cours.</p>`;
+    document.getElementById('count').textContent = `${res.length} fiche${res.length > 1 ? 's' : ''} sur ${F.length}`;
+    // Entrée : ouvre directement le meilleur résultat
+    q.onkeydown = e => { if (e.key === 'Enter' && res[0]) location.href = res[0].f.url; };
+  }
+  q.addEventListener('input', draw);
+  drawChips(); draw();
+})();
+</script>
+</body>
+</html>
