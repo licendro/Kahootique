@@ -729,7 +729,7 @@ function createGame(quiz, settings, hostSocket) {
       introSeconds: clampInt(settings && settings.introSeconds, 0, 10, 4),
       theme: settings && settings.theme === 'classique' ? 'classique' : 'gendarmerie',
       showOnPhone: settings && settings.showOnPhone !== undefined ? !!settings.showOnPhone : true,
-      shuffle: settings && settings.shuffle !== undefined ? !!settings.shuffle : true,
+      shuffle: !!(settings && settings.shuffle), // l'écran animateur l'active par défaut
       limit: clampInt(settings && settings.limit, 0, 500, 0),
       allowProposals: settings && settings.allowProposals !== undefined ? !!settings.allowProposals : true,
       autoNext: !!(settings && settings.autoNext),
