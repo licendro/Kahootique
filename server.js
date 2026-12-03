@@ -351,6 +351,32 @@ app.use((req, res, next) => { if (!req.body || typeof req.body !== 'object') req
 // design « nouveau » : choisi par cookie pour que la page arrive directement avec le bon style
 const designCookie = (req, res, on) => res.setHeader('Set-Cookie', `kq_design=${on ? 'k2' : ''}; Path=/; Max-Age=${on ? 31536000 : 0}; SameSite=Lax${req.secure ? '; Secure' : ''}`);
 app.get(['/nouveau', '/ancien'], (req, res) => { designCookie(req, res, false); res.redirect('/'); });
+// fiches de révision réservées au peloton : code dans le .env (FICHES_CODE), jamais dans le dépôt
+const FICHES_CODE = (process.env.FICHES_CODE || '').trim();
+const fichesToken = () => crypto.createHmac('sha256', 'kq-fiches').update(FICHES_CODE).digest('hex').slice(0, 32);
+const fichesOk = req => !FICHES_CODE || new RegExp('(?:^|;\\s*)kq_fiches=' + fichesToken() + '(?:;|$)').test(req.headers.cookie || '');
+const fichesTries = new Map();
+app.post('/api/fiches/login', (req, res) => {
+  const ip = req.ip, now = Date.now(), t = (fichesTries.get(ip) || []).filter(x => now - x < 15 * 60e3);
+  if (t.length >= 8) return res.status(429).json({ error: 'Trop d\'essais, réessaie dans 15 minutes.' });
+  if (!FICHES_CODE || safeEq(String(req.body.code || '').trim().toLowerCase(), FICHES_CODE.toLowerCase())) {
+    res.setHeader('Set-Cookie', `kq_fiches=${FICHES_CODE ? fichesToken() : ''}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${req.secure ? '; Secure' : ''}`);
+    fichesTries.delete(ip); return res.json({ ok: true });
+  }
+  t.push(now); fichesTries.set(ip, t); res.status(403).json({ error: 'Code incorrect.' });
+});
+app.use(['/cours', '/js/fiches-data.js'], (req, res, next) => {
+  if (fichesOk(req)) return next();
+  if (req.baseUrl === '/js/fiches-data.js') return res.type('js').set('Cache-Control', 'no-store').send('window.FICHES=[];');
+  res.status(401).set('Cache-Control', 'no-store').type('html').send(FICHES_LOCK_PAGE);
+});
+const FICHES_LOCK_PAGE = `<!DOCTYPE html><html lang="fr" class="k2"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kahootique - Fiches réservées</title><link rel="icon" href="/icons/favicon-64.png"><link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/k2.css">
+<style>.lk{max-width:420px;margin:12vh auto 0;padding:1.4rem;text-align:center;display:flex;flex-direction:column;gap:.8rem}.lk input{font-size:18px;padding:.9rem;border-radius:12px;border:0;text-align:center;font-weight:800}.lk p{margin:0;font-weight:700}#e{color:#ffd23f;min-height:1.2em}</style></head>
+<body class="theme-gend"><main class="lk"><a class="btn ghost small" href="/" style="align-self:flex-start">← Accueil</a><div style="font-size:3rem">🔒🐗</div><h1 style="margin:0">Fiches du peloton</h1>
+<p>Les fiches de révision sont réservées. Entre le code d'accès donné par le peloton.</p>
+<form id="f" style="display:flex;flex-direction:column;gap:.6rem"><input id="c" type="password" autocomplete="current-password" placeholder="Code d'accès" required><button class="btn">Entrer</button></form><p id="e"></p></main>
+<script>document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();const r=await fetch('/api/fiches/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:document.getElementById('c').value})});const j=await r.json().catch(()=>({}));if(r.ok)location.reload();else document.getElementById('e').textContent=j.error||'Erreur';};</script></body></html>`;
 const site = createStatic(path.join(__dirname, 'public'), { onPage: req => { monitor.bump('pages'); monitor.visitor(req.ip); } });
 app.use(site.serve);
 
