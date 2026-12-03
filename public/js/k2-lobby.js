@@ -12,6 +12,7 @@
   const hello = () => K.emit(socket, 'lobby:hello', { name: me }).then(r => { if (r && r.id) myId = r.id; });
   socket.on('connect', () => { if (me) hello(); });
   socket.on('lobby:list', l => { list = l; draw(); });
+  addEventListener('kq:profile', e => { me = e.detail.name; hello(); draw(); });
 
   function draw() {
     if (!me) {

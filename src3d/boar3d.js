@@ -100,9 +100,9 @@ export function buildBoar() {
   return root;
 }
 
-function makeScene(canvas, w, h, fov = 32) {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+function makeScene(canvas, w, h, fov = 32, big = false) {
+  const renderer = new WebGLRenderer({ canvas, antialias: !big, alpha: true, powerPreference: big ? 'high-performance' : 'low-power' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, big ? 1.5 : 2));
   renderer.setSize(w, h, false);
   renderer.outputColorSpace = SRGBColorSpace;
   const scene = new Scene();
@@ -144,7 +144,7 @@ function hero(container) {
   const t0 = performance.now();
   const loop = now => {
     requestAnimationFrame(loop);
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden || charging) return;
     const t = (now - t0) / 1000;
     const { body, head, legs } = boar.userData;
     pivot.rotation.y = -1.0 + Math.sin(t * .6) * .3 + spin * Math.PI * 2;
@@ -158,15 +158,20 @@ function hero(container) {
 }
 
 /** Charge : le sanglier traverse l'écran en 3D et fonce dans la case. done() est appelé au moment du choc. */
-let stage = null;
+let stage = null, charging = false;
 function getStage() {
   if (stage) return stage;
   const canvas = document.createElement('canvas');
-  canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:95;pointer-events:none;display:none';
+  canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:95;pointer-events:none;visibility:hidden';
   document.body.append(canvas);
-  const s = makeScene(canvas, innerWidth, innerHeight, 40);
+  const s = makeScene(canvas, innerWidth, innerHeight, 40, true);
   s.canvas = canvas; s.boar = buildBoar(); s.scene.add(s.boar);
   s.camera.position.set(0, 0, 14); s.camera.lookAt(0, 0, 0);
+  // longueur du sanglier de trois quarts : le groin touchera pile le bord de la case
+  s.boar.rotation.set(0, -.45, 0); s.boar.updateMatrixWorld(true);
+  const bb = new Box3().setFromObject(s.boar); s.nose = bb.max.x; s.tail = -bb.min.x;
+  // shaders compilés et première image dessinée à l'avance : plus de saccade au premier clic
+  s.renderer.compile(s.scene, s.camera); s.renderer.render(s.scene, s.camera);
   addEventListener('resize', () => { s.renderer.setSize(innerWidth, innerHeight, false); s.camera.aspect = innerWidth / innerHeight; s.camera.updateProjectionMatrix(); });
   return (stage = s);
 }
@@ -177,30 +182,41 @@ function screenToWorld(s, x, y) {
 }
 function charge(rect, done) {
   const s = getStage(), { boar, renderer, scene, camera, canvas } = s;
-  const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-  const fromLeft = cx > innerWidth / 2;
-  const target = screenToWorld(s, fromLeft ? rect.left : rect.right, cy);
-  const edge = screenToWorld(s, fromLeft ? -80 : innerWidth + 80, cy);
+  const cy = rect.top + rect.height / 2;
+  const fromLeft = rect.left + rect.width / 2 > innerWidth / 2; // il arrive du côté où il y a le plus de place
   const dir = fromLeft ? 1 : -1;
-  const scale = Math.max(.55, Math.min(1, innerWidth / 900 + .45));
+  const edge = screenToWorld(s, fromLeft ? rect.left : rect.right, cy); // bord de la case visé
+  const scale = Math.max(.55, Math.min(.95, innerWidth / 900 + .4));
   boar.scale.setScalar(scale);
-  boar.rotation.set(0, fromLeft ? -.45 : Math.PI + .45, 0); // de trois quarts, face caméra
-  canvas.style.display = 'block';
-  const DUR = 560, BACK = 300, t0 = performance.now();
-  let hit = false;
+  boar.rotation.set(0, fromLeft ? -.45 : Math.PI + .45, 0);
+  const nose = s.nose * scale, tail = s.tail * scale;
+  const yBase = edge.y - 1.3 * scale;
+  const xHit = edge.x - dir * (nose - .12 * scale); // le groin s'enfonce un peu dans la case
+  const xStart = screenToWorld(s, fromLeft ? 0 : innerWidth, cy).x - dir * (nose + .4);
+  charging = true; canvas.style.opacity = '1'; canvas.style.visibility = 'visible';
+  const RUN = 460, HIT = 90, BACK = 380;
+  let t0 = 0, hit = false;
   const loop = now => {
+    if (!t0) t0 = now; // le temps part de la première image affichée : pas de saut au départ
     const e = now - t0;
-    if (e < DUR) {
-      const k = e / DUR, ease = k * k * (1.6 - .6 * k);
-      boar.position.set(edge.x + (target.x - edge.x - dir * 1.9 * scale) * ease, target.y - 1.25 * scale, 0);
-      animateRun(boar, e / 1000);
-    } else {
+    if (e < RUN) {
+      const k = e / RUN, ease = k * k * (.4 + .6 * k); // il accélère jusqu'au choc
+      boar.position.set(xStart + (xHit - xStart) * ease, yBase, 0);
+      animateRun(boar, e / 1000, 26);
+    } else if (e < RUN + HIT) {
       if (!hit) { hit = true; done(); }
-      const k = Math.min(1, (e - DUR) / BACK);
-      boar.position.x = target.x - dir * (1.9 + k * 1.2) * scale;
-      boar.position.y = target.y - 1.25 * scale + Math.sin(k * Math.PI) * .9 * scale;
-      boar.rotation.z = dir * k * .35;
-      if (k >= 1) { renderer.render(scene, camera); canvas.style.display = 'none'; boar.rotation.z = 0; return; }
+      // impact : il s'écrase contre la case
+      const k = Math.sin((e - RUN) / HIT * Math.PI);
+      boar.position.set(xHit, yBase, 0);
+      boar.scale.set(scale * (1 - k * .12), scale * (1 + k * .07), scale);
+    } else {
+      // rebond en arrière, sonné, puis il s'efface
+      const k = Math.min(1, (e - RUN - HIT) / BACK);
+      boar.scale.setScalar(scale);
+      boar.position.set(xHit - dir * k * 1.6 * scale, yBase + Math.sin(k * Math.PI) * .8 * scale, 0);
+      boar.rotation.z = dir * Math.sin(k * Math.PI) * .3;
+      if (k > .6) canvas.style.opacity = String(1 - (k - .6) / .4);
+      if (k >= 1) { canvas.style.visibility = 'hidden'; boar.rotation.z = 0; charging = false; return; }
     }
     renderer.render(scene, camera);
     requestAnimationFrame(loop);

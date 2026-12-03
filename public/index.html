@@ -46,6 +46,7 @@
 <script src="/js/common.js"></script>
 <script src="/js/fun.js"></script>
 <script src="/js/k2-home.js"></script>
+<script src="/js/k2-profile.js"></script>
 <script>
 K.spider();
 /* cases scotchées : on ajoute les bouts de scotch, et au clic la case tombe avant d'ouvrir le menu */
@@ -124,6 +125,7 @@ K.spider();
     $('#step-name').classList.remove('hidden');
     $('#go').textContent = K.t('go');
     $('#name').value = store.get('lastName', '');
+    avatar = store.get('lastAvatar', null);
     drawAvatar();
     setTimeout(() => $('#name').focus(), 50);
   }

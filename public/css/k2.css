@@ -198,3 +198,11 @@ html.k2 .k2-lights { z-index: 1; height: 22px; }
 html.k2 .k2-lights i { width: 8px; height: 12px; margin-top: 4px; }
 html.k2 .k2-lights i:nth-child(odd) { margin-top: 7px; }
 html.k2 body { padding-top: 18px; }
+/* profil : pastille en haut à droite + fenêtre pseudo/photo */
+html.k2 .k2-me { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 26px); right: 10px; z-index: 60; display: flex; align-items: center; gap: .35rem; max-width: 46vw; padding: .2rem .55rem .2rem .2rem; border: 0; border-radius: 999px; background: rgba(255,255,255,.95); color: #173d22; font: inherit; font-weight: 800; font-size: .85rem; box-shadow: 0 3px 0 rgba(0,0,0,.25); cursor: pointer; }
+html.k2 .k2-me span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.k2 .k2-me small { opacity: .6; }
+html.k2 .k2-profile .card { gap: .6rem; }
+html.k2 .k2-profile input.input { text-align: center; font-size: 18px; font-weight: 800; }
+html.k2 .k2-pfp { display: flex; justify-content: center; }
+html.k2 .k2-pfp .avatar { box-shadow: 0 0 0 4px #fff, 0 0 0 7px #1f8a3a; }
