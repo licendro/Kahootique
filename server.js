@@ -347,6 +347,33 @@ app.disable('x-powered-by');
 app.disable('etag');
 app.use(securityHeaders);
 app.use(express.json({ limit: '300kb' }));
+// mot de passe d'accès à tout le site : SITE_CODE dans le .env (jamais dans le dépôt). Vide = site ouvert.
+const SITE_CODE = (process.env.SITE_CODE || '').trim();
+const siteToken = () => crypto.createHmac('sha256', 'kq-site').update(SITE_CODE.toLowerCase()).digest('hex').slice(0, 32);
+const siteOk = cookie => !SITE_CODE || new RegExp('(?:^|;\\s*)kq_site=' + siteToken() + '(?:;|$)').test(cookie || '');
+const SITE_FREE = /^\/(css|fonts|icons)\/|^\/(robots\.txt|manifest\.webmanifest|favicon\.ico)$|^\/api\/(health|site\/login)$/;
+const siteTries = new Map();
+app.post('/api/site/login', (req, res) => {
+  const ip = req.ip, now = Date.now(), t = (siteTries.get(ip) || []).filter(x => now - x < 15 * 60e3);
+  if (t.length >= 10) return res.status(429).json({ error: 'Trop d\'essais, réessaie dans 15 minutes.' });
+  if (!SITE_CODE || safeEq(String(req.body.code || '').trim().toLowerCase(), SITE_CODE.toLowerCase())) {
+    res.setHeader('Set-Cookie', `kq_site=${SITE_CODE ? siteToken() : ''}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${req.secure ? '; Secure' : ''}`);
+    siteTries.delete(ip); return res.json({ ok: true });
+  }
+  t.push(now); siteTries.set(ip, t); res.status(403).json({ error: 'Mot de passe incorrect.' });
+});
+app.use((req, res, next) => {
+  if (siteOk(req.headers.cookie) || SITE_FREE.test(req.path)) return next();
+  if (req.path.startsWith('/api/') || req.path.startsWith('/socket.io')) return res.status(401).json({ error: 'Mot de passe du site requis' });
+  if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(401).end();
+  res.status(401).set('Cache-Control', 'no-store').type('html').send(SITE_LOCK_PAGE);
+});
+const SITE_LOCK_PAGE = `<!DOCTYPE html><html lang="fr" class="k2"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f6b34"><title>Kahootique</title><link rel="icon" href="/icons/favicon-64.png"><link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/k2.css">
+<style>.lk{max-width:420px;margin:14vh auto 0;padding:1.4rem;text-align:center;display:flex;flex-direction:column;gap:.8rem}.lk input{font-size:18px;padding:.9rem;border-radius:12px;border:0;text-align:center;font-weight:800}.lk p{margin:0;font-weight:700}#e{color:#ffd23f;min-height:1.2em}</style></head>
+<body class="theme-gend"><main class="lk"><div style="font-size:3.4rem">🐗</div><h1 style="margin:0">Kahootique</h1><p>Site réservé au peloton. Entre le mot de passe.</p>
+<form id="f" style="display:flex;flex-direction:column;gap:.6rem"><input id="c" type="password" autocomplete="current-password" placeholder="Mot de passe" required autofocus><button class="btn">Entrer</button></form><p id="e"></p></main>
+<script>document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();const r=await fetch('/api/site/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:document.getElementById('c').value})});const j=await r.json().catch(()=>({}));if(r.ok)location.reload();else document.getElementById('e').textContent=j.error||'Erreur';};</script></body></html>`;
 app.use((req, res, next) => { if (!req.body || typeof req.body !== 'object') req.body = {}; next(); });
 // design « nouveau » : choisi par cookie pour que la page arrive directement avec le bon style
 const designCookie = (req, res, on) => res.setHeader('Set-Cookie', `kq_design=${on ? 'k2' : ''}; Path=/; Max-Age=${on ? 31536000 : 0}; SameSite=Lax${req.secure ? '; Secure' : ''}`);
@@ -686,7 +713,8 @@ app.use((err, req, res, next) => { void next; res.status(err.status || 500).json
 /* Parties                                                             */
 /* ------------------------------------------------------------------ */
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: false }, maxHttpBufferSize: 1e5, pingInterval: 10000, pingTimeout: 8000 });
+const io = new Server(server, { cors: { origin: false }, maxHttpBufferSize: 1e5, pingInterval: 10000, pingTimeout: 8000,
+  allowRequest: (req, cb) => cb(null, siteOk(req.headers.cookie)) });
 const games = new Map(); // pin -> game
 
 function newPin() {
