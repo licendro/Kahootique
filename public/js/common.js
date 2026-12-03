@@ -1,20 +1,25 @@
 /* Kahootique - outils partagés */
-/* Nouveau design en aperçu : /nouveau l'active sur l'appareil, /ancien revient en arrière */
+/* Nouveau design : choisi avec /nouveau (retour : /ancien). Le serveur l'applique directement grâce au cookie kq_design. */
 (function () {
   try {
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name="kq-build"]'), v = meta ? '?v=' + meta.content : '';
     const q = new URLSearchParams(location.search).get('design');
     if (q === 'nouveau') localStorage.setItem('kq:design', 'k2');
-    if (q === 'ancien') localStorage.removeItem('kq:design');
-    if (localStorage.getItem('kq:design') === 'k2') {
-      document.documentElement.classList.add('k2');
-      if (sessionStorage.getItem('k2drop')) { sessionStorage.removeItem('k2drop'); document.documentElement.classList.add('k2-drop'); }
-      document.write('<link rel="stylesheet" href="/css/k2.css">');
+    if (q === 'ancien') { localStorage.removeItem('kq:design'); document.cookie = 'kq_design=; Path=/; Max-Age=0; SameSite=Lax'; }
+    if (root.classList.contains('k2')) localStorage.setItem('kq:design', 'k2');
+    const k2 = localStorage.getItem('kq:design') === 'k2';
+    // anciens téléphones (réglage gardé seulement dans le téléphone) : on pose le cookie pour les prochaines pages
+    if (k2 && !/(?:^|;\s*)kq_design=k2/.test(document.cookie)) document.cookie = 'kq_design=k2; Path=/; Max-Age=31536000; SameSite=Lax';
+    if (k2 && !root.classList.contains('k2')) { root.classList.add('k2'); document.write(`<link rel="stylesheet" href="/css/k2.css${v}">`); }
+    if (k2) {
+      if (sessionStorage.getItem('k2drop')) { sessionStorage.removeItem('k2drop'); root.classList.add('k2-drop'); }
       // ambiance hiver sur tout le site : neige, guirlande ; pas de screamer
       document.addEventListener('DOMContentLoaded', () => {
         if (window.K) K.maybeScare = () => false;
-        // précharge le sanglier 3D (mis en cache sur le téléphone par le service worker)
+        // précharge le sanglier 3D (gardé en cache sur le téléphone par le service worker)
         if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-        if (!window.Boar3D && !document.getElementById('boar3d')) { const sc = document.createElement('script'); sc.id = 'boar3d'; sc.src = '/js/boar3d.min.js'; sc.async = true; document.head.append(sc); }
+        if (!window.Boar3D && !document.getElementById('boar3d')) { const sc = document.createElement('script'); sc.id = 'boar3d'; sc.src = '/js/boar3d.min.js' + v; sc.async = true; document.head.append(sc); }
         const snow = document.createElement('div'); snow.className = 'k2-snow'; snow.setAttribute('aria-hidden', 'true');
         let h = '';
         for (let i = 0; i < 34; i++) h += `<i style="left:${Math.random() * 100}%;--s:${3 + Math.random() * 6}px;--d:${7 + Math.random() * 9}s;animation-delay:-${Math.random() * 16}s;--x:${(Math.random() - .5) * 80}px"></i>`;
@@ -25,6 +30,59 @@
       });
     }
   } catch {}
+})();
+/* En direct : nouvelle version du site, annonces de l'animateur, redémarrage du serveur */
+(function () {
+  const meta = document.querySelector('meta[name="kq-build"]');
+  const BUILD = meta ? meta.content : '';
+  let updateShown = false, waiting = false;
+  const el = (cls, html) => { const d = document.createElement('div'); d.className = 'kq-bar ' + cls; d.innerHTML = html; document.body.append(d); return d; };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function newVersion() {
+    if (updateShown) return;
+    updateShown = true;
+    if (document.hidden) return location.reload(); // personne ne regarde : on recharge directement
+    const b = el('kq-update', '🆕 Le site a été mis à jour <button type="button">Recharger</button>');
+    b.querySelector('button').onclick = () => location.reload();
+  }
+  function annonce(a) {
+    const old = document.querySelector('.kq-annonce');
+    if (!a) { if (old) old.remove(); return; }
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem('kq:annonces') || '[]'); } catch {}
+    if (seen.includes(a.id) || (old && old.dataset.id === a.id)) return;
+    if (old) old.remove();
+    const b = el('kq-annonce', `📣 <span>${esc(a.text)}</span><button type="button" aria-label="Fermer">✕</button>`);
+    b.dataset.id = a.id;
+    b.querySelector('button').onclick = () => { b.remove(); try { localStorage.setItem('kq:annonces', JSON.stringify([...seen, a.id].slice(-30))); } catch {} };
+    if (window.K && K.beep) { K.beep(660, .1, 'triangle', .05); setTimeout(() => K.beep(990, .14, 'triangle', .05), 120); }
+  }
+  async function check() {
+    try {
+      const r = await fetch('/api/live', { cache: 'no-store' });
+      if (!r.ok) return false;
+      const j = await r.json();
+      if (BUILD && j.build && j.build !== BUILD) newVersion();
+      annonce(j.annonce);
+      return true;
+    } catch { return false; }
+  }
+  // le serveur va redémarrer (mise à jour) : on attend son retour puis on recharge tout seul
+  function waitRestart() {
+    if (waiting) return;
+    waiting = true;
+    el('kq-restart', '<b>🔄 Mise à jour du site…</b><span>La page se recharge toute seule dans quelques secondes.</span>');
+    setTimeout(() => { const t = setInterval(async () => { if (await check() || updateShown) { clearInterval(t); location.reload(); } }, 1500); }, 1500);
+  }
+  if (window.io) {
+    const orig = window.io;
+    const wrapped = function (...a) { const s = orig.apply(this, a); s.on('server:restart', waitRestart); s.on('annonce', annonce); return s; };
+    Object.assign(wrapped, orig);
+    window.io = wrapped;
+  }
+  setTimeout(check, 2500);
+  setInterval(() => { if (!document.hidden) check(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
 })();
 (function () {
   const SHAPES = [

@@ -11,6 +11,11 @@ const http = require('http');
 const express = require('express');
 const { Server } = require('socket.io');
 const QRCode = require('qrcode');
+const { createStatic } = require('./lib/static');
+const { securityHeaders } = require('./lib/security');
+const { writeAtomic, writeAtomicSync, createBackups } = require('./lib/store');
+const { createMonitor } = require('./lib/monitor');
+const { createUpdater } = require('./lib/update');
 
 const PORT = parseInt(process.env.PORT || '3020', 10);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
@@ -23,6 +28,11 @@ const MAX_PLAYERS = parseInt(process.env.MAX_PLAYERS || '200', 10);
 const REMOTE_CODE = process.env.REMOTE_CODE || '';   // code secret de la télécommande (téléphone de l'animateur)
 const MUSIC_URL = process.env.MUSIC_URL || '';       // musique d'attente par défaut (lien YouTube ou .mp3)
 const EXPL_FILE = path.join(DATA_DIR, 'explanations.json');
+fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+const monitor = createMonitor(DATA_DIR);
+const STARTED = Date.now();
+/** Comparaison de secrets sans fuite par le temps de réponse */
+const safeEq = (a, b) => { const x = crypto.createHash('sha256').update(String(a)).digest(), y = crypto.createHash('sha256').update(String(b)).digest(); return crypto.timingSafeEqual(x, y) && String(a) === String(b); };
 
 const LIMITS = { title: 80, question: 160, answer: 75, name: 16, questions: 100 };
 const TIMES = [5, 10, 20, 30, 45, 60, 90, 120, 240];
@@ -97,8 +107,17 @@ function loadQuizzes() {
     fs.mkdirSync(DATA_DIR, { recursive: true });
     if (fs.existsSync(QUIZ_FILE)) quizzes = JSON.parse(fs.readFileSync(QUIZ_FILE, 'utf8')) || {};
   } catch (e) {
-    console.error('[quiz] lecture impossible, on repart à vide :', e.message);
-    quizzes = {};
+    // jamais repartir à vide en écrasant le fichier : on le met de côté et on restaure la dernière sauvegarde
+    const bad = `${QUIZ_FILE}.illisible-${Date.now()}`;
+    try { fs.renameSync(QUIZ_FILE, bad); } catch {}
+    // 1) la copie de secours écrite à chaque enregistrement, 2) sinon la dernière sauvegarde du jour
+    let from = null;
+    try { quizzes = JSON.parse(fs.readFileSync(QUIZ_FILE + '.bak', 'utf8')); from = 'quizzes.json.bak'; } catch {
+      const b = backups.latest();
+      quizzes = b ? b.data.quizzes : {};
+      from = b ? b.name : null;
+    }
+    console.error(`[quiz] quizzes.json illisible (${e.message}) : mis de côté sous ${path.basename(bad)}, ${from ? 'restauré depuis ' + from : 'aucune sauvegarde disponible'}`);
   }
   if (!Object.keys(quizzes).length) seedDemo();
   if (quizzes.demo && /[\u2013\u2014]/.test(quizzes.demo.title)) { quizzes.demo.title = quizzes.demo.title.replace(/\s*[\u2013\u2014]\s*/g, ' - '); saveQuizzes(); }
@@ -130,19 +149,15 @@ function saveQuizzes() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
     saveTimer = null;
-    const tmp = QUIZ_FILE + '.tmp';
-    try {
-      await fs.promises.writeFile(tmp, JSON.stringify(quizzes));
-      await fs.promises.rename(tmp, QUIZ_FILE);
-    } catch (e) { console.error('[quiz] sauvegarde impossible :', e.message); }
+    try { const data = JSON.stringify(quizzes); await writeAtomic(QUIZ_FILE, data); await writeAtomic(QUIZ_FILE + '.bak', data); } catch (e) { console.error('[quiz] sauvegarde impossible :', e.message); }
   }, 300);
 }
 function flushQuizzes() {
   if (!saveTimer) return;
   clearTimeout(saveTimer); saveTimer = null;
-  try { fs.writeFileSync(QUIZ_FILE + '.tmp', JSON.stringify(quizzes)); fs.renameSync(QUIZ_FILE + '.tmp', QUIZ_FILE); } catch {}
+  try { const data = JSON.stringify(quizzes); writeAtomicSync(QUIZ_FILE, data); writeAtomicSync(QUIZ_FILE + '.bak', data); } catch (e) { console.error('[quiz] sauvegarde impossible :', e.message); }
 }
-for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => { flushQuizzes(); process.exit(0); });
+const backups = createBackups(DATA_DIR, () => ({ quizzes, explanations: explCache }));
 function seedDemo() {
   const id = 'demo';
   quizzes[id] = {
@@ -259,8 +274,9 @@ const explKey = q => crypto.createHash('sha1').update(q.text + '|' + q.answers.f
 let explSaveTimer = null;
 function saveExpl() {
   clearTimeout(explSaveTimer);
-  explSaveTimer = setTimeout(() => fs.promises.writeFile(EXPL_FILE, JSON.stringify(explCache)).catch(() => {}), 500);
+  explSaveTimer = setTimeout(() => { explSaveTimer = null; writeAtomic(EXPL_FILE, JSON.stringify(explCache)).catch(e => console.error('[expl]', e.message)); }, 500);
 }
+function flushExpl() { if (!explSaveTimer) return; clearTimeout(explSaveTimer); explSaveTimer = null; try { writeAtomicSync(EXPL_FILE, JSON.stringify(explCache)); } catch {} }
 async function explain(q) {
   if (q.explanation) return { text: q.explanation, ai: false };
   const k = explKey(q);
@@ -308,12 +324,12 @@ function aiRateOk(ip) {
   if (aiDay.d !== today) aiDay = { d: today, n: 0 };
   if (aiDay.n >= AI_DAILY) return false;
   if (!hit(aiHits, ipKey(ip), 20, 600000)) return false;
-  aiDay.n++; return true;
+  aiDay.n++; monitor.bump('ia'); return true;
 }
-const quizHits = new Map();
+const quizHits = new Map(), keyFails = new Map(), adminHits = new Map();
 setInterval(() => {
   const t = Date.now();
-  for (const m of [aiHits, quizHits]) for (const [k, a] of m) if (!a.some(x => t - x < 3600000)) m.delete(k);
+  for (const m of [aiHits, quizHits, keyFails, adminHits, boarHits]) for (const [k, a] of m) if (!a.some(x => t - x < 3600000)) m.delete(k);
 }, 600000).unref();
 
 /* ------------------------------------------------------------------ */
@@ -322,9 +338,16 @@ setInterval(() => {
 const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
+app.disable('etag');
+app.use(securityHeaders);
 app.use(express.json({ limit: '300kb' }));
 app.use((req, res, next) => { if (!req.body || typeof req.body !== 'object') req.body = {}; next(); });
-app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
+// design « nouveau » : choisi par cookie pour que la page arrive directement avec le bon style
+const designCookie = (req, res, on) => res.setHeader('Set-Cookie', `kq_design=${on ? 'k2' : ''}; Path=/; Max-Age=${on ? 31536000 : 0}; SameSite=Lax${req.secure ? '; Secure' : ''}`);
+app.get('/nouveau', (req, res) => { designCookie(req, res, true); res.redirect('/?design=nouveau'); });
+app.get('/ancien', (req, res) => { designCookie(req, res, false); res.redirect('/?design=ancien'); });
+const site = createStatic(path.join(__dirname, 'public'), { onPage: req => { monitor.bump('pages'); monitor.visitor(req.ip); } });
+app.use(site.serve);
 
 const dropped = (body, clean) => Math.max(0, Math.min(LIMITS.questions, Array.isArray(body.questions) ? body.questions.length : 0) - clean.questions.length);
 const wrap = fn => (req, res) => Promise.resolve(fn(req, res)).catch(e => {
@@ -332,12 +355,15 @@ const wrap = fn => (req, res) => Promise.resolve(fn(req, res)).catch(e => {
   res.status(e.status || 500).json({ error: e.status ? e.message : 'Erreur serveur' });
 });
 const canEdit = (q, req) => {
-  const key = req.get('x-edit-key') || (req.body && req.body.editKey) || '';
-  return (key && key === q.editKey) || (ADMIN_CODE && key === ADMIN_CODE);
+  const key = String(req.get('x-edit-key') || (req.body && req.body.editKey) || '');
+  if (!key) return false;
+  const ip = ipKey(req.ip), fails = (keyFails.get(ip) || []).filter(t => Date.now() - t < 900000);
+  if (fails.length >= 20) return false; // trop d'essais ratés : on bloque 15 min
+  const ok = (q.editKey && safeEq(key, q.editKey)) || (ADMIN_CODE && safeEq(key, ADMIN_CODE));
+  if (!ok) { fails.push(Date.now()); keyFails.set(ip, fails); }
+  return !!ok;
 };
 
-app.get('/nouveau', (req, res) => res.redirect('/?design=nouveau'));
-app.get('/ancien', (req, res) => res.redirect('/?design=ancien'));
 /* ---------- Le sanglier du P3 : petit assistant IA de l'accueil ---------- */
 const BOAR_SYSTEM = `Tu es « le Sanglier », la mascotte du peloton P3 (CI4, école de gendarmerie de Chaumont) sur le site de révision Kahootique.
 Personnalité : un sanglier costaud, viril, bourru mais bienveillant, un brin d'humour (grognements « groin », métaphores de forêt), jamais vulgaire. Ambiance hiver et Noël en ce moment.
@@ -353,12 +379,15 @@ app.post('/api/boar', wrap(async (req, res) => {
   if (!hit(boarHits, ipKey(req.ip), 15, 600000) || !aiRateOk(req.ip)) return res.json({ reply: 'Groin... j\'ai trop parlé, je souffle un peu. Reviens dans quelques minutes !' });
   const hist = (Array.isArray(b.history) ? b.history : []).slice(-6)
     .map(h => (h && h.from === 'me' ? 'Élève : ' : 'Sanglier : ') + String(h && h.text || '').slice(0, 400)).join('\n');
-  const text = await askClaude(BOAR_SYSTEM, (hist ? 'Conversation jusqu\'ici :\n' + hist + '\n\n' : '') + 'Élève : ' + msg + '\nSanglier :', 300);
+  const text = await askClaude(BOAR_SYSTEM, (hist ? 'Conversation jusqu\'ici :\n' + hist + '\n\n' : '') + 'Élève : ' + msg + '\nSanglier :', 450);
   const reply = String(text || '').trim().slice(0, 700);
   if (!reply) console.error('[boar] réponse IA vide');
   res.json({ reply: reply || 'Groin… ma réponse s\'est perdue dans la forêt. Repose ta question ?' });
 }));
-app.get('/api/health', (req, res) => res.json({ ok: true, ai: !!AI_KEY, games: games.size }));
+app.get('/api/health', (req, res) => res.json({ ok: true, ai: !!AI_KEY, games: games.size, busy: isBusy(), build: site.build, uptime: Math.round((Date.now() - STARTED) / 1000) }));
+// petit point de contact des pages : version du site (pour proposer de recharger) + annonce en cours
+let annonce = null;
+app.get('/api/live', (req, res) => { if (annonce && annonce.until < Date.now()) annonce = null; res.json({ build: site.build, annonce }); });
 app.get('/api/config', (req, res) => res.json({ ai: !!AI_KEY, remote: !!REMOTE_CODE, musicUrl: MUSIC_URL, times: TIMES, limits: LIMITS, publicUrl: (process.env.PUBLIC_URL || '').replace(/\/$/, ''), practiceOpen: process.env.PRATIQUE_OUVERTE === '1' }));
 
 app.get('/api/quizzes', (req, res) => {
@@ -487,6 +516,88 @@ app.get('/api/qr.svg', wrap(async (req, res) => {
   res.type('image/svg+xml').set('Cache-Control', 'public, max-age=3600').send(svg);
 }));
 
+/* ------------------------------------------------------------------ */
+/* Administration (/admin) : accès avec ADMIN_CODE (.env)              */
+const adminTokens = new Map();
+const adminOk = req => {
+  const t = String(req.get('x-admin-token') || ''), exp = t && adminTokens.get(t);
+  if (exp && exp > Date.now()) return true;
+  if (exp) adminTokens.delete(t);
+  return false;
+};
+const admin = fn => wrap(async (req, res) => (adminOk(req) ? fn(req, res) : res.status(401).json({ error: 'Session admin expirée : reconnecte-toi.' })));
+app.post('/api/admin/login', (req, res) => {
+  if (!ADMIN_CODE || ADMIN_CODE.length < 6) return res.status(503).json({ error: 'Ajoute ADMIN_CODE=… (6 caractères minimum) dans le .env, puis redémarre.' });
+  if (!hit(adminHits, ipKey(req.ip), 5, 900000)) return res.status(429).json({ error: 'Trop d\'essais : réessaie dans 15 minutes.' });
+  if (!safeEq(String(req.body.code || ''), ADMIN_CODE)) { console.error(`[admin] code incorrect (${ipKey(req.ip)})`); return res.status(403).json({ error: 'Code incorrect' }); }
+  const token = rid(24);
+  adminTokens.set(token, Date.now() + 12 * 3600000);
+  res.json({ token });
+});
+app.get('/api/admin/status', admin(async (req, res) => {
+  const os = require('os'), mem = process.memoryUsage(), sockets = [...io.sockets.sockets.values()];
+  const userQuizzes = Object.values(quizzes).filter(q => !q.seed).length;
+  res.json({
+    build: site.build, version: await updater.current().catch(() => null), started: STARTED, now: Date.now(),
+    mem: { rss: mem.rss, heap: mem.heapUsed }, sys: { free: os.freemem(), total: os.totalmem(), load: os.loadavg()[0], cpus: os.cpus().length },
+    online: sockets.length, lobby: sockets.filter(x => x.data.lobby).map(x => ({ name: x.data.lobby.name, busy: !!x.data.duel })),
+    games: [...games.values()].map(g => ({ pin: g.pin, title: g.title, players: g.players.size, online: [...g.players.values()].filter(p => p.socketId).length, phase: g.phase, q: g.qIndex + 1, n: g.questions.length, host: !!g.hostSocketId, idle: Date.now() - g.lastActivity })),
+    duels: [...duels.values()].map(d => ({ players: d.p.map(x => `${x.name} (${x.score})`), title: d.title, q: d.i + 1, n: d.qs.length })),
+    ai: { enabled: !!AI_KEY, model: AI_MODEL, today: aiDay.d === new Date().toISOString().slice(0, 10) ? aiDay.n : 0, max: AI_DAILY },
+    quizzes: { total: Object.keys(quizzes).length, user: userQuizzes },
+    stats: monitor.last(14), errors: monitor.errors.slice(-25).reverse(), backups: backups.list().slice(0, 20),
+    update: updater.status(), autoMaj: AUTO_MAJ, annonce, busy: isBusy(), practiceOpen: process.env.PRATIQUE_OUVERTE === '1',
+  });
+}));
+app.post('/api/admin/backup', admin(async (req, res) => res.json({ name: backups.make('manuelle') })));
+app.get('/api/admin/backup/:name', admin(async (req, res) => {
+  const f = backups.file(req.params.name);
+  if (!f) return res.status(404).json({ error: 'Sauvegarde introuvable' });
+  res.download(f);
+}));
+app.post('/api/admin/restore', admin(async (req, res) => {
+  const data = backups.read(String(req.body.name || ''));
+  if (!data || typeof data.quizzes !== 'object') return res.status(400).json({ error: 'Sauvegarde vide ou abîmée' });
+  backups.make('restau');
+  for (const k of Object.keys(quizzes)) delete quizzes[k];
+  Object.assign(quizzes, data.quizzes);
+  if (data.explanations && typeof data.explanations === 'object') Object.assign(explCache, data.explanations);
+  loadSeeds(); saveQuizzes(); saveExpl();
+  console.log(`[admin] quiz restaurés depuis ${req.body.name}`);
+  res.json({ ok: true, quizzes: Object.keys(quizzes).length });
+}));
+app.post('/api/admin/annonce', admin(async (req, res) => {
+  const text = str(req.body.text, 200);
+  if (!text) { annonce = null; io.emit('annonce', null); return res.json({ ok: true }); }
+  annonce = { id: rid(6), text, until: Date.now() + clampInt(req.body.minutes, 1, 1440, 60) * 60000 };
+  io.emit('annonce', annonce);
+  res.json({ ok: true, annonce });
+}));
+app.post('/api/admin/update/check', admin(async (req, res) => res.json(await updater.check())));
+app.post('/api/admin/update/apply', admin(async (req, res) => res.json(await updater.apply({ force: !!req.body.force }))));
+app.post('/api/admin/restart', admin(async (req, res) => {
+  if (process.env.pm_id === undefined) return res.status(400).json({ error: 'Le serveur ne tourne pas sous pm2 : redémarre-le à la main.' });
+  if (!req.body.force && isBusy()) return res.status(409).json({ error: 'Une partie ou un duel est en cours.' });
+  res.json({ ok: true });
+  setTimeout(() => shutdown('redémarrage').finally(() => process.exit(0)), 300);
+}));
+app.post('/api/admin/games/:pin/close', admin(async (req, res) => {
+  const g = games.get(String(req.params.pin));
+  if (!g) return res.status(404).json({ error: 'Partie introuvable' });
+  closeGame(g, 'Partie fermée par l\'animateur du site');
+  res.json({ ok: true });
+}));
+app.get('/api/admin/quizzes', admin(async (req, res) => res.json(Object.values(quizzes).sort((a, b) => b.updatedAt - a.updatedAt)
+  .map(q => ({ ...quizSummary(q), seed: !!q.seed, createdAt: q.createdAt })))));
+app.delete('/api/admin/quizzes/:id', admin(async (req, res) => {
+  const q = Object.hasOwn(quizzes, req.params.id) && quizzes[req.params.id];
+  if (!q) return res.status(404).json({ error: 'Quiz introuvable' });
+  if (q.seed) return res.status(400).json({ error: 'Quiz fourni avec le site : il reviendrait au prochain démarrage.' });
+  backups.make('suppr');
+  delete quizzes[q.id]; saveQuizzes();
+  res.json({ ok: true });
+}));
+
 app.use((err, req, res, next) => { void next; res.status(err.status || 500).json({ error: err.status ? 'Requête invalide' : 'Erreur serveur' }); });
 
 /* ------------------------------------------------------------------ */
@@ -505,6 +616,7 @@ function newPin() {
 }
 
 function createGame(quiz, settings, hostSocket) {
+  monitor.bump('parties');
   const pin = newPin();
   const game = {
     pin,
@@ -903,6 +1015,7 @@ function startDuel(inv, a, b) {
   const d = { id: inv.id, title: q.title, qs: pool.slice(0, DUEL_Q), i: -1, phase: 'start',
     p: [a, b].map(s => ({ sid: s.id, name: s.data.lobby.name, score: 0, pick: null, ms: 0 })) };
   duels.set(d.id, d);
+  monitor.bump('duels');
   for (const s of [a, b]) { s.data.duel = d.id; s.join('duel:' + d.id); }
   io.to('duel:' + d.id).emit('duel:start', { id: d.id, title: d.title, n: d.qs.length, players: d.p.map(x => x.name) });
   lobbyBroadcast();
@@ -946,6 +1059,7 @@ function duelForfeit(socket) {
 
 io.on('connection', socket => {
   socket.data = {};
+  monitor.peak('pic', io.engine.clientsCount);
   // protège tous les gestionnaires : une donnée bizarre ne doit jamais faire tomber le serveur
   const _on = socket.on.bind(socket);
   socket.on = (ev, fn) => _on(ev, (...args) => {
@@ -1362,8 +1476,34 @@ setInterval(() => {
 
 process.on('uncaughtException', e => console.error('[uncaught]', e));
 process.on('unhandledRejection', e => console.error('[unhandled]', e));
+
+/** Partie en cours (joueurs actifs depuis moins de 15 min) ou duel : on ne redémarre pas sous leurs pieds */
+function isBusy() {
+  const t = Date.now();
+  return duels.size > 0 || [...games.values()].some(g => g.players.size > 0 && t - g.lastActivity < 15 * 60000);
+}
+/** Arrêt propre : prévient les pages ouvertes (elles se rechargent seules au retour du serveur), écrit tout sur disque */
+let stopping = false;
+function shutdown(reason = 'arrêt') {
+  if (stopping) return Promise.resolve();
+  stopping = true;
+  try { io.emit('server:restart', { reason }); } catch {}
+  flushQuizzes(); flushExpl(); monitor.flush();
+  return new Promise(r => setTimeout(r, 300));
+}
+for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => shutdown(sig).finally(() => process.exit(0)));
+
+const AUTO_MAJ = process.env.AUTO_MAJ === '1';
+const updater = createUpdater({ root: __dirname, isBusy, beforeRestart: shutdown, backup: backups });
 loadQuizzes();
 if (require.main === module) {
-  server.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`Kahootique prêt sur http://localhost:${PORT} (IA ${AI_KEY ? 'activée' : 'désactivée'})`));
+  const daily = () => { try { backups.daily(); } catch (e) { console.error('[sauvegarde]', e.message); } };
+  daily(); setInterval(daily, 3600000).unref();
+  // le .env contient la clé IA : lisible seulement par son propriétaire
+  try { const envf = path.join(__dirname, '.env'); if (fs.statSync(envf).mode & 0o077) { fs.chmodSync(envf, 0o600); console.log('[sécurité] .env passé en accès privé (600)'); } } catch {}
+  if (AUTO_MAJ) updater.auto(3);
+}
+if (require.main === module) {
+  server.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`Kahootique prêt sur http://localhost:${PORT} (IA ${AI_KEY ? 'activée' : 'désactivée'}, version ${site.build}, ${site.count} fichiers en mémoire)`));
 }
 module.exports = { server, io, games, quizzes, _internal: { next, skip, goToQuestion } };

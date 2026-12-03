@@ -1,4 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap');
+/* Police Montserrat hébergée sur le site (plus rapide, et plus aucune requête vers Google) */
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/montserrat-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/montserrat-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/montserrat-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/montserrat-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/montserrat-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:900;font-display:swap;src:url(/fonts/montserrat-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:900;font-display:swap;src:url(/fonts/montserrat-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root {
   --violet: #46178f; --violet-2: #25076b; --violet-3: #864cbf;
   --rouge: #e21b3c; --bleu: #1368ce; --jaune: #d89e00; --vert: #26890c;
@@ -531,3 +539,15 @@ a.btn { text-decoration: none; }
 #step-choice > .btn.locked { opacity: .75; display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: wrap; }
 .btn .soon { background: #d89e00; color: #1a1a1a; border-radius: 6px; padding: .15rem .5rem; font-size: .75rem; font-weight: 900; text-transform: uppercase; }
 #step-choice > .btn.shake { animation: koShake .45s ease both !important; }
+
+/* ===== Bandeaux en direct : nouvelle version, annonce, redémarrage ===== */
+.kq-bar { position: fixed; left: 50%; transform: translateX(-50%); z-index: 200; width: min(560px, calc(100% - 1.4rem)); border-radius: 12px; padding: .7rem .9rem; display: flex; align-items: center; gap: .6rem; font-weight: 800; box-shadow: 0 6px 0 rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.25); animation: kqBarIn .35s cubic-bezier(.2,1.4,.5,1) both; }
+.kq-bar button { margin-left: auto; border: 0; border-radius: 8px; font: inherit; font-weight: 900; padding: .45rem .8rem; cursor: pointer; }
+.kq-update { bottom: max(.8rem, env(safe-area-inset-bottom)); background: #fff; color: #1a2f73; }
+.kq-update button { background: #26890c; color: #fff; }
+.kq-annonce { top: max(.8rem, env(safe-area-inset-top)); background: #ffd23f; color: #3b2a00; }
+.kq-annonce span { flex: 1; }
+.kq-annonce button { background: rgba(0,0,0,.12); color: inherit; padding: .3rem .6rem; }
+.kq-restart { top: 40%; flex-direction: column; text-align: center; background: #1a2f73; color: #fff; padding: 1.2rem; }
+.kq-restart span { font-weight: 600; opacity: .85; font-size: .9rem; }
+@keyframes kqBarIn { from { opacity: 0; transform: translate(-50%, 20px) scale(.95); } }

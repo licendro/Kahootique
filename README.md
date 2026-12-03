@@ -74,15 +74,26 @@ cd ~/kahootique && git pull && npm install --omit=dev && pm2 restart kahootique
 | `PORT` | port du serveur (3020 par défaut) |
 | `ANTHROPIC_API_KEY` | clé API Claude ; sans elle, tout marche sauf l'IA |
 | `AI_MODEL` | modèle utilisé (`claude-haiku-5-5` par défaut, le moins cher) |
-| `ADMIN_CODE` | code qui permet de modifier ou supprimer n'importe quel quiz |
+| `ADMIN_CODE` | code du panneau `/admin` (6 caractères minimum) ; permet aussi de modifier ou supprimer n'importe quel quiz |
 | `PUBLIC_URL` | adresse du site utilisée dans le QR code (ex. `https://quiz.jdev-hub.fr`) |
 | `REMOTE_CODE` | facultatif : code secret qui ouvre la télécommande sans validation sur l'écran |
 | `MUSIC_URL` | musique d'attente par défaut (lien YouTube ou .mp3) |
 | `AI_DAILY_MAX` | nombre max d'appels IA par jour (300 par défaut) |
 | `PRATIQUE_OUVERTE` | `1` = épreuves pratiques (`/jeux`) ouvertes à tous ; sinon cadenas « Arrive bientôt » (accès test : `/jeux?beta=1`) |
 | `MAX_PLAYERS` | joueurs max par partie (200 par défaut) |
+| `AUTO_MAJ` | `1` = mise à jour automatique depuis GitHub dès qu'aucune partie n'est en cours |
 
 Les quiz sont enregistrés dans `data/quizzes.json`. Les parties en cours sont en mémoire : un `pm2 restart` pendant une partie la coupe.
+
+## Exploitation
+
+- **Mettre à jour** : `npm run maj` (récupère GitHub même si `package-lock.json` a bougé sur le VPS, installe les dépendances si besoin, attend la fin des parties, redémarre avec pm2). Ou bouton « Mettre à jour » dans `/admin`, ou `AUTO_MAJ=1` pour que ce soit automatique. Le `.env` et `data/` ne sont jamais touchés.
+- **Pages ouvertes** : quand le serveur redémarre, elles affichent « Mise à jour du site… » et se rechargent toutes seules ; une nouvelle version propose « Recharger ».
+- **Panneau `/admin`** (code `ADMIN_CODE`) : connectés, parties et duels en cours (fermer une partie), usage IA, fréquentation sur 14 jours, erreurs récentes, sauvegardes (télécharger, restaurer), mise à jour, redémarrage, annonce affichée en haut de l'écran de tout le monde, liste des quiz.
+- **Sauvegardes** : `data/sauvegardes/` (une par jour + avant chaque mise à jour, restauration ou suppression ; 30 gardées) et copie instantanée `data/quizzes.json.bak`. Si `quizzes.json` est abîmé, il est mis de côté et restauré automatiquement au démarrage.
+- **Sécurité** : en-têtes HTTP (CSP, anti-iframe, nosniff…), codes comparés en temps constant, blocage après trop d'essais ratés (clés de quiz, code admin), `.env` et `data/` lisibles par le seul propriétaire, police hébergée sur le site (aucune requête vers Google).
+- **Vitesse** : fichiers gardés en mémoire et compressés (brotli/gzip), cache d'un an sur les fichiers versionnés (`?v=…`), design choisi par cookie appliqué directement dans la page, site installable sur l'écran d'accueil du téléphone.
+- **Sanglier 3D** : sources dans `src3d/`, recompiler avec `npm install && npm run build:3d`.
 
 ## Tests
 

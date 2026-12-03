@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a2f73">
+<meta name="robots" content="noindex">
+<title>Kahootique - Administration</title>
+<link rel="icon" href="/icons/favicon-64.png">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  body { background: #eef1f7 !important; color: #222; }
+  #app { max-width: 980px; margin: 0 auto; padding: 1rem 1rem 4rem; display: grid; gap: .9rem; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+  .top h1 { margin: 0; font-size: 1.4rem; color: #1a2f73; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: .9rem; }
+  .box { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 3px 0 rgba(0,0,0,.08); min-width: 0; }
+  .box h2 { margin: 0 0 .6rem; font-size: 1.05rem; color: #1a2f73; display: flex; align-items: center; gap: .4rem; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .kpi { background: #f4f6fb; border-radius: 10px; padding: .55rem; text-align: center; }
+  .kpi b { display: block; font-size: 1.35rem; color: #1a2f73; }
+  .kpi small { font-size: .72rem; color: #666; font-weight: 700; }
+  .muted { color: #6b7280; font-size: .85rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  th, td { padding: .4rem .35rem; border-bottom: 1px solid #edf0f5; text-align: left; vertical-align: middle; }
+  th { color: #6b7280; font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; }
+  .scroll { overflow-x: auto; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+  .btn.sm { padding: .4rem .7rem; font-size: .85rem; }
+  .btn.red { background: #e21b3c; } .btn.blue { background: #1368ce; } .btn.gray { background: #e5e7eb; color: #222; }
+  .pill { display: inline-block; border-radius: 999px; padding: .1rem .55rem; font-size: .75rem; font-weight: 900; }
+  .pill.ok { background: #d9f7d0; color: #145c06; } .pill.warn { background: #fff1c2; color: #6b4b00; } .pill.ko { background: #ffd9df; color: #8a0d22; }
+  .bar { height: 10px; border-radius: 5px; background: #e5e7eb; overflow: hidden; } .bar i { display: block; height: 100%; background: #26890c; }
+  .errs { max-height: 320px; overflow: auto; display: grid; gap: .4rem; }
+  .err { background: #fff5f6; border-radius: 8px; padding: .45rem .55rem; font: 600 .78rem/1.35 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; color: #6b0f1f; }
+  .err time { display: block; color: #9ca3af; font-family: Montserrat, sans-serif; }
+  textarea.input, input.input, select.input { width: 100%; font-size: 16px; }
+  .login { max-width: 380px; margin: 18vh auto 0; }
+  ul.commits { margin: .4rem 0; padding-left: 1.1rem; font-size: .85rem; }
+  .full { grid-column: 1 / -1; }
+</style>
+</head>
+<body class="light">
+<main id="app"></main>
+<script src="/js/common.js"></script>
+<script>
+(() => {
+  const app = document.getElementById('app');
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let token = sessionStorage.getItem('kq:admin') || '';
+  const api = async (url, opt = {}) => {
+    const r = await fetch(url, { ...opt, headers: { 'content-type': 'application/json', 'x-admin-token': token, ...(opt.headers || {}) } });
+    if (r.status === 401) { token = ''; sessionStorage.removeItem('kq:admin'); login(); throw new Error('Session expirée'); }
+    const j = r.headers.get('content-type')?.includes('json') ? await r.json() : r;
+    if (!r.ok) throw new Error(j.error || 'Erreur ' + r.status);
+    return j;
+  };
+  const post = (url, body) => api(url, { method: 'POST', body: JSON.stringify(body || {}) });
+  const mb = n => (n / 1048576).toFixed(0) + ' Mo';
+  const dur = ms => { const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60; return d ? `${d} j ${h} h` : h ? `${h} h ${m} min` : `${m} min`; };
+  const when = t => new Date(t).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const PH = { lobby: 'Salle d\'attente', intro: 'Intro', question: 'Question', reveal: 'Réponse', leaderboard: 'Classement', podium: 'Podium' };
+
+  function login(msg) {
+    clearInterval(timer);
+    app.innerHTML = `<form class="box login stack" id="f"><h2>🛠️ Administration</h2>
+      <p class="muted">Entre le code ADMIN_CODE du fichier .env du serveur.</p>
+      <input class="input" id="code" type="password" autocomplete="current-password" placeholder="Code admin" required>
+      <button class="btn green big" type="submit">Entrer</button><p class="muted" id="m">${esc(msg || '')}</p></form>`;
+    document.getElementById('f').onsubmit = async e => {
+      e.preventDefault();
+      const m = document.getElementById('m');
+      try {
+        const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: document.getElementById('code').value }) });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error);
+        token = j.token; sessionStorage.setItem('kq:admin', token); dash();
+      } catch (err) { m.textContent = err.message; }
+    };
+  }
+
+  let timer = null, S = null, quizList = null, checkInfo = null;
+  async function dash() {
+    clearInterval(timer);
+    app.innerHTML = '<p class="muted">Chargement…</p>';
+    await refresh();
+    timer = setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 5000);
+  }
+  async function refresh() {
+    S = await api('/api/admin/status');
+    const a = document.activeElement;
+    if (a && app.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName) && document.querySelector('.grid')) return; // ne pas effacer une saisie en cours
+    render();
+  }
+  const kpi = (v, l) => `<div class="kpi"><b>${esc(v)}</b><small>${esc(l)}</small></div>`;
+  function render() {
+    const keepFocus = document.activeElement && document.activeElement.id;
+    const keepAnn = document.getElementById('ann')?.value;
+    const v = S.version;
+    const sysUsed = 1 - S.sys.free / S.sys.total;
+    const ai = S.ai.max ? Math.min(1, S.ai.today / S.ai.max) : 0;
+    const st = S.update.last;
+    app.innerHTML = `
+    <div class="top"><h1>🛠️ Kahootique · admin</h1><div class="row">
+      ${S.busy ? '<span class="pill warn">Partie en cours</span>' : '<span class="pill ok">Aucune partie en cours</span>'}
+      <button class="btn sm gray" id="out">Déconnexion</button></div></div>
+    <div class="grid">
+      <section class="box"><h2>📡 En direct</h2><div class="kpis">
+        ${kpi(S.online, 'connectés')}${kpi(S.games.length, 'parties')}${kpi(S.duels.length, 'duels')}</div>
+        <p class="muted">${S.lobby.length ? 'En ligne sur l\'accueil : ' + S.lobby.map(p => esc(p.name) + (p.busy ? ' ⚔️' : '')).join(', ') : 'Personne sur l\'accueil (nouveau design).'}</p></section>
+      <section class="box"><h2>🖥️ Serveur</h2><div class="kpis">
+        ${kpi(mb(S.mem.rss), 'mémoire du site')}${kpi(Math.round(sysUsed * 100) + ' %', 'RAM du VPS')}${kpi(S.sys.load.toFixed(2), 'charge CPU')}</div>
+        <p class="muted">Allumé depuis ${dur(S.now - S.started)} · version ${esc(S.build)}${v ? ` · ${esc(v.hash)} du ${esc(v.date.slice(0, 16))}` : ''}</p>
+        ${v ? `<p class="muted">Dernier changement : ${esc(v.subject)}</p>` : ''}</section>
+      <section class="box"><h2>🤖 IA</h2>
+        <p class="muted">${S.ai.enabled ? `Modèle ${esc(S.ai.model)} · ${S.ai.today} appels aujourd'hui sur ${S.ai.max} max` : 'IA désactivée (pas de clé dans le .env)'}</p>
+        <div class="bar"><i style="width:${ai * 100}%;background:${ai > .8 ? '#e21b3c' : '#26890c'}"></i></div>
+        <p class="muted">Quiz enregistrés : ${S.quizzes.total} (dont ${S.quizzes.user} créés par les joueurs) · Pratique ${S.practiceOpen ? 'ouverte' : 'sous cadenas'}</p></section>
+
+      <section class="box"><h2>🔄 Mise à jour</h2>
+        <p class="muted">${S.autoMaj ? '✅ Automatique : le site se met à jour tout seul dès qu\'aucune partie n\'est en cours.' : 'Manuelle. Pour l\'automatique : ajoute <b>AUTO_MAJ=1</b> dans le .env.'}</p>
+        ${S.update.isRepo ? '' : '<p class="pill ko">Le dossier n\'est pas un dépôt git</p>'}
+        ${checkInfo ? (checkInfo.behind ? `<p><b>${checkInfo.behind} nouveauté(s) sur GitHub :</b></p><ul class="commits">${checkInfo.commits.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<p class="pill ok">Déjà à jour</p>') : st && st.behind ? `<p class="muted">${st.behind} nouveauté(s) détectée(s) à ${when(st.t)}</p>` : ''}
+        <div class="row"><button class="btn sm blue" id="chk">Vérifier</button><button class="btn sm green" id="upd">Mettre à jour maintenant</button><button class="btn sm gray" id="rst">Redémarrer</button></div></section>
+
+      <section class="box"><h2>📣 Annonce à tous</h2>
+        ${S.annonce ? `<p><span class="pill warn">En cours</span> ${esc(S.annonce.text)} <span class="muted">(jusqu'à ${when(S.annonce.until)})</span></p>` : '<p class="muted">S\'affiche en haut de l\'écran de toutes les personnes sur le site.</p>'}
+        <textarea class="input" id="ann" maxlength="200" rows="2" placeholder="Ex. : Kahoot géant ce soir 20 h, salle 3 !"></textarea>
+        <div class="row" style="margin-top:.5rem"><select class="input" id="annm" style="width:auto"><option value="30">30 min</option><option value="60" selected>1 h</option><option value="180">3 h</option><option value="720">12 h</option><option value="1440">24 h</option></select>
+        <button class="btn sm green" id="send">Envoyer</button>${S.annonce ? '<button class="btn sm gray" id="clr">Retirer</button>' : ''}</div></section>
+
+      <section class="box full"><h2>🎮 Parties en cours</h2>${S.games.length ? `<div class="scroll"><table><tr><th>PIN</th><th>Quiz</th><th>Joueurs</th><th>Étape</th><th>Inactive</th><th></th></tr>
+        ${S.games.map(g => `<tr><td><b>${esc(g.pin)}</b></td><td>${esc(g.title)}</td><td>${g.online}/${g.players}</td><td>${esc(PH[g.phase] || g.phase)}${g.q ? ` ${g.q}/${g.n}` : ''}${g.host ? '' : ' <span class="pill ko">hôte parti</span>'}</td><td>${dur(g.idle)}</td><td><button class="btn sm red" data-close="${esc(g.pin)}">Fermer</button></td></tr>`).join('')}</table></div>` : '<p class="muted">Aucune partie.</p>'}
+        ${S.duels.length ? `<p><b>Duels :</b> ${S.duels.map(d => `${d.players.map(esc).join(' vs ')} · ${esc(d.title)} (${d.q}/${d.n})`).join(' — ')}</p>` : ''}</section>
+
+      <section class="box full"><h2>📊 Fréquentation (14 jours)</h2><div class="scroll"><table><tr><th>Jour</th><th>Visiteurs</th><th>Pages</th><th>Parties</th><th>Duels</th><th>IA</th><th>Pic connectés</th></tr>
+        ${S.stats.slice().reverse().map(d => `<tr><td>${esc(d.day.slice(5).split('-').reverse().join('/'))}</td><td>${d.visiteurs || 0}</td><td>${d.pages || 0}</td><td>${d.parties || 0}</td><td>${d.duels || 0}</td><td>${d.ia || 0}</td><td>${d.pic || 0}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">Pas encore de données.</td></tr>'}</table></div></section>
+
+      <section class="box"><h2>💾 Sauvegardes</h2><p class="muted">Une par jour automatiquement, et avant chaque mise à jour, restauration ou suppression. Les 30 dernières sont gardées.</p>
+        <div class="row" style="margin-bottom:.5rem"><button class="btn sm green" id="bk">Sauvegarder maintenant</button></div>
+        <div class="scroll"><table>${S.backups.map(b => `<tr><td>${esc(b.name.replace('sauvegarde-', '').replace('.json.gz', ''))}<br><span class="muted">${(b.size / 1024).toFixed(0)} Ko</span></td><td style="white-space:nowrap"><button class="btn sm gray" data-dl="${esc(b.name)}">⬇️</button> <button class="btn sm blue" data-rs="${esc(b.name)}">Restaurer</button></td></tr>`).join('')}</table></div></section>
+
+      <section class="box"><h2>🧯 Erreurs récentes</h2>${S.errors.length ? `<div class="errs">${S.errors.map(e => `<div class="err"><time>${when(e.t)}</time>${esc(e.m)}</div>`).join('')}</div>` : '<p class="pill ok">Aucune erreur depuis le démarrage</p>'}</section>
+
+      <section class="box full"><h2>📚 Quiz</h2><div class="row"><button class="btn sm blue" id="ql">${quizList ? 'Actualiser' : 'Afficher la liste'}</button></div>
+        ${quizList ? `<div class="scroll"><table><tr><th>Titre</th><th>Questions</th><th>Auteur</th><th>Modifié</th><th></th></tr>${quizList.map(q => `<tr><td>${esc(q.title)}${q.seed ? ' <span class="pill ok">fourni</span>' : ''}</td><td>${q.count}</td><td>${esc(q.author || '')}</td><td>${when(q.updatedAt)}</td><td>${q.seed ? '' : `<button class="btn sm red" data-del="${esc(q.id)}">Supprimer</button>`}</td></tr>`).join('')}</table></div>` : ''}</section>
+    </div>`;
+    if (keepAnn) document.getElementById('ann').value = keepAnn;
+    if (keepFocus && document.getElementById(keepFocus)) document.getElementById(keepFocus).focus();
+    bind();
+  }
+  const act = async (fn, okMsg) => { try { const r = await fn(); if (okMsg) K.toast(okMsg); await refresh(); return r; } catch (e) { K.toast('⚠️ ' + e.message, 4000); } };
+  function bind() {
+    const on = (id, fn) => { const b = document.getElementById(id); if (b) b.onclick = fn; };
+    on('out', () => { token = ''; sessionStorage.removeItem('kq:admin'); login(); });
+    on('chk', () => act(async () => { checkInfo = await post('/api/admin/update/check'); }));
+    on('upd', () => act(async () => {
+      let r;
+      try { r = await post('/api/admin/update/apply'); }
+      catch (e) { if (!/en cours/.test(e.message) || !confirm(e.message + '\n\nForcer quand même ? La partie sera coupée.')) throw e; r = await post('/api/admin/update/apply', { force: true }); }
+      if (r.upToDate) K.toast('Déjà à jour ✅'); else if (r.restarting) K.toast('Mise à jour installée, redémarrage…', 4000); else K.toast('Installée. Redémarre le serveur pour l\'appliquer.', 5000);
+    }));
+    on('rst', () => { if (confirm('Redémarrer le serveur ? Les pages ouvertes se rechargeront toutes seules.')) act(() => post('/api/admin/restart', { force: S.busy && confirm('Une partie est en cours : la couper ?') }), 'Redémarrage…'); });
+    on('send', () => act(() => post('/api/admin/annonce', { text: document.getElementById('ann').value, minutes: +document.getElementById('annm').value }).then(() => { document.getElementById('ann').value = ''; }), 'Annonce envoyée 📣'));
+    on('clr', () => act(() => post('/api/admin/annonce', { text: '' }), 'Annonce retirée'));
+    on('bk', () => act(() => post('/api/admin/backup'), 'Sauvegarde faite 💾'));
+    on('ql', () => act(async () => { quizList = await api('/api/admin/quizzes'); }));
+    app.querySelectorAll('[data-close]').forEach(b => b.onclick = () => confirm(`Fermer la partie ${b.dataset.close} ?`) && act(() => post(`/api/admin/games/${b.dataset.close}/close`), 'Partie fermée'));
+    app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => confirm('Supprimer ce quiz ? (une sauvegarde est faite avant)') && act(async () => { await api('/api/admin/quizzes/' + b.dataset.del, { method: 'DELETE' }); quizList = await api('/api/admin/quizzes'); }, 'Quiz supprimé'));
+    app.querySelectorAll('[data-rs]').forEach(b => b.onclick = () => confirm(`Remettre les quiz tels qu'ils étaient dans ${b.dataset.rs} ?\nL'état actuel est sauvegardé avant.`) && act(() => post('/api/admin/restore', { name: b.dataset.rs }), 'Quiz restaurés ✅'));
+    app.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => act(async () => {
+      const r = await fetch('/api/admin/backup/' + encodeURIComponent(b.dataset.dl), { headers: { 'x-admin-token': token } });
+      if (!r.ok) throw new Error('Téléchargement impossible');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = b.dataset.dl; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }));
+  }
+  token ? dash().catch(() => login()) : login();
+})();
+</script>
+</body>
+</html>

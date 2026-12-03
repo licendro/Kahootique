@@ -56,7 +56,9 @@
   const send = K.h('button.btn.green', { type: 'submit' }, 'Envoyer');
   const chat = K.h('form.card.k2-chat.hidden', null, K.h('div.k2-chathead', null, K.h('b', null, '🐗 Le Sanglier du P3'), K.h('button.btn.ghost.small', { type: 'button', onclick: () => { chat.classList.add('hidden'); chatBtn.classList.remove('hidden'); } }, '✕')), log, K.h('div.k2-chatrow', null, input, send));
   chatBtn.after(chat);
-  const say = (from, text) => { log.append(K.h('div.k2-msg.' + from, null, text)); log.scrollTop = log.scrollHeight; };
+  // le sanglier peut mettre des **mots en gras** : on les affiche proprement (texte échappé avant)
+  const fmt = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  const say = (from, text) => { log.append(K.h('div.k2-msg.' + from, { html: fmt(text) })); log.scrollTop = log.scrollHeight; };
   chatBtn.addEventListener('click', () => {
     chat.classList.remove('hidden'); chatBtn.classList.add('hidden');
     if (!log.children.length) say('boar', 'Groin. Pose-moi une question sur le site ou sur un cours, je te réponds en deux coups de défense.');
