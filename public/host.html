@@ -190,7 +190,7 @@
     // réglages affichés juste avant de créer le salon
     function start(payload, title, count) {
       return new Promise(resolve => {
-        if (opts.shuffle === undefined) opts.shuffle = true;
+        if (!opts.v2) { opts.shuffle = true; opts.v2 = 1; store.set('hostOpts2', opts); }
         const nq = (payload.quiz && payload.quiz.questions ? payload.quiz.questions.length : count) || 0;
         const lim = h('select.sel', { onchange: e => { opts.limit = +e.target.value; store.set('hostOpts2', opts); } },
           [0, 5, 10, 15, 20, 25, 30, 40, 50].filter(v => !v || !nq || v < nq).map(v => h('option', { value: v, selected: (opts.limit || 0) === v || null }, v ? v + ' questions' : 'Toutes' + (nq ? ` (${nq})` : ''))));
