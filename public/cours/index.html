@@ -28,6 +28,12 @@
   .fx-card mark { background: #ffe680; border-radius: 3px; padding: 0 1px; }
   .fx-empty { text-align: center; font-weight: 800; opacity: .85; }
   .fx-count { text-align: center; font-size: .85rem; opacity: .8; font-weight: 700; margin: 0; }
+  body.mode-carte .fx-card { background: linear-gradient(135deg, #fff7d6, #ffe08a); border-left: 6px solid #d89e00; }
+  body.mode-carte .fx-code { background: #d89e00; }
+  body.mode-carte .fx-card b::before { content: '🧠 '; }
+  body:not(.mode-carte) .fx-card b::before { content: '📖 '; }
+  .fx-switch { display: flex; gap: .4rem; justify-content: center; }
+  .fx-switch a { text-decoration: none; }
 </style>
 </head>
 <body class="theme-gend">
@@ -35,6 +41,7 @@
 <main class="fx">
   <div class="fx-head"><a class="btn ghost small" href="/">← Accueil</a><span></span></div>
   <h1>📖 Fiches de révision</h1>
+  <div class="fx-switch"><a class="btn small" id="sw-f" href="/cours">📖 Fiches</a><a class="btn small" id="sw-c" href="/cours?mode=carte">🧠 Cartes mentales</a></div>
   <p class="fx-sub">Cherche par numéro de cours (ex. FPG01) ou par mot-clé.</p>
   <label class="fx-search"><span>🔎</span><input id="q" type="search" placeholder="FPG01, menottes, alcool…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher une fiche"></label>
   <div class="fx-chips" id="chips"></div>
@@ -88,6 +95,8 @@
     // Entrée : ouvre directement le meilleur résultat
     q.onkeydown = e => { if (e.key === 'Enter' && res[0]) location.href = res[0].f.url; };
   }
+  if (CARTE) document.body.classList.add('mode-carte');
+  document.getElementById(CARTE ? 'sw-f' : 'sw-c').classList.add('ghost');
   if (CARTE) { document.querySelector('h1').textContent = '🧠 Cartes mentales'; document.querySelector('.fx-sub').textContent = 'Une carte par cours : touche les branches pour t’entraîner à réciter.'; document.title = 'Kahootique - Cartes mentales'; }
   q.addEventListener('input', draw);
   drawChips(); draw();

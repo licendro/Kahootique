@@ -5,6 +5,7 @@ import {
   ConeGeometry, BoxGeometry, TorusGeometry, HemisphereLight, DirectionalLight, Vector3, Color, SRGBColorSpace, Box3, Sphere,
   CanvasTexture, DoubleSide, RepeatWrapping,
 } from 'three';
+import { person } from './people.js';
 
 const mat = (c, o = {}) => new MeshStandardMaterial({ color: new Color(c), roughness: .8, metalness: 0, ...o });
 const M = {
@@ -224,5 +225,5 @@ function charge(rect, done) {
   requestAnimationFrame(loop);
 }
 
-window.Boar3D = { hero, charge, ready: true, warm: () => getStage() };
+window.Boar3D = { hero, charge, person, ready: true, warm: () => getStage() };
 window.dispatchEvent(new Event('boar3d'));

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr" class="k2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f6b34">
+<title>Kahootique - Mode carrière</title>
+<link rel="icon" href="/icons/favicon-64.png">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/k2.css">
+<style>
+  .cr { max-width: 720px; margin: 0 auto; padding: 1.4rem 1rem 3rem; display: flex; flex-direction: column; gap: .8rem; }
+  .cr h1 { margin: 0; text-align: center; }
+  .cr-sub { text-align: center; margin: 0; font-weight: 700; opacity: .9; }
+  .lv { display: flex; align-items: center; gap: .8rem; background: #fff; color: #222; border-radius: 14px; padding: .8rem; box-shadow: 0 6px 0 rgba(0,0,0,.25); border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+  .lv.lock { opacity: .55; cursor: not-allowed; }
+  .lv .n { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 1.3rem; color: #fff; flex: none; }
+  .lv b { display: block; font-size: 1.05rem; } .lv small { color: #555; font-weight: 600; }
+  .lv .st { margin-left: auto; font-size: 1.4rem; }
+  .fight { display: flex; flex-direction: column; gap: .6rem; }
+  .boss3d { width: min(300px, 70vw); margin: 0 auto; min-height: 200px; }
+  .bar { width: 100%; height: 18px; background: rgba(0,0,0,.35); border-radius: 9px; overflow: hidden; } .bar i { display: block; height: 100%; background: linear-gradient(90deg, #e21b3c, #ff7043); transition: width .4s; }
+  .me-bar i { background: linear-gradient(90deg, #26890c, #7ed957); }
+  .quote { background: #fff; color: #222; border-radius: 12px; padding: .6rem .8rem; font-weight: 800; text-align: center; position: relative; }
+  .qtext { background: #fff; color: #222; border-radius: 12px; padding: .9rem; font-weight: 800; font-size: 1.1rem; text-align: center; }
+  .ans { display: grid; gap: .5rem; } .ans button { font: inherit; font-weight: 800; color: #fff; border: 0; border-radius: 10px; padding: .9rem; text-align: left; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+  .ans .ok { outline: 4px solid #7ed957; } .ans .ko { opacity: .45; }
+  .c0{background:#e21b3c}.c1{background:#1368ce}.c2{background:#d89e00}.c3{background:#26890c}
+  .row2 { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+</style>
+</head>
+<body class="theme-gend">
+<div class="bg-shapes"><i></i><i></i></div>
+<main class="cr" id="cr"></main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/boar3d.min.js"></script>
+<script>
+(() => {
+  const { h, store } = K, root = document.getElementById('cr');
+  // Les niveaux : chaque boss pose des questions d'une matière. Il faut vider sa barre de vie avant de perdre la tienne.
+  const BOSSES = [
+    { id: 'dupont', nom: 'Adjudante Dupont', role: 'Cadre sport', quiz: 'p3-sic', col: '#1d4ed8', hp: 6, vies: 3,
+      intro: 'On s’échauffe ! Montre-moi que la radio, tu maîtrises.', win: 'Pas mal… mais demain, footing à 6 h.', lose: 'Allez, on recommence, et sans traîner !' },
+    { id: 'tuaire', nom: 'Chef Tuaire', role: 'Cadre sport', quiz: 'p3-cont', col: '#dc2626', hp: 7, vies: 3,
+      intro: 'Accueil du public, renseignement : on accélère le rythme.', win: 'Bien. Tu as du souffle.', lose: 'Trop lent. Encore un tour !' },
+    { id: 'jaamour', nom: 'Adjudant Jaamour', role: 'Roi des pompes', quiz: 'p3-acf', col: '#2b4c8c', hp: 8, vies: 3,
+      intro: 'Pendant que je fais mes pompes, toi tu me récites le Code de la route.', win: 'Respect. 20 pompes en ton honneur.', lose: 'Il faut réfléchir à ton engagement…' },
+    { id: 'rascaniers', nom: 'Adjudant-chef Rascaniers', role: 'La classe incarnée', quiz: 'p3-apja', col: '#5b4636', hp: 9, vies: 3,
+      intro: 'La procédure, jeune homme, c’est comme un costume trois pièces : tout doit tomber juste.', win: 'Élégant. Vous avez de la tenue.', lose: 'Un peu de tenue, voyons. Recommencez.' },
+    { id: 'legay', nom: 'Major Legay', role: 'Le Big Boss — gendarme mobile', quiz: 'p3-intervention', col: '#22345e', hp: 12, vies: 3,
+      intro: 'Tu es arrivé jusqu’à moi. Intervention, armes, légitime défense : prouve-le.', win: 'Mission accomplie. Tu as gagné ta place au peloton.', lose: 'Le terrain ne pardonne pas. Retour à l’entraînement.' },
+  ];
+  const done = () => store.get('carriere', {});
+  function menu() {
+    const d = done(); let open = true;
+    root.replaceChildren(
+      h('a.btn.ghost.small', { href: '/', style: { alignSelf: 'flex-start' } }, '← Accueil'),
+      h('h1', null, '🎖️ Mode carrière'), h('p.cr-sub', null, 'Bats chaque cadre pour débloquer le suivant. Le Major t’attend au bout.'),
+      ...BOSSES.map((b, i) => { const ok = open; if (!d[b.id]) open = false;
+        return h('button.lv' + (ok ? '' : '.lock'), { type: 'button', onclick: () => ok ? fight(b) : K.toast('🔒 Bats d’abord le niveau précédent', 2000) },
+          h('span.n', { style: { background: b.col } }, i + 1), h('span', null, h('b', null, b.nom), h('small', null, b.role)), h('span.st', null, d[b.id] ? '⭐' : ok ? '⚔️' : '🔒')); }),
+      Object.keys(d).length ? h('button.btn.ghost.small', { type: 'button', onclick: () => { if (confirm('Recommencer la carrière depuis le début ?')) { store.set('carriere', {}); menu(); } } }, 'Recommencer la carrière') : '');
+  }
+  async function fight(b) {
+    let quiz; try { quiz = await K.api('/api/quizzes/' + b.quiz); } catch (e) { return K.toast(e.message); }
+    const pool = quiz.questions.map((q, i) => ({ ...q, _i: i })).sort(() => Math.random() - .5);
+    let hp = b.hp, vies = b.vies, k = 0;
+    const stage = h('div.boss3d'), hpBar = h('i', { style: { width: '100%' } }), lifeBar = h('i', { style: { width: '100%' } });
+    const quote = h('div.quote', null, '« ' + b.intro + ' »'), zone = h('div.fight');
+    root.replaceChildren(h('button.btn.ghost.small', { type: 'button', style: { alignSelf: 'flex-start' }, onclick: menu }, '← Niveaux'),
+      h('h1', null, b.nom), h('p.cr-sub', null, b.role), stage,
+      h('div.row2', null, h('span', null, '👊 ' + b.nom.split(' ').pop()), h('span#hpn', null, hp + ' PV')), h('div.bar', null, hpBar),
+      h('div.row2', null, h('span', null, '🫡 Toi'), h('span#vn', null, '❤️'.repeat(vies))), h('div.bar.me-bar', null, lifeBar), quote, zone);
+    let boss = { hit() {}, laugh() {}, ko() {} };
+    try { boss = window.Boar3D.person(stage, b.id); } catch {}
+    const upd = () => { hpBar.style.width = (hp / b.hp * 100) + '%'; lifeBar.style.width = (vies / b.vies * 100) + '%'; document.getElementById('hpn').textContent = hp + ' PV'; document.getElementById('vn').textContent = '❤️'.repeat(vies) || '💀'; };
+    const next = () => {
+      if (hp <= 0) { boss.ko(); quote.textContent = '« ' + b.win + ' »'; const d = done(); d[b.id] = 1; store.set('carriere', d); K.confetti && K.confetti(3000); K.beep(784, .3, 'triangle', .07);
+        return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, '🏆 Niveau réussi !'), h('button.btn.green', { type: 'button', onclick: menu }, 'Niveau suivant ▶')); }
+      if (vies <= 0) { boss.laugh(); quote.textContent = '« ' + b.lose + ' »';
+        return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, '💀 Perdu'), h('button.btn', { type: 'button', onclick: () => fight(b) }, '🔁 Retenter'), h('button.btn.ghost', { type: 'button', onclick: menu }, 'Niveaux')); }
+      const q = pool[k++ % pool.length];
+      const order = q.answers.map((a, i) => i).sort(() => Math.random() - .5);
+      const btns = order.map((oi, j) => h('button.c' + (j % 4), { type: 'button', onclick: async () => {
+        btns.forEach(x => x.disabled = true);
+        let r; try { r = await K.api(`/api/quizzes/${b.quiz}/check?i=${q._i}&c=${oi}`); } catch (e) { K.toast(e.message); btns.forEach(x => x.disabled = false); return; }
+        btns.forEach((x, jj) => x.classList.add(r.good.includes(order[jj]) ? 'ok' : 'ko'));
+        if (r.correct) { hp--; boss.hit(); K.beep(660, .12, 'square', .05); } else { vies--; boss.laugh(); K.beep(160, .3, 'sawtooth', .05); K.vibrate && K.vibrate(120); }
+        upd(); setTimeout(next, 1100);
+      } }, q.answers[oi].text));
+      zone.replaceChildren(h('div.qtext', null, q.text), h('div.ans', null, ...btns));
+    };
+    upd(); next();
+  }
+  menu();
+})();
+</script>
+</body>
+</html>

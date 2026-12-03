@@ -378,6 +378,12 @@ app.use((req, res, next) => { if (!req.body || typeof req.body !== 'object') req
 // design « nouveau » : choisi par cookie pour que la page arrive directement avec le bon style
 const designCookie = (req, res, on) => res.setHeader('Set-Cookie', `kq_design=${on ? 'k2' : ''}; Path=/; Max-Age=${on ? 31536000 : 0}; SameSite=Lax${req.secure ? '; Secure' : ''}`);
 app.get(['/nouveau', '/ancien'], (req, res) => { designCookie(req, res, false); res.redirect('/'); });
+// mode carrière : en attente de validation des cadres, accessible seulement par une adresse secrète (CARRIERE_CLE dans le .env)
+const CARRIERE_CLE = (process.env.CARRIERE_CLE || '').trim();
+app.get('/carriere/:cle', (req, res, next) => {
+  if (CARRIERE_CLE.length < 24 || !safeEq(req.params.cle, CARRIERE_CLE)) return next();
+  res.set('Cache-Control', 'no-store').set('X-Robots-Tag', 'noindex').sendFile(path.join(__dirname, 'private', 'carriere.html'));
+});
 const site = createStatic(path.join(__dirname, 'public'), { onPage: req => { monitor.bump('pages'); monitor.visitor(req.ip); } });
 app.use(site.serve);
 
