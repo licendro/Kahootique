@@ -440,7 +440,26 @@ let RUN_COMMIT = ''; try { RUN_COMMIT = require('child_process').execSync('git r
 app.get('/api/health', (req, res) => res.json({ ok: true, commit: RUN_COMMIT, ai: !!AI_KEY, games: games.size, busy: isBusy(), build: site.build, uptime: Math.round((Date.now() - STARTED) / 1000) }));
 // petit point de contact des pages : version du site (pour proposer de recharger) + annonce en cours
 let annonce = null;
-app.get('/api/live', (req, res) => { if (annonce && annonce.until < Date.now()) annonce = null; res.json({ build: site.build, annonce }); });
+// questionnaire d'améliorations : lancé depuis /admin, proposé à toutes les personnes sur le site
+const SONDAGE_FILE = path.join(DATA_DIR, 'sondages.json');
+let sondages = [];
+try { sondages = JSON.parse(fs.readFileSync(SONDAGE_FILE, 'utf8')); if (!Array.isArray(sondages)) sondages = []; } catch {}
+const saveSondages = () => writeAtomic(SONDAGE_FILE, JSON.stringify(sondages)).catch(e => console.error('[sondage] sauvegarde impossible :', e.message));
+const sondageEnCours = () => { const s = sondages[sondages.length - 1]; return s && s.open ? s : null; };
+const sondagePublic = () => { const s = sondageEnCours(); return s ? { id: s.id, question: s.question } : null; };
+const sondageTries = new Map();
+app.post('/api/sondage', (req, res) => {
+  const s = sondageEnCours();
+  if (!s || req.body.id !== s.id) return res.status(410).json({ error: 'Ce questionnaire est terminé.' });
+  const texte = str(req.body.texte, 600).trim(), nom = str(req.body.nom, 16).trim();
+  if (texte.length < 3) return res.status(400).json({ error: 'Écris au moins quelques mots.' });
+  const key = s.id + '|' + req.ip, n = sondageTries.get(key) || 0;
+  if (n >= 5 || s.reponses.length >= 2000) return res.status(429).json({ error: 'Merci, tu as déjà beaucoup répondu !' });
+  sondageTries.set(key, n + 1);
+  s.reponses.push({ t: Date.now(), nom, texte }); saveSondages();
+  res.json({ ok: true });
+});
+app.get('/api/live', (req, res) => { if (annonce && annonce.until < Date.now()) annonce = null; res.json({ build: site.build, annonce, sondage: sondagePublic() }); });
 app.get('/api/config', (req, res) => res.json({ ai: !!AI_KEY, remote: !!REMOTE_CODE, musicUrl: MUSIC_URL, times: TIMES, limits: LIMITS, publicUrl: (process.env.PUBLIC_URL || '').replace(/\/$/, ''), practiceOpen: process.env.PRATIQUE_OUVERTE === '1' }));
 
 app.get('/api/quizzes', (req, res) => {
@@ -599,6 +618,7 @@ app.get('/api/admin/status', admin(async (req, res) => {
     ai: { enabled: !!AI_KEY, model: AI_MODEL, today: aiDay.d === new Date().toISOString().slice(0, 10) ? aiDay.n : 0, max: AI_DAILY },
     quizzes: { total: Object.keys(quizzes).length, user: userQuizzes },
     stats: monitor.last(14), errors: monitor.errors.slice(-25).reverse(), backups: backups.list().slice(0, 20),
+    sondages: sondages.slice(-5).reverse().map(s => ({ ...s, reponses: s.reponses.slice().reverse() })),
     update: updater.status(), autoMaj: AUTO_MAJ, annonce, busy: isBusy(), practiceOpen: process.env.PRATIQUE_OUVERTE === '1',
   });
 }));
@@ -625,6 +645,15 @@ app.post('/api/admin/annonce', admin(async (req, res) => {
   annonce = { id: rid(6), text, until: Date.now() + clampInt(req.body.minutes, 1, 1440, 60) * 60000 };
   io.emit('annonce', annonce);
   res.json({ ok: true, annonce });
+}));
+app.post('/api/admin/sondage', admin(async (req, res) => {
+  const cur = sondageEnCours(); if (cur) { cur.open = false; cur.end = Date.now(); }
+  if (req.body.stop) { saveSondages(); io.emit('sondage', null); return res.json({ ok: true }); }
+  const question = str(req.body.question, 200).trim() || 'Qu\'est-ce qu\'on pourrait améliorer sur le site ?';
+  sondages.push({ id: rid(6), question, start: Date.now(), open: true, reponses: [] });
+  sondages = sondages.slice(-20); saveSondages();
+  io.emit('sondage', sondagePublic());
+  res.json({ ok: true });
 }));
 app.post('/api/admin/update/check', admin(async (req, res) => res.json(await updater.check())));
 app.post('/api/admin/update/apply', admin(async (req, res) => res.json(await updater.apply({ force: !!req.body.force }))));

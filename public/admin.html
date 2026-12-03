@@ -95,7 +95,7 @@
   const kpi = (v, l) => `<div class="kpi"><b>${esc(v)}</b><small>${esc(l)}</small></div>`;
   function render() {
     const keepFocus = document.activeElement && document.activeElement.id;
-    const keepAnn = document.getElementById('ann')?.value;
+    const keepAnn = document.getElementById('ann')?.value, keepSq = document.getElementById('sq')?.value;
     const v = S.version;
     const sysUsed = 1 - S.sys.free / S.sys.total;
     const ai = S.ai.max ? Math.min(1, S.ai.today / S.ai.max) : 0;
@@ -124,6 +124,13 @@
         ${checkInfo ? (checkInfo.behind ? `<p><b>${checkInfo.behind} nouveauté(s) sur GitHub :</b></p><ul class="commits">${checkInfo.commits.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<p class="pill ok">Déjà à jour</p>') : st && st.behind ? `<p class="muted">${st.behind} nouveauté(s) détectée(s) à ${when(st.t)}</p>` : ''}
         <div class="row"><button class="btn sm blue" id="chk">Vérifier</button><button class="btn sm green" id="upd">Mettre à jour maintenant</button><button class="btn sm gray" id="rst">Redémarrer</button></div></section>
 
+      <section class="box full"><h2>💡 Questionnaire d'améliorations</h2>
+        ${(() => { const cur = S.sondages.find(x => x.open); return cur ? `<p><span class="pill ok">En cours</span> ${esc(cur.question)} <span class="muted">· ${cur.reponses.length} réponse(s)</span></p><div class="row"><button class="btn sm gray" id="sstop">Arrêter le questionnaire</button></div>` : `<p class="muted">Propose une question à toutes les personnes sur le site : elles répondent par une idée d'amélioration.</p>
+        <input class="input" id="sq" maxlength="200" placeholder="Qu'est-ce qu'on pourrait améliorer sur le site ?">
+        <div class="row" style="margin-top:.5rem"><button class="btn sm green" id="sgo">Lancer pour tout le monde</button></div>`; })()}
+        ${S.sondages.map(x => `<details ${x.open ? 'open' : ''} style="margin-top:.6rem"><summary><b>${esc(x.question)}</b> <span class="muted">· ${when(x.start)} · ${x.reponses.length} réponse(s)${x.open ? '' : ' · terminé'}</span></summary>
+          ${x.reponses.length ? `<div class="errs">${x.reponses.map(r => `<div class="err"><time>${when(r.t)}${r.nom ? ' · ' + esc(r.nom) : ''}</time>${esc(r.texte)}</div>`).join('')}</div>` : '<p class="muted">Pas encore de réponse.</p>'}</details>`).join('')}</section>
+
       <section class="box"><h2>📣 Annonce à tous</h2>
         ${S.annonce ? `<p><span class="pill warn">En cours</span> ${esc(S.annonce.text)} <span class="muted">(jusqu'à ${when(S.annonce.until)})</span></p>` : '<p class="muted">S\'affiche en haut de l\'écran de toutes les personnes sur le site.</p>'}
         <textarea class="input" id="ann" maxlength="200" rows="2" placeholder="Ex. : Kahoot géant ce soir 20 h, salle 3 !"></textarea>
@@ -147,6 +154,7 @@
         ${quizList ? `<div class="scroll"><table><tr><th>Titre</th><th>Questions</th><th>Auteur</th><th>Modifié</th><th></th></tr>${quizList.map(q => `<tr><td>${esc(q.title)}${q.seed ? ' <span class="pill ok">fourni</span>' : ''}</td><td>${q.count}</td><td>${esc(q.author || '')}</td><td>${when(q.updatedAt)}</td><td>${q.seed ? '' : `<button class="btn sm red" data-del="${esc(q.id)}">Supprimer</button>`}</td></tr>`).join('')}</table></div>` : ''}</section>
     </div>`;
     if (keepAnn) document.getElementById('ann').value = keepAnn;
+    if (keepSq && document.getElementById('sq')) document.getElementById('sq').value = keepSq;
     if (keepFocus && document.getElementById(keepFocus)) document.getElementById(keepFocus).focus();
     bind();
   }
@@ -164,6 +172,8 @@
     on('rst', () => { if (confirm('Redémarrer le serveur ? Les pages ouvertes se rechargeront toutes seules.')) act(() => post('/api/admin/restart', { force: S.busy && confirm('Une partie est en cours : la couper ?') }), 'Redémarrage…'); });
     on('send', () => act(() => post('/api/admin/annonce', { text: document.getElementById('ann').value, minutes: +document.getElementById('annm').value }).then(() => { document.getElementById('ann').value = ''; }), 'Annonce envoyée 📣'));
     on('clr', () => act(() => post('/api/admin/annonce', { text: '' }), 'Annonce retirée'));
+    on('sgo', () => act(() => post('/api/admin/sondage', { question: document.getElementById('sq').value }), 'Questionnaire lancé 💡'));
+    on('sstop', () => confirm('Arrêter le questionnaire ? Les réponses sont gardées.') && act(() => post('/api/admin/sondage', { stop: true }), 'Questionnaire arrêté'));
     on('bk', () => act(() => post('/api/admin/backup'), 'Sauvegarde faite 💾'));
     on('ql', () => act(async () => { quizList = await api('/api/admin/quizzes'); }));
     app.querySelectorAll('[data-close]').forEach(b => b.onclick = () => confirm(`Fermer la partie ${b.dataset.close} ?`) && act(() => post(`/api/admin/games/${b.dataset.close}/close`), 'Partie fermée'));

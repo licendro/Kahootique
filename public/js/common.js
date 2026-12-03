@@ -57,6 +57,33 @@
     b.querySelector('button').onclick = () => { b.remove(); try { localStorage.setItem('kq:annonces', JSON.stringify([...seen, a.id].slice(-30))); } catch {} };
     if (window.K && K.beep) { K.beep(660, .1, 'triangle', .05); setTimeout(() => K.beep(990, .14, 'triangle', .05), 120); }
   }
+  // questionnaire d'améliorations lancé par l'admin
+  function sondage(q) {
+    const old = document.querySelector('.kq-sondage');
+    if (!q) { if (old) old.remove(); return; }
+    let done = [];
+    try { done = JSON.parse(localStorage.getItem('kq:sondages') || '[]'); } catch {}
+    if (done.includes(q.id) || (old && old.dataset.id === q.id) || sessionStorage.getItem('kq:sondage-later') === q.id) return;
+    if (old) old.remove();
+    const b = document.createElement('form'); b.className = 'kq-sondage'; b.dataset.id = q.id;
+    b.innerHTML = `<b>💡 ${esc(q.question)}</b><small>Ta réponse aide à améliorer le site. Propose ce que tu veux.</small>
+      <textarea maxlength="600" rows="3" placeholder="Ton idée, ce qui manque, ce qui ne marche pas…" required></textarea>
+      <p class="kq-s-err"></p><div><button type="button" class="kq-s-later">Plus tard</button><button type="submit">Envoyer</button></div>`;
+    const remember = () => { try { localStorage.setItem('kq:sondages', JSON.stringify([...done, q.id].slice(-30))); } catch {} };
+    b.querySelector('.kq-s-later').onclick = () => { try { sessionStorage.setItem('kq:sondage-later', q.id); } catch {} b.remove(); };
+    b.onsubmit = async e => {
+      e.preventDefault();
+      const ta = b.querySelector('textarea'), btn = b.querySelector('[type=submit]'); btn.disabled = true;
+      let nom = ''; try { nom = JSON.parse(localStorage.getItem('kq:lastName') || '""'); } catch {}
+      try {
+        const r = await fetch('/api/sondage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: q.id, texte: ta.value, nom }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok && r.status !== 429 && r.status !== 410) throw new Error(j.error || 'Envoi impossible');
+        remember(); b.innerHTML = '<b>🐗 Merci ! Ton idée est bien arrivée.</b>'; setTimeout(() => b.remove(), 2200);
+      } catch (x) { btn.disabled = false; b.querySelector('.kq-s-err').textContent = x.message; }
+    };
+    document.body.append(b);
+  }
   async function check() {
     try {
       const r = await fetch('/api/live', { cache: 'no-store' });
@@ -64,6 +91,7 @@
       const j = await r.json();
       if (BUILD && j.build && j.build !== BUILD) newVersion();
       annonce(j.annonce);
+      sondage(j.sondage);
       return true;
     } catch { return false; }
   }
@@ -76,7 +104,7 @@
   }
   if (window.io) {
     const orig = window.io;
-    const wrapped = function (...a) { const s = orig.apply(this, a); s.on('server:restart', waitRestart); s.on('annonce', annonce); return s; };
+    const wrapped = function (...a) { const s = orig.apply(this, a); s.on('server:restart', waitRestart); s.on('annonce', annonce); s.on('sondage', sondage); return s; };
     Object.assign(wrapped, orig);
     window.io = wrapped;
   }
