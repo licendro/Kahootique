@@ -411,7 +411,8 @@ app.post('/api/boar', wrap(async (req, res) => {
   if (!reply) console.error('[boar] réponse IA vide');
   res.json({ reply: reply || 'Groin… ma réponse s\'est perdue dans la forêt. Repose ta question ?' });
 }));
-app.get('/api/health', (req, res) => res.json({ ok: true, ai: !!AI_KEY, games: games.size, busy: isBusy(), build: site.build, uptime: Math.round((Date.now() - STARTED) / 1000) }));
+let RUN_COMMIT = ''; try { RUN_COMMIT = require('child_process').execSync('git rev-parse HEAD', { cwd: __dirname, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch {}
+app.get('/api/health', (req, res) => res.json({ ok: true, commit: RUN_COMMIT, ai: !!AI_KEY, games: games.size, busy: isBusy(), build: site.build, uptime: Math.round((Date.now() - STARTED) / 1000) }));
 // petit point de contact des pages : version du site (pour proposer de recharger) + annonce en cours
 let annonce = null;
 app.get('/api/live', (req, res) => { if (annonce && annonce.until < Date.now()) annonce = null; res.json({ build: site.build, annonce }); });

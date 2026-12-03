@@ -11,7 +11,11 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD)
 OLD=$(git rev-parse HEAD)
 echo "🔎 Recherche des nouveautés…"
 git fetch --quiet origin "$BRANCH"
-if [ "$(git rev-list --count "HEAD..origin/$BRANCH")" = "0" ] && [ "${1:-}" != "--force" ]; then echo "✅ Déjà à jour ($(git log -1 --format='%h %s'))"; exit 0; fi
+RUNNING=$(curl -s --max-time 3 "http://127.0.0.1:$PORT/api/health" | grep -o '"commit":"[0-9a-f]*"' | cut -d'"' -f4 || true)
+if [ "$(git rev-list --count "HEAD..origin/$BRANCH")" = "0" ] && [ "${1:-}" != "--force" ]; then
+  if [ -z "$RUNNING" ] || [ "$RUNNING" = "$(git rev-parse HEAD)" ]; then echo "✅ Déjà à jour ($(git log -1 --format='%h %s'))"; exit 0; fi
+  echo "♻️ Code à jour mais le site tourne encore sur l'ancienne version : redémarrage."
+fi
 git log --format='  • %s' "HEAD..origin/$BRANCH" | head -15
 git reset --hard --quiet "origin/$BRANCH"
 if ! git diff --quiet "$OLD" HEAD -- package.json package-lock.json; then
