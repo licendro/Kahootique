@@ -191,6 +191,7 @@ const quizSummary = q => ({
 /* ------------------------------------------------------------------ */
 /* IA (Anthropic)                                                      */
 /* ------------------------------------------------------------------ */
+let noThinking = true; // repasse à false si le modèle choisi ne connaît pas ce réglage
 async function askClaude(system, user, maxTokens = 3000) {
   if (!AI_KEY) {
     const e = new Error('IA non configurée : ajoute ANTHROPIC_API_KEY dans le fichier .env');
@@ -207,17 +208,22 @@ async function askClaude(system, user, maxTokens = 3000) {
         'x-api-key': AI_KEY,
         'anthropic-version': '2023-06-01',
       },
+      // pas de « réflexion » préalable : sur ces petites tâches elle consommait toute la place de la réponse
       body: JSON.stringify({
         model: AI_MODEL, max_tokens: maxTokens, system,
         messages: [{ role: 'user', content: user }],
+        ...(noThinking ? { thinking: { type: 'disabled' } } : {}),
       }),
     });
     const data = await r.json().catch(() => ({}));
+    if (!r.ok && noThinking && r.status === 400 && /thinking/i.test(JSON.stringify(data))) { noThinking = false; return askClaude(system, user, maxTokens); }
     if (!r.ok) {
       const e = new Error('Erreur IA : ' + ((data.error && data.error.message) || r.status));
       e.status = 502; throw e;
     }
-    return (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+    const text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+    if (!text) console.error(`[ia] réponse sans texte (arrêt : ${data.stop_reason}, ${data.usage ? data.usage.output_tokens : '?'} jetons)`);
+    return text;
   } catch (e) {
     if (e.status) throw e;
     throw Object.assign(new Error('IA injoignable pour le moment, réessaie.'), { status: 502 });
@@ -370,7 +376,28 @@ Personnalité : un sanglier costaud, viril, bourru mais bienveillant, un brin d'
 Tu aides les élèves gendarmes adjoints volontaires à réviser et à utiliser le site :
 - Fiches de révision (/cours), Mini-jeux d'épreuves pratiques (/jeux, peuvent être sous cadenas), Cartes mentales (bientôt), Quiz Kahoot (rejoindre avec un code PIN, héberger, solo, créer un quiz, génération par IA), Duels contre les personnes en ligne.
 - Tu peux expliquer une notion de cours (déontologie, procédure pénale APJA, FGIP, MSAA, MAAA, SIC, contrôle routier) simplement.
-Règles : réponds en français, 70 mots maximum, phrases courtes. Si tu n'es pas sûr d'un point de droit ou d'une procédure, dis-le et conseille de vérifier avec les cours de l'école. N'invente jamais d'article de loi. Ne donne jamais les réponses d'une partie ou d'un duel en cours. Pas de sujets sans rapport avec la formation ou le site : ramène gentiment à la révision.`;
+Règles : réponds en français, 70 mots maximum (90 pour une liste), phrases courtes, pas de titres. Si tu n'es pas sûr d'un point de droit ou d'une procédure, dis-le et conseille de vérifier avec les cours de l'école. N'invente jamais d'article de loi. Ne donne jamais les réponses d'une partie ou d'un duel en cours. Pas de sujets sans rapport avec la formation ou le site : ramène gentiment à la révision.`;
+// mémo des cours du site (fiches des épreuves pratiques) : la référence du sanglier pour les règles de la gendarmerie
+const BOAR_MEMO = (() => {
+  try {
+    const ctx = { window: {} };
+    require('vm').runInNewContext(fs.readFileSync(path.join(__dirname, 'public/js/jeux-data.js'), 'utf8'), ctx);
+    let t = '';
+    for (const e of ctx.window.JEUX.epreuves) {
+      t += `\n## ${e.titre} (${e.sigle})\n`;
+      for (const sec of e.fiche) t += `- ${sec.t}${sec.doute ? ' [à confirmer]' : ''} : ${sec.l.map(x => x.replace(/\*\*/g, '')).join(' / ')}\n`;
+    }
+    return t;
+  } catch (e) { console.error('[sanglier] mémo des cours illisible :', e.message); return ''; }
+})();
+const BOAR_SYSTEM_FULL = [{ type: 'text', text: BOAR_SYSTEM + (BOAR_MEMO ? `
+
+MÉMO DES COURS DU SITE (référence obligatoire pour la gendarmerie) :
+- Pour toute règle, procédure, sigle ou article de la gendarmerie, réponds d'abord avec ce mémo, mot pour mot si possible.
+- Ne le remplace JAMAIS par des règles d'armée, de stand de tir civil, de police ou d'autres pays : elles diffèrent.
+- Si un point est marqué ⚠️ ou [à confirmer], dis que c'est à confirmer avec les cours de l'école.
+- Si la réponse n'est pas dans le mémo, dis-le franchement et conseille de vérifier avec le cours.
+${BOAR_MEMO}` : ''), cache_control: { type: 'ephemeral' } }];
 const boarHits = new Map();
 app.post('/api/boar', wrap(async (req, res) => {
   const b = req.body || {};
@@ -379,7 +406,7 @@ app.post('/api/boar', wrap(async (req, res) => {
   if (!hit(boarHits, ipKey(req.ip), 15, 600000) || !aiRateOk(req.ip)) return res.json({ reply: 'Groin... j\'ai trop parlé, je souffle un peu. Reviens dans quelques minutes !' });
   const hist = (Array.isArray(b.history) ? b.history : []).slice(-6)
     .map(h => (h && h.from === 'me' ? 'Élève : ' : 'Sanglier : ') + String(h && h.text || '').slice(0, 400)).join('\n');
-  const text = await askClaude(BOAR_SYSTEM, (hist ? 'Conversation jusqu\'ici :\n' + hist + '\n\n' : '') + 'Élève : ' + msg + '\nSanglier :', 450);
+  const text = await askClaude(BOAR_SYSTEM_FULL, (hist ? 'Conversation jusqu\'ici :\n' + hist + '\n\n' : '') + 'Élève : ' + msg + '\nSanglier :', 450);
   const reply = String(text || '').trim().slice(0, 700);
   if (!reply) console.error('[boar] réponse IA vide');
   res.json({ reply: reply || 'Groin… ma réponse s\'est perdue dans la forêt. Repose ta question ?' });

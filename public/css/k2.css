@@ -192,3 +192,9 @@ html.k2 .k2-boar.is3d { width: 190px; animation: boarIn .8s cubic-bezier(.3,1.6,
   html.k2 .k2t { min-height: 170px; }
 }
 html.k2 .k2-online, html.k2 .k2-chat { max-width: 640px; margin-left: auto; margin-right: auto; }
+
+/* la guirlande passe derrière le contenu, et les pages commencent sous elle : plus de bouton caché */
+html.k2 .k2-lights { z-index: 1; height: 22px; }
+html.k2 .k2-lights i { width: 8px; height: 12px; margin-top: 4px; }
+html.k2 .k2-lights i:nth-child(odd) { margin-top: 7px; }
+html.k2 body { padding-top: 18px; }
