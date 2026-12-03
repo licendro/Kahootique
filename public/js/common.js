@@ -8,7 +8,7 @@
     if (q === 'nouveau') localStorage.setItem('kq:design', 'k2');
     if (q === 'ancien') { localStorage.removeItem('kq:design'); document.cookie = 'kq_design=; Path=/; Max-Age=0; SameSite=Lax'; }
     if (root.classList.contains('k2')) localStorage.setItem('kq:design', 'k2');
-    const k2 = localStorage.getItem('kq:design') === 'k2';
+    const k2 = true; // nouveau design pour tout le monde
     // anciens téléphones (réglage gardé seulement dans le téléphone) : on pose le cookie pour les prochaines pages
     if (k2 && !/(?:^|;\s*)kq_design=k2/.test(document.cookie)) document.cookie = 'kq_design=k2; Path=/; Max-Age=31536000; SameSite=Lax';
     if (k2 && !root.classList.contains('k2')) { root.classList.add('k2'); document.write(`<link rel="stylesheet" href="/css/k2.css${v}">`); }

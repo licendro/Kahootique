@@ -350,8 +350,7 @@ app.use(express.json({ limit: '300kb' }));
 app.use((req, res, next) => { if (!req.body || typeof req.body !== 'object') req.body = {}; next(); });
 // design « nouveau » : choisi par cookie pour que la page arrive directement avec le bon style
 const designCookie = (req, res, on) => res.setHeader('Set-Cookie', `kq_design=${on ? 'k2' : ''}; Path=/; Max-Age=${on ? 31536000 : 0}; SameSite=Lax${req.secure ? '; Secure' : ''}`);
-app.get('/nouveau', (req, res) => { designCookie(req, res, true); res.redirect('/?design=nouveau'); });
-app.get('/ancien', (req, res) => { designCookie(req, res, false); res.redirect('/?design=ancien'); });
+app.get(['/nouveau', '/ancien'], (req, res) => { designCookie(req, res, false); res.redirect('/'); });
 const site = createStatic(path.join(__dirname, 'public'), { onPage: req => { monitor.bump('pages'); monitor.visitor(req.ip); } });
 app.use(site.serve);
 
