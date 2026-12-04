@@ -1,0 +1,192 @@
+{
+ "id": "prog-deonto1",
+ "title": "Programme · DEONTO1 – Les fondamentaux de la déontologie",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche DEONTO1 (DÉONTO)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "La déontologie, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le code de la route"
+    },
+    {
+     "text": "Le code civil"
+    },
+    {
+     "text": "L’ensemble des règles et devoirs qui encadrent une profession",
+     "correct": true
+    },
+    {
+     "text": "Le règlement intérieur d’une caserne"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO1 · Les fondamentaux de la déontologie"
+  },
+  {
+   "type": "qcm",
+   "text": "Avec qui se vit la déontologie ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Avec la presse"
+    },
+    {
+     "text": "Pairs, hiérarchie, concertation, IGGN, Défenseur des droits",
+     "correct": true
+    },
+    {
+     "text": "Seul"
+    },
+    {
+     "text": "Seulement avec le juge"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO1 · Les fondamentaux de la déontologie"
+  },
+  {
+   "type": "qcm",
+   "text": "Selon R434-31 CSI, l’état militaire exige…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Silence, secret, obéissance aveugle"
+    },
+    {
+     "text": "Esprit de sacrifice, discipline, disponibilité, loyalisme, neutralité",
+     "correct": true
+    },
+    {
+     "text": "Force, vitesse, ruse"
+    },
+    {
+     "text": "Richesse, pouvoir, prestige"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO1 · Les fondamentaux de la déontologie"
+  },
+  {
+   "type": "qcm",
+   "text": "Le courage, en déontologie, c’est aussi…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Obéir à tout"
+    },
+    {
+     "text": "Savoir dire non aux pratiques illégales",
+     "correct": true
+    },
+    {
+     "text": "Ne jamais avoir peur"
+    },
+    {
+     "text": "Se taire"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO1 · Les fondamentaux de la déontologie"
+  },
+  {
+   "type": "vf",
+   "text": "Refuser un ordre manifestement illégal fait partie du courage.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO1 · Les fondamentaux de la déontologie"
+  },
+  {
+   "type": "qcm",
+   "text": "L’honneur, concrètement :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Avoir des médailles"
+    },
+    {
+     "text": "Respecter les anciens",
+     "correct": true
+    },
+    {
+     "text": "Gagner les débats"
+    },
+    {
+     "text": "Être le plus fort"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO1 · Les fondamentaux de la déontologie"
+  },
+  {
+   "type": "qcm",
+   "text": "Le sacrifice, concrètement :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Travailler sans pause"
+    },
+    {
+     "text": "Refuser les congés"
+    },
+    {
+     "text": "Payer de sa poche"
+    },
+    {
+     "text": "Accepter l’idée de mourir en mission",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO1 · Les fondamentaux de la déontologie"
+  },
+  {
+   "type": "qcm",
+   "text": "L’esprit de corps :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le culte de la force"
+    },
+    {
+     "text": "La mémoire des anciens : partage, histoire, valeurs, traditions",
+     "correct": true
+    },
+    {
+     "text": "Le secret sur les erreurs"
+    },
+    {
+     "text": "La compétition entre collègues"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO1 · Les fondamentaux de la déontologie"
+  },
+  {
+   "type": "qcm",
+   "text": "La voie hiérarchique, du haut vers le bas :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Gendarme → COB → compagnie → groupement"
+    },
+    {
+     "text": "COB → groupement → gendarme → compagnie"
+    },
+    {
+     "text": "Groupement → compagnie → COB → chef de groupe → gendarme",
+     "correct": true
+    },
+    {
+     "text": "Compagnie → groupement → COB → gendarme"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO1 · Les fondamentaux de la déontologie"
+  }
+ ]
+}

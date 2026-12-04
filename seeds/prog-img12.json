@@ -1,0 +1,150 @@
+{
+ "id": "prog-img12",
+ "title": "Programme · IMG12 – Protection des emprises",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche IMG12 (IMG)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Sur une emprise, on protège…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement l’armement"
+    },
+    {
+     "text": "Uniquement les véhicules"
+    },
+    {
+     "text": "Les biens, les personnes et les informations",
+     "correct": true
+    },
+    {
+     "text": "Uniquement les bureaux"
+    }
+   ],
+   "explanation": "📘 Fiche IMG12 · Protection des emprises"
+  },
+  {
+   "type": "qcm",
+   "text": "Quelles personnes protège-t-on sur une emprise ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Personne"
+    },
+    {
+     "text": "Seulement les officiers"
+    },
+    {
+     "text": "Familles, personnes confiées, intervenants, militaires et civils",
+     "correct": true
+    },
+    {
+     "text": "Seulement les gendarmes de garde"
+    }
+   ],
+   "explanation": "📘 Fiche IMG12 · Protection des emprises"
+  },
+  {
+   "type": "qcm",
+   "text": "La protection PASSIVE, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vidéoprotection, alarmes…",
+     "correct": true
+    },
+    {
+     "text": "Une présence humaine"
+    },
+    {
+     "text": "Un poste de sécurité tenu"
+    },
+    {
+     "text": "Des rondes"
+    }
+   ],
+   "explanation": "📘 Fiche IMG12 · Protection des emprises"
+  },
+  {
+   "type": "qcm",
+   "text": "La protection ACTIVE, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Des caméras"
+    },
+    {
+     "text": "Présence humaine, poste de sécurité, sensibilisation",
+     "correct": true
+    },
+    {
+     "text": "Des grillages"
+    },
+    {
+     "text": "Des alarmes"
+    }
+   ],
+   "explanation": "📘 Fiche IMG12 · Protection des emprises"
+  },
+  {
+   "type": "qcm",
+   "text": "La protection passive sert à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Négocier"
+    },
+    {
+     "text": "Dissuader, empêcher, retarder",
+     "correct": true
+    },
+    {
+     "text": "Interpeller"
+    },
+    {
+     "text": "Juger"
+    }
+   ],
+   "explanation": "📘 Fiche IMG12 · Protection des emprises"
+  },
+  {
+   "type": "vf",
+   "text": "La collecte d’informations est une menace contre une emprise.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche IMG12 · Protection des emprises"
+  },
+  {
+   "type": "qcm",
+   "text": "Laquelle est une menace contre une emprise ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un exercice incendie"
+    },
+    {
+     "text": "Une prise d’armes"
+    },
+    {
+     "text": "Une visite de la famille déclarée"
+    },
+    {
+     "text": "Le sabotage",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG12 · Protection des emprises"
+  }
+ ]
+}

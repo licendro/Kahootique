@@ -1,0 +1,134 @@
+{
+ "id": "prog-fgip4",
+ "title": "Programme · FGIP4 – Acronymes de révision FGIP",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche FGIP4 (FGIP)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Que veut dire AAPC ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Attente, Abordage, Pression, Contact"
+    },
+    {
+     "text": "Attitude, Appui, Protection, Communication",
+     "correct": true
+    },
+    {
+     "text": "Arme, Appui, Patrouille, Contrôle"
+    },
+    {
+     "text": "Alerte, Analyse, Position, Contact"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP4 · Acronymes de révision FGIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire PAARA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Prise en main, Acquisition, Respiration, Action sur la détente",
+     "correct": true
+    },
+    {
+     "text": "Position, Arme, Appui, Riposte, Alerte"
+    },
+    {
+     "text": "Protection, Abordage, Appui, Repli, Assaut"
+    },
+    {
+     "text": "Patience, Attente, Analyse, Recul, Action"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP4 · Acronymes de révision FGIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Quel acronyme sert à DÉCIDER du tir ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "AMER",
+     "correct": true
+    },
+    {
+     "text": "AAPC"
+    },
+    {
+     "text": "PAARA"
+    },
+    {
+     "text": "VEP"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP4 · Acronymes de révision FGIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Quel acronyme sert à TIRER ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "PAARA",
+     "correct": true
+    },
+    {
+     "text": "VEP"
+    },
+    {
+     "text": "AAPC"
+    },
+    {
+     "text": "AMER"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP4 · Acronymes de révision FGIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Quel acronyme sert à SE PLACER ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "AMER"
+    },
+    {
+     "text": "VEP"
+    },
+    {
+     "text": "PAARA"
+    },
+    {
+     "text": "AAPC",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FGIP4 · Acronymes de révision FGIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Dans PAARA, le « R » veut dire…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Repli"
+    },
+    {
+     "text": "Riposte"
+    },
+    {
+     "text": "Respiration",
+     "correct": true
+    },
+    {
+     "text": "Recharge"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP4 · Acronymes de révision FGIP"
+  }
+ ]
+}

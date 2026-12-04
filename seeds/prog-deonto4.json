@@ -1,0 +1,155 @@
+{
+ "id": "prog-deonto4",
+ "title": "Programme · DEONTO4 – Les articles à connaître",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche DEONTO4 (DÉONTO)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Article 1 de la charte du gendarme :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le devoir de mémoire"
+    },
+    {
+     "text": "L’expression politique"
+    },
+    {
+     "text": "La gendarmerie est une force armée, membre de la communauté militaire",
+     "correct": true
+    },
+    {
+     "text": "Les valeurs du gendarme"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO4 · Les articles à connaître"
+  },
+  {
+   "type": "qcm",
+   "text": "Article 3 de la charte :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le devoir de mémoire"
+    },
+    {
+     "text": "Les congés"
+    },
+    {
+     "text": "Les valeurs : honneur, discipline, disponibilité, courage, abnégation",
+     "correct": true
+    },
+    {
+     "text": "La force armée"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO4 · Les articles à connaître"
+  },
+  {
+   "type": "qcm",
+   "text": "Article 26 de la charte :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les sanctions"
+    },
+    {
+     "text": "La tenue"
+    },
+    {
+     "text": "Solidarité entre générations et devoir de mémoire",
+     "correct": true
+    },
+    {
+     "text": "Les armes"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO4 · Les articles à connaître"
+  },
+  {
+   "type": "qcm",
+   "text": "R434-4 du CSI :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les ordres et la responsabilité de la hiérarchie",
+     "correct": true
+    },
+    {
+     "text": "Le sacrifice"
+    },
+    {
+     "text": "L’expression politique"
+    },
+    {
+     "text": "L’exécution des ordres"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO4 · Les articles à connaître"
+  },
+  {
+   "type": "qcm",
+   "text": "R434-5 du CSI :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La responsabilité de la hiérarchie"
+    },
+    {
+     "text": "L’exécution des ordres",
+     "correct": true
+    },
+    {
+     "text": "Le devoir de mémoire"
+    },
+    {
+     "text": "La neutralité religieuse"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO4 · Les articles à connaître"
+  },
+  {
+   "type": "qcm",
+   "text": "R434-32 du CSI :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Aucune expression politique en service",
+     "correct": true
+    },
+    {
+     "text": "La tenue de cérémonie"
+    },
+    {
+     "text": "L’exécution des ordres"
+    },
+    {
+     "text": "Le droit de grève"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO4 · Les articles à connaître"
+  },
+  {
+   "type": "qcm",
+   "text": "R434-31 du CSI :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le devoir de mémoire"
+    },
+    {
+     "text": "L’exécution des ordres"
+    },
+    {
+     "text": "La protection fonctionnelle"
+    },
+    {
+     "text": "Sacrifice, discipline, disponibilité, loyalisme, neutralité",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO4 · Les articles à connaître"
+  }
+ ]
+}

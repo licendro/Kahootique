@@ -1,0 +1,176 @@
+{
+ "id": "prog-acf5",
+ "title": "Programme · ACF5 – Mémento numérique : la phrase de verbalisation",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche ACF5 (ACF)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Dans quel ordre se déroule la phrase de verbalisation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Montants, libellé, points, classe, dépistages, mesures"
+    },
+    {
+     "text": "Libellé, classe, points, montants, mesures, dépistages",
+     "correct": true
+    },
+    {
+     "text": "Classe, montants, libellé, mesures, points, dépistages"
+    },
+    {
+     "text": "Dépistages, libellé, montants, points, classe, mesures"
+    }
+   ],
+   "explanation": "📘 Fiche ACF5 · Mémento numérique : la phrase de verbalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Où trouve-t-on le libellé exact d’une infraction ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sur le permis"
+    },
+    {
+     "text": "Dans le mémento numérique (DocPro, Natinf) de l’intranet",
+     "correct": true
+    },
+    {
+     "text": "Sur la carte grise"
+    },
+    {
+     "text": "Dans le Code civil"
+    }
+   ],
+   "explanation": "📘 Fiche ACF5 · Mémento numérique : la phrase de verbalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Pour rechercher l’infraction, on tape…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Peu de mots-clés, le fait principal d’abord",
+     "correct": true
+    },
+    {
+     "text": "Toute l’histoire en détail"
+    },
+    {
+     "text": "Le nom du conducteur"
+    },
+    {
+     "text": "L’adresse des faits"
+    }
+   ],
+   "explanation": "📘 Fiche ACF5 · Mémento numérique : la phrase de verbalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Dans quel ordre annonce-t-on les montants ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement la majorée"
+    },
+    {
+     "text": "Minorée, forfaitaire, majorée",
+     "correct": true
+    },
+    {
+     "text": "Forfaitaire, minorée, majorée"
+    },
+    {
+     "text": "Majorée, forfaitaire, minorée"
+    }
+   ],
+   "explanation": "📘 Fiche ACF5 · Mémento numérique : la phrase de verbalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Dans la phrase, l’amende est majorée passé…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "3 jours"
+    },
+    {
+     "text": "15 jours"
+    },
+    {
+     "text": "90 jours"
+    },
+    {
+     "text": "45 jours",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF5 · Mémento numérique : la phrase de verbalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Les dépistages alcool et stupéfiants sont annoncés…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sur ordre du préfet"
+    },
+    {
+     "text": "Jamais pendant une verbalisation"
+    },
+    {
+     "text": "Sur ordre de l’OPJ / APJ",
+     "correct": true
+    },
+    {
+     "text": "Seulement si le conducteur est d’accord"
+    }
+   ],
+   "explanation": "📘 Fiche ACF5 · Mémento numérique : la phrase de verbalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Par quoi commence la phrase de verbalisation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Je vous verbalise pour (libellé complet) »",
+     "correct": true
+    },
+    {
+     "text": "« Vous êtes en garde à vue »"
+    },
+    {
+     "text": "« Donnez-moi 135 € »"
+    },
+    {
+     "text": "« Vous irez au tribunal »"
+    }
+   ],
+   "explanation": "📘 Fiche ACF5 · Mémento numérique : la phrase de verbalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Qu’annonce-t-on juste après la classe de l’infraction ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le nom du préfet"
+    },
+    {
+     "text": "La marque du radar"
+    },
+    {
+     "text": "Le nombre de points retirés",
+     "correct": true
+    },
+    {
+     "text": "Le salaire du contrevenant"
+    }
+   ],
+   "explanation": "📘 Fiche ACF5 · Mémento numérique : la phrase de verbalisation"
+  }
+ ]
+}

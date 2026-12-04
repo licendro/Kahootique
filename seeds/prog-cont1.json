@@ -1,0 +1,297 @@
+{
+ "id": "prog-cont1",
+ "title": "Programme · CONT1 – Fondamentaux de l’accueil",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche CONT1 (CONT)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Priorité de la charte de l’accueil :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les avocats"
+    },
+    {
+     "text": "Les victimes d’infractions",
+     "correct": true
+    },
+    {
+     "text": "Les élus"
+    },
+    {
+     "text": "Les journalistes"
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "vf",
+   "text": "On peut refuser une plainte et renvoyer la victime vers une autre unité.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "La prise de plainte est une obligation. 📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "Obligations de la charte de l’accueil :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Fermer le week-end"
+    },
+    {
+     "text": "Faire payer l’accueil"
+    },
+    {
+     "text": "Prendre les plaintes et signaler les disparitions",
+     "correct": true
+    },
+    {
+     "text": "Juger les affaires"
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "On informe le plaignant…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Du casier de l’auteur"
+    },
+    {
+     "text": "De rien"
+    },
+    {
+     "text": "Du nom du suspect"
+    },
+    {
+     "text": "Des suites de sa plainte",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "Recevoir un usager : combien de temps ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "5",
+     "correct": true
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "6"
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "Première étape pour recevoir un usager :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Se présenter",
+     "correct": true
+    },
+    {
+     "text": "Reformuler"
+    },
+    {
+     "text": "Prendre congé"
+    },
+    {
+     "text": "Proposer une solution"
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "Après avoir écouté et analysé, on…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Reformule",
+     "correct": true
+    },
+    {
+     "text": "Raccroche"
+    },
+    {
+     "text": "Se présente"
+    },
+    {
+     "text": "Prend congé"
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "Dernière étape :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Prendre congé",
+     "correct": true
+    },
+    {
+     "text": "Se présenter"
+    },
+    {
+     "text": "Reformuler"
+    },
+    {
+     "text": "Écouter"
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "La règle des 3V :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vite, Vrai, Vigilant"
+    },
+    {
+     "text": "Visuel, Vocal, Verbal",
+     "correct": true
+    },
+    {
+     "text": "Voir, Venir, Vaincre"
+    },
+    {
+     "text": "Vérifier, Valider, Verbaliser"
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "Le « Vocal », c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les locaux"
+    },
+    {
+     "text": "La tenue"
+    },
+    {
+     "text": "Le ton, le débit, les silences",
+     "correct": true
+    },
+    {
+     "text": "Les mots choisis"
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "Le « Verbal » doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Familier"
+    },
+    {
+     "text": "Neutre et courtois",
+     "correct": true
+    },
+    {
+     "text": "Autoritaire"
+    },
+    {
+     "text": "Technique"
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "Le « Visuel », c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le vocabulaire"
+    },
+    {
+     "text": "Le téléphone"
+    },
+    {
+     "text": "Le ton de la voix"
+    },
+    {
+     "text": "Locaux et tenue impeccables, attitude, gestes",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "Urgence d’atteinte aux PERSONNES :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "VIF, rixe, fugue",
+     "correct": true
+    },
+    {
+     "text": "Cambriolage"
+    },
+    {
+     "text": "Incendie"
+    },
+    {
+     "text": "Délit de fuite"
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  },
+  {
+   "type": "qcm",
+   "text": "Urgence d’atteinte aux BIENS :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "VIF"
+    },
+    {
+     "text": "Cambriolage, délit de fuite, incendie",
+     "correct": true
+    },
+    {
+     "text": "Fugue"
+    },
+    {
+     "text": "Rixe"
+    }
+   ],
+   "explanation": "📘 Fiche CONT1 · Fondamentaux de l’accueil"
+  }
+ ]
+}

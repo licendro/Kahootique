@@ -1,0 +1,176 @@
+{
+ "id": "prog-fti2",
+ "title": "Programme · FTI2 – Techniques de progression",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche FTI2 (FTI)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "L’appui décalé, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Avancer sans protection"
+    },
+    {
+     "text": "Observer, orienter l’arme correctement, utiliser les protections",
+     "correct": true
+    },
+    {
+     "text": "Rester dans le véhicule"
+    },
+    {
+     "text": "Tirer en continu"
+    }
+   ],
+   "explanation": "📘 Fiche FTI2 · Techniques de progression"
+  },
+  {
+   "type": "qcm",
+   "text": "Phase 1 de la progression :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Appeler la presse"
+    },
+    {
+     "text": "Se replier"
+    },
+    {
+     "text": "Foncer sur la menace"
+    },
+    {
+     "text": "Trouver un point pour observer, utiliser son arme et communiquer",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FTI2 · Techniques de progression"
+  },
+  {
+   "type": "qcm",
+   "text": "Phase 2 de la progression :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Attendre la nuit"
+    },
+    {
+     "text": "Ranger son arme"
+    },
+    {
+     "text": "Se décaler en ouvrant l’angle, désigner les points sensibles",
+     "correct": true
+    },
+    {
+     "text": "Sortir à découvert"
+    }
+   ],
+   "explanation": "📘 Fiche FTI2 · Techniques de progression"
+  },
+  {
+   "type": "qcm",
+   "text": "Pas de danger :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "On appelle le GIGN"
+    },
+    {
+     "text": "On abandonne"
+    },
+    {
+     "text": "On fonce quand même"
+    },
+    {
+     "text": "Pas besoin de technique de progression",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FTI2 · Techniques de progression"
+  },
+  {
+   "type": "qcm",
+   "text": "Danger contournable :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "J’attends"
+    },
+    {
+     "text": "Je contourne",
+     "correct": true
+    },
+    {
+     "text": "Je fonce"
+    },
+    {
+     "text": "Je tire"
+    }
+   ],
+   "explanation": "📘 Fiche FTI2 · Techniques de progression"
+  },
+  {
+   "type": "qcm",
+   "text": "Danger incontournable AVEC vue :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Angles, renseignement, adaptation",
+     "correct": true
+    },
+    {
+     "text": "Dynamisme pur"
+    },
+    {
+     "text": "Abandonner"
+    },
+    {
+     "text": "Contourner"
+    }
+   ],
+   "explanation": "📘 Fiche FTI2 · Techniques de progression"
+  },
+  {
+   "type": "qcm",
+   "text": "Danger incontournable SANS vue :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Dynamisme et sécurité",
+     "correct": true
+    },
+    {
+     "text": "Attendre indéfiniment"
+    },
+    {
+     "text": "Ignorer le danger"
+    },
+    {
+     "text": "Contourner"
+    }
+   ],
+   "explanation": "📘 Fiche FTI2 · Techniques de progression"
+  },
+  {
+   "type": "qcm",
+   "text": "Le cône d’agression concerne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le gilet"
+    },
+    {
+     "text": "La radio"
+    },
+    {
+     "text": "Une ouverture : fenêtre ou porte",
+     "correct": true
+    },
+    {
+     "text": "Un véhicule"
+    }
+   ],
+   "explanation": "📘 Fiche FTI2 · Techniques de progression"
+  }
+ ]
+}

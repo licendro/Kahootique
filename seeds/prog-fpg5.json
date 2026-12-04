@@ -1,0 +1,239 @@
+{
+ "id": "prog-fpg5",
+ "title": "Programme · FPG5 – BDSP : module OPS et CRO",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche FPG5 (FPG)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Que veut dire FPC ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Feuille de présence collective"
+    },
+    {
+     "text": "Fiche de prise en compte",
+     "correct": true
+    },
+    {
+     "text": "Fichier des personnes condamnées"
+    },
+    {
+     "text": "Formation professionnelle continue"
+    }
+   ],
+   "explanation": "📘 Fiche FPG5 · BDSP : module OPS et CRO"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire CRO ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Centre de régulation opérationnel"
+    },
+    {
+     "text": "Contrôle routier obligatoire"
+    },
+    {
+     "text": "Compte rendu opérationnel",
+     "correct": true
+    },
+    {
+     "text": "Commission de recours officielle"
+    }
+   ],
+   "explanation": "📘 Fiche FPG5 · BDSP : module OPS et CRO"
+  },
+  {
+   "type": "qcm",
+   "text": "La FPC fait le lien entre…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le juge et l’avocat"
+    },
+    {
+     "text": "La mairie et la préfecture"
+    },
+    {
+     "text": "L’accueil de la brigade, le CORG et la patrouille",
+     "correct": true
+    },
+    {
+     "text": "Le CNT et l’assureur"
+    }
+   ],
+   "explanation": "📘 Fiche FPG5 · BDSP : module OPS et CRO"
+  },
+  {
+   "type": "qcm",
+   "text": "Statut 1 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Départ en intervention"
+    },
+    {
+     "text": "Fin de patrouille"
+    },
+    {
+     "text": "Départ en patrouille",
+     "correct": true
+    },
+    {
+     "text": "Arrivée sur les lieux"
+    }
+   ],
+   "explanation": "📘 Fiche FPG5 · BDSP : module OPS et CRO"
+  },
+  {
+   "type": "qcm",
+   "text": "Statut 2 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Départ en patrouille"
+    },
+    {
+     "text": "Arrivée sur les lieux"
+    },
+    {
+     "text": "Fin de patrouille",
+     "correct": true
+    },
+    {
+     "text": "Fin d’intervention"
+    }
+   ],
+   "explanation": "📘 Fiche FPG5 · BDSP : module OPS et CRO"
+  },
+  {
+   "type": "qcm",
+   "text": "Statut 3 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Départ en patrouille"
+    },
+    {
+     "text": "Arrivée sur les lieux"
+    },
+    {
+     "text": "Départ en intervention",
+     "correct": true
+    },
+    {
+     "text": "Fin de patrouille"
+    }
+   ],
+   "explanation": "📘 Fiche FPG5 · BDSP : module OPS et CRO"
+  },
+  {
+   "type": "qcm",
+   "text": "Statut 4 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Fin de patrouille"
+    },
+    {
+     "text": "Arrivée sur les lieux"
+    },
+    {
+     "text": "Fin d’intervention",
+     "correct": true
+    },
+    {
+     "text": "Départ en intervention"
+    }
+   ],
+   "explanation": "📘 Fiche FPG5 · BDSP : module OPS et CRO"
+  },
+  {
+   "type": "qcm",
+   "text": "Statut 5 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Arrivée sur les lieux",
+     "correct": true
+    },
+    {
+     "text": "Départ en intervention"
+    },
+    {
+     "text": "Départ en patrouille"
+    },
+    {
+     "text": "Fin d’intervention"
+    }
+   ],
+   "explanation": "📘 Fiche FPG5 · BDSP : module OPS et CRO"
+  },
+  {
+   "type": "qcm",
+   "text": "Le CRO en 3 temps :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Qui, quoi, où"
+    },
+    {
+     "text": "Situation à l’arrivée, mesures prises, situation au départ",
+     "correct": true
+    },
+    {
+     "text": "Avant, pendant, après le tir"
+    },
+    {
+     "text": "Appel, transport, retour"
+    }
+   ],
+   "explanation": "📘 Fiche FPG5 · BDSP : module OPS et CRO"
+  },
+  {
+   "type": "qcm",
+   "text": "La FPC utilise une typologie de description physique dite…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Natinf"
+    },
+    {
+     "text": "Bauer",
+     "correct": true
+    },
+    {
+     "text": "Lübeck"
+    },
+    {
+     "text": "Bertillon"
+    }
+   ],
+   "explanation": "📘 Fiche FPG5 · BDSP : module OPS et CRO"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire CNIL ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Comité national d’identification"
+    },
+    {
+     "text": "Centre national d’investigation légale"
+    },
+    {
+     "text": "Commission nationale de l’informatique et des libertés",
+     "correct": true
+    },
+    {
+     "text": "Conseil national des libertés"
+    }
+   ],
+   "explanation": "📘 Fiche FPG5 · BDSP : module OPS et CRO"
+  }
+ ]
+}

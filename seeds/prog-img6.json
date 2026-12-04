@@ -1,0 +1,129 @@
+{
+ "id": "prog-img6",
+ "title": "Programme · IMG6 – Droits et obligations du militaire",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche IMG6 (IMG)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Lequel est un DROIT du militaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La protection fonctionnelle",
+     "correct": true
+    },
+    {
+     "text": "Le secret professionnel"
+    },
+    {
+     "text": "Le devoir de réserve"
+    },
+    {
+     "text": "L’obéissance"
+    }
+   ],
+   "explanation": "📘 Fiche IMG6 · Droits et obligations du militaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel est un DEVOIR du militaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La protection fonctionnelle"
+    },
+    {
+     "text": "Le droit de vote"
+    },
+    {
+     "text": "Le devoir de réserve",
+     "correct": true
+    },
+    {
+     "text": "Les permissions"
+    }
+   ],
+   "explanation": "📘 Fiche IMG6 · Droits et obligations du militaire"
+  },
+  {
+   "type": "qcm",
+   "text": "La protection fonctionnelle, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une prime"
+    },
+    {
+     "text": "Une assurance auto"
+    },
+    {
+     "text": "Un gilet pare-balles"
+    },
+    {
+     "text": "L’État défend le militaire attaqué à cause de ses fonctions",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG6 · Droits et obligations du militaire"
+  },
+  {
+   "type": "vf",
+   "text": "Le militaire a l’obligation de dénoncer les crimes et délits dont il a connaissance.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche IMG6 · Droits et obligations du militaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Parmi les droits du militaire :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Expression, recours, vote, éligibilité, association",
+     "correct": true
+    },
+    {
+     "text": "Choisir son affectation"
+    },
+    {
+     "text": "Refuser toute mission"
+    },
+    {
+     "text": "Grève et manifestation en uniforme"
+    }
+   ],
+   "explanation": "📘 Fiche IMG6 · Droits et obligations du militaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Parmi les devoirs du militaire :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ignorer les ordres"
+    },
+    {
+     "text": "Prendre ses congés quand il veut"
+    },
+    {
+     "text": "Secret professionnel, obéissance, disponibilité, vie en collectivité",
+     "correct": true
+    },
+    {
+     "text": "Parler politique en service"
+    }
+   ],
+   "explanation": "📘 Fiche IMG6 · Droits et obligations du militaire"
+  }
+ ]
+}

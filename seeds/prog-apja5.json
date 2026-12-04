@@ -1,0 +1,323 @@
+{
+ "id": "prog-apja5",
+ "title": "Programme · APJA5 – L’alerte, le transport et le gel des lieux",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche APJA5 (APJA)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "À l’alerte, le « Comment » concerne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le lieu"
+    },
+    {
+     "text": "Le mode opératoire et la direction de fuite",
+     "correct": true
+    },
+    {
+     "text": "Le nom de l’appelant"
+    },
+    {
+     "text": "L’heure des faits"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Le « Quand » de l’alerte, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le délai de prescription"
+    },
+    {
+     "text": "L’heure des faits et l’heure de l’alerte",
+     "correct": true
+    },
+    {
+     "text": "La date de naissance de l’auteur"
+    },
+    {
+     "text": "L’heure de fin de service"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "À qui rend-on compte après l’alerte ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Au maire"
+    },
+    {
+     "text": "À la presse"
+    },
+    {
+     "text": "Au préfet"
+    },
+    {
+     "text": "À l’OPJ et au commandant de brigade",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Les 3 phases du transport :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Observer, sécuriser, constater"
+    },
+    {
+     "text": "Avant, pendant, après",
+     "correct": true
+    },
+    {
+     "text": "Appel, contact, départ"
+    },
+    {
+     "text": "Arrêt, contrôle, relance"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Avant le transport, on…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vérifie le matériel, passe les personnes aux fichiers, étudie les lieux",
+     "correct": true
+    },
+    {
+     "text": "Rédige le PV final"
+    },
+    {
+     "text": "Prend les photos de la scène"
+    },
+    {
+     "text": "Interpelle l’auteur"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Pendant le trajet, on rappelle la mission avec…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "AMER"
+    },
+    {
+     "text": "QQOQCP"
+    },
+    {
+     "text": "PIZZA"
+    },
+    {
+     "text": "Situation – Mission – Exécution",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel est du matériel COLLECTIF ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le gilet pare-balles"
+    },
+    {
+     "text": "Triflash, appareil photo, mallettes empreintes, lot gel des lieux",
+     "correct": true
+    },
+    {
+     "text": "La lampe individuelle"
+    },
+    {
+     "text": "L’arme de dotation"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel est du matériel INDIVIDUEL ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La planchette à croquis"
+    },
+    {
+     "text": "La mallette empreintes"
+    },
+    {
+     "text": "Arme, gilet pare-balles, lampe, NéoGend, moyens de contrainte",
+     "correct": true
+    },
+    {
+     "text": "Le décamètre"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "À l’arrivée sur les lieux, on note d’abord…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La météo"
+    },
+    {
+     "text": "L’heure",
+     "correct": true
+    },
+    {
+     "text": "Le kilométrage"
+    },
+    {
+     "text": "Le nom du maire"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Le gel des lieux, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un bouclage étanche et assez large du lieu de l’infraction",
+     "correct": true
+    },
+    {
+     "text": "Arroser la scène"
+    },
+    {
+     "text": "Nettoyer les lieux"
+    },
+    {
+     "text": "Fermer la route 5 minutes"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Pourquoi geler les lieux ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Garder traces et indices, constater vite, protéger le secret",
+     "correct": true
+    },
+    {
+     "text": "Accélérer le dépannage"
+    },
+    {
+     "text": "Empêcher la presse de travailler"
+    },
+    {
+     "text": "Faire payer le stationnement"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Pourquoi baliser un chemin d’accès unique ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Pour ne pas détruire les traces en marchant dessus",
+     "correct": true
+    },
+    {
+     "text": "Pour éviter la pluie"
+    },
+    {
+     "text": "Pour la photo"
+    },
+    {
+     "text": "Pour aller plus vite"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Quels spécialistes peut-on demander pour le gel des lieux ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le CNT"
+    },
+    {
+     "text": "Le service des cartes grises"
+    },
+    {
+     "text": "Les TIC",
+     "correct": true
+    },
+    {
+     "text": "Les pompiers forestiers"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Première étape de la procédure de gel des lieux ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Photographier"
+    },
+    {
+     "text": "Secourir",
+     "correct": true
+    },
+    {
+     "text": "Délimiter la zone"
+    },
+    {
+     "text": "Rendre compte"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  },
+  {
+   "type": "qcm",
+   "text": "Dernière étape de la procédure de gel des lieux ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rendre compte",
+     "correct": true
+    },
+    {
+     "text": "Secourir"
+    },
+    {
+     "text": "Baliser"
+    },
+    {
+     "text": "Identifier"
+    }
+   ],
+   "explanation": "📘 Fiche APJA5 · L’alerte, le transport et le gel des lieux"
+  }
+ ]
+}

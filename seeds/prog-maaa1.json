@@ -1,0 +1,192 @@
+{
+ "id": "prog-maaa1",
+ "title": "Programme · MAAA1 – Le pistolet SIG Pro SP 2022",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche MAAA1 (MAAA)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Une SÉCURITÉ, sur une arme, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un mécanisme automatique, sans action du tireur",
+     "correct": true
+    },
+    {
+     "text": "Une règle de tir"
+    },
+    {
+     "text": "Un mécanisme actionné par le tireur"
+    },
+    {
+     "text": "L’étui"
+    }
+   ],
+   "explanation": "📘 Fiche MAAA1 · Le pistolet SIG Pro SP 2022"
+  },
+  {
+   "type": "qcm",
+   "text": "Une SÛRETÉ, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un mécanisme actionné par le tireur",
+     "correct": true
+    },
+    {
+     "text": "Le gilet pare-balles"
+    },
+    {
+     "text": "Un mécanisme automatique"
+    },
+    {
+     "text": "Le chargeur"
+    }
+   ],
+   "explanation": "📘 Fiche MAAA1 · Le pistolet SIG Pro SP 2022"
+  },
+  {
+   "type": "qcm",
+   "text": "Les sécurités du SIG Pro SP 2022 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Détente et étui"
+    },
+    {
+     "text": "Sûreté manuelle et chargeur"
+    },
+    {
+     "text": "Aucune"
+    },
+    {
+     "text": "À la percussion, au marteau, au verrouillage",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche MAAA1 · Le pistolet SIG Pro SP 2022"
+  },
+  {
+   "type": "qcm",
+   "text": "Règle d’or n°1 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "On vise toujours le sol"
+    },
+    {
+     "text": "Une arme est toujours considérée comme chargée",
+     "correct": true
+    },
+    {
+     "text": "On ne nettoie jamais son arme"
+    },
+    {
+     "text": "On tire deux fois"
+    }
+   ],
+   "explanation": "📘 Fiche MAAA1 · Le pistolet SIG Pro SP 2022"
+  },
+  {
+   "type": "qcm",
+   "text": "Où reste l’index tant que la décision de tirer n’est pas prise ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sur le chargeur"
+    },
+    {
+     "text": "Sur la détente"
+    },
+    {
+     "text": "Hors de la détente",
+     "correct": true
+    },
+    {
+     "text": "Dans le pontet, contre la détente"
+    }
+   ],
+   "explanation": "📘 Fiche MAAA1 · Le pistolet SIG Pro SP 2022"
+  },
+  {
+   "type": "qcm",
+   "text": "Vers quoi peut-on pointer son arme ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le ciel"
+    },
+    {
+     "text": "N’importe quelle personne suspecte"
+    },
+    {
+     "text": "Une menace claire, identifiée et isolée de son environnement",
+     "correct": true
+    },
+    {
+     "text": "Un collègue pour s’entraîner"
+    }
+   ],
+   "explanation": "📘 Fiche MAAA1 · Le pistolet SIG Pro SP 2022"
+  },
+  {
+   "type": "qcm",
+   "text": "Quand fait-on les opérations de sécurité ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Jamais"
+    },
+    {
+     "text": "Seulement au stand"
+    },
+    {
+     "text": "Au départ, au retour de service et après un tir",
+     "correct": true
+    },
+    {
+     "text": "Une fois par an"
+    }
+   ],
+   "explanation": "📘 Fiche MAAA1 · Le pistolet SIG Pro SP 2022"
+  },
+  {
+   "type": "qcm",
+   "text": "Combien y a-t-il de règles d’or ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "5",
+     "correct": true
+    },
+    {
+     "text": "10"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "4"
+    }
+   ],
+   "explanation": "📘 Fiche MAAA1 · Le pistolet SIG Pro SP 2022"
+  },
+  {
+   "type": "vf",
+   "text": "Quand on manipule une arme, on peut faire autre chose en même temps.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche MAAA1 · Le pistolet SIG Pro SP 2022"
+  }
+ ]
+}

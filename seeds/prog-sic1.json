@@ -1,0 +1,260 @@
+{
+ "id": "prog-sic1",
+ "title": "Programme · SIC1 – Procédures radio",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche SIC1 (SIC)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "À la radio, comment épelle-t-on 3 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Un et un »"
+    },
+    {
+     "text": "« Deux et un »",
+     "correct": true
+    },
+    {
+     "text": "« Trois tout seul »"
+    },
+    {
+     "text": "« Quatre moins un »"
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  },
+  {
+   "type": "qcm",
+   "text": "À la radio, comment épelle-t-on 7 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Deux fois trois »"
+    },
+    {
+     "text": "« Cinq et deux »"
+    },
+    {
+     "text": "« Quatre et trois »",
+     "correct": true
+    },
+    {
+     "text": "« Six et un »"
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  },
+  {
+   "type": "qcm",
+   "text": "À la radio, comment épelle-t-on 1 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Un tout seul »",
+     "correct": true
+    },
+    {
+     "text": "« Zéro et un »"
+    },
+    {
+     "text": "« Unique »"
+    },
+    {
+     "text": "« Un et un »"
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  },
+  {
+   "type": "qcm",
+   "text": "À la radio, comment épelle-t-on 9 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Six et trois »"
+    },
+    {
+     "text": "« Cinq et quatre »",
+     "correct": true
+    },
+    {
+     "text": "« Quatre et cinq »"
+    },
+    {
+     "text": "« Trois fois trois »"
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  },
+  {
+   "type": "qcm",
+   "text": "À la radio, comment épelle-t-on 6 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Quatre et deux »"
+    },
+    {
+     "text": "« Deux fois trois »",
+     "correct": true
+    },
+    {
+     "text": "« Trois et trois »"
+    },
+    {
+     "text": "« Cinq et un »"
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  },
+  {
+   "type": "qcm",
+   "text": "À la radio, comment épelle-t-on 8 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Quatre et quatre »"
+    },
+    {
+     "text": "« Deux fois quatre »",
+     "correct": true
+    },
+    {
+     "text": "« Six et deux »"
+    },
+    {
+     "text": "« Cinq et trois »"
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  },
+  {
+   "type": "qcm",
+   "text": "À la radio, comment épelle-t-on 4 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Deux et deux »"
+    },
+    {
+     "text": "« Trois et un »"
+    },
+    {
+     "text": "« Quatre tout seul »"
+    },
+    {
+     "text": "« Deux fois deux »",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  },
+  {
+   "type": "qcm",
+   "text": "Charlie appelle Bravo :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Bravo, ici Charlie, parlez. »",
+     "correct": true
+    },
+    {
+     "text": "« Charlie, ici Bravo, parlez. »"
+    },
+    {
+     "text": "« Allô Bravo ? »"
+    },
+    {
+     "text": "« Bravo, Charlie, terminé. »"
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  },
+  {
+   "type": "qcm",
+   "text": "Bravo répond à l’appel de Charlie :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Terminé. »"
+    },
+    {
+     "text": "« Oui ? »"
+    },
+    {
+     "text": "« Charlie, ici Bravo, parlez. »",
+     "correct": true
+    },
+    {
+     "text": "« Bravo, ici Charlie, parlez. »"
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  },
+  {
+   "type": "qcm",
+   "text": "Pour mettre fin à la communication :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Parlez »"
+    },
+    {
+     "text": "« Collationnez »"
+    },
+    {
+     "text": "« Répétez »"
+    },
+    {
+     "text": "« Terminé »",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  },
+  {
+   "type": "qcm",
+   "text": "Meilleur niveau de réception :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Fort et clair",
+     "correct": true
+    },
+    {
+     "text": "Assez fort, lisible"
+    },
+    {
+     "text": "Faible, déformé"
+    },
+    {
+     "text": "Très faible, avec interférences"
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  },
+  {
+   "type": "qcm",
+   "text": "Moins bon niveau de réception :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Fort et clair"
+    },
+    {
+     "text": "Très faible, avec interférences",
+     "correct": true
+    },
+    {
+     "text": "Assez fort, lisible"
+    },
+    {
+     "text": "Faible, déformé"
+    }
+   ],
+   "explanation": "📘 Fiche SIC1 · Procédures radio"
+  }
+ ]
+}

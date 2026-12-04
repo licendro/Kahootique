@@ -1,0 +1,339 @@
+{
+ "id": "prog-apja1",
+ "title": "Programme · APJA1 – Infraction, classification tripartite, circonstances aggrava",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche APJA1 (APJA)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Une faute PÉNALE, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un trouble causé à la société, puni d’une peine",
+     "correct": true
+    },
+    {
+     "text": "Une dette impayée"
+    },
+    {
+     "text": "Un retard au service"
+    },
+    {
+     "text": "Un préjudice à une personne, réparé par des dommages-intérêts"
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Une faute CIVILE entraîne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une amende pénale"
+    },
+    {
+     "text": "Des dommages et intérêts",
+     "correct": true
+    },
+    {
+     "text": "Une sanction disciplinaire"
+    },
+    {
+     "text": "Une peine de prison"
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Un retard au service, c’est une faute…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Criminelle"
+    },
+    {
+     "text": "Civile"
+    },
+    {
+     "text": "Pénale"
+    },
+    {
+     "text": "Disciplinaire",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Les 3 éléments d’une infraction :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Civil, pénal, disciplinaire"
+    },
+    {
+     "text": "Légal, moral, social"
+    },
+    {
+     "text": "Légal, matériel, moral",
+     "correct": true
+    },
+    {
+     "text": "Matériel, financier, moral"
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "L’élément MORAL de l’infraction, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le texte de loi"
+    },
+    {
+     "text": "L’intention ou la faute",
+     "correct": true
+    },
+    {
+     "text": "Le jugement"
+    },
+    {
+     "text": "Les faits"
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "L’élément LÉGAL, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les faits commis"
+    },
+    {
+     "text": "La plainte de la victime"
+    },
+    {
+     "text": "Un texte qui prévoit et punit l’acte",
+     "correct": true
+    },
+    {
+     "text": "L’intention de l’auteur"
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article pose la classification tripartite ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. 529 CPP"
+    },
+    {
+     "text": "Art. 63-7 CPP"
+    },
+    {
+     "text": "Art. 122-5 CP"
+    },
+    {
+     "text": "Art. 111-1 du Code pénal",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Une contravention est jugée par…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le tribunal correctionnel"
+    },
+    {
+     "text": "La cour d’appel"
+    },
+    {
+     "text": "La cour d’assises"
+    },
+    {
+     "text": "Le tribunal de police",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Un délit est jugé par…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le tribunal de police"
+    },
+    {
+     "text": "Le tribunal correctionnel",
+     "correct": true
+    },
+    {
+     "text": "La cour d’assises"
+    },
+    {
+     "text": "Le conseil de prud’hommes"
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Un crime puni de 15 à 20 ans est jugé par…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La cour d’assises"
+    },
+    {
+     "text": "Le tribunal de police"
+    },
+    {
+     "text": "Le tribunal correctionnel"
+    },
+    {
+     "text": "La cour criminelle départementale",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Un crime puni de plus de 20 ans est jugé par…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La cour criminelle départementale"
+    },
+    {
+     "text": "La cour d’assises",
+     "correct": true
+    },
+    {
+     "text": "Le tribunal de police"
+    },
+    {
+     "text": "Le tribunal correctionnel"
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Une circonstance aggravante, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une excuse qui baisse la peine"
+    },
+    {
+     "text": "Un fait prévu par la loi qui fait monter la peine",
+     "correct": true
+    },
+    {
+     "text": "Le casier de la victime"
+    },
+    {
+     "text": "L’avis du gendarme"
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "vf",
+   "text": "Une circonstance aggravante peut changer la nature même de la peine.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire TALC ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Tact, Autorité, Loyauté, Courage"
+    },
+    {
+     "text": "Temps, Action, Lieu, Contrôle"
+    },
+    {
+     "text": "Tenue, Attitude, Langage, Comportement",
+     "correct": true
+    },
+    {
+     "text": "Tenue, Arme, Loyauté, Calme"
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Face au public, le langage doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Familier pour mettre à l’aise"
+    },
+    {
+     "text": "Sec et autoritaire"
+    },
+    {
+     "text": "Technique et rapide"
+    },
+    {
+     "text": "Simple, ferme et courtois",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  },
+  {
+   "type": "qcm",
+   "text": "Face au public, l’attitude doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Indifférente"
+    },
+    {
+     "text": "Hésitante"
+    },
+    {
+     "text": "Agressive pour imposer le respect"
+    },
+    {
+     "text": "Calme, ferme et tolérante",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA1 · Infraction, classification tripartite, circonstances aggravantes"
+  }
+ ]
+}

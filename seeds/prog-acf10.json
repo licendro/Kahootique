@@ -1,0 +1,376 @@
+{
+ "id": "prog-acf10",
+ "title": "Programme · ACF10 – Accident de la circulation",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche ACF10 (ACF)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Un accident corporel de la circulation suppose…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement des dégâts matériels"
+    },
+    {
+     "text": "Une victime, une voie publique, un véhicule, pas d’acte volontaire",
+     "correct": true
+    },
+    {
+     "text": "Un acte volontaire"
+    },
+    {
+     "text": "Une catastrophe naturelle"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "vf",
+   "text": "Un acte volontaire commis avec un véhicule est un accident de la circulation.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "À la réception de l’alerte, on note d’abord…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La marque des véhicules seulement"
+    },
+    {
+     "text": "Lieu exact, heure, origine et numéro de l’appelant",
+     "correct": true
+    },
+    {
+     "text": "Le nom des assureurs"
+    },
+    {
+     "text": "Le montant des dégâts"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "Que demande-t-on aussi à l’appelant ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La date du contrôle technique"
+    },
+    {
+     "text": "Victimes et leur état, secours prévenus, gêne au trafic",
+     "correct": true
+    },
+    {
+     "text": "Le nom du garagiste"
+    },
+    {
+     "text": "Le salaire des victimes"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "Avant de partir sur un accident, on vérifie…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le plein du véhicule personnel"
+    },
+    {
+     "text": "La météo du lendemain"
+    },
+    {
+     "text": "Les fiches de paie"
+    },
+    {
+     "text": "Que le lot accident est complet",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "Pendant le trajet vers l’accident…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sans gyrophare pour surprendre"
+    },
+    {
+     "text": "À pied"
+    },
+    {
+     "text": "Vitesse réduite sans signal"
+    },
+    {
+     "text": "Avertisseurs sonores et lumineux (moyens spéciaux)",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel fait partie du lot accident ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un éthylomètre fixe"
+    },
+    {
+     "text": "Un bouclier"
+    },
+    {
+     "text": "Triflash, cônes de Lübeck, extincteur, couverture de survie",
+     "correct": true
+    },
+    {
+     "text": "Un gilet de maintien de l’ordre"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "À quoi servent le décamètre et l’odomètre ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "À mesurer pour les constatations",
+     "correct": true
+    },
+    {
+     "text": "À contrôler la vitesse"
+    },
+    {
+     "text": "À mesurer le bruit"
+    },
+    {
+     "text": "À doser l’alcool"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "Première chose à faire à l’arrivée sur les lieux ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Mettre la chasuble, protéger et sécuriser la zone",
+     "correct": true
+    },
+    {
+     "text": "Faire les photos"
+    },
+    {
+     "text": "Appeler la dépanneuse"
+    },
+    {
+     "text": "Relever les identités"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "Quel numéro appelle-t-on pour les secours sur un accident ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le 17"
+    },
+    {
+     "text": "Le 18",
+     "correct": true
+    },
+    {
+     "text": "Le 119"
+    },
+    {
+     "text": "Le 3919"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "À qui fait-on le compte rendu ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Au CNT"
+    },
+    {
+     "text": "Au CORG",
+     "correct": true
+    },
+    {
+     "text": "Au maire"
+    },
+    {
+     "text": "À la préfecture"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "Le réflexe O-S-C :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ordonner, sanctionner, contrôler"
+    },
+    {
+     "text": "Observer, sécuriser, constater",
+     "correct": true
+    },
+    {
+     "text": "Ouvrir, secourir, compter"
+    },
+    {
+     "text": "Observer, sanctionner, classer"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "vf",
+   "text": "Sur un accident, les constatations passent avant la sécurité.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "La sécurité d’abord : on ne crée pas un sur-accident. 📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "À quoi sert la planche photo ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "À identifier l’assureur"
+    },
+    {
+     "text": "À figer l’état des lieux et servir de preuve",
+     "correct": true
+    },
+    {
+     "text": "À décorer le rapport"
+    },
+    {
+     "text": "À remplacer le PV"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "Quand prend-on les photos ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le lendemain"
+    },
+    {
+     "text": "Seulement si un juge le demande"
+    },
+    {
+     "text": "Après le départ de la dépanneuse"
+    },
+    {
+     "text": "Dès l’arrivée, en éloignant les curieux",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "Pour quels accidents fait-on une planche photo ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Pour tout accident",
+     "correct": true
+    },
+    {
+     "text": "Jamais"
+    },
+    {
+     "text": "Seulement les accidents mortels"
+    },
+    {
+     "text": "Seulement les corporels"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "Que fait-on aussi sur place ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Juger les responsabilités"
+    },
+    {
+     "text": "Relever identités et témoins, dépister alcool et stupéfiants",
+     "correct": true
+    },
+    {
+     "text": "Remorquer soi-même les véhicules"
+    },
+    {
+     "text": "Encaisser une amende pour chacun"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  },
+  {
+   "type": "qcm",
+   "text": "Que doit-on préserver sur les lieux ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement les papiers"
+    },
+    {
+     "text": "Les traces, les indices et les biens des victimes",
+     "correct": true
+    },
+    {
+     "text": "Rien, on nettoie vite"
+    },
+    {
+     "text": "Uniquement les véhicules"
+    }
+   ],
+   "explanation": "📘 Fiche ACF10 · Accident de la circulation"
+  }
+ ]
+}

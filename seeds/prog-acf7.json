@@ -1,0 +1,271 @@
+{
+ "id": "prog-acf7",
+ "title": "Programme · ACF7 – L’immobilisation",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche ACF7 (ACF)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Quel article définit l’immobilisation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. R325-11"
+    },
+    {
+     "text": "Art. 529 CPP"
+    },
+    {
+     "text": "Art. L234-3"
+    },
+    {
+     "text": "Art. R325-2 du Code de la route",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Quel est le but de l’immobilisation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Faire cesser une infraction qui met les autres en danger",
+     "correct": true
+    },
+    {
+     "text": "Vérifier l’assurance"
+    },
+    {
+     "text": "Envoyer le véhicule en fourrière"
+    },
+    {
+     "text": "Punir le conducteur"
+    }
+   ],
+   "explanation": "📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "vf",
+   "text": "On peut immobiliser un véhicule même si aucun texte ne le prévoit.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "L’immobilisation n’est possible que lorsqu’un texte la prévoit. 📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui peut prescrire l’immobilisation (R325-3) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Uniquement le préfet"
+    },
+    {
+     "text": "Le maire"
+    },
+    {
+     "text": "Un OPJ, un APJ ou un APJA",
+     "correct": true
+    },
+    {
+     "text": "Seulement un OPJ"
+    }
+   ],
+   "explanation": "📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "vf",
+   "text": "L’APJA peut prescrire ET lever une immobilisation.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "Question piège classique : oui, l’APJA peut faire les deux (R325-3 et R325-11). 📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article prévoit la levée de l’immobilisation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "R325-11",
+     "correct": true
+    },
+    {
+     "text": "R325-2"
+    },
+    {
+     "text": "L235-2"
+    },
+    {
+     "text": "R325-3"
+    }
+   ],
+   "explanation": "📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Quand lève-t-on l’immobilisation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Jamais sur place"
+    },
+    {
+     "text": "Automatiquement après 72 h"
+    },
+    {
+     "text": "Quand le conducteur paie"
+    },
+    {
+     "text": "Quand l’infraction a cessé",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Exemple d’infraction liée au VÉHICULE :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Stupéfiants"
+    },
+    {
+     "text": "Défaut de permis"
+    },
+    {
+     "text": "Alcool"
+    },
+    {
+     "text": "Surcharge ou pneus usés",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Exemple d’infraction liée au CONDUCTEUR :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Surcharge"
+    },
+    {
+     "text": "Pneus lisses"
+    },
+    {
+     "text": "Conduite après usage de stupéfiants",
+     "correct": true
+    },
+    {
+     "text": "Éclairage défaillant"
+    }
+   ],
+   "explanation": "📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Première étape de la procédure d’immobilisation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Inscrire au SIV"
+    },
+    {
+     "text": "Appeler la dépanneuse"
+    },
+    {
+     "text": "Remplir le PVé"
+    },
+    {
+     "text": "Retirer la carte grise",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de feuillets compte la fiche d’immobilisation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "3 (souche, procureur, contrevenant)",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "qcm",
+   "text": "À qui remet-on le 3e feuillet ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Au procureur"
+    },
+    {
+     "text": "Au conducteur",
+     "correct": true
+    },
+    {
+     "text": "À l’assureur"
+    },
+    {
+     "text": "Au préfet"
+    }
+   ],
+   "explanation": "📘 Fiche ACF7 · L’immobilisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Dernière étape de la procédure ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’inscription au FAED"
+    },
+    {
+     "text": "L’inscription au SIV",
+     "correct": true
+    },
+    {
+     "text": "L’inscription au FPR"
+    },
+    {
+     "text": "L’inscription au FNAEG"
+    }
+   ],
+   "explanation": "📘 Fiche ACF7 · L’immobilisation"
+  }
+ ]
+}

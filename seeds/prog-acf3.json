@@ -1,0 +1,402 @@
+{
+ "id": "prog-acf3",
+ "title": "Programme · ACF3 – Gestes réglementaires et contrôle des véhicules",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche ACF3 (ACF)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Principe de base d’un dispositif de contrôle :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Contrôler sans signalisation"
+    },
+    {
+     "text": "Se placer juste après un virage"
+    },
+    {
+     "text": "Être vu et bien voir",
+     "correct": true
+    },
+    {
+     "text": "Rester caché"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Où ne faut-il jamais se placer ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Hors de la chaussée"
+    },
+    {
+     "text": "Sur une zone dégagée"
+    },
+    {
+     "text": "Juste après une haie ou dans un virage",
+     "correct": true
+    },
+    {
+     "text": "Là où la visibilité est bonne"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Le geste « feu orange » signifie…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Je fais arrêter"
+    },
+    {
+     "text": "Je relance la circulation"
+    },
+    {
+     "text": "J’attire l’attention puis je désigne le véhicule",
+     "correct": true
+    },
+    {
+     "text": "Je fais ralentir tout le monde"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Pour faire arrêter un véhicule (« feu rouge »), on se place…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Perpendiculaire à l’axe, bras droit en cercle de haut en bas",
+     "correct": true
+    },
+    {
+     "text": "Au milieu de la voie, bras en croix"
+    },
+    {
+     "text": "Face au véhicule, bras gauche levé"
+    },
+    {
+     "text": "Dos à la circulation"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel est un dispositif STATIQUE ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un hélicoptère"
+    },
+    {
+     "text": "Un poste de régulation",
+     "correct": true
+    },
+    {
+     "text": "Une moto"
+    },
+    {
+     "text": "Une patrouille en VTT"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "À quoi sert un poste de régulation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Encaisser les amendes"
+    },
+    {
+     "text": "Organiser le passage pour une circulation fluide et sûre",
+     "correct": true
+    },
+    {
+     "text": "Verbaliser tous les véhicules"
+    },
+    {
+     "text": "Contrôler les papiers de tout le monde"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "À quoi sert un poste de surveillance ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Encaisser les amendes"
+    },
+    {
+     "text": "Remorquer les véhicules en panne"
+    },
+    {
+     "text": "Une présence temporaire à un endroit difficile ou dangereux",
+     "correct": true
+    },
+    {
+     "text": "Régler les feux tricolores"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Avec quoi contrôle-t-on la vitesse ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un éthylotest"
+    },
+    {
+     "text": "Un sonomètre"
+    },
+    {
+     "text": "Un fumimètre"
+    },
+    {
+     "text": "Des cinémomètres (laser, jumelles, ultralight)",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Le sonomètre et le fumimètre servent à contrôler…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’alcool"
+    },
+    {
+     "text": "La vitesse"
+    },
+    {
+     "text": "Les documents"
+    },
+    {
+     "text": "Les nuisances",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de phases compte un contrôle de véhicule ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "4"
+    },
+    {
+     "text": "3",
+     "correct": true
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "5"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Pendant le contact, avant les vérifications, on fait…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Allumer les feux de détresse"
+    },
+    {
+     "text": "Descendre tous les passagers"
+    },
+    {
+     "text": "Ouvrir le coffre"
+    },
+    {
+     "text": "Couper le moteur et serrer le frein à main",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Le contrôle en 3 temps :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "J’arrête – je verbalise – je contrôle"
+    },
+    {
+     "text": "Je relance – j’arrête – je contrôle"
+    },
+    {
+     "text": "J’arrête – je contrôle – je relance",
+     "correct": true
+    },
+    {
+     "text": "Je contrôle – j’arrête – je verbalise"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Où se place l’élément d’appui ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Devant le véhicule contrôlé"
+    },
+    {
+     "text": "Au milieu de la chaussée"
+    },
+    {
+     "text": "Près du véhicule de service, protégé par le bloc moteur, près de la radio",
+     "correct": true
+    },
+    {
+     "text": "Dans le véhicule contrôlé"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Que fait l’élément d’appui ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Il rédige seul le procès-verbal"
+    },
+    {
+     "text": "Il signale les comportements suspects et passe les documents aux fichiers",
+     "correct": true
+    },
+    {
+     "text": "Il fouille le véhicule"
+    },
+    {
+     "text": "Il règle la circulation 200 m plus loin"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Comment s’appellent les cônes du dispositif de contrôle ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Cônes de Lübeck",
+     "correct": true
+    },
+    {
+     "text": "Plots Vauban"
+    },
+    {
+     "text": "Cônes de Berlin"
+    },
+    {
+     "text": "Balises Rubis"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui compose le dispositif, avec le véhicule et son triflash ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un seul gendarme"
+    },
+    {
+     "text": "Un élément de contrôle, un d’appui, un de couverture",
+     "correct": true
+    },
+    {
+     "text": "Un contrôleur et un dépanneur"
+    },
+    {
+     "text": "Deux motos sans signalisation"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "L’annulation ADMINISTRATIVE du permis, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une décision d’un juge, jusqu’à 10 ans"
+    },
+    {
+     "text": "Plus de points, interdiction de le repasser pendant 6 mois à 1 an",
+     "correct": true
+    },
+    {
+     "text": "Une mesure de 72 h"
+    },
+    {
+     "text": "Une décision de l’APJA sur place"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "qcm",
+   "text": "L’annulation JUDICIAIRE du permis est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Décidée par le préfet pour 6 mois"
+    },
+    {
+     "text": "Décidée par un juge, jusqu’à 10 ans",
+     "correct": true
+    },
+    {
+     "text": "Automatique quand il n’y a plus de points"
+    },
+    {
+     "text": "Prononcée par le CNT de Rennes"
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  },
+  {
+   "type": "vf",
+   "text": "Il faut faire couper le moteur et serrer le frein à main avant de commencer les vérifications.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche ACF3 · Gestes réglementaires et contrôle des véhicules"
+  }
+ ]
+}

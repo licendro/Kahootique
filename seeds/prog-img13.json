@@ -1,0 +1,113 @@
+{
+ "id": "prog-img13",
+ "title": "Programme · IMG13 – Entretien de l’armement",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche IMG13 (IMG)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Au retour de service, on fait…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Démontage complet"
+    },
+    {
+     "text": "Un tir d’essai"
+    },
+    {
+     "text": "Contrôle de sécurité, nettoyage extérieur, léger huilage",
+     "correct": true
+    },
+    {
+     "text": "Rien"
+    }
+   ],
+   "explanation": "📘 Fiche IMG13 · Entretien de l’armement"
+  },
+  {
+   "type": "qcm",
+   "text": "Avant chaque tir :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Culasse fermée et arme armée"
+    },
+    {
+     "text": "Canon très huilé"
+    },
+    {
+     "text": "Chargeur engagé"
+    },
+    {
+     "text": "Canon déshuilé et sec, culasse ouverte",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG13 · Entretien de l’armement"
+  },
+  {
+   "type": "qcm",
+   "text": "Quand fait-on un entretien COMPLET ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement avant une inspection"
+    },
+    {
+     "text": "Jamais"
+    },
+    {
+     "text": "Une fois par an"
+    },
+    {
+     "text": "Après un tir, par temps humide, chaque semaine, avant une inspection",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG13 · Entretien de l’armement"
+  },
+  {
+   "type": "qcm",
+   "text": "Les étapes de l’entretien :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Nettoyage, tir, démontage"
+    },
+    {
+     "text": "Sécurité, démontage, nettoyage, séchage, lubrification, remontage, essai",
+     "correct": true
+    },
+    {
+     "text": "Démontage, essai, nettoyage, sécurité"
+    },
+    {
+     "text": "Huilage, tir, rangement"
+    }
+   ],
+   "explanation": "📘 Fiche IMG13 · Entretien de l’armement"
+  },
+  {
+   "type": "qcm",
+   "text": "Première étape de l’entretien d’une arme ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le démontage"
+    },
+    {
+     "text": "Le nettoyage"
+    },
+    {
+     "text": "Le contrôle de sécurité",
+     "correct": true
+    },
+    {
+     "text": "L’huilage"
+    }
+   ],
+   "explanation": "📘 Fiche IMG13 · Entretien de l’armement"
+  }
+ ]
+}

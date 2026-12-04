@@ -1,0 +1,92 @@
+{
+ "id": "prog-sic4",
+ "title": "Programme · SIC4 – L’interopérabilité",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche SIC4 (SIC)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "L’interopérabilité permet…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De téléphoner à l’étranger"
+    },
+    {
+     "text": "D’écouter la radio FM"
+    },
+    {
+     "text": "De se passer de radio"
+    },
+    {
+     "text": "Aux portatifs 400 MHz d’entendre les conférences 80 MHz via la passerelle",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche SIC4 · L’interopérabilité"
+  },
+  {
+   "type": "qcm",
+   "text": "L’UHF tactique, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un appel au 18"
+    },
+    {
+     "text": "Un réseau public"
+    },
+    {
+     "text": "Une conversation privée, mais joignable pour une urgence ou une conférence",
+     "correct": true
+    },
+    {
+     "text": "La radio FM"
+    }
+   ],
+   "explanation": "📘 Fiche SIC4 · L’interopérabilité"
+  },
+  {
+   "type": "qcm",
+   "text": "Réponse à un contrôle radio :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Je vous entends. »"
+    },
+    {
+     "text": "« Répétez. »"
+    },
+    {
+     "text": "« Charlie, ici Bravo, reçu fort et clair, parlez. »",
+     "correct": true
+    },
+    {
+     "text": "« Bravo, ici Charlie, terminé. »"
+    }
+   ],
+   "explanation": "📘 Fiche SIC4 · L’interopérabilité"
+  },
+  {
+   "type": "qcm",
+   "text": "Fin d’un contrôle radio :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Charlie, ici Bravo, parlez. »"
+    },
+    {
+     "text": "« Au revoir. »"
+    },
+    {
+     "text": "« Bravo, ici Charlie, terminé. »",
+     "correct": true
+    },
+    {
+     "text": "« Collationnez. »"
+    }
+   ],
+   "explanation": "📘 Fiche SIC4 · L’interopérabilité"
+  }
+ ]
+}

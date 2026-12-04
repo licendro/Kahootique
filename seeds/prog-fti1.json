@@ -1,0 +1,318 @@
+{
+ "id": "prog-fti1",
+ "title": "Programme · FTI1 – Fondamentaux de l’intervention (AAPC)",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche FTI1 (FTI)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Que veut dire AAPC ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Alerte, Analyse, Position, Contact"
+    },
+    {
+     "text": "Attente, Abordage, Pression, Contact"
+    },
+    {
+     "text": "Arme, Appui, Patrouille, Contrôle"
+    },
+    {
+     "text": "Attitude, Appui, Protection, Communication",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "Les positions de l’attitude :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Debout, assis, couché"
+    },
+    {
+     "text": "Jaune, orange, rouge"
+    },
+    {
+     "text": "Avant, pendant, après"
+    },
+    {
+     "text": "Attente, abordage, contact, contact rapproché, contact feu",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "L’appui est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Facultatif"
+    },
+    {
+     "text": "Toujours devant le groupe"
+    },
+    {
+     "text": "Mobile et intermittent"
+    },
+    {
+     "text": "Permanent et fixe",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "Les missions de l’appui :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Fouiller, menotter, interroger"
+    },
+    {
+     "text": "Appuyer, surveiller, interdire, se protéger, observer",
+     "correct": true
+    },
+    {
+     "text": "Conduire, réguler, verbaliser"
+    },
+    {
+     "text": "Courir, crier, tirer"
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "vf",
+   "text": "Un appui qui se déplace continue d’appuyer.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "Un appui est fixe : s’il bouge, il n’appuie plus. 📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "Protection INDIVIDUELLE :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Talus"
+    },
+    {
+     "text": "Véhicule"
+    },
+    {
+     "text": "Bouclier"
+    },
+    {
+     "text": "Gilet pare-balles, casque, visière",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "Protection COLLECTIVE :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Arbre"
+    },
+    {
+     "text": "Gilet pare-balles"
+    },
+    {
+     "text": "Bouclier, véhicule",
+     "correct": true
+    },
+    {
+     "text": "Casque"
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "Protection NATURELLE :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Talus, arbres, souches, rochers, trous",
+     "correct": true
+    },
+    {
+     "text": "Bouclier"
+    },
+    {
+     "text": "Gilet"
+    },
+    {
+     "text": "Véhicule"
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "À quelles protections faut-il penser ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement devant soi"
+    },
+    {
+     "text": "Seulement verticales"
+    },
+    {
+     "text": "Seulement au sol"
+    },
+    {
+     "text": "Verticales ET horizontales",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire VAK (communication) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vue, Arme, Kit"
+    },
+    {
+     "text": "Vigilance, Attention, Contact"
+    },
+    {
+     "text": "Vocale, Active, Kinétique"
+    },
+    {
+     "text": "Visuelle, Auditive, Kinesthésique",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "La communication kinesthésique, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La voix"
+    },
+    {
+     "text": "Le contact avec le coéquipier",
+     "correct": true
+    },
+    {
+     "text": "Les gestes codifiés"
+    },
+    {
+     "text": "La radio"
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "La communication visuelle, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le contact physique"
+    },
+    {
+     "text": "La radio"
+    },
+    {
+     "text": "Le téléphone"
+    },
+    {
+     "text": "Les gestes codifiés",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "Si l’AAPC est impossible :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Tirer"
+    },
+    {
+     "text": "Dynamiser",
+     "correct": true
+    },
+    {
+     "text": "Abandonner"
+    },
+    {
+     "text": "Attendre"
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "On traite le terrain…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "En courant partout"
+    },
+    {
+     "text": "Au hasard"
+    },
+    {
+     "text": "D’un seul coup"
+    },
+    {
+     "text": "Zone par zone",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  },
+  {
+   "type": "qcm",
+   "text": "Progresser, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Avancer lentement, secteur par secteur, protégé et prêt à réagir",
+     "correct": true
+    },
+    {
+     "text": "Avancer à découvert"
+    },
+    {
+     "text": "Courir au contact"
+    },
+    {
+     "text": "Rester immobile"
+    }
+   ],
+   "explanation": "📘 Fiche FTI1 · Fondamentaux de l’intervention (AAPC)"
+  }
+ ]
+}

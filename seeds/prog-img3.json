@@ -1,0 +1,197 @@
+{
+ "id": "prog-img3",
+ "title": "Programme · IMG3 – La militarité",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche IMG3 (IMG)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "La charte du gendarme, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une note de service"
+    },
+    {
+     "text": "Un règlement de stationnement"
+    },
+    {
+     "text": "La synthèse des principes, règles et valeurs communes du gendarme",
+     "correct": true
+    },
+    {
+     "text": "Le code de la route"
+    }
+   ],
+   "explanation": "📘 Fiche IMG3 · La militarité"
+  },
+  {
+   "type": "qcm",
+   "text": "Les articles 1 à 3 de la charte…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Renforcent le statut militaire",
+     "correct": true
+    },
+    {
+     "text": "Décrivent l’uniforme"
+    },
+    {
+     "text": "Organisent les congés"
+    },
+    {
+     "text": "Fixent les soldes"
+    }
+   ],
+   "explanation": "📘 Fiche IMG3 · La militarité"
+  },
+  {
+   "type": "qcm",
+   "text": "Les 5 valeurs de l’article 3 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ordre, rigueur, ponctualité, propreté, silence"
+    },
+    {
+     "text": "Force, vitesse, ruse, patience, calme"
+    },
+    {
+     "text": "Honneur, discipline, disponibilité, courage, abnégation",
+     "correct": true
+    },
+    {
+     "text": "Liberté, égalité, fraternité, laïcité, solidarité"
+    }
+   ],
+   "explanation": "📘 Fiche IMG3 · La militarité"
+  },
+  {
+   "type": "qcm",
+   "text": "L’abnégation, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Penser d’abord à soi"
+    },
+    {
+     "text": "Travailler seul"
+    },
+    {
+     "text": "Refuser les ordres"
+    },
+    {
+     "text": "S’effacer, jusqu’au sacrifice ultime, pour la mission",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG3 · La militarité"
+  },
+  {
+   "type": "qcm",
+   "text": "La disponibilité, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Être joignable le week-end seulement"
+    },
+    {
+     "text": "Servir en tout temps et en tout lieu, en acceptant les contraintes",
+     "correct": true
+    },
+    {
+     "text": "Choisir ses horaires"
+    },
+    {
+     "text": "Ne jamais partir en mission"
+    }
+   ],
+   "explanation": "📘 Fiche IMG3 · La militarité"
+  },
+  {
+   "type": "qcm",
+   "text": "L’honneur, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Avoir le dernier mot"
+    },
+    {
+     "text": "Ne jamais agir d’une façon qui ferait perdre l’estime de soi ou des autres",
+     "correct": true
+    },
+    {
+     "text": "Gagner des médailles"
+    },
+    {
+     "text": "Ne jamais s’excuser"
+    }
+   ],
+   "explanation": "📘 Fiche IMG3 · La militarité"
+  },
+  {
+   "type": "qcm",
+   "text": "La discipline, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une règle commune pour agir avec ordre et efficacité",
+     "correct": true
+    },
+    {
+     "text": "Punir les autres"
+    },
+    {
+     "text": "Être toujours d’accord"
+    },
+    {
+     "text": "Obéir sans comprendre"
+    }
+   ],
+   "explanation": "📘 Fiche IMG3 · La militarité"
+  },
+  {
+   "type": "qcm",
+   "text": "Le courage, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Désobéir"
+    },
+    {
+     "text": "Ne jamais avoir peur"
+    },
+    {
+     "text": "Agir seul"
+    },
+    {
+     "text": "Affronter le danger, la souffrance, les échecs",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG3 · La militarité"
+  },
+  {
+   "type": "qcm",
+   "text": "Autres valeurs du gendarme :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rapidité et force"
+    },
+    {
+     "text": "Indifférence et neutralité absolue"
+    },
+    {
+     "text": "Loyauté, sens du service public, esprit de corps, moralité",
+     "correct": true
+    },
+    {
+     "text": "Richesse et pouvoir"
+    }
+   ],
+   "explanation": "📘 Fiche IMG3 · La militarité"
+  }
+ ]
+}

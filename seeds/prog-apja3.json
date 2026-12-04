@@ -1,0 +1,192 @@
+{
+ "id": "prog-apja3",
+ "title": "Programme · APJA3 – Mémento numérique et main courante",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche APJA3 (APJA)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Où trouve-t-on le mémento numérique ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sur la carte grise"
+    },
+    {
+     "text": "Sur un site public"
+    },
+    {
+     "text": "Sur l’intranet : DocPro et Natinf",
+     "correct": true
+    },
+    {
+     "text": "Dans le Code civil"
+    }
+   ],
+   "explanation": "📘 Fiche APJA3 · Mémento numérique et main courante"
+  },
+  {
+   "type": "qcm",
+   "text": "Le mémento numérique permet de trouver…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’infraction et ses éléments légal, matériel et moral",
+     "correct": true
+    },
+    {
+     "text": "Les horaires de service"
+    },
+    {
+     "text": "L’adresse du suspect"
+    },
+    {
+     "text": "Le casier judiciaire"
+    }
+   ],
+   "explanation": "📘 Fiche APJA3 · Mémento numérique et main courante"
+  },
+  {
+   "type": "qcm",
+   "text": "Méthode de recherche dans le mémento :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Tous les mots du récit"
+    },
+    {
+     "text": "Les circonstances aggravantes d’abord"
+    },
+    {
+     "text": "Le fait principal, puis les circonstances aggravantes",
+     "correct": true
+    },
+    {
+     "text": "Le nom de la victime"
+    }
+   ],
+   "explanation": "📘 Fiche APJA3 · Mémento numérique et main courante"
+  },
+  {
+   "type": "qcm",
+   "text": "La main courante sert à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Enregistrer un fait signalé qui n’a pas à être transmis à une autorité",
+     "correct": true
+    },
+    {
+     "text": "Remplacer une procédure judiciaire"
+    },
+    {
+     "text": "Déposer plainte"
+    },
+    {
+     "text": "Ouvrir une enquête"
+    }
+   ],
+   "explanation": "📘 Fiche APJA3 · Mémento numérique et main courante"
+  },
+  {
+   "type": "vf",
+   "text": "On peut faire une simple main courante pour des violences intrafamiliales.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "VIF = toujours une procédure, jamais une simple main courante. 📘 Fiche APJA3 · Mémento numérique et main courante"
+  },
+  {
+   "type": "qcm",
+   "text": "Jamais de main courante pour…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un objet trouvé"
+    },
+    {
+     "text": "Un différend de voisinage sans infraction"
+    },
+    {
+     "text": "Des VIF, une procédure judiciaire ou une demande d’enquête",
+     "correct": true
+    },
+    {
+     "text": "Une simple information"
+    }
+   ],
+   "explanation": "📘 Fiche APJA3 · Mémento numérique et main courante"
+  },
+  {
+   "type": "qcm",
+   "text": "Que remet-on à l’usager après une main courante ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rien"
+    },
+    {
+     "text": "Un récépissé de plainte"
+    },
+    {
+     "text": "Une amende"
+    },
+    {
+     "text": "Une copie",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA3 · Mémento numérique et main courante"
+  },
+  {
+   "type": "qcm",
+   "text": "Les étapes de la main courante :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Analyse, choix du support, copie remise, exploitation",
+     "correct": true
+    },
+    {
+     "text": "Saisie, scellé, signalisation, fichier"
+    },
+    {
+     "text": "Plainte, enquête, jugement, peine"
+    },
+    {
+     "text": "Appel, transport, gel des lieux, photos"
+    }
+   ],
+   "explanation": "📘 Fiche APJA3 · Mémento numérique et main courante"
+  },
+  {
+   "type": "qcm",
+   "text": "Un objectif de la main courante :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Valoriser l’information et alléger les procédures",
+     "correct": true
+    },
+    {
+     "text": "Sanctionner l’usager"
+    },
+    {
+     "text": "Remplacer la plainte"
+    },
+    {
+     "text": "Ficher les témoins"
+    }
+   ],
+   "explanation": "📘 Fiche APJA3 · Mémento numérique et main courante"
+  }
+ ]
+}

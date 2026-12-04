@@ -1,0 +1,197 @@
+{
+ "id": "prog-img10",
+ "title": "Programme · IMG10 – La concertation",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche IMG10 (IMG)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "La démarche de concertation :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Détecter, comprendre, analyser, traiter",
+     "correct": true
+    },
+    {
+     "text": "Observer, sécuriser, constater"
+    },
+    {
+     "text": "Sanctionner, punir, muter"
+    },
+    {
+     "text": "Voter, élire, contester"
+    }
+   ],
+   "explanation": "📘 Fiche IMG10 · La concertation"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire CSFM ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Comité de sécurité des forces mobiles"
+    },
+    {
+     "text": "Centre de soutien des familles militaires"
+    },
+    {
+     "text": "Conseil du service de la formation militaire"
+    },
+    {
+     "text": "Conseil supérieur de la fonction militaire",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG10 · La concertation"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui préside le CSFM ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le Premier ministre"
+    },
+    {
+     "text": "Le DGGN"
+    },
+    {
+     "text": "Le ministre des Armées",
+     "correct": true
+    },
+    {
+     "text": "Le président de la République"
+    }
+   ],
+   "explanation": "📘 Fiche IMG10 · La concertation"
+  },
+  {
+   "type": "qcm",
+   "text": "Le CSFM est obligatoirement consulté sur…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les horaires de chaque brigade"
+    },
+    {
+     "text": "Le statut, les soldes, les indemnités",
+     "correct": true
+    },
+    {
+     "text": "Les menus de l’ordinaire"
+    },
+    {
+     "text": "Les mutations individuelles"
+    }
+   ],
+   "explanation": "📘 Fiche IMG10 · La concertation"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire CFMG ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Conseil de la fonction militaire de la gendarmerie",
+     "correct": true
+    },
+    {
+     "text": "Comité des familles de militaires gendarmes"
+    },
+    {
+     "text": "Conseil fédéral du maintien de la garde"
+    },
+    {
+     "text": "Centre de formation des militaires de la gendarmerie"
+    }
+   ],
+   "explanation": "📘 Fiche IMG10 · La concertation"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui est vice-président du CFMG ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le DGGN",
+     "correct": true
+    },
+    {
+     "text": "Le maire"
+    },
+    {
+     "text": "Le préfet"
+    },
+    {
+     "text": "Le ministre des Armées"
+    }
+   ],
+   "explanation": "📘 Fiche IMG10 · La concertation"
+  },
+  {
+   "type": "qcm",
+   "text": "Le CFMG est coprésidé par…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le Parlement"
+    },
+    {
+     "text": "Le DGGN seul"
+    },
+    {
+     "text": "Les syndicats"
+    },
+    {
+     "text": "Les ministres de l’Intérieur et des Armées",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG10 · La concertation"
+  },
+  {
+   "type": "qcm",
+   "text": "CSFM et CFMG : la différence ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Aucune différence"
+    },
+    {
+     "text": "CSFM = gendarmerie ; CFMG = armée de terre"
+    },
+    {
+     "text": "Ce sont deux tribunaux"
+    },
+    {
+     "text": "CSFM = toutes les armées ; CFMG = la gendarmerie seule",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG10 · La concertation"
+  },
+  {
+   "type": "qcm",
+   "text": "Rôle des conseillers concertation :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Décider des mutations"
+    },
+    {
+     "text": "Sanctionner"
+    },
+    {
+     "text": "Proposer, conseiller, représenter, diffuser l’information",
+     "correct": true
+    },
+    {
+     "text": "Noter les militaires"
+    }
+   ],
+   "explanation": "📘 Fiche IMG10 · La concertation"
+  }
+ ]
+}

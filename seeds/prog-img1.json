@@ -1,0 +1,323 @@
+{
+ "id": "prog-img1",
+ "title": "Programme · IMG1 – Histoire et organisation de la gendarmerie",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche IMG1 (IMG)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "1373, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La naissance de la Gendarmerie nationale"
+    },
+    {
+     "text": "La création de la maréchaussée",
+     "correct": true
+    },
+    {
+     "text": "Les pelotons mobiles"
+    },
+    {
+     "text": "Le maillage en brigades"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "1720, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La naissance de la Gendarmerie nationale"
+    },
+    {
+     "text": "La création de la maréchaussée"
+    },
+    {
+     "text": "Le maillage du territoire avec les brigades",
+     "correct": true
+    },
+    {
+     "text": "La bataille de Taguin"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "En quelle année naît la Gendarmerie nationale ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1791",
+     "correct": true
+    },
+    {
+     "text": "1373"
+    },
+    {
+     "text": "1720"
+    },
+    {
+     "text": "1921"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "En 1921 apparaissent…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La maréchaussée"
+    },
+    {
+     "text": "Les pelotons de gendarmerie mobile",
+     "correct": true
+    },
+    {
+     "text": "Les brigades"
+    },
+    {
+     "text": "Le GIGN"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Avant 1791, on parlait de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La maréchaussée",
+     "correct": true
+    },
+    {
+     "text": "Les mousquetaires"
+    },
+    {
+     "text": "La garde nationale"
+    },
+    {
+     "text": "La police royale"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Bataille de 1812 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Taguin"
+    },
+    {
+     "text": "Villodrigo",
+     "correct": true
+    },
+    {
+     "text": "Sébastopol"
+    },
+    {
+     "text": "Hondschoote"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Hondschoote, c’est en…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1843"
+    },
+    {
+     "text": "1812"
+    },
+    {
+     "text": "1793",
+     "correct": true
+    },
+    {
+     "text": "1855"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Taguin, c’est en…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1793"
+    },
+    {
+     "text": "1855"
+    },
+    {
+     "text": "1843",
+     "correct": true
+    },
+    {
+     "text": "1812"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Sébastopol, c’est en…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1812"
+    },
+    {
+     "text": "1843"
+    },
+    {
+     "text": "1793"
+    },
+    {
+     "text": "1855",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Les composantes de la gendarmerie :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Départementale, mobile, Garde républicaine",
+     "correct": true
+    },
+    {
+     "text": "Police, douane, armée"
+    },
+    {
+     "text": "Urbaine, rurale, montagne"
+    },
+    {
+     "text": "Terre, air, mer"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Au niveau de la COMPAGNIE on trouve…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les escadrons mobiles"
+    },
+    {
+     "text": "Police judiciaire, PSIG, cynophile, contrôle des flux",
+     "correct": true
+    },
+    {
+     "text": "Le GIGN"
+    },
+    {
+     "text": "Les offices centraux"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "À quel niveau se trouve le CORG ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le national"
+    },
+    {
+     "text": "La région"
+    },
+    {
+     "text": "Le département",
+     "correct": true
+    },
+    {
+     "text": "La compagnie"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "La section de recherches et l’antenne GIGN dépendent…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De la compagnie"
+    },
+    {
+     "text": "De la région",
+     "correct": true
+    },
+    {
+     "text": "Du département"
+    },
+    {
+     "text": "De la brigade"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Au niveau NATIONAL on trouve…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Renseignement, GIGN, pôle judiciaire, offices centraux",
+     "correct": true
+    },
+    {
+     "text": "Le CORG"
+    },
+    {
+     "text": "Les PSIG"
+    },
+    {
+     "text": "Les brigades"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "La subsidiarité, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Tout décider au niveau national"
+    },
+    {
+     "text": "Le supérieur reprend l’action si besoin, sans étouffer l’initiative",
+     "correct": true
+    },
+    {
+     "text": "Obéir sans réfléchir"
+    },
+    {
+     "text": "Ne jamais aider une autre unité"
+    }
+   ],
+   "explanation": "📘 Fiche IMG1 · Histoire et organisation de la gendarmerie"
+  }
+ ]
+}

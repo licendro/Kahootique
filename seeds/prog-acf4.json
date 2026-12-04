@@ -1,0 +1,376 @@
+{
+ "id": "prog-acf4",
+ "title": "Programme · ACF4 – Amendes forfaitaires",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche ACF4 (ACF)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Que provoque le paiement d’une amende forfaitaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Il retire le permis"
+    },
+    {
+     "text": "Il déclenche un procès"
+    },
+    {
+     "text": "Il éteint l’action publique : pas de passage devant le juge",
+     "correct": true
+    },
+    {
+     "text": "Rien du tout"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "L’amende forfaitaire concerne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Uniquement les crimes"
+    },
+    {
+     "text": "Les contraventions des 4 premières classes et certains délits",
+     "correct": true
+    },
+    {
+     "text": "Seulement le stationnement"
+    },
+    {
+     "text": "Toutes les contraventions de 5e classe"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article prévoit les cas d’exclusion de l’amende forfaitaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. L435-1 CSI"
+    },
+    {
+     "text": "Art. 122-5 CP"
+    },
+    {
+     "text": "Art. 529 CPP",
+     "correct": true
+    },
+    {
+     "text": "Art. 63-6 CPP"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui est exclu de l’amende forfaitaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un touriste"
+    },
+    {
+     "text": "Un conducteur novice"
+    },
+    {
+     "text": "Une personne de plus de 70 ans"
+    },
+    {
+     "text": "Un mineur de moins de 13 ans",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Classe 1 : montant de l’amende forfaitaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "11 €",
+     "correct": true
+    },
+    {
+     "text": "68 €"
+    },
+    {
+     "text": "35 €"
+    },
+    {
+     "text": "22 €"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "vf",
+   "text": "Une contravention de classe 1 a une amende minorée.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "La classe 1 n’a pas de minorée : 11 € forfaitaire, 33 € majorée, 38 € maximum. 📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Classe 2 : minorée / forfaitaire / majorée ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "22 / 35 / 75 €",
+     "correct": true
+    },
+    {
+     "text": "11 / 33 / 38 €"
+    },
+    {
+     "text": "45 / 68 / 180 €"
+    },
+    {
+     "text": "90 / 135 / 375 €"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Classe 3 : montant forfaitaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "45 €"
+    },
+    {
+     "text": "135 €"
+    },
+    {
+     "text": "68 €",
+     "correct": true
+    },
+    {
+     "text": "35 €"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Classe 4 : minorée / forfaitaire / majorée / maximum ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "45 / 68 / 180 / 450 €"
+    },
+    {
+     "text": "135 / 90 / 750 / 375 €"
+    },
+    {
+     "text": "90 / 135 / 375 / 750 €",
+     "correct": true
+    },
+    {
+     "text": "22 / 35 / 75 / 150 €"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Montant maximum d’une contravention de classe 3 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "150 €"
+    },
+    {
+     "text": "750 €"
+    },
+    {
+     "text": "180 €"
+    },
+    {
+     "text": "450 €",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Montant maximum d’une contravention de classe 2 ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "75 €"
+    },
+    {
+     "text": "450 €"
+    },
+    {
+     "text": "38 €"
+    },
+    {
+     "text": "150 €",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Pour qui le paiement immédiat est-il obligatoire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Tous les conducteurs"
+    },
+    {
+     "text": "Une personne qui réside hors de l’Union européenne",
+     "correct": true
+    },
+    {
+     "text": "Un conducteur novice"
+    },
+    {
+     "text": "Un mineur"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Pas de paiement immédiat pour…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les excès de vitesse"
+    },
+    {
+     "text": "Le téléphone au volant"
+    },
+    {
+     "text": "Le stationnement et la non-présentation de pièces",
+     "correct": true
+    },
+    {
+     "text": "Le défaut de ceinture"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Délai pour payer l’amende minorée ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "15 jours",
+     "correct": true
+    },
+    {
+     "text": "3 jours"
+    },
+    {
+     "text": "45 jours"
+    },
+    {
+     "text": "96 h"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Délai de l’amende forfaitaire avant majoration ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "15 jours"
+    },
+    {
+     "text": "72 h"
+    },
+    {
+     "text": "45 jours",
+     "correct": true
+    },
+    {
+     "text": "30 jours"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Moyens de paiement immédiat ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Uniquement par virement"
+    },
+    {
+     "text": "Chèque, carte (mPOS / mCommerce) ou espèces",
+     "correct": true
+    },
+    {
+     "text": "Uniquement en espèces"
+    },
+    {
+     "text": "Uniquement par timbre fiscal"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "qcm",
+   "text": "Quand la quittance doit-elle obligatoirement être remise ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Quand on paie en espèces",
+     "correct": true
+    },
+    {
+     "text": "Quand on paie par chèque"
+    },
+    {
+     "text": "Quand on paie par carte"
+    },
+    {
+     "text": "Jamais"
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  },
+  {
+   "type": "vf",
+   "text": "Une seule quittance peut couvrir plusieurs infractions.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche ACF4 · Amendes forfaitaires"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "id": "prog-deonto3",
+ "title": "Programme · DEONTO3 – Le gendarme et la population",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche DEONTO3 (DÉONTO)",
+ "questions": [
+  {
+   "type": "vf",
+   "text": "Tutoyer un usager est un manquement déontologique.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO3 · Le gendarme et la population"
+  },
+  {
+   "type": "qcm",
+   "text": "Avec un usager, la règle est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le vouvoiement",
+     "correct": true
+    },
+    {
+     "text": "Le prénom"
+    },
+    {
+     "text": "Le surnom"
+    },
+    {
+     "text": "Le tutoiement"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO3 · Le gendarme et la population"
+  },
+  {
+   "type": "qcm",
+   "text": "Le service public impose…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "D’aider seulement les victimes"
+    },
+    {
+     "text": "La même considération pour tous",
+     "correct": true
+    },
+    {
+     "text": "De choisir ses usagers"
+    },
+    {
+     "text": "De servir d’abord les élus"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO3 · Le gendarme et la population"
+  },
+  {
+   "type": "qcm",
+   "text": "Le contact avec la population aide…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Au renseignement",
+     "correct": true
+    },
+    {
+     "text": "À gagner des primes"
+    },
+    {
+     "text": "À éviter le travail"
+    },
+    {
+     "text": "À rien"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO3 · Le gendarme et la population"
+  },
+  {
+   "type": "qcm",
+   "text": "Priorité du gendarme envers la population :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le nombre de PV"
+    },
+    {
+     "text": "La rapidité des patrouilles"
+    },
+    {
+     "text": "Les statistiques"
+    },
+    {
+     "text": "Le bien-être et la sécurité du quotidien",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO3 · Le gendarme et la population"
+  }
+ ]
+}

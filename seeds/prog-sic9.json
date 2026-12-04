@@ -1,0 +1,255 @@
+{
+ "id": "prog-sic9",
+ "title": "Programme · SIC9 – La caméra piéton",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche SIC9 (SIC)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Quels textes encadrent la caméra piéton ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. 122-5 CP"
+    },
+    {
+     "text": "R325-2 du Code de la route"
+    },
+    {
+     "text": "L241-1 et R241-1 à R241-7 du CSI",
+     "correct": true
+    },
+    {
+     "text": "Art. 63-6 CPP"
+    }
+   ],
+   "explanation": "📘 Fiche SIC9 · La caméra piéton"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui déclenche l’enregistrement ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La personne filmée"
+    },
+    {
+     "text": "Le CORG uniquement"
+    },
+    {
+     "text": "Le procureur"
+    },
+    {
+     "text": "Le gendarme engagé",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche SIC9 · La caméra piéton"
+  },
+  {
+   "type": "vf",
+   "text": "Il faut le consentement de la personne pour filmer avec la caméra piéton.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "Pas de consentement requis, mais la personne doit être informée. 📘 Fiche SIC9 · La caméra piéton"
+  },
+  {
+   "type": "qcm",
+   "text": "La personne filmée doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Majeure"
+    },
+    {
+     "text": "D’accord par écrit"
+    },
+    {
+     "text": "Informée",
+     "correct": true
+    },
+    {
+     "text": "Prévenue 24 h avant"
+    }
+   ],
+   "explanation": "📘 Fiche SIC9 · La caméra piéton"
+  },
+  {
+   "type": "qcm",
+   "text": "Les images peuvent servir en procédure…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Judiciaire, administrative ou disciplinaire",
+     "correct": true
+    },
+    {
+     "text": "Jamais"
+    },
+    {
+     "text": "Uniquement judiciaire"
+    },
+    {
+     "text": "Uniquement pour la presse"
+    }
+   ],
+   "explanation": "📘 Fiche SIC9 · La caméra piéton"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui décide du port de la caméra ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le préfet"
+    },
+    {
+     "text": "Chaque gendarme pour lui"
+    },
+    {
+     "text": "Le chef de patrouille",
+     "correct": true
+    },
+    {
+     "text": "Le maire"
+    }
+   ],
+   "explanation": "📘 Fiche SIC9 · La caméra piéton"
+  },
+  {
+   "type": "qcm",
+   "text": "Comment s’identifie-t-on sur la caméra ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Avec son permis"
+    },
+    {
+     "text": "Avec un code PIN"
+    },
+    {
+     "text": "Avec la carte professionnelle (RFID)",
+     "correct": true
+    },
+    {
+     "text": "Avec son empreinte"
+    }
+   ],
+   "explanation": "📘 Fiche SIC9 · La caméra piéton"
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de temps de pré-enregistrement ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "5 secondes"
+    },
+    {
+     "text": "2 minutes"
+    },
+    {
+     "text": "10 minutes"
+    },
+    {
+     "text": "30 secondes",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche SIC9 · La caméra piéton"
+  },
+  {
+   "type": "qcm",
+   "text": "Autonomie de la caméra ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "3 h"
+    },
+    {
+     "text": "48 h"
+    },
+    {
+     "text": "1 h"
+    },
+    {
+     "text": "Environ 12 h",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche SIC9 · La caméra piéton"
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de temps sont conservées les images ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1 semaine"
+    },
+    {
+     "text": "1 an"
+    },
+    {
+     "text": "1 mois",
+     "correct": true
+    },
+    {
+     "text": "10 ans"
+    }
+   ],
+   "explanation": "📘 Fiche SIC9 · La caméra piéton"
+  },
+  {
+   "type": "qcm",
+   "text": "Visionnage en direct possible…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Par n’importe qui"
+    },
+    {
+     "text": "Via le CORG (attentat)",
+     "correct": true
+    },
+    {
+     "text": "Sur les réseaux sociaux"
+    },
+    {
+     "text": "Jamais"
+    }
+   ],
+   "explanation": "📘 Fiche SIC9 · La caméra piéton"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui fournit la caméra piéton ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Uniquement la gendarmerie",
+     "correct": true
+    },
+    {
+     "text": "Un prestataire au choix"
+    },
+    {
+     "text": "La mairie"
+    },
+    {
+     "text": "Le gendarme lui-même"
+    }
+   ],
+   "explanation": "📘 Fiche SIC9 · La caméra piéton"
+  }
+ ]
+}

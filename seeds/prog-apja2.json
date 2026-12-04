@@ -1,0 +1,276 @@
+{
+ "id": "prog-apja2",
+ "title": "Programme · APJA2 – La police judiciaire : acteurs et organisation",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche APJA2 (APJA)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Sous la direction de qui la police judiciaire agit-elle ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Du procureur de la République",
+     "correct": true
+    },
+    {
+     "text": "Du maire"
+    },
+    {
+     "text": "Du préfet"
+    },
+    {
+     "text": "Du ministre des Armées"
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Les missions de la police judiciaire :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Constater les infractions, rassembler les preuves, rechercher les auteurs",
+     "correct": true
+    },
+    {
+     "text": "Voter les lois"
+    },
+    {
+     "text": "Encaisser les amendes"
+    },
+    {
+     "text": "Juger et condamner"
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Quels articles encadrent l’enquête préliminaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. 111-1 CP"
+    },
+    {
+     "text": "Art. 529 CPP"
+    },
+    {
+     "text": "Art. 53 à 73 CPP"
+    },
+    {
+     "text": "Art. 75 à 78 CPP",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "qcm",
+   "text": "En enquête préliminaire…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seul le juge enquête"
+    },
+    {
+     "text": "Pas de coercition, autorisation nécessaire pour perquisitionner",
+     "correct": true
+    },
+    {
+     "text": "Aucun OPJ n’intervient"
+    },
+    {
+     "text": "Pouvoirs coercitifs sans autorisation"
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "qcm",
+   "text": "L’enquête de flagrance concerne une infraction…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Commise il y a 10 ans"
+    },
+    {
+     "text": "De stationnement"
+    },
+    {
+     "text": "Qui se commet ou vient de se commettre",
+     "correct": true
+    },
+    {
+     "text": "Notée sur une main courante"
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui mène l’enquête de flagrance ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’APJA seul"
+    },
+    {
+     "text": "Le maire"
+    },
+    {
+     "text": "L’avocat"
+    },
+    {
+     "text": "Un OPJ, avec des pouvoirs coercitifs",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui peut mener une enquête préliminaire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un OPJ ou un APJ",
+     "correct": true
+    },
+    {
+     "text": "Seulement le procureur"
+    },
+    {
+     "text": "Le préfet"
+    },
+    {
+     "text": "L’APJA seul"
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Rôle de l’APJA en enquête préliminaire :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Décider des poursuites"
+    },
+    {
+     "text": "Placer en garde à vue"
+    },
+    {
+     "text": "Diriger l’enquête"
+    },
+    {
+     "text": "Seconder l’APJ, geler les lieux, relever les identités",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "qcm",
+   "text": "En flagrance, l’APJA peut EN PLUS…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Juger l’auteur"
+    },
+    {
+     "text": "Perquisitionner seul"
+    },
+    {
+     "text": "Interpeller l’auteur",
+     "correct": true
+    },
+    {
+     "text": "Signer la garde à vue"
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "vf",
+   "text": "En flagrance, tout citoyen peut appréhender l’auteur d’un crime ou d’un délit flagrant puni d’emprisonnement.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle juridiction est du 2nd degré ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La cour d’appel",
+     "correct": true
+    },
+    {
+     "text": "Le tribunal de police"
+    },
+    {
+     "text": "Le tribunal correctionnel"
+    },
+    {
+     "text": "La cour criminelle départementale"
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Les acteurs de la police judiciaire :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "APJA, APJ, OPJ, procureur de la République",
+     "correct": true
+    },
+    {
+     "text": "CORG, CNT, SIV, FPR"
+    },
+    {
+     "text": "Maire, préfet, avocat, huissier"
+    },
+    {
+     "text": "Pompier, médecin, notaire, juge civil"
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Le moyen mnémotechnique « Permission / Fonce » oppose…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’APJ et l’OPJ"
+    },
+    {
+     "text": "Le crime et le délit"
+    },
+    {
+     "text": "La garde à vue et la perquisition"
+    },
+    {
+     "text": "L’enquête préliminaire et la flagrance",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA2 · La police judiciaire : acteurs et organisation"
+  }
+ ]
+}

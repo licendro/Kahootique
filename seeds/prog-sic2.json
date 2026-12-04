@@ -1,0 +1,176 @@
+{
+ "id": "prog-sic2",
+ "title": "Programme · SIC2 – Le réseau Rubis",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche SIC2 (SIC)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Sur quelle fréquence fonctionne Rubis ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "400 MHz"
+    },
+    {
+     "text": "2,4 GHz"
+    },
+    {
+     "text": "80 MHz",
+     "correct": true
+    },
+    {
+     "text": "27 MHz"
+    }
+   ],
+   "explanation": "📘 Fiche SIC2 · Le réseau Rubis"
+  },
+  {
+   "type": "qcm",
+   "text": "Rubis est un réseau…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Ouvert à tous"
+    },
+    {
+     "text": "Uniquement satellite"
+    },
+    {
+     "text": "Filaire"
+    },
+    {
+     "text": "Sécurisé et cellulaire : des relais couvrent chaque zone",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche SIC2 · Le réseau Rubis"
+  },
+  {
+   "type": "qcm",
+   "text": "Atout de Rubis :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Fonctionne sans relais"
+    },
+    {
+     "text": "Passe très bien dans les bâtiments"
+    },
+    {
+     "text": "Excellente portée et peu coûteux pour couvrir le territoire",
+     "correct": true
+    },
+    {
+     "text": "Toute petite antenne"
+    }
+   ],
+   "explanation": "📘 Fiche SIC2 · Le réseau Rubis"
+  },
+  {
+   "type": "qcm",
+   "text": "Limite de Rubis :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Mauvaise portée"
+    },
+    {
+     "text": "Très coûteux"
+    },
+    {
+     "text": "Pénètre mal dans les bâtiments, grande antenne",
+     "correct": true
+    },
+    {
+     "text": "Non sécurisé"
+    }
+   ],
+   "explanation": "📘 Fiche SIC2 · Le réseau Rubis"
+  },
+  {
+   "type": "qcm",
+   "text": "Le symbole du mode relayé :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Y",
+     "correct": true
+    },
+    {
+     "text": "Z"
+    },
+    {
+     "text": "R"
+    },
+    {
+     "text": "X"
+    }
+   ],
+   "explanation": "📘 Fiche SIC2 · Le réseau Rubis"
+  },
+  {
+   "type": "qcm",
+   "text": "En mode relayé, la conférence, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La flotte ou sous-flotte au niveau du département (CORG)",
+     "correct": true
+    },
+    {
+     "text": "Un appel privé"
+    },
+    {
+     "text": "Un appel au 17"
+    },
+    {
+     "text": "Un SMS"
+    }
+   ],
+   "explanation": "📘 Fiche SIC2 · Le réseau Rubis"
+  },
+  {
+   "type": "qcm",
+   "text": "Les messages statuts sont…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Des courriers"
+    },
+    {
+     "text": "Des appels vocaux longs"
+    },
+    {
+     "text": "Des SMS déjà prêts",
+     "correct": true
+    },
+    {
+     "text": "Des photos"
+    }
+   ],
+   "explanation": "📘 Fiche SIC2 · Le réseau Rubis"
+  },
+  {
+   "type": "qcm",
+   "text": "L’appel d’urgence sert pour…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une situation grave : intrusion, agression, accident",
+     "correct": true
+    },
+    {
+     "text": "Commander un repas"
+    },
+    {
+     "text": "Signaler une fin de service"
+    },
+    {
+     "text": "Un test radio"
+    }
+   ],
+   "explanation": "📘 Fiche SIC2 · Le réseau Rubis"
+  }
+ ]
+}

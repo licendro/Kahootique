@@ -1,0 +1,260 @@
+{
+ "id": "prog-fpg4",
+ "title": "Programme · FPG4 – BDSP et module SIP",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche FPG4 (FPG)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Que veut dire BDSP ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Brigade de surveillance de proximité"
+    },
+    {
+     "text": "Bureau des sanctions pénales"
+    },
+    {
+     "text": "Base de données de sécurité publique",
+     "correct": true
+    },
+    {
+     "text": "Banque des services publics"
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  },
+  {
+   "type": "qcm",
+   "text": "À quoi sert la BDSP ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Gérer les congés"
+    },
+    {
+     "text": "Stocker les photos de famille"
+    },
+    {
+     "text": "Payer les amendes"
+    },
+    {
+     "text": "Sécuriser les interventions et faire remonter le renseignement",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Le module RENS correspond à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "GSI"
+    },
+    {
+     "text": "FPR"
+    },
+    {
+     "text": "SIDPP"
+    },
+    {
+     "text": "GIPASP",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Le module SIP correspond à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "SIDPP",
+     "correct": true
+    },
+    {
+     "text": "GSI"
+    },
+    {
+     "text": "GIPASP"
+    },
+    {
+     "text": "FOVeS"
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Le module OPS correspond à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "LRPGN"
+    },
+    {
+     "text": "GSI",
+     "correct": true
+    },
+    {
+     "text": "SIDPP"
+    },
+    {
+     "text": "GIPASP"
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  },
+  {
+   "type": "qcm",
+   "text": "La FRS, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un procès-verbal"
+    },
+    {
+     "text": "Une plainte"
+    },
+    {
+     "text": "Une fiche de renseignement simplifiée, rapide et peu formelle",
+     "correct": true
+    },
+    {
+     "text": "Un rapport annuel"
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Durée de conservation d’une fiche « personne dangereuse » (SIDPP) :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2 ans"
+    },
+    {
+     "text": "6 mois"
+    },
+    {
+     "text": "10 ans",
+     "correct": true
+    },
+    {
+     "text": "1 mois"
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Durée d’une fiche « personne ou site vulnérable » :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1 an"
+    },
+    {
+     "text": "5 ans"
+    },
+    {
+     "text": "10 ans"
+    },
+    {
+     "text": "2 ans",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Données interdites dans la BDSP :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Santé, orientation sexuelle, origine raciale ou ethnique",
+     "correct": true
+    },
+    {
+     "text": "Adresse"
+    },
+    {
+     "text": "Immatriculation"
+    },
+    {
+     "text": "Nom et prénom"
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Une arme semi-automatique tire…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "En rafales"
+    },
+    {
+     "text": "Un seul coup puis rechargement"
+    },
+    {
+     "text": "Un coup par pression sur la détente",
+     "correct": true
+    },
+    {
+     "text": "Par impulsion électrique"
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Chien de 1re catégorie :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Labrador"
+    },
+    {
+     "text": "Type pitbull",
+     "correct": true
+    },
+    {
+     "text": "Berger allemand"
+    },
+    {
+     "text": "Rottweiler"
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  },
+  {
+   "type": "qcm",
+   "text": "Le rottweiler est un chien de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "3e catégorie"
+    },
+    {
+     "text": "2e catégorie",
+     "correct": true
+    },
+    {
+     "text": "1re catégorie"
+    },
+    {
+     "text": "Aucune catégorie"
+    }
+   ],
+   "explanation": "📘 Fiche FPG4 · BDSP et module SIP"
+  }
+ ]
+}

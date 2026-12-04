@@ -1,0 +1,197 @@
+{
+ "id": "prog-fgip3",
+ "title": "Programme · FGIP3 – Phases du tir opérationnel",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche FGIP3 (FGIP)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Avant le tir :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Secours aux blessés"
+    },
+    {
+     "text": "Préparation mentale et opérationnelle",
+     "correct": true
+    },
+    {
+     "text": "Soutien psychologique"
+    },
+    {
+     "text": "Analyse AMER"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP3 · Phases du tir opérationnel"
+  },
+  {
+   "type": "qcm",
+   "text": "Pendant le tir, l’analyse réflexe se fait avec…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "VEP"
+    },
+    {
+     "text": "QQOQCP"
+    },
+    {
+     "text": "AMER",
+     "correct": true
+    },
+    {
+     "text": "PIZZA"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP3 · Phases du tir opérationnel"
+  },
+  {
+   "type": "qcm",
+   "text": "Pendant le tir, après l’analyse réflexe, vient…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le nettoyage de l’arme"
+    },
+    {
+     "text": "La rédaction du PV"
+    },
+    {
+     "text": "L’analyse décisionnelle",
+     "correct": true
+    },
+    {
+     "text": "Le soutien psychologique"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP3 · Phases du tir opérationnel"
+  },
+  {
+   "type": "qcm",
+   "text": "Après le tir, on pense…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "SOS",
+     "correct": true
+    },
+    {
+     "text": "PAARA"
+    },
+    {
+     "text": "TALC"
+    },
+    {
+     "text": "PERARS"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP3 · Phases du tir opérationnel"
+  },
+  {
+   "type": "qcm",
+   "text": "Le volet OPÉRATIONNEL du SOS :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Secours, Signaler, Scène",
+     "correct": true
+    },
+    {
+     "text": "Objectivité, Obstacle, Opportunité"
+    },
+    {
+     "text": "Soutien, Suivi, Silence"
+    },
+    {
+     "text": "Sommer, Saisir, Signer"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP3 · Phases du tir opérationnel"
+  },
+  {
+   "type": "qcm",
+   "text": "Le volet JUDICIAIRE du SOS :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Secours, Signaler, Scène"
+    },
+    {
+     "text": "Sécuriser, Silence, Santé"
+    },
+    {
+     "text": "Objectivité, Obstacle, Opportunité",
+     "correct": true
+    },
+    {
+     "text": "Soutien et suivi"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP3 · Phases du tir opérationnel"
+  },
+  {
+   "type": "qcm",
+   "text": "Sur la scène, après le tir :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sauter, Sprinter, Stopper"
+    },
+    {
+     "text": "Sommer, Saisir, Signer"
+    },
+    {
+     "text": "Sécuriser, Silence, Santé",
+     "correct": true
+    },
+    {
+     "text": "Sortir, Suivre, Signaler"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP3 · Phases du tir opérationnel"
+  },
+  {
+   "type": "qcm",
+   "text": "Après coup, le tireur bénéficie…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "D’une mutation automatique"
+    },
+    {
+     "text": "D’une prime"
+    },
+    {
+     "text": "De rien du tout"
+    },
+    {
+     "text": "D’un soutien et d’un suivi psychologique",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FGIP3 · Phases du tir opérationnel"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire VEP ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vitesse, Engagement, Puissance"
+    },
+    {
+     "text": "Vérification (menace et arme), Environnement, Protection",
+     "correct": true
+    },
+    {
+     "text": "Visée, Écoute, Patience"
+    },
+    {
+     "text": "Victime, Enquête, Preuve"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP3 · Phases du tir opérationnel"
+  }
+ ]
+}

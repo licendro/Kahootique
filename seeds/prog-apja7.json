@@ -1,0 +1,260 @@
+{
+ "id": "prog-apja7",
+ "title": "Programme · APJA7 – Formalités anthropométriques, empreintes génétiques et scell",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche APJA7 (APJA)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Qui sont les TICP ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Des médecins légistes"
+    },
+    {
+     "text": "Des policiers municipaux"
+    },
+    {
+     "text": "Les techniciens du groupement"
+    },
+    {
+     "text": "Techniciens en identification criminelle de proximité (COB, BTA, BR)",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  },
+  {
+   "type": "qcm",
+   "text": "À quel niveau trouve-t-on les TIC ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Au CNT"
+    },
+    {
+     "text": "Au groupement",
+     "correct": true
+    },
+    {
+     "text": "À la brigade"
+    },
+    {
+     "text": "À la mairie"
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  },
+  {
+   "type": "qcm",
+   "text": "Le FNAEG concerne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les empreintes digitales"
+    },
+    {
+     "text": "Les permis"
+    },
+    {
+     "text": "Les empreintes génétiques (ADN)",
+     "correct": true
+    },
+    {
+     "text": "Les véhicules volés"
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  },
+  {
+   "type": "qcm",
+   "text": "Le FAED concerne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les empreintes digitales",
+     "correct": true
+    },
+    {
+     "text": "L’ADN"
+    },
+    {
+     "text": "Les personnes recherchées"
+    },
+    {
+     "text": "Les assurances"
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  },
+  {
+   "type": "qcm",
+   "text": "Pour quelles infractions le FNAEG a-t-il d’abord été créé ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les infractions sexuelles",
+     "correct": true
+    },
+    {
+     "text": "Les vols de vélos"
+    },
+    {
+     "text": "Les excès de vitesse"
+    },
+    {
+     "text": "Les fraudes fiscales"
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  },
+  {
+   "type": "qcm",
+   "text": "La signalisation, c’est relever…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Son adresse et son salaire"
+    },
+    {
+     "text": "Ses opinions"
+    },
+    {
+     "text": "Tout ce qui distingue la personne : taille, poids, pointure, visage…",
+     "correct": true
+    },
+    {
+     "text": "Ses comptes bancaires"
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  },
+  {
+   "type": "qcm",
+   "text": "Le relevé décadactylaire comporte…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement le pouce"
+    },
+    {
+     "text": "Une photo et une signature"
+    },
+    {
+     "text": "Données alphanumériques, doigts roulés, doigts posés",
+     "correct": true
+    },
+    {
+     "text": "Les empreintes des pieds"
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  },
+  {
+   "type": "qcm",
+   "text": "Les photos de signalisation :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Profil droit et dos"
+    },
+    {
+     "text": "Seulement de face"
+    },
+    {
+     "text": "Face, profil gauche, dos"
+    },
+    {
+     "text": "Face, profil droit, trois-quarts gauche",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  },
+  {
+   "type": "qcm",
+   "text": "À quelle distance prend-on les photos de signalisation ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "50 cm"
+    },
+    {
+     "text": "1 m"
+    },
+    {
+     "text": "5 m"
+    },
+    {
+     "text": "2,50 m",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  },
+  {
+   "type": "qcm",
+   "text": "Le principe des scellés :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La transparence"
+    },
+    {
+     "text": "L’inviolabilité",
+     "correct": true
+    },
+    {
+     "text": "La rapidité"
+    },
+    {
+     "text": "La gratuité"
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  },
+  {
+   "type": "qcm",
+   "text": "Un scellé OUVERT sert pour…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une arme de poing"
+    },
+    {
+     "text": "Un petit objet sous sac"
+    },
+    {
+     "text": "Une trace ADN"
+    },
+    {
+     "text": "Un objet encombrant (véhicule, logement)",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  },
+  {
+   "type": "qcm",
+   "text": "Un scellé FERMÉ :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un terrain"
+    },
+    {
+     "text": "Un véhicule"
+    },
+    {
+     "text": "Un petit objet mis sous sac contre l’abîme et la contamination",
+     "correct": true
+    },
+    {
+     "text": "Un logement"
+    }
+   ],
+   "explanation": "📘 Fiche APJA7 · Formalités anthropométriques, empreintes génétiques et scellés"
+  }
+ ]
+}

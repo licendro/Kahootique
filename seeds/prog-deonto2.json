@@ -1,0 +1,150 @@
+{
+ "id": "prog-deonto2",
+ "title": "Programme · DEONTO2 – Au service de l’intérêt général",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche DEONTO2 (DÉONTO)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Policiers et gendarmes servent l’intérêt général avec…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Profit personnel"
+    },
+    {
+     "text": "Loyauté, honneur et dévouement",
+     "correct": true
+    },
+    {
+     "text": "Indifférence"
+    },
+    {
+     "text": "Favoritisme"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO2 · Au service de l’intérêt général"
+  },
+  {
+   "type": "qcm",
+   "text": "Objectif du service de l’intérêt général :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La popularité sur les réseaux"
+    },
+    {
+     "text": "La peur du public"
+    },
+    {
+     "text": "La confiance de la population et des élus",
+     "correct": true
+    },
+    {
+     "text": "Les primes"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO2 · Au service de l’intérêt général"
+  },
+  {
+   "type": "qcm",
+   "text": "Le conflit d’intérêts, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une bagarre entre collègues"
+    },
+    {
+     "text": "Un désaccord avec le chef"
+    },
+    {
+     "text": "Des intérêts personnels qui influencent une décision",
+     "correct": true
+    },
+    {
+     "text": "Une plainte contre X"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO2 · Au service de l’intérêt général"
+  },
+  {
+   "type": "qcm",
+   "text": "La probité, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La discrétion"
+    },
+    {
+     "text": "La rapidité"
+    },
+    {
+     "text": "La force physique"
+    },
+    {
+     "text": "Honnêteté, droiture, intégrité, bonne foi, loyauté",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO2 · Au service de l’intérêt général"
+  },
+  {
+   "type": "qcm",
+   "text": "La corruption, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Arriver en retard"
+    },
+    {
+     "text": "Refuser un ordre illégal"
+    },
+    {
+     "text": "Faire une erreur de PV"
+    },
+    {
+     "text": "Abuser d’un pouvoir public contre un avantage",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO2 · Au service de l’intérêt général"
+  },
+  {
+   "type": "vf",
+   "text": "Un petit cadeau ne pose jamais de problème.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "Même un petit cadeau peut créer une situation de corruption ou de conflit d’intérêts : on rend compte. 📘 Fiche DEONTO2 · Au service de l’intérêt général"
+  },
+  {
+   "type": "qcm",
+   "text": "Le réflexe face à une situation douteuse :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Garder le secret"
+    },
+    {
+     "text": "Analyser, identifier, savoir à qui s’adresser, rendre compte",
+     "correct": true
+    },
+    {
+     "text": "En parler sur les réseaux"
+    },
+    {
+     "text": "Accepter discrètement"
+    }
+   ],
+   "explanation": "📘 Fiche DEONTO2 · Au service de l’intérêt général"
+  }
+ ]
+}

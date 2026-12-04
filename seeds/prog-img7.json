@@ -1,0 +1,176 @@
+{
+ "id": "prog-img7",
+ "title": "Programme · IMG7 – Missions et modes d’action",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche IMG7 (IMG)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Protéger, rassurer, c’est le domaine de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La police judiciaire"
+    },
+    {
+     "text": "La défense"
+    },
+    {
+     "text": "Le renseignement"
+    },
+    {
+     "text": "La prévention",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG7 · Missions et modes d’action"
+  },
+  {
+   "type": "qcm",
+   "text": "Renseigner, anticiper, c’est le domaine…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De la défense"
+    },
+    {
+     "text": "De la prévention"
+    },
+    {
+     "text": "Du maintien de l’ordre"
+    },
+    {
+     "text": "Du renseignement",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG7 · Missions et modes d’action"
+  },
+  {
+   "type": "qcm",
+   "text": "Sécuriser, maintenir l’ordre, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La police judiciaire"
+    },
+    {
+     "text": "Le renseignement"
+    },
+    {
+     "text": "La prévention"
+    },
+    {
+     "text": "La sécurité publique générale",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG7 · Missions et modes d’action"
+  },
+  {
+   "type": "qcm",
+   "text": "Intervenir, défendre, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’accueil"
+    },
+    {
+     "text": "La prévention"
+    },
+    {
+     "text": "La défense",
+     "correct": true
+    },
+    {
+     "text": "Le renseignement"
+    }
+   ],
+   "explanation": "📘 Fiche IMG7 · Missions et modes d’action"
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de verbes décrivent les missions ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "5"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "10",
+     "correct": true
+    },
+    {
+     "text": "12"
+    }
+   ],
+   "explanation": "📘 Fiche IMG7 · Missions et modes d’action"
+  },
+  {
+   "type": "qcm",
+   "text": "Les missions de la gendarmerie s’exercent…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Uniquement en ville"
+    },
+    {
+     "text": "Seulement en temps de paix"
+    },
+    {
+     "text": "En paix, en crise comme en guerre",
+     "correct": true
+    },
+    {
+     "text": "Seulement en guerre"
+    }
+   ],
+   "explanation": "📘 Fiche IMG7 · Missions et modes d’action"
+  },
+  {
+   "type": "qcm",
+   "text": "Modes d’action de la prévention :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Lutte contre la délinquance, sécurité routière, aide aux personnes",
+     "correct": true
+    },
+    {
+     "text": "Interpellations uniquement"
+    },
+    {
+     "text": "Écoutes téléphoniques"
+    },
+    {
+     "text": "Maintien de l’ordre en manifestation"
+    }
+   ],
+   "explanation": "📘 Fiche IMG7 · Missions et modes d’action"
+  },
+  {
+   "type": "qcm",
+   "text": "Les types de renseignement :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rapide, lent, moyen"
+    },
+    {
+     "text": "Public, privé, secret"
+    },
+    {
+     "text": "Oral, écrit, filmé"
+    },
+    {
+     "text": "De veille, de situation, a posteriori",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG7 · Missions et modes d’action"
+  }
+ ]
+}

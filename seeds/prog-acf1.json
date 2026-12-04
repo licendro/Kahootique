@@ -1,0 +1,213 @@
+{
+ "id": "prog-acf1",
+ "title": "Programme · ACF1 – Contrôle des flux",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche ACF1 (ACF)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Que veut dire PERARS ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Protéger, Enquêter, Rassurer, Arrêter, Réguler, Surveiller"
+    },
+    {
+     "text": "Prévenir, Éduquer, Renseigner, Aider, Réprimer, Secourir",
+     "correct": true
+    },
+    {
+     "text": "Patrouiller, Éduquer, Réguler, Alerter, Rendre compte, Secourir"
+    },
+    {
+     "text": "Prévenir, Enquêter, Réprimer, Aider, Renseigner, Sanctionner"
+    }
+   ],
+   "explanation": "📘 Fiche ACF1 · Contrôle des flux"
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de missions regroupe PERARS ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "4"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "8"
+    },
+    {
+     "text": "6",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF1 · Contrôle des flux"
+  },
+  {
+   "type": "vf",
+   "text": "Le contrôle des flux sert avant tout à réprimer.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "La répression n’est qu’une mission sur six : le contrôle sert aussi à prévenir, éduquer, renseigner, aider et secourir. 📘 Fiche ACF1 · Contrôle des flux"
+  },
+  {
+   "type": "qcm",
+   "text": "Occuper le terrain « dans l’espace », c’est se placer…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Toujours au même endroit pour être bien connu"
+    },
+    {
+     "text": "Uniquement en agglomération"
+    },
+    {
+     "text": "Loin des axes pour ne pas gêner"
+    },
+    {
+     "text": "Sur les axes accidentogènes, à gros flux ou de passage obligé",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF1 · Contrôle des flux"
+  },
+  {
+   "type": "qcm",
+   "text": "Occuper le terrain « dans le temps », c’est viser…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les heures creuses sans trafic"
+    },
+    {
+     "text": "Départs en vacances, grands événements, déplacements de supporters",
+     "correct": true
+    },
+    {
+     "text": "Uniquement la nuit"
+    },
+    {
+     "text": "Seulement les jours de semaine"
+    }
+   ],
+   "explanation": "📘 Fiche ACF1 · Contrôle des flux"
+  },
+  {
+   "type": "qcm",
+   "text": "Quels sont les principes d’action du contrôle des flux ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Efficacité, esprit opérationnel, initiative, curiosité",
+     "correct": true
+    },
+    {
+     "text": "Rapidité, discrétion, fermeté, sanction"
+    },
+    {
+     "text": "Prudence, patience, neutralité, réserve"
+    },
+    {
+     "text": "Vitesse, force, nombre, surprise"
+    }
+   ],
+   "explanation": "📘 Fiche ACF1 · Contrôle des flux"
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel n’est PAS un principe d’action du contrôle des flux ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’efficacité"
+    },
+    {
+     "text": "L’initiative"
+    },
+    {
+     "text": "La curiosité"
+    },
+    {
+     "text": "La répression systématique",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF1 · Contrôle des flux"
+  },
+  {
+   "type": "qcm",
+   "text": "Dans PERARS, que veut dire le « E » ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Escorter"
+    },
+    {
+     "text": "Évaluer"
+    },
+    {
+     "text": "Enquêter"
+    },
+    {
+     "text": "Éduquer",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF1 · Contrôle des flux"
+  },
+  {
+   "type": "qcm",
+   "text": "Dans PERARS, le premier « R » veut dire…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rassurer"
+    },
+    {
+     "text": "Rendre compte"
+    },
+    {
+     "text": "Renseigner",
+     "correct": true
+    },
+    {
+     "text": "Réguler"
+    }
+   ],
+   "explanation": "📘 Fiche ACF1 · Contrôle des flux"
+  },
+  {
+   "type": "qcm",
+   "text": "Dans PERARS, le dernier « S » veut dire…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Secourir",
+     "correct": true
+    },
+    {
+     "text": "Surveiller"
+    },
+    {
+     "text": "Sécuriser"
+    },
+    {
+     "text": "Sanctionner"
+    }
+   ],
+   "explanation": "📘 Fiche ACF1 · Contrôle des flux"
+  }
+ ]
+}

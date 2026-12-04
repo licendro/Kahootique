@@ -1,0 +1,218 @@
+{
+ "id": "prog-fpg2",
+ "title": "Programme · FPG2 – Les applications de la gendarmerie",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche FPG2 (FPG)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Conditions d’accès aux applications :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Avoir un ordinateur perso"
+    },
+    {
+     "text": "Habilitation, formation, cadre administratif ou judiciaire",
+     "correct": true
+    },
+    {
+     "text": "Être gradé"
+    },
+    {
+     "text": "Aucune"
+    }
+   ],
+   "explanation": "📘 Fiche FPG2 · Les applications de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "LRPGN sert à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rédiger les procédures",
+     "correct": true
+    },
+    {
+     "text": "Envoyer des SMS"
+    },
+    {
+     "text": "Chercher les véhicules volés"
+    },
+    {
+     "text": "Consulter les permis"
+    }
+   ],
+   "explanation": "📘 Fiche FPG2 · Les applications de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "ICF sert à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Rédiger les procédures"
+    },
+    {
+     "text": "Payer les amendes"
+    },
+    {
+     "text": "Gérer les congés"
+    },
+    {
+     "text": "Consulter les fichiers",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FPG2 · Les applications de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Le FPR, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le fichier des véhicules assurés"
+    },
+    {
+     "text": "Le fichier des empreintes"
+    },
+    {
+     "text": "Le fichier des permis"
+    },
+    {
+     "text": "Le fichier des personnes recherchées",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FPG2 · Les applications de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Le FOVeS, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le fichier des permis"
+    },
+    {
+     "text": "Le fichier des personnes recherchées"
+    },
+    {
+     "text": "Le fichier des assurances"
+    },
+    {
+     "text": "Le fichier des objets et véhicules signalés",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FPG2 · Les applications de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Le SIV, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le système d’information vocal"
+    },
+    {
+     "text": "Le fichier des stupéfiants"
+    },
+    {
+     "text": "Le service des victimes"
+    },
+    {
+     "text": "Le système d’immatriculation des véhicules",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FPG2 · Les applications de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Le FNPC, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le fichier national des permis de conduire",
+     "correct": true
+    },
+    {
+     "text": "Le fichier des pistolets"
+    },
+    {
+     "text": "Le fichier des personnes condamnées"
+    },
+    {
+     "text": "Le fichier des plaintes"
+    }
+   ],
+   "explanation": "📘 Fiche FPG2 · Les applications de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Le FVA, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le fichier des voitures anciennes"
+    },
+    {
+     "text": "Le fichier des véhicules assurés",
+     "correct": true
+    },
+    {
+     "text": "Le fichier des victimes d’accidents"
+    },
+    {
+     "text": "Le fichier des vols aggravés"
+    }
+   ],
+   "explanation": "📘 Fiche FPG2 · Les applications de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Un véhicule est peut-être volé : quel fichier ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "LRPGN"
+    },
+    {
+     "text": "FPR"
+    },
+    {
+     "text": "FNPC"
+    },
+    {
+     "text": "FOVeS",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FPG2 · Les applications de la gendarmerie"
+  },
+  {
+   "type": "qcm",
+   "text": "Une personne est peut-être recherchée : quel fichier ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "FOVeS"
+    },
+    {
+     "text": "FVA"
+    },
+    {
+     "text": "FPR",
+     "correct": true
+    },
+    {
+     "text": "SIV"
+    }
+   ],
+   "explanation": "📘 Fiche FPG2 · Les applications de la gendarmerie"
+  }
+ ]
+}

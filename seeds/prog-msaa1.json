@@ -1,0 +1,276 @@
+{
+ "id": "prog-msaa1",
+ "title": "Programme · MSAA1 – Fondamentaux MSAA",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche MSAA1 (MSAA)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Que veut dire PIZZA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Placement, Interdiction, Zone, Zone, Alerte"
+    },
+    {
+     "text": "Patrouille, Interpellation, Zone, Zèle, Arrestation"
+    },
+    {
+     "text": "Placement, Intervention, Zone de sécurité, Zone de percussion, Attitude",
+     "correct": true
+    },
+    {
+     "text": "Protection, Initiative, Zone, Zone, Appui"
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "qcm",
+   "text": "La zone d’observation :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Saisie à bras-le-corps"
+    },
+    {
+     "text": "On voit l’adversaire et on peut rompre le contact sans risque",
+     "correct": true
+    },
+    {
+     "text": "Contact physique direct"
+    },
+    {
+     "text": "On peut frapper"
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "qcm",
+   "text": "La zone de contact physique :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "On est hors de portée"
+    },
+    {
+     "text": "On est collé à l’adversaire"
+    },
+    {
+     "text": "On peut porter un coup d’arrêt sans exposer ses appuis",
+     "correct": true
+    },
+    {
+     "text": "On observe de loin"
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "qcm",
+   "text": "La zone intime :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Hors de portée"
+    },
+    {
+     "text": "Coup d’arrêt à distance"
+    },
+    {
+     "text": "On observe de loin"
+    },
+    {
+     "text": "Saisie à bras-le-corps, coups de coude ou de genou",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "qcm",
+   "text": "Zones de frappe VERTES :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Menace actuelle"
+    },
+    {
+     "text": "Zones privilégiées",
+     "correct": true
+    },
+    {
+     "text": "Zones de coup d’arrêt"
+    },
+    {
+     "text": "Zones interdites"
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "qcm",
+   "text": "Zones de frappe BLEUES :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Pas de menace"
+    },
+    {
+     "text": "Zones de coup d’arrêt",
+     "correct": true
+    },
+    {
+     "text": "Zones privilégiées"
+    },
+    {
+     "text": "Zones interdites"
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "qcm",
+   "text": "Zones de frappe ROUGES :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Zones privilégiées"
+    },
+    {
+     "text": "Agression en cours"
+    },
+    {
+     "text": "Zones interdites",
+     "correct": true
+    },
+    {
+     "text": "Zones de coup d’arrêt"
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "qcm",
+   "text": "Code JAUNE de la menace :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Menace actuelle"
+    },
+    {
+     "text": "Agression en cours, tir"
+    },
+    {
+     "text": "Pas de menace apparente : abordage, attentif mais détendu",
+     "correct": true
+    },
+    {
+     "text": "Menace présumée"
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "qcm",
+   "text": "Code ORANGE :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Pas de menace"
+    },
+    {
+     "text": "Tir en cours"
+    },
+    {
+     "text": "Menace présumée : arme à l’étui, vigilant, tendu",
+     "correct": true
+    },
+    {
+     "text": "Menace actuelle"
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "qcm",
+   "text": "Code ROUGE :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Menace présumée"
+    },
+    {
+     "text": "Tout est calme"
+    },
+    {
+     "text": "Menace actuelle : position de contact, focalisé sur la menace",
+     "correct": true
+    },
+    {
+     "text": "Pas de menace"
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "qcm",
+   "text": "Code ROUGE FEU :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Fin d’intervention"
+    },
+    {
+     "text": "Agression en cours, tir",
+     "correct": true
+    },
+    {
+     "text": "Menace présumée"
+    },
+    {
+     "text": "Pas de menace"
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "qcm",
+   "text": "La triangulation :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Se placer à plusieurs pour couvrir et appuyer",
+     "correct": true
+    },
+    {
+     "text": "Trois sommations"
+    },
+    {
+     "text": "Trois gendarmes à la queue leu leu"
+    },
+    {
+     "text": "Frapper trois fois"
+    }
+   ],
+   "explanation": "📘 Fiche MSAA1 · Fondamentaux MSAA"
+  },
+  {
+   "type": "vf",
+   "text": "Le rouge des zones de frappe et le rouge de la menace veulent dire la même chose.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "Zones de frappe rouges = interdites ; menace rouge = menace actuelle. 📘 Fiche MSAA1 · Fondamentaux MSAA"
+  }
+ ]
+}

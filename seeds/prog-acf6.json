@@ -1,0 +1,302 @@
+{
+ "id": "prog-acf6",
+ "title": "Programme · ACF6 – Le PVé (procès-verbal électronique)",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche ACF6 (ACF)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Le PVé remplace…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le traitement papier des contraventions",
+     "correct": true
+    },
+    {
+     "text": "La carte grise"
+    },
+    {
+     "text": "La main courante"
+    },
+    {
+     "text": "Le permis de conduire"
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Avec quels outils fait-on un PVé ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un talkie-walkie"
+    },
+    {
+     "text": "La radio Rubis"
+    },
+    {
+     "text": "La caméra piéton"
+    },
+    {
+     "text": "NéoGend (tablette) ou un poste PC",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Pour quelles infractions le PVé est-il utilisable ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Uniquement la classe 5"
+    },
+    {
+     "text": "Les crimes"
+    },
+    {
+     "text": "Seulement le stationnement"
+    },
+    {
+     "text": "Contraventions des classes 1 à 4 et certains délits",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Pendant combien de temps le message d’infraction (MIF) reste-t-il modifiable ?",
+   "time": 30,
+   "answers": [
+    {
+     "text": "24 h"
+    },
+    {
+     "text": "96 h",
+     "correct": true
+    },
+    {
+     "text": "15 jours"
+    },
+    {
+     "text": "72 h"
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Où partent les données du PVé ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "À la préfecture"
+    },
+    {
+     "text": "Au CNT, à Rennes",
+     "correct": true
+    },
+    {
+     "text": "Au tribunal de police"
+    },
+    {
+     "text": "Au CNT, à Paris"
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire CNT ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Centre de notification territorial"
+    },
+    {
+     "text": "Comité national des transports"
+    },
+    {
+     "text": "Centre national de traitement",
+     "correct": true
+    },
+    {
+     "text": "Contrôle national technique"
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Que contient l’avis de contravention (ACO) ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’avis, la notice de paiement, la requête en exonération",
+     "correct": true
+    },
+    {
+     "text": "Une convocation au tribunal"
+    },
+    {
+     "text": "Le permis suspendu"
+    },
+    {
+     "text": "Une photo du radar seulement"
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "En paiement différé, que remet-on sur place ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Aucun reçu",
+     "correct": true
+    },
+    {
+     "text": "La carte grise"
+    },
+    {
+     "text": "Une quittance papier"
+    },
+    {
+     "text": "L’ACO"
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui prononce l’amende majorée ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le CORG"
+    },
+    {
+     "text": "L’officier du ministère public",
+     "correct": true
+    },
+    {
+     "text": "L’agent verbalisateur"
+    },
+    {
+     "text": "Le préfet"
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Pourquoi rectifier un PVé ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Parce que le contrevenant est sympathique"
+    },
+    {
+     "text": "Erreur de saisie, de base légale, ou renvoi au tribunal de police",
+     "correct": true
+    },
+    {
+     "text": "Pour baisser le montant"
+    },
+    {
+     "text": "Pour changer de classe à la demande"
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui valide une rectification de PVé, et dans quel délai ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le CNT, sous 24 h"
+    },
+    {
+     "text": "Le procureur, sous 45 jours"
+    },
+    {
+     "text": "Le préfet, sous 15 jours"
+    },
+    {
+     "text": "Le commandant de brigade, sous 96 h",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Où peut-on rectifier un PVé ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sur le terrain (NEO) ou de retour à l’unité",
+     "correct": true
+    },
+    {
+     "text": "Uniquement au tribunal"
+    },
+    {
+     "text": "Nulle part, c’est impossible"
+    },
+    {
+     "text": "Uniquement à Rennes"
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Après une non-présentation, sans justificatif sous 5 jours, l’agent peut…",
+   "time": 30,
+   "answers": [
+    {
+     "text": "Placer en garde à vue"
+    },
+    {
+     "text": "Saisir le véhicule"
+    },
+    {
+     "text": "Éditer un nouveau PV (classe 4 minorée)",
+     "correct": true
+    },
+    {
+     "text": "Annuler le permis"
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  },
+  {
+   "type": "qcm",
+   "text": "Le conducteur verbalisé pour non-présentation montre son document…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Dans une unité, qui édite un justificatif",
+     "correct": true
+    },
+    {
+     "text": "Au CNT de Rennes"
+    },
+    {
+     "text": "À la mairie"
+    },
+    {
+     "text": "Par courrier au préfet"
+    }
+   ],
+   "explanation": "📘 Fiche ACF6 · Le PVé (procès-verbal électronique)"
+  }
+ ]
+}

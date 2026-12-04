@@ -1,0 +1,87 @@
+{
+ "id": "prog-img11",
+ "title": "Programme · IMG11 – Garnison et cérémonial militaire",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche IMG11 (IMG)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Une garnison, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un uniforme"
+    },
+    {
+     "text": "Une zone qui regroupe les formations des armées",
+     "correct": true
+    },
+    {
+     "text": "Une décoration"
+    },
+    {
+     "text": "Une caserne de pompiers"
+    }
+   ],
+   "explanation": "📘 Fiche IMG11 · Garnison et cérémonial militaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Le cérémonial sert à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Punir les militaires"
+    },
+    {
+     "text": "Donner sa solennité à un événement de la Nation ou de la vie militaire",
+     "correct": true
+    },
+    {
+     "text": "Décorer les bureaux"
+    },
+    {
+     "text": "Remplacer le service"
+    }
+   ],
+   "explanation": "📘 Fiche IMG11 · Garnison et cérémonial militaire"
+  },
+  {
+   "type": "vf",
+   "text": "Le drapeau peut toucher le sol pendant une cérémonie.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "Le drapeau ne touche jamais le sol. 📘 Fiche IMG11 · Garnison et cérémonial militaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Exemple de cérémonie de la vie militaire :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un match de foot"
+    },
+    {
+     "text": "Un repas de famille"
+    },
+    {
+     "text": "Un départ en vacances"
+    },
+    {
+     "text": "Une prise d’armes ou une remise de grades",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche IMG11 · Garnison et cérémonial militaire"
+  }
+ ]
+}

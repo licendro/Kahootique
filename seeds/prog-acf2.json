@@ -1,0 +1,297 @@
+{
+ "id": "prog-acf2",
+ "title": "Programme · ACF2 – Documents à contrôler",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche ACF2 (ACF)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Sur le permis, à quoi sert la bande MRZ ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "À connaître l’adresse du titulaire"
+    },
+    {
+     "text": "À repérer les faux",
+     "correct": true
+    },
+    {
+     "text": "À lire les points restants"
+    },
+    {
+     "text": "À payer l’amende"
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "Que vérifie-t-on sur le permis de conduire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement le nom et la photo"
+    },
+    {
+     "text": "Le numéro de contrat d’assurance"
+    },
+    {
+     "text": "Photo, identité, catégories, date d’obtention, validité, restrictions",
+     "correct": true
+    },
+    {
+     "text": "L’adresse et la couleur du véhicule"
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "Sur le certificat d’immatriculation, marque, modèle et couleur doivent…",
+   "time": 30,
+   "answers": [
+    {
+     "text": "Ne servent à rien au contrôle"
+    },
+    {
+     "text": "Correspondre au véhicule contrôlé",
+     "correct": true
+    },
+    {
+     "text": "Être recopiés sur le permis"
+    },
+    {
+     "text": "Correspondre au permis du conducteur"
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "L’assurance est obligatoire pour…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement les poids lourds"
+    },
+    {
+     "text": "Tout véhicule immatriculé",
+     "correct": true
+    },
+    {
+     "text": "Seulement sur autoroute"
+    },
+    {
+     "text": "Seulement les voitures neuves"
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "Dans quel fichier vérifie-t-on l’assurance d’un véhicule ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le FAED"
+    },
+    {
+     "text": "Le FVA (fichier des véhicules assurés)",
+     "correct": true
+    },
+    {
+     "text": "Le FPR"
+    },
+    {
+     "text": "Le FNAEG"
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "vf",
+   "text": "Une trottinette électrique doit, elle aussi, avoir une vignette et une attestation d’assurance.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "Le conducteur a un permis mais l’a laissé chez lui : c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une suspension"
+    },
+    {
+     "text": "Une rétention"
+    },
+    {
+     "text": "Une non-présentation",
+     "correct": true
+    },
+    {
+     "text": "Un défaut de permis"
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "Le conducteur n’a jamais eu son permis : c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une annulation judiciaire"
+    },
+    {
+     "text": "Une rétention"
+    },
+    {
+     "text": "Une non-présentation"
+    },
+    {
+     "text": "Un défaut (il ne possède pas le document)",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de temps dure en principe la rétention du permis ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "24 h"
+    },
+    {
+     "text": "1 an"
+    },
+    {
+     "text": "6 mois"
+    },
+    {
+     "text": "72 h",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "Dans certains cas, jusqu’à combien peut aller la rétention ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "120 h",
+     "correct": true
+    },
+    {
+     "text": "7 jours"
+    },
+    {
+     "text": "30 jours"
+    },
+    {
+     "text": "96 h"
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui décide la suspension administrative du permis ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’APJA sur place"
+    },
+    {
+     "text": "Le maire"
+    },
+    {
+     "text": "Le commandant de brigade"
+    },
+    {
+     "text": "Le préfet",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de temps dure la suspension décidée par le préfet ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De 1 à 3 semaines"
+    },
+    {
+     "text": "De 6 mois à 1 an",
+     "correct": true
+    },
+    {
+     "text": "Jusqu’à 10 ans"
+    },
+    {
+     "text": "72 h"
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui pratique la rétention du permis ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les forces de l’ordre, tout de suite",
+     "correct": true
+    },
+    {
+     "text": "Le juge"
+    },
+    {
+     "text": "L’assureur"
+    },
+    {
+     "text": "Le préfet"
+    }
+   ],
+   "explanation": "📘 Fiche ACF2 · Documents à contrôler"
+  },
+  {
+   "type": "qcm",
+   "text": "Dans quel ordre s’enchaînent les mesures ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Suspension → infraction → rétention"
+    },
+    {
+     "text": "Rétention → jugement → infraction"
+    },
+    {
+     "text": "Infraction → annulation → rétention"
+    },
+    {
+     "text": "Infraction → rétention → restitution ou suspension",
+     "correct": true
+    }
+   ],
+   "explanation": "Puis, éventuellement, une suspension judiciaire. 📘 Fiche ACF2 · Documents à contrôler"
+  }
+ ]
+}

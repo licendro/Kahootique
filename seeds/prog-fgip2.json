@@ -1,0 +1,544 @@
+{
+ "id": "prog-fgip2",
+ "title": "Programme · FGIP2 – Fondamentaux légaux en intervention",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche FGIP2 (FGIP)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "La coercition, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le droit de contraindre quelqu’un à respecter la loi",
+     "correct": true
+    },
+    {
+     "text": "Le droit de juger"
+    },
+    {
+     "text": "La négociation"
+    },
+    {
+     "text": "Le droit de punir sans texte"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Les 3 principes de la coercition :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Discernement, nécessité, proportionnalité",
+     "correct": true
+    },
+    {
+     "text": "Légalité, publicité, gratuité"
+    },
+    {
+     "text": "Prudence, patience, silence"
+    },
+    {
+     "text": "Rapidité, force, surprise"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Sur quoi repose la coercition ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un titre légal, une contrainte nécessaire et proportionnée, l’urgence",
+     "correct": true
+    },
+    {
+     "text": "L’humeur du chef"
+    },
+    {
+     "text": "Un ordre oral du maire"
+    },
+    {
+     "text": "La demande de la victime seule"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Quels articles encadrent le contrôle d’identité ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. 78-1 et suivants CPP",
+     "correct": true
+    },
+    {
+     "text": "Art. 63-6 CPP"
+    },
+    {
+     "text": "Art. 122-5 CP"
+    },
+    {
+     "text": "Art. L435-1 CSI"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Pour justifier de son identité, on peut présenter…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une simple déclaration orale"
+    },
+    {
+     "text": "Seulement un passeport"
+    },
+    {
+     "text": "Une pièce officielle avec photo, un autre document probant ou un témoignage",
+     "correct": true
+    },
+    {
+     "text": "Uniquement la carte d’identité"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Contrôle d’identité dans un cadre judiciaire :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. 78-2 CPP",
+     "correct": true
+    },
+    {
+     "text": "Art. 75 CPP"
+    },
+    {
+     "text": "Art. 63-7 CPP"
+    },
+    {
+     "text": "Art. 78-6 CPP"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Contrôle d’identité « flux et mobilités » :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Art. 78-6 CPP",
+     "correct": true
+    },
+    {
+     "text": "Art. 78-2 CPP"
+    },
+    {
+     "text": "Art. 111-1 CP"
+    },
+    {
+     "text": "Art. 529 CPP"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "L’intervention graduée, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Utiliser le strict niveau de force nécessaire",
+     "correct": true
+    },
+    {
+     "text": "Ne jamais utiliser la force"
+    },
+    {
+     "text": "Toujours commencer par l’arme"
+    },
+    {
+     "text": "Utiliser la force maximale"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Du plus faible au plus fort :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Arme, contact, force intermédiaire, abordage"
+    },
+    {
+     "text": "Abordage, sans contact, force intermédiaire, contact physique, arme",
+     "correct": true
+    },
+    {
+     "text": "Force intermédiaire, arme, abordage, contact"
+    },
+    {
+     "text": "Contact physique, abordage, arme, sans contact"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Exemple de force intermédiaire :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Arme à feu"
+    },
+    {
+     "text": "Bâton, gazeuse, lacrymogène",
+     "correct": true
+    },
+    {
+     "text": "Un contrôle d’identité"
+    },
+    {
+     "text": "Simple abordage verbal"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel est un procédé de l’intervention graduée ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Provoquer"
+    },
+    {
+     "text": "Humilier"
+    },
+    {
+     "text": "Se cacher"
+    },
+    {
+     "text": "Temporiser, dissuader, mettre à distance",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Selon l’art. 132-75 CP, qu’est-ce qu’une arme ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Uniquement une arme achetée en armurerie"
+    },
+    {
+     "text": "Aussi tout objet dangereux ou animal utilisé pour blesser ou menacer",
+     "correct": true
+    },
+    {
+     "text": "Seulement une arme à feu"
+    },
+    {
+     "text": "Seulement un couteau"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "vf",
+   "text": "Un animal utilisé pour menacer peut être considéré comme une arme.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "L’article 2 de la CEDH protège…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le droit de vote"
+    },
+    {
+     "text": "La liberté d’expression"
+    },
+    {
+     "text": "Le droit à la vie",
+     "correct": true
+    },
+    {
+     "text": "Le droit de propriété"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Article de la légitime défense :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L435-1 CSI"
+    },
+    {
+     "text": "122-5 CP",
+     "correct": true
+    },
+    {
+     "text": "122-7 CP"
+    },
+    {
+     "text": "132-75 CP"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "En légitime défense, l’agression doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Actuelle, injuste, contre soi ou autrui",
+     "correct": true
+    },
+    {
+     "text": "Passée et grave"
+    },
+    {
+     "text": "Future et probable"
+    },
+    {
+     "text": "Seulement contre un gendarme"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "En légitime défense, la riposte doit être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Légale, publique, écrite"
+    },
+    {
+     "text": "Rapide, forte, différée"
+    },
+    {
+     "text": "Nécessaire, proportionnée, simultanée",
+     "correct": true
+    },
+    {
+     "text": "Graduée, retardée, punitive"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "vf",
+   "text": "En légitime défense, on peut riposter un peu plus tard pour se venger.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "La riposte doit être SIMULTANÉE : pas de vengeance après coup. 📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Article de l’état de nécessité :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "122-7 CP",
+     "correct": true
+    },
+    {
+     "text": "111-1 CP"
+    },
+    {
+     "text": "63-6 CPP"
+    },
+    {
+     "text": "122-5 CP"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "L’état de nécessité suppose…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une agression injuste déjà terminée"
+    },
+    {
+     "text": "Un ordre du maire"
+    },
+    {
+     "text": "Une simple gêne"
+    },
+    {
+     "text": "Un danger actuel ou imminent, un acte nécessaire et sans disproportion",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de cas d’usage des armes prévoit l’art. L435-1 CSI ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "4"
+    },
+    {
+     "text": "5",
+     "correct": true
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "6"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Quelles sont les deux sommations ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "« Stop ! » puis « Police ! »"
+    },
+    {
+     "text": "« Gendarmerie ! » puis « Mains en l’air ! »"
+    },
+    {
+     "text": "« Halte gendarmerie ! » puis « Halte ou je fais feu ! »",
+     "correct": true
+    },
+    {
+     "text": "« Arrêtez-vous ! » puis « Dernier avertissement ! »"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Le cas n°4 de L435-1 concerne…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un stationnement gênant"
+    },
+    {
+     "text": "Un conducteur qui refuse d’obtempérer et met des vies en danger",
+     "correct": true
+    },
+    {
+     "text": "Un défaut d’assurance"
+    },
+    {
+     "text": "Un excès de vitesse simple"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Le cas n°5 de L435-1 :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Protéger un bien de faible valeur"
+    },
+    {
+     "text": "Disperser une manifestation pacifique"
+    },
+    {
+     "text": "Empêcher qu’un meurtre qui vient d’être commis se répète",
+     "correct": true
+    },
+    {
+     "text": "Arrêter un voleur de vélo"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "Même dans les 5 cas, l’usage de l’arme exige…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une autorisation écrite"
+    },
+    {
+     "text": "Absolue nécessité et stricte proportionnalité",
+     "correct": true
+    },
+    {
+     "text": "L’accord du procureur"
+    },
+    {
+     "text": "Trois sommations"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  },
+  {
+   "type": "qcm",
+   "text": "La grille AMER :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Alerte, Mission, Exécution, Rapport"
+    },
+    {
+     "text": "Arme, Munition, Étui, Recharge"
+    },
+    {
+     "text": "Atteinte, Menace, Environnement, Recours ultime",
+     "correct": true
+    },
+    {
+     "text": "Attitude, Menace, Engagement, Riposte"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP2 · Fondamentaux légaux en intervention"
+  }
+ ]
+}

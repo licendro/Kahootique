@@ -1,0 +1,281 @@
+{
+ "id": "prog-apja6",
+ "title": "Programme · APJA6 – Le rôle de l’APJA en enquête judiciaire",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche APJA6 (APJA)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Qui décide une garde à vue ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le maire"
+    },
+    {
+     "text": "L’APJA"
+    },
+    {
+     "text": "La victime"
+    },
+    {
+     "text": "Un OPJ",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Pour quelle infraction peut-on placer en garde à vue ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un litige civil"
+    },
+    {
+     "text": "Une contravention"
+    },
+    {
+     "text": "N’importe quelle infraction"
+    },
+    {
+     "text": "Un crime ou un délit puni d’emprisonnement",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Durées possibles de la garde à vue :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "12 h au maximum"
+    },
+    {
+     "text": "72 h fixes"
+    },
+    {
+     "text": "7 jours"
+    },
+    {
+     "text": "24 h, 48 h, jusqu’à 96 h selon les cas",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Surveiller un gardé à vue, c’est éviter…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Qu’il voie un médecin"
+    },
+    {
+     "text": "Qu’il mange"
+    },
+    {
+     "text": "Qu’il dorme"
+    },
+    {
+     "text": "L’évasion, les blessures, la communication entre gardés à vue",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Article de la fouille de SÉCURITÉ ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "78-2 CPP"
+    },
+    {
+     "text": "529 CPP"
+    },
+    {
+     "text": "63-6 CPP",
+     "correct": true
+    },
+    {
+     "text": "63-7 CPP"
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Article de la fouille JUDICIAIRE ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "63-7 CPP",
+     "correct": true
+    },
+    {
+     "text": "75 CPP"
+    },
+    {
+     "text": "63-6 CPP"
+    },
+    {
+     "text": "111-1 CP"
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui réalise une fouille sur une personne ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une personne du même sexe",
+     "correct": true
+    },
+    {
+     "text": "N’importe quel gendarme"
+    },
+    {
+     "text": "Toujours un médecin"
+    },
+    {
+     "text": "Le procureur"
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Niveau 1 de la fouille de sécurité :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Remise volontaire, détecteur, palpation par-dessus les vêtements",
+     "correct": true
+    },
+    {
+     "text": "Retrait de tous les vêtements"
+    },
+    {
+     "text": "Examen in corpore"
+    },
+    {
+     "text": "Retrait de certains vêtements"
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Niveau 2 de la fouille de sécurité :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Retrait de tous les vêtements"
+    },
+    {
+     "text": "Palpation seulement"
+    },
+    {
+     "text": "Retrait et fouille de certains vêtements",
+     "correct": true
+    },
+    {
+     "text": "Examen in corpore"
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Niveau 3 de la fouille de SÉCURITÉ :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Examen in corpore"
+    },
+    {
+     "text": "Retrait de tous les vêtements"
+    },
+    {
+     "text": "Palpation seulement"
+    },
+    {
+     "text": "Retrait de tous les vêtements sauf la dernière couche",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Jusqu’où peut aller la fouille JUDICIAIRE ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Jusqu’à l’examen in corpore, par un médecin",
+     "correct": true
+    },
+    {
+     "text": "Seulement le détecteur"
+    },
+    {
+     "text": "Seulement la palpation"
+    },
+    {
+     "text": "Seulement la remise volontaire"
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Rôle de l’APJA pendant une perquisition :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Surveiller les lieux, les abords et la personne",
+     "correct": true
+    },
+    {
+     "text": "Diriger la perquisition"
+    },
+    {
+     "text": "Saisir seul les objets"
+    },
+    {
+     "text": "Signer le PV à la place de l’OPJ"
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  },
+  {
+   "type": "qcm",
+   "text": "Une perquisition, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une visite libre"
+    },
+    {
+     "text": "Une fouille de sécurité"
+    },
+    {
+     "text": "Une main courante"
+    },
+    {
+     "text": "Une opération préparée et encadrée par la loi pour chercher des indices",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA6 · Le rôle de l’APJA en enquête judiciaire"
+  }
+ ]
+}

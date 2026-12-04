@@ -1,0 +1,197 @@
+{
+ "id": "prog-apja4",
+ "title": "Programme · APJA4 – L’enquête de voisinage",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche APJA4 (APJA)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "L’enquête de voisinage, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une perquisition"
+    },
+    {
+     "text": "Une visite de courtoisie"
+    },
+    {
+     "text": "Un acte d’investigation à part entière",
+     "correct": true
+    },
+    {
+     "text": "Une simple formalité"
+    }
+   ],
+   "explanation": "📘 Fiche APJA4 · L’enquête de voisinage"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui choisit la zone de l’enquête de voisinage ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le directeur d’enquête",
+     "correct": true
+    },
+    {
+     "text": "Le maire"
+    },
+    {
+     "text": "Les voisins"
+    },
+    {
+     "text": "Le plus jeune gendarme"
+    }
+   ],
+   "explanation": "📘 Fiche APJA4 · L’enquête de voisinage"
+  },
+  {
+   "type": "qcm",
+   "text": "Quand faire l’enquête de voisinage ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une fois, dix minutes"
+    },
+    {
+     "text": "Une semaine après les faits"
+    },
+    {
+     "text": "Le plus tôt possible, aussi longtemps que nécessaire",
+     "correct": true
+    },
+    {
+     "text": "Seulement le week-end"
+    }
+   ],
+   "explanation": "📘 Fiche APJA4 · L’enquête de voisinage"
+  },
+  {
+   "type": "qcm",
+   "text": "Pourquoi aller vite ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Pour éviter la paperasse"
+    },
+    {
+     "text": "Parce qu’elle est interdite après 24 h"
+    },
+    {
+     "text": "Un renseignement non recueilli tout de suite est souvent perdu",
+     "correct": true
+    },
+    {
+     "text": "Pour finir plus tôt"
+    }
+   ],
+   "explanation": "📘 Fiche APJA4 · L’enquête de voisinage"
+  },
+  {
+   "type": "qcm",
+   "text": "La personne est absente : on…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Interroge le voisin d’en face à sa place"
+    },
+    {
+     "text": "Force la porte"
+    },
+    {
+     "text": "Laisse un avis de passage",
+     "correct": true
+    },
+    {
+     "text": "Abandonne"
+    }
+   ],
+   "explanation": "📘 Fiche APJA4 · L’enquête de voisinage"
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle méthode de questionnement utilise-t-on ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "AMER"
+    },
+    {
+     "text": "PIZZA"
+    },
+    {
+     "text": "QQOQCP",
+     "correct": true
+    },
+    {
+     "text": "PERARS"
+    }
+   ],
+   "explanation": "📘 Fiche APJA4 · L’enquête de voisinage"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire QQOQCP ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Qui, Quoi, Où, Quand, Comment, Pourquoi",
+     "correct": true
+    },
+    {
+     "text": "Qui, Quand, Où, Quel, Combien, Par qui"
+    },
+    {
+     "text": "Question, Quoi, Ordre, Quand, Code, Plainte"
+    },
+    {
+     "text": "Qui, Quoi, Objet, Qualité, Cause, Preuve"
+    }
+   ],
+   "explanation": "📘 Fiche APJA4 · L’enquête de voisinage"
+  },
+  {
+   "type": "qcm",
+   "text": "Comment agir en sécurité ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "De nuit sans lampe"
+    },
+    {
+     "text": "Seul, sans prévenir"
+    },
+    {
+     "text": "En entrant chez les gens"
+    },
+    {
+     "text": "En binôme, bien placé",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche APJA4 · L’enquête de voisinage"
+  },
+  {
+   "type": "qcm",
+   "text": "Les deux buts possibles de l’enquête de voisinage :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Opérationnel (manifestation) ou judiciaire (cambriolage)",
+     "correct": true
+    },
+    {
+     "text": "Électoral ou syndical"
+    },
+    {
+     "text": "Commercial ou fiscal"
+    },
+    {
+     "text": "Sportif ou festif"
+    }
+   ],
+   "explanation": "📘 Fiche APJA4 · L’enquête de voisinage"
+  }
+ ]
+}

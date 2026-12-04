@@ -1,0 +1,292 @@
+{
+ "id": "prog-fgip5",
+ "title": "Programme · FGIP5 – Attaques terroristes et réponse opérationnelle",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche FGIP5 (FGIP)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Comment décrire la menace terroriste ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Des individus désarmés et isolés"
+    },
+    {
+     "text": "Des actions lentes et prévisibles"
+    },
+    {
+     "text": "Cellules entraînées, armées, mobiles, sans négociation, prêtes à mourir",
+     "correct": true
+    },
+    {
+     "text": "Toujours une prise d’otages avec négociation"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "vf",
+   "text": "Les terroristes cherchent en général à négocier.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "Ni prise d’otage ni volonté de négocier : d’où la « guerre du temps ». 📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "qcm",
+   "text": "Un risque à garder en tête après une attaque :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le sur-attentat",
+     "correct": true
+    },
+    {
+     "text": "La panne radio"
+    },
+    {
+     "text": "Le manque de PV"
+    },
+    {
+     "text": "La pluie"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "qcm",
+   "text": "L’attentat « low cost » utilise…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Des explosifs militaires"
+    },
+    {
+     "text": "Des moyens simples (couteau, feu…)",
+     "correct": true
+    },
+    {
+     "text": "Des drones armés"
+    },
+    {
+     "text": "Toujours des armes de guerre"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "qcm",
+   "text": "Effets recherchés par les terroristes :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Aucune victime"
+    },
+    {
+     "text": "Une négociation"
+    },
+    {
+     "text": "Maximum de dégâts, peur, foules manipulées, coût économique",
+     "correct": true
+    },
+    {
+     "text": "Une rançon"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "qcm",
+   "text": "La « guerre du temps », c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Faire cesser l’attaque et sauver un maximum de vies",
+     "correct": true
+    },
+    {
+     "text": "Protéger d’abord les bâtiments"
+    },
+    {
+     "text": "Attendre l’arrivée du GIGN"
+    },
+    {
+     "text": "Négocier longtemps"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "qcm",
+   "text": "Date de l’instruction sur la « guerre du temps » :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "6 juin 2017",
+     "correct": true
+    },
+    {
+     "text": "1er janvier 2020"
+    },
+    {
+     "text": "14 juillet 1791"
+    },
+    {
+     "text": "16 juin 2009"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "qcm",
+   "text": "L’unité spécialisée de la gendarmerie :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le PI2G"
+    },
+    {
+     "text": "Le PSPG"
+    },
+    {
+     "text": "Le GIGN",
+     "correct": true
+    },
+    {
+     "text": "La brigade territoriale"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "qcm",
+   "text": "Les unités intermédiaires :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "GD et GM"
+    },
+    {
+     "text": "PI2G et PSPG",
+     "correct": true
+    },
+    {
+     "text": "GIGN"
+    },
+    {
+     "text": "CORG"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "vf",
+   "text": "Face à une attaque, on s’engage même hors de sa zone de compétence.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "qcm",
+   "text": "La zone EXCLUSIVE, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L’hôpital"
+    },
+    {
+     "text": "Le regroupement des blessés"
+    },
+    {
+     "text": "Là où l’attaque a lieu",
+     "correct": true
+    },
+    {
+     "text": "Le PMA"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "qcm",
+   "text": "La zone CONTRÔLÉE, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le point presse"
+    },
+    {
+     "text": "Là où l’attaque a lieu"
+    },
+    {
+     "text": "Le point de regroupement des blessés et des victimes",
+     "correct": true
+    },
+    {
+     "text": "La morgue"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "qcm",
+   "text": "Dans la zone de SOUTIEN on trouve…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le lieu de l’attaque"
+    },
+    {
+     "text": "PMA, PRV, hôpitaux, morgue",
+     "correct": true
+    },
+    {
+     "text": "Les terroristes"
+    },
+    {
+     "text": "Les tireurs"
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire PMA ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Patrouille mobile d’assaut"
+    },
+    {
+     "text": "Point de mise à l’abri"
+    },
+    {
+     "text": "Poste de maintien armé"
+    },
+    {
+     "text": "Poste médical avancé",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche FGIP5 · Attaques terroristes et réponse opérationnelle"
+  }
+ ]
+}

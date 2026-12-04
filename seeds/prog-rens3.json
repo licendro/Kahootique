@@ -1,0 +1,250 @@
+{
+ "id": "prog-rens3",
+ "title": "Programme · RENS3 – La radicalisation",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche RENS3 (RENS)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "La radicalisation, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Pratiquer une religion"
+    },
+    {
+     "text": "Changer d’avis"
+    },
+    {
+     "text": "Devenir plus extrême dans ses propos et ses actes",
+     "correct": true
+    },
+    {
+     "text": "Voter pour un parti"
+    }
+   ],
+   "explanation": "📘 Fiche RENS3 · La radicalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Qui a donné la définition étudiée en cours ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Clemenceau"
+    },
+    {
+     "text": "F. Khosrokhavar",
+     "correct": true
+    },
+    {
+     "text": "Montesquieu"
+    },
+    {
+     "text": "Napoléon"
+    }
+   ],
+   "explanation": "📘 Fiche RENS3 · La radicalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Les 3 critères CUMULÉS de la radicalisation :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Processus progressif, idéologie extrême, adoption de la violence",
+     "correct": true
+    },
+    {
+     "text": "Opinion, colère, réseaux sociaux"
+    },
+    {
+     "text": "Âge, religion, quartier"
+    },
+    {
+     "text": "Pauvreté, chômage, isolement"
+    }
+   ],
+   "explanation": "📘 Fiche RENS3 · La radicalisation"
+  },
+  {
+   "type": "vf",
+   "text": "Une opinion extrême, à elle seule, suffit pour parler de radicalisation.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "Les 3 critères sont cumulatifs : processus + idéologie + violence. 📘 Fiche RENS3 · La radicalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "L’ultra-droite regroupe…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Défense extrême des animaux"
+    },
+    {
+     "text": "Fascisme, racisme, suprémacisme, ultranationalisme",
+     "correct": true
+    },
+    {
+     "text": "Anarchisme et rejet de l’État"
+    },
+    {
+     "text": "Imposer une religion par la violence"
+    }
+   ],
+   "explanation": "📘 Fiche RENS3 · La radicalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "L’ultra-gauche, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le nationalisme"
+    },
+    {
+     "text": "Le suprémacisme"
+    },
+    {
+     "text": "L’écologie radicale"
+    },
+    {
+     "text": "Le rejet de l’État et de toute autorité (anarchisme)",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche RENS3 · La radicalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "L’écologie radicale, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Le tri sélectif"
+    },
+    {
+     "text": "La défense extrême de l’environnement et des animaux",
+     "correct": true
+    },
+    {
+     "text": "Le racisme"
+    },
+    {
+     "text": "Le rejet de l’État"
+    }
+   ],
+   "explanation": "📘 Fiche RENS3 · La radicalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "La radicalisation religieuse, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Croire en Dieu"
+    },
+    {
+     "text": "Imposer par la violence ses convictions religieuses comme modèle",
+     "correct": true
+    },
+    {
+     "text": "Aller à un lieu de culte"
+    },
+    {
+     "text": "Faire le ramadan ou le carême"
+    }
+   ],
+   "explanation": "📘 Fiche RENS3 · La radicalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Pour informer, on rédige…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une FRS (fiche de renseignement simplifiée)",
+     "correct": true
+    },
+    {
+     "text": "Une FPC"
+    },
+    {
+     "text": "Une main courante"
+    },
+    {
+     "text": "Un PVé"
+    }
+   ],
+   "explanation": "📘 Fiche RENS3 · La radicalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Un signal de radicalisation remonte…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Jamais"
+    },
+    {
+     "text": "Par la voie hiérarchique, tous les signaux sont utiles",
+     "correct": true
+    },
+    {
+     "text": "Sur les réseaux sociaux"
+    },
+    {
+     "text": "Seulement s’il y a un attentat"
+    }
+   ],
+   "explanation": "📘 Fiche RENS3 · La radicalisation"
+  },
+  {
+   "type": "vf",
+   "text": "La radicalisation peut aussi exister à l’intérieur des forces.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "Il faut rester attentif à la radicalisation interne. 📘 Fiche RENS3 · La radicalisation"
+  },
+  {
+   "type": "qcm",
+   "text": "Exemples d’actions violentes :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Dégradations, menaces, violences, mise en danger, attentats",
+     "correct": true
+    },
+    {
+     "text": "Débats télévisés"
+    },
+    {
+     "text": "Grèves déclarées"
+    },
+    {
+     "text": "Pétitions"
+    }
+   ],
+   "explanation": "📘 Fiche RENS3 · La radicalisation"
+  }
+ ]
+}

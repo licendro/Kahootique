@@ -1,0 +1,197 @@
+{
+ "id": "prog-acf8",
+ "title": "Programme · ACF8 – La vitesse",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche ACF8 (ACF)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Où NE PAS se placer pour un contrôle de vitesse ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sur un axe dangereux"
+    },
+    {
+     "text": "Sur un lieu d’accidents"
+    },
+    {
+     "text": "En bas d’une descente ou juste à l’entrée d’une agglomération",
+     "correct": true
+    },
+    {
+     "text": "Là où beaucoup d’infractions sont relevées"
+    }
+   ],
+   "explanation": "📘 Fiche ACF8 · La vitesse"
+  },
+  {
+   "type": "qcm",
+   "text": "Quelle marge technique s’applique au radar mobile ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "2 %"
+    },
+    {
+     "text": "5 %"
+    },
+    {
+     "text": "20 %"
+    },
+    {
+     "text": "10 %",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF8 · La vitesse"
+  },
+  {
+   "type": "qcm",
+   "text": "Les 3 vitesses de la procédure :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Réelle, affichée, estimée"
+    },
+    {
+     "text": "Autorisée, mesurée, tolérée"
+    },
+    {
+     "text": "Limitée, enregistrée, retenue",
+     "correct": true
+    },
+    {
+     "text": "Maximale, moyenne, minimale"
+    }
+   ],
+   "explanation": "📘 Fiche ACF8 · La vitesse"
+  },
+  {
+   "type": "qcm",
+   "text": "Sur quelle vitesse verbalise-t-on ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La vitesse moyenne du trajet"
+    },
+    {
+     "text": "La vitesse enregistrée"
+    },
+    {
+     "text": "La vitesse retenue (après déduction de la marge)",
+     "correct": true
+    },
+    {
+     "text": "La vitesse limitée"
+    }
+   ],
+   "explanation": "📘 Fiche ACF8 · La vitesse"
+  },
+  {
+   "type": "qcm",
+   "text": "La vitesse ENREGISTRÉE, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Celle du panneau"
+    },
+    {
+     "text": "Celle affichée par l’appareil",
+     "correct": true
+    },
+    {
+     "text": "Celle après la marge"
+    },
+    {
+     "text": "Celle annoncée par le conducteur"
+    }
+   ],
+   "explanation": "📘 Fiche ACF8 · La vitesse"
+  },
+  {
+   "type": "qcm",
+   "text": "La vitesse LIMITÉE, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Celle du panneau",
+     "correct": true
+    },
+    {
+     "text": "La moyenne du trajet"
+    },
+    {
+     "text": "Celle après la marge"
+    },
+    {
+     "text": "Celle de l’appareil"
+    }
+   ],
+   "explanation": "📘 Fiche ACF8 · La vitesse"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire PK ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Point de klaxon"
+    },
+    {
+     "text": "Parc kilométrique"
+    },
+    {
+     "text": "Point kilométrique",
+     "correct": true
+    },
+    {
+     "text": "Poste de contrôle"
+    }
+   ],
+   "explanation": "📘 Fiche ACF8 · La vitesse"
+  },
+  {
+   "type": "qcm",
+   "text": "Que veut dire PR ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Procès-verbal routier"
+    },
+    {
+     "text": "Point de rencontre"
+    },
+    {
+     "text": "Poste de régulation"
+    },
+    {
+     "text": "Point de repère routier",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF8 · La vitesse"
+  },
+  {
+   "type": "qcm",
+   "text": "Quels sont les types de radars ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sonomètre et fumimètre"
+    },
+    {
+     "text": "Fixe à l’arrêt, embarqué, mobile (véhicule en mouvement)",
+     "correct": true
+    },
+    {
+     "text": "Éthylotest et Drugcheck"
+    },
+    {
+     "text": "Odomètre et décamètre"
+    }
+   ],
+   "explanation": "📘 Fiche ACF8 · La vitesse"
+  }
+ ]
+}

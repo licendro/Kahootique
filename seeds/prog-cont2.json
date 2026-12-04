@@ -1,0 +1,297 @@
+{
+ "id": "prog-cont2",
+ "title": "Programme · CONT2 – Typologie des publics",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche CONT2 (CONT)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "D’où vient la fragilité des personnes âgées ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Âge, maladie, isolement, peur, détresse sociale",
+     "correct": true
+    },
+    {
+     "text": "Leur richesse"
+    },
+    {
+     "text": "Leur jeunesse d’esprit"
+    },
+    {
+     "text": "Leur force physique"
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "Un mineur, c’est une personne de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Moins de 16 ans"
+    },
+    {
+     "text": "Moins de 13 ans"
+    },
+    {
+     "text": "Moins de 21 ans"
+    },
+    {
+     "text": "Moins de 18 ans",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "Face à un mineur :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sévérité sans explication"
+    },
+    {
+     "text": "Pédagogie, bienveillance, fermeté, et on prévient les parents",
+     "correct": true
+    },
+    {
+     "text": "On ne prévient personne"
+    },
+    {
+     "text": "Indifférence"
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "La trisomie est un handicap…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sensoriel"
+    },
+    {
+     "text": "Mental",
+     "correct": true
+    },
+    {
+     "text": "Moteur"
+    },
+    {
+     "text": "Psychique"
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "La schizophrénie est un handicap…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Sensoriel"
+    },
+    {
+     "text": "Psychique",
+     "correct": true
+    },
+    {
+     "text": "Mental"
+    },
+    {
+     "text": "Moteur"
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "La surdité est un handicap…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Moteur"
+    },
+    {
+     "text": "Sensoriel",
+     "correct": true
+    },
+    {
+     "text": "Invalidant"
+    },
+    {
+     "text": "Psychique"
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "L’épilepsie ou le diabète :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Handicap moteur"
+    },
+    {
+     "text": "Handicap sensoriel"
+    },
+    {
+     "text": "Handicap invalidant",
+     "correct": true
+    },
+    {
+     "text": "Handicap mental"
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "Une amputation ou une paralysie :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Handicap moteur",
+     "correct": true
+    },
+    {
+     "text": "Handicap mental"
+    },
+    {
+     "text": "Handicap psychique"
+    },
+    {
+     "text": "Handicap sensoriel"
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "Un « mis en cause », c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une personne condamnée"
+    },
+    {
+     "text": "Une victime"
+    },
+    {
+     "text": "Une personne soupçonnée",
+     "correct": true
+    },
+    {
+     "text": "Un témoin"
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "vf",
+   "text": "Avant le jugement, on parle d’« auteur ».",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": false
+    },
+    {
+     "text": "Faux",
+     "correct": true
+    }
+   ],
+   "explanation": "On dit « mis en cause » : l’auteur est celui que la justice a reconnu responsable. 📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "Toujours respecter…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "La présomption d’innocence",
+     "correct": true
+    },
+    {
+     "text": "La première version entendue"
+    },
+    {
+     "text": "La rumeur"
+    },
+    {
+     "text": "L’avis du voisinage"
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "Les VIF peuvent être…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement entre époux"
+    },
+    {
+     "text": "Physiques, psychologiques, sexuelles, économiques, cyber…",
+     "correct": true
+    },
+    {
+     "text": "Uniquement verbales"
+    },
+    {
+     "text": "Seulement physiques"
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "Avec le temps, les VIF ont tendance à…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Disparaître seules"
+    },
+    {
+     "text": "Rester stables"
+    },
+    {
+     "text": "S’aggraver",
+     "correct": true
+    },
+    {
+     "text": "S’arrêter après un avertissement"
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  },
+  {
+   "type": "qcm",
+   "text": "Après une intervention pour VIF :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un appel au maire"
+    },
+    {
+     "text": "Une simple main courante"
+    },
+    {
+     "text": "Rien si la victime ne veut rien"
+    },
+    {
+     "text": "Toujours un compte rendu opérationnel",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche CONT2 · Typologie des publics"
+  }
+ ]
+}

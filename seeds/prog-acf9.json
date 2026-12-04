@@ -1,0 +1,402 @@
+{
+ "id": "prog-acf9",
+ "title": "Programme · ACF9 – Conduites addictives",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche ACF9 (ACF)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Dépistage d’alcool OBLIGATOIRE (L234-3) en cas de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Accident mortel ou corporel",
+     "correct": true
+    },
+    {
+     "text": "Stationnement gênant"
+    },
+    {
+     "text": "Accident matériel"
+    },
+    {
+     "text": "Simple contrôle"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Le dépistage d’alcool est aussi obligatoire pour…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Une infraction punie d’une suspension du permis",
+     "correct": true
+    },
+    {
+     "text": "Un oubli de clignotant"
+    },
+    {
+     "text": "Une non-présentation de pièces"
+    },
+    {
+     "text": "Un stationnement gênant"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Quand le dépistage d’alcool est-il POSSIBLE ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Seulement sur ordre du préfet"
+    },
+    {
+     "text": "Accident matériel, infraction au Code de la route, ou même sans infraction",
+     "correct": true
+    },
+    {
+     "text": "Jamais sans accident corporel"
+    },
+    {
+     "text": "Uniquement la nuit"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article permet le dépistage même sans infraction ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L234-3"
+    },
+    {
+     "text": "R325-2"
+    },
+    {
+     "text": "L234-9",
+     "correct": true
+    },
+    {
+     "text": "L235-2"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Sans infraction, l’APJA fait un dépistage…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "À la demande du conducteur"
+    },
+    {
+     "text": "Sur ordre d’un OPJ",
+     "correct": true
+    },
+    {
+     "text": "Jamais"
+    },
+    {
+     "text": "De sa propre initiative"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Seuil d’alcool dans l’air expiré pour un conducteur « normal » ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "0,40 mg/L"
+    },
+    {
+     "text": "0,50 mg/L"
+    },
+    {
+     "text": "0,10 mg/L"
+    },
+    {
+     "text": "0,25 mg/L",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Seuil dans l’air expiré pour un permis probatoire ou un conducteur de transport en commun ?",
+   "time": 30,
+   "answers": [
+    {
+     "text": "0,20 mg/L"
+    },
+    {
+     "text": "0,10 mg/L",
+     "correct": true
+    },
+    {
+     "text": "0,40 mg/L"
+    },
+    {
+     "text": "0,25 mg/L"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Seuil d’alcool dans le sang pour un conducteur « normal » ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "0,5 g/L",
+     "correct": true
+    },
+    {
+     "text": "0,8 g/L"
+    },
+    {
+     "text": "0,2 g/L"
+    },
+    {
+     "text": "0,25 g/L"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Seuil dans le sang pour un permis probatoire ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "0,5 g/L"
+    },
+    {
+     "text": "0,8 g/L"
+    },
+    {
+     "text": "0,1 g/L"
+    },
+    {
+     "text": "0,2 g/L",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "À partir de quel taux l’alcool au volant devient-il un délit ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "0,40 mg/L d’air expiré",
+     "correct": true
+    },
+    {
+     "text": "0,10 mg/L d’air expiré"
+    },
+    {
+     "text": "0,80 mg/L d’air expiré"
+    },
+    {
+     "text": "0,25 mg/L d’air expiré"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "NATINF du délit de conduite à 0,40 mg/L et plus ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "1791"
+    },
+    {
+     "text": "2022"
+    },
+    {
+     "text": "529"
+    },
+    {
+     "text": "1247",
+     "correct": true
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "vf",
+   "text": "0,25 mg/L d’air expiré et 0,5 g/L de sang, c’est le même seuil dans deux unités différentes.",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Vrai",
+     "correct": true
+    },
+    {
+     "text": "Faux",
+     "correct": false
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Quel article encadre le dépistage des stupéfiants ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "L234-3"
+    },
+    {
+     "text": "63-6"
+    },
+    {
+     "text": "L235-2",
+     "correct": true
+    },
+    {
+     "text": "R325-2"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Avec quoi dépiste-t-on les stupéfiants ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Un sonomètre"
+    },
+    {
+     "text": "Une prise de sang sur place"
+    },
+    {
+     "text": "Un test salivaire (Drugcheck 3000)",
+     "correct": true
+    },
+    {
+     "text": "Un éthylotest"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Combien de familles de stupéfiants le test détecte-t-il ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "3"
+    },
+    {
+     "text": "5",
+     "correct": true
+    },
+    {
+     "text": "7"
+    },
+    {
+     "text": "4"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Lequel ne fait PAS partie des 5 familles dépistées ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Les opiacés"
+    },
+    {
+     "text": "L’alcool",
+     "correct": true
+    },
+    {
+     "text": "La cocaïne"
+    },
+    {
+     "text": "Le cannabis (THC)"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Dépistage des stupéfiants OBLIGATOIRE en cas de…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Accident mortel ou corporel",
+     "correct": true
+    },
+    {
+     "text": "N’importe quelle infraction"
+    },
+    {
+     "text": "Accident matériel"
+    },
+    {
+     "text": "Jamais"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Quel signe doit alerter ?",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Yeux rouges, pupilles anormales, élocution difficile",
+     "correct": true
+    },
+    {
+     "text": "Ceinture bouclée"
+    },
+    {
+     "text": "Papiers en règle"
+    },
+    {
+     "text": "Vitesse respectée"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  },
+  {
+   "type": "qcm",
+   "text": "Rôle de l’APJA lors des dépistages :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Assister matériellement l’OPJ ou l’APJ",
+     "correct": true
+    },
+    {
+     "text": "Faire la prise de sang"
+    },
+    {
+     "text": "Juger le conducteur"
+    },
+    {
+     "text": "Décider seul des poursuites"
+    }
+   ],
+   "explanation": "📘 Fiche ACF9 · Conduites addictives"
+  }
+ ]
+}

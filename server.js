@@ -474,7 +474,18 @@ app.get('/api/live', (req, res) => { if (annonce && annonce.until < Date.now()) 
 app.get('/api/config', (req, res) => res.json({ ai: !!AI_KEY, remote: !!REMOTE_CODE, musicUrl: MUSIC_URL, times: TIMES, limits: LIMITS, publicUrl: (process.env.PUBLIC_URL || '').replace(/\/$/, ''), practiceOpen: process.env.PRATIQUE_OUVERTE === '1' }));
 
 app.get('/api/quizzes', (req, res) => {
-  res.json(Object.values(quizzes).sort((a, b) => b.updatedAt - a.updatedAt).map(quizSummary));
+  // les quiz « prog-… » (une fiche de cours chacun) ne servent qu'au mode carrière : on ne les liste pas
+  res.json(Object.values(quizzes).filter(q => !q.id.startsWith('prog-')).sort((a, b) => b.updatedAt - a.updatedAt).map(quizSummary));
+});
+// plusieurs quiz d'un coup, sans les bonnes réponses (le mode carrière en charge une soixantaine)
+app.get('/api/quiz-batch', (req, res) => {
+  const ids = String(req.query.ids || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 120);
+  const out = {};
+  for (const id of ids) {
+    const q = Object.hasOwn(quizzes, id) && quizzes[id];
+    if (q) out[id] = q.questions.map(({ explanation, ...x }) => ({ ...x, hasExplanation: !!explanation, answers: x.answers.map(a => ({ text: a.text, correct: false })) }));
+  }
+  res.json(out);
 });
 app.get('/api/quizzes/:id', (req, res) => {
   const q = Object.hasOwn(quizzes, req.params.id) && quizzes[req.params.id];

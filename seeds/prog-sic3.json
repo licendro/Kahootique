@@ -1,0 +1,113 @@
+{
+ "id": "prog-sic3",
+ "title": "Programme · SIC3 – La fréquence 400 MHz",
+ "author": "Le Sanglier du P3",
+ "description": "Mode carrière · questions de la fiche SIC3 (SIC)",
+ "questions": [
+  {
+   "type": "qcm",
+   "text": "Limite du 400 MHz :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Grande antenne"
+    },
+    {
+     "text": "Portée plus courte : 3 à 5 fois plus de relais",
+     "correct": true
+    },
+    {
+     "text": "Non chiffrable"
+    },
+    {
+     "text": "Pénètre mal dans les bâtiments"
+    }
+   ],
+   "explanation": "📘 Fiche SIC3 · La fréquence 400 MHz"
+  },
+  {
+   "type": "qcm",
+   "text": "Atout du 400 MHz :",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Antenne compacte, excellente pénétration dans les bâtiments",
+     "correct": true
+    },
+    {
+     "text": "Pas besoin de batterie"
+    },
+    {
+     "text": "Peu de relais nécessaires"
+    },
+    {
+     "text": "Portée énorme"
+    }
+   ],
+   "explanation": "📘 Fiche SIC3 · La fréquence 400 MHz"
+  },
+  {
+   "type": "qcm",
+   "text": "Le mode direct, c’est…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Comme un talkie-walkie : environ 2 km, sans relais",
+     "correct": true
+    },
+    {
+     "text": "Un appel par satellite"
+    },
+    {
+     "text": "Un appel via le CORG"
+    },
+    {
+     "text": "Un SMS"
+    }
+   ],
+   "explanation": "📘 Fiche SIC3 · La fréquence 400 MHz"
+  },
+  {
+   "type": "qcm",
+   "text": "Hors couverture, l’appel « SOS DIR »…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Coupe la radio"
+    },
+    {
+     "text": "Fait sonner tous les postes à portée",
+     "correct": true
+    },
+    {
+     "text": "Envoie un SMS au chef"
+    },
+    {
+     "text": "Appelle le 17"
+    }
+   ],
+   "explanation": "📘 Fiche SIC3 · La fréquence 400 MHz"
+  },
+  {
+   "type": "qcm",
+   "text": "Le chiffrement est à activer…",
+   "time": 20,
+   "answers": [
+    {
+     "text": "Pour les échanges importants",
+     "correct": true
+    },
+    {
+     "text": "Uniquement en mode direct"
+    },
+    {
+     "text": "Seulement le dimanche"
+    },
+    {
+     "text": "Jamais"
+    }
+   ],
+   "explanation": "📘 Fiche SIC3 · La fréquence 400 MHz"
+  }
+ ]
+}
