@@ -48,6 +48,11 @@
 <body class="theme-gend">
 <div class="bg-shapes"><i></i><i></i></div>
 <main class="cr" id="cr"></main>
+<script>
+// si quelque chose plante sur un téléphone, on l'affiche au lieu d'une page vide
+window.addEventListener('error', e => { const m = document.getElementById('cr'); if (m && !m.querySelector('.map,.fight,.boss3d')) m.innerHTML = '<div style="background:#fff;color:#900;padding:1rem;border-radius:12px;font-weight:700;margin-top:30vh">Erreur : ' + String(e.message || e).replace(/</g, '&lt;') + ' (ligne ' + (e.lineno || '?') + ')</div>'; });
+window.addEventListener('unhandledrejection', e => window.dispatchEvent(new ErrorEvent('error', { message: 'promesse : ' + (e.reason && e.reason.message || e.reason) })));
+</script>
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/common.js"></script>
 <script src="/js/boar3d.min.js"></script>
