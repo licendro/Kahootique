@@ -79,7 +79,7 @@ window.addEventListener('unhandledrejection', e => window.dispatchEvent(new Erro
     return av ? h('span.avatar', { style: { width: '46px', height: '46px' } }, h('img', { src: av, alt: '' })) : K.avatar(null, { name }, 46); };
   // préchargement des 5 personnages 3D pendant qu'on regarde la carte
   let loaded = 0, loadBox = null;
-  const loading = window.Boar3D && Promise.all(BOSSES.map(b => window.Boar3D.preload(b.id).then(() => { loaded++; if (loadBox) drawLoad(); }).catch(() => { loaded++; })));
+  const loading = window.Boar3D && window.Boar3D.preload && Promise.all(BOSSES.map(b => window.Boar3D.preload(b.id).then(() => { loaded++; if (loadBox) drawLoad(); }).catch(() => { loaded++; })));
   function drawLoad() { if (!loadBox) return; loadBox.replaceChildren(loaded < BOSSES.length ? h('div', null, `🎬 Chargement des cadres en 3D… ${loaded}/${BOSSES.length}`, h('div.bar', null, h('i', { style: { width: loaded / BOSSES.length * 100 + '%' } }))) : h('div', null, '✅ Tous les cadres sont prêts')); }
   function menu(from) {
     const d = done(), cur = from !== undefined ? from : Math.min(BOSSES.length - 1, BOSSES.findIndex(b => !d[b.id]) === -1 ? BOSSES.length - 1 : BOSSES.findIndex(b => !d[b.id]));

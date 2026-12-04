@@ -382,7 +382,10 @@ app.get(['/nouveau', '/ancien'], (req, res) => { designCookie(req, res, false); 
 const CARRIERE_CLE = (process.env.CARRIERE_CLE || '').trim();
 app.get('/carriere/:cle', (req, res, next) => {
   if (CARRIERE_CLE.length < 24 || !safeEq(req.params.cle, CARRIERE_CLE)) return next();
-  res.set('Cache-Control', 'no-store').set('X-Robots-Tag', 'noindex').sendFile(path.join(__dirname, 'private', 'carriere.html'));
+  // version du moteur 3D dans l'adresse : Safari ne peut plus garder une vieille copie en cache
+  let v = '0'; try { v = Math.round(fs.statSync(path.join(__dirname, 'public', 'js', 'boar3d.min.js')).mtimeMs).toString(36); } catch {}
+  const html = fs.readFileSync(path.join(__dirname, 'private', 'carriere.html'), 'utf8').replace('/js/boar3d.min.js"', `/js/boar3d.min.js?v=${v}"`);
+  res.set('Cache-Control', 'no-store').set('X-Robots-Tag', 'noindex').type('html').send(html);
 });
 const site = createStatic(path.join(__dirname, 'public'), { onPage: req => { monitor.bump('pages'); monitor.visitor(req.ip); } });
 app.use(site.serve);
