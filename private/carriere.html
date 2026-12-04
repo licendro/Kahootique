@@ -88,7 +88,8 @@ window.addEventListener('unhandledrejection', e => window.dispatchEvent(new Erro
   const KEY = 'carriere3';
   const prog = () => store.get(KEY, {});
   const save = d => store.set(KEY, d);
-  const testMode = () => !!store.get('carriere-test', false);
+  // page de test (adresse secrète, en attendant la validation des cadres) : tous les niveaux ouverts par défaut
+  const testMode = () => store.get('carriere-test2', true) !== false;
   const myFace = (sz = 46) => { const av = store.get('lastAvatar', null), name = store.get('lastName', '?');
     return av ? h('span.avatar', { style: { width: sz + 'px', height: sz + 'px' } }, h('img', { src: av, alt: '' })) : K.avatar(null, { name }, sz); };
   let loaded = 0, loadBox = null;
@@ -167,7 +168,7 @@ window.addEventListener('unhandledrejection', e => window.dispatchEvent(new Erro
       h('div.bar', null, h('i', { style: { width: (done / NODES.length * 100) + '%' } })),
       h('p.cr-sub', { style: { fontSize: '.85rem', fontWeight: 600 } }, `Tout le programme : ${FICHES.length} cours (${nCours} niveaux 📘), ${nRev} niveaux de révision 🔁 et ${BOSSES.length} cadres. Un niveau = 8 questions, une seule faute permise. Le Major t’interroge sur chacun des ${FICHES.length} cours : zéro faute.`),
       loadBox, map,
-      h('label.cr-sub', { style: { fontSize: '.85rem' } }, h('input', { type: 'checkbox', checked: testMode(), onchange: e => { store.set('carriere-test', e.target.checked); menu(); } }), ' Mode test : tous les niveaux ouverts'),
+      h('label.cr-sub', { style: { fontSize: '.85rem' } }, h('input', { type: 'checkbox', checked: testMode(), onchange: e => { store.set('carriere-test2', e.target.checked); menu(); } }), ' Tous les niveaux ouverts (décoche pour tester la vraie progression)'),
       done ? h('button.btn.ghost.small', { type: 'button', onclick: () => { if (confirm('Effacer toute la progression ?')) { save({}); menu(0); } } }, 'Recommencer la carrière') : '');
     setTimeout(() => me.scrollIntoView({ block: 'center', behavior: 'smooth' }), 100);
     if (focus !== undefined && d[NODES[focus].id] && focus < NODES.length - 1) setTimeout(() => { const [x, y] = posOf(focus + 1); busy = true; me.classList.add('walk'); me.style.left = x + '%'; me.style.top = y + 'px'; me.dataset.at = focus + 1; K.beep(700, .1, 'triangle', .05); setTimeout(() => { me.classList.remove('walk'); busy = false; me.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 1300); }, 500);
