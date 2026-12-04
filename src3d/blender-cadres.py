@@ -142,9 +142,9 @@ C = {
  'jaamour': dict(w=1.04, arm=1.22, skin='#b07650', hair='#16110d', iris='#3a2414', brow=(-0.022, 0.008), lid=-0.85,
                  top='#22386b', bottom='#1b2440', shoe='#121212', sole='#2a2a2a', mouth='grin',
                  kepi=True, beard=True, boots=True, belt=True, short_sleeves=True, mouth_size=(0.12, 0.042)),
- 'rascaniers': dict(w=1.0, skin='#f0c8aa', hair='#dadada', iris='#4b6c8f', brow=(0.018, 0.012), lid=-0.55,
-                    top='#2a2e35', bottom='#555a63', shoe='#5c3416', sole='#2b1a0c', mouth='classy',
-                    vest='#7c4a28', tie='#8c1d24', bowler=True, cane=True, monocle=True, coat=True, mustache='#f2f2f2'),
+ 'rascaniers': dict(w=1.0, skin='#f0c29e', hair='#5a3620', iris='#4b6c8f', brow=(0.012, 0.006), lid=-0.85,
+                    top='#16213d', bottom='#16213d', shoe='#0b0b0b', sole='#1a1a1a', mouth='classy',
+                    kepi=True, ceremonie=True, gloves=True, glove='#f4f4f4', mustache='#5a3620'),
  'legay': dict(w=1.24, arm=1.15, skin='#e6b48e', hair='#4a3322', iris='#3d2b1a', brow=(-0.03, 0.012), lid=-0.6,
                top='#1d2b4e', bottom='#172140', shoe='#0f0f0f', sole='#262626', mouth='smirk',
                helmet=True, shield=True, boots=True, belt=True, gloves=True, vest_mo=True, mustache='#4a3322'),
@@ -270,7 +270,7 @@ def bone_t(c, bn):
 # zones de tenue sur le corps
 SLOTS = ['haut', 'bas', 'peau', 'gant']
 for k in SLOTS:
-    BODY.data.materials.append({'haut': TOP, 'bas': BOT, 'peau': SKIN, 'gant': M('gant', '#121212', 0.45)}[k])
+    BODY.data.materials.append({'haut': TOP, 'bas': BOT, 'peau': SKIN, 'gant': M('gant', C.get('glove', '#121212'), 0.45)}[k])
 for p in BODY.data.polygons:
     c = p.center; bones = [dom_bone(i) for i in p.vertices]; bn = max(set(bones), key=bones.count)
     z = 'haut'
@@ -442,7 +442,7 @@ def hair_cap(plane_co, plane_no, grow=(0.022, 0.026, 0.022), shift=(0, 0.012, 0.
 
 # ---------------------------------------------------------------- mains et pieds
 def hands():
-    mat = M('gant', '#121212', 0.45) if C.get('gloves') else SKIN
+    mat = M('gant', C.get('glove', '#121212'), 0.45) if C.get('gloves') else SKIN
     for s, sd in ((1, 'L'), (-1, 'R')):
         a, b = Vector(BONES['hand_' + sd][0]), Vector(BONES['hand_' + sd][1]); d = (b - a).normalized()
         c = a + d * 0.055
@@ -536,6 +536,35 @@ def three_piece():
         return Vector((math.cos(a) * r, math.sin(a) * r * 0.86, z))
     sk_ = param('pans', skirt, 40, 8, COAT, cu=False, cv=False)
     to_bone(sk_, 'hips')
+
+def ceremonie():
+    """Tenue de cérémonie de gendarme : vareuse bleu nuit à boutons argent, col, ceinturon blanc, aiguillette, rubans, bandes de pantalon."""
+    WHITEB = M('ceinturon_blanc', '#f4f4f4', 0.3, coat=0.5); BLACK = M('bande', '#0b0b0b', 0.5)
+    def col(c, f): return 0.955 < c.z < 1.04 and body_bone(c) in ('chest', 'neck')
+    shell('col', col, 0.012, TOP, cuts=1, solid=True)
+    for k, zz in enumerate((0.95, 0.88, 0.81, 0.74)):
+        to_bone(ell('bouton%d' % k, on_body((0, 0, zz), (0, -1, 0), 0.008), (0.012, 0.006, 0.012), SILVER, seg=12, ring=8), 'spine' if zz < 0.8 else 'chest')
+    def bel(c, f): return 0.63 < c.z < 0.672 and body_bone(c) in ('hips', 'spine')
+    shell('ceinturon', bel, 0.012, WHITEB, cuts=2, solid=True)
+    to_bone(box('boucle', on_body((0, 0, 0.651), (0, -1, 0), 0.016), (0.07, 0.012, 0.046), SILVER, bevel=0.006), 'hips')
+    # aiguillette argent sur l'épaule droite
+    pts = [on_body((-SHX + 0.02, 0, 1.0), (-0.3, -1, 0.4), 0.012), on_body((-0.12, 0, 0.92), (0, -1, 0), 0.012),
+           on_body((-0.07, 0, 0.86), (0, -1, 0), 0.012), on_body((-0.03, 0, 0.9), (0, -1, 0), 0.012)]
+    to_bone(tube('aiguillette', pts, (0.008, 0.008, 0.008, 0.008), SILVER, res=4, bres=2), 'chest')
+    pts2 = [on_body((-SHX + 0.03, 0, 0.99), (-0.3, -1, 0.4), 0.013), on_body((-0.14, 0, 0.89), (0, -1, 0), 0.013), on_body((-0.05, 0, 0.885), (0, -1, 0), 0.013)]
+    to_bone(tube('aiguillette2', pts2, (0.007, 0.007, 0.007), SILVER, res=4, bres=2), 'chest')
+    # barrette de décorations à gauche
+    for k, col_ in enumerate(('#c8102e', '#1f4fa8', '#2e8b3a')):
+        to_bone(box('ruban%d' % k, on_body((0.06 + k * 0.03, 0, 0.92), (0, -1, 0), 0.014), (0.028, 0.008, 0.016), M('ruban%d' % k, col_, 0.5), bevel=0.002), 'chest')
+    to_bone(ell('medaille', on_body((0.09, 0, 0.875), (0, -1, 0), 0.016), (0.016, 0.006, 0.016), SILVER, seg=14, ring=8), 'chest')
+    # galons d'adjudant-chef sur les manches et épaulettes
+    for s_, sd in ((1, 'L'), (-1, 'R')):
+        top = on_body((s_ * (SHX - 0.01), 0, 1.25), (0, 0, -1), 0.004)
+        to_bone(box('epaulette_' + sd, top, (0.1, 0.06, 0.012), TOP, rot=(0, s_ * -0.35, 0), bevel=0.005), 'upperarm_' + sd)
+        to_bone(box('galon_ep_' + sd, top + Vector((0, 0, 0.008)), (0.09, 0.012, 0.006), SILVER, rot=(0, s_ * -0.35, 0), bevel=0.002), 'upperarm_' + sd)
+    # bande noire le long du pantalon
+    def strip(c, f): return c.z < 0.6 and abs(c.y) < 0.02 and body_bone(c) in ('thigh_L', 'thigh_R', 'shin_L', 'shin_R') and abs(c.x) > 0.1
+    shell('bande_pantalon', strip, 0.004, BLACK, cuts=2)
 
 def mo_vest():
     VEST = M('protection', '#121a2e', 0.55)
@@ -711,6 +740,7 @@ if C.get('belt'): belt()
 if KIND == 'jaamour': gendarme_polo()
 if C.get('vest_mo'): mo_vest()
 if C.get('coat'): three_piece()
+if C.get('ceremonie'): ceremonie()
 
 if KIND == 'dupont':
     hair_cap((0, -0.12, 1.505), (0, -0.78, -0.62))
@@ -731,8 +761,7 @@ elif KIND == 'jaamour':
         spec = [(0.0, 1.262, 0.018, 0.02), (0.06, 1.252, 0.018, 0.02), (0.1, 1.228, 0.016, 0.015), (0.112, 1.2, 0.016, 0.012)]
         to_bone(tube('moustache_' + sd, [surf(s * x, z, o) for x, z, o, r in spec], [r for *_, r in spec], M('barbe', C['hair'], 0.9)), 'head')
 elif KIND == 'rascaniers':
-    hair_cap((0, -0.04, 1.38), (0, -0.72, -0.7), extra_cut=((0, 0, 1.56), (0, 0, 1)))
-    bowler(); mustache(); monocle(); cane()
+    hair_cap((0, -0.05, 1.42), (0, -0.7, -0.7)); kepi(); mustache()
 elif KIND == 'legay':
     helmet(); mustache(); shield()
 

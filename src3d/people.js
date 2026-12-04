@@ -10,7 +10,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-const MODEL_VERSION = '3'; // à changer quand on régénère les .glb (sinon les téléphones gardent l'ancien en cache)
+const MODEL_VERSION = '4'; // à changer quand on régénère les .glb (sinon les téléphones gardent l'ancien en cache)
 const CACHE = {};
 const loader = new GLTFLoader();
 export function preload(kind) {
@@ -24,7 +24,7 @@ const SETUP = {
   dupont: { anim: 'jacks', front: 0.085 },
   tuaire: { anim: 'jog', front: 0.09 },
   jaamour: { anim: 'pushups', front: 0.085, ownReact: true },
-  rascaniers: { anim: 'classy', front: 0.1, keep: 'R' },
+  rascaniers: { anim: 'classy', front: 0.1 },
   legay: { anim: 'boss', scale: 1.1, front: 0.125, keep: 'L' },
 };
 

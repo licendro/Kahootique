@@ -33,6 +33,11 @@
   .node { position: absolute; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; gap: .2rem; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
   .node .n { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 1.4rem; box-shadow: 0 5px 0 rgba(0,0,0,.35), 0 0 0 4px #fff; }
   .node small { font-weight: 800; background: rgba(0,0,0,.45); padding: .1rem .5rem; border-radius: 999px; white-space: nowrap; font-size: .78rem; }
+  .map { height: auto; overflow: visible; }
+  .node.lock { opacity: .55; }
+  .node .n { position: relative; }
+  .node.boss .n { width: 70px; height: 70px; font-size: 1.8rem; }
+  .zone { position: absolute; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.5); color: #ffd23f; font-weight: 900; padding: .25rem .8rem; border-radius: 999px; white-space: nowrap; font-size: .85rem; z-index: 2; }
   .node.done .n::after { content: '⭐'; position: absolute; top: -6px; right: -10px; font-size: 1.1rem; }
   .me { position: absolute; transform: translate(-50%,-120%); z-index: 3; transition: left 1.6s cubic-bezier(.45,0,.55,1), top 1.6s cubic-bezier(.45,0,.55,1); filter: drop-shadow(0 6px 4px rgba(0,0,0,.4)); }
   .me .avatar { box-shadow: 0 0 0 3px #ffd23f; }
@@ -61,88 +66,149 @@ window.addEventListener('unhandledrejection', e => window.dispatchEvent(new Erro
   const { h, store } = K, root = document.getElementById('cr');
   // Les niveaux : chaque boss pose des questions d'une matière. Il faut vider sa barre de vie avant de perdre la tienne.
   const BOSSES = [
-    { id: 'dupont', nom: 'Adjudante Dupont', role: 'Cadre sport', quiz: 'p3-sic', col: '#1d4ed8', hp: 6, vies: 3,
+    { id: 'dupont', nom: 'Adjudante Dupont', role: 'Cadre sport', quiz: 'p3-sic', zone: 'Radio, SIC et fichiers', quizzes: ['p3-sic', 'sic-gendarmerie'], col: '#1d4ed8', hp: 8, vies: 3,
       intro: 'On s’échauffe ! Montre-moi que la radio, tu maîtrises.', pow: 'PRRRRT !', ouch: ['Aïe ! Bon… 10 burpees pour moi.', 'Ok, ok, tu cours vite dans ta tête !', 'Mon sifflet en tremble !'], mock: ['PRRRT ! Faute ! Un tour de piste !', 'Radio, pas radiateur !', 'Allez, on lève les genoux ET le niveau !'], win: 'Pas mal… mais demain, footing à 6 h.', lose: 'Allez, on recommence, et sans traîner !' },
-    { id: 'tuaire', nom: 'Chef Tuaire', role: 'Cadre sport', quiz: 'p3-cont', col: '#dc2626', hp: 7, vies: 3,
+    { id: 'tuaire', nom: 'Chef Tuaire', role: 'Cadre sport', quiz: 'p3-cont', zone: 'Accueil, institution et histoire', quizzes: ['p3-cont', 'p3-img', 'gav-img', 'julien-histoire', 'sol-histoire'], col: '#dc2626', hp: 9, vies: 3,
       intro: 'Accueil du public, renseignement : on accélère le rythme.', pow: 'TOP CHRONO !', ouch: ['Pas mal… mon chrono s’est arrêté de surprise.', 'Touché ! Je retourne m’étirer.', 'Ma casquette a failli s’envoler !'], mock: ['Chrono : nul. Encore un tour !', 'On ne trottine pas, on CONNAÎT !', 'Même mes lacets savent ça !'], win: 'Bien. Tu as du souffle.', lose: 'Trop lent. Encore un tour !' },
-    { id: 'jaamour', nom: 'Adjudant Jaamour', role: 'Roi des pompes', quiz: 'p3-acf', col: '#2b4c8c', hp: 8, vies: 3,
+    { id: 'jaamour', nom: 'Adjudant Jaamour', role: 'Roi des pompes', quiz: 'p3-acf', zone: 'Route, contrôles et déontologie', quizzes: ['p3-acf', 'gav-deonto', 'p3-deonto', 'sol-deonto', 'julien-deonto'], col: '#2b4c8c', hp: 10, vies: 3,
       intro: 'Pendant que je fais mes pompes, toi tu me récites le Code de la route.', pow: '+20 POMPES !', ouch: ['Hmpf… j’en fais 20 de plus pour compenser.', 'Bonne réponse. Je ne transpire même pas. Presque.', 'Mes biceps sont vexés.'], mock: ['Faut réfléchir à ton engagement…', 'Mauvaise réponse : allez, 10 avec moi !', 'Même en pompes, je la sais celle-là.'], win: 'Respect. 20 pompes en ton honneur.', lose: 'Il faut réfléchir à ton engagement…' },
-    { id: 'rascaniers', nom: 'Adjudant-chef Rascaniers', role: 'La classe incarnée', quiz: 'p3-apja', col: '#5b4636', hp: 9, vies: 3,
-      intro: 'La procédure, jeune homme, c’est comme un costume trois pièces : tout doit tomber juste.', pow: 'TOUCHÉ, MON CHER !', ouch: ['Diantre ! Vous me froissez le gilet.', 'Fort bien. Ma moustache frémit d’émotion.', 'Je dois recoudre ma dignité.'], mock: ['Voyons… un peu de tenue, que diable.', 'Cette réponse n’est pas repassée.', '*lisse sa moustache* Recommencez, je vous prie.'], win: 'Élégant. Vous avez de la tenue.', lose: 'Un peu de tenue, voyons. Recommencez.' },
-    { id: 'legay', nom: 'Major Legay', role: 'Le Big Boss — gendarme mobile', quiz: 'p3-intervention', col: '#22345e', hp: 12, vies: 3,
-      intro: 'Tu es arrivé jusqu’à moi. Intervention, armes, légitime défense : prouve-le.', pow: 'BOUM !', ouch: ['Mon bouclier a vu passer la bonne réponse.', 'Hmm. Tu as du répondant, gamin.', 'Pas mal… pour un débutant.'], mock: ['L’escadron entier a soupiré.', 'Visière baissée : je ne veux pas voir ça.', 'Au maintien de l’ordre, on appelle ça un recul tactique.'], win: 'Mission accomplie. Tu as gagné ta place au peloton.', lose: 'Le terrain ne pardonne pas. Retour à l’entraînement.' },
+    { id: 'rascaniers', nom: 'Adjudant-chef Rascaniers', role: 'La classe incarnée, en tenue de cérémonie', quiz: 'p3-apja', zone: 'Procédure pénale', quizzes: ['p3-apja', 'gav-apja'], col: '#3a4d7a', hp: 11, vies: 3,
+      intro: 'La procédure, c’est comme la tenue de cérémonie : chaque bouton à sa place.', pow: 'TOUCHÉ, MON CHER !', ouch: ['Diantre ! Vous froissez ma vareuse.', 'Fort bien. Ma moustache frémit d’émotion.', 'Je dois recoudre ma dignité.'], mock: ['Voyons… un peu de tenue, que diable.', 'Cette réponse n’est pas repassée.', '*lisse sa moustache* Recommencez, je vous prie.'], win: 'Élégant. Vous avez de la tenue.', lose: 'Un peu de tenue, voyons. Recommencez.' },
+    { id: 'legay', nom: 'Major Legay', role: 'Le Big Boss — gendarme mobile', quiz: 'p3-intervention', zone: 'Intervention, armes et self-défense', quizzes: ['p3-intervention', 'gav-fgip', 'maaa-theorie', 'msaa-theorie'], final: true, col: '#22345e', hp: 30, vies: 1,
+      intro: 'Tu es arrivé jusqu’à moi. Ici, tout le programme, et zéro faute. Une seule erreur et tu repars de la porte.', pow: 'BOUM !', ouch: ['Mon bouclier a vu passer la bonne réponse.', 'Hmm. Tu as du répondant, gamin.', 'Pas mal… pour un débutant.'], mock: ['L’escadron entier a soupiré.', 'Visière baissée : je ne veux pas voir ça.', 'Au maintien de l’ordre, on appelle ça un recul tactique.'], win: 'Mission accomplie. Tu as gagné ta place au peloton.', lose: 'Le terrain ne pardonne pas. Retour à l’entraînement.' },
   ];
-  const done = () => store.get('carriere', {});
-  // positions des niveaux sur la carte (en %)
-  const POS = [[22, 86], [70, 70], [30, 52], [72, 32], [40, 12]];
-  const myFace = () => { const av = store.get('lastAvatar', null), name = store.get('lastName', '?');
-    return av ? h('span.avatar', { style: { width: '46px', height: '46px' } }, h('img', { src: av, alt: '' })) : K.avatar(null, { name }, 46); };
-  // préchargement des 5 personnages 3D pendant qu'on regarde la carte
+  // ---------------------------------------------------------------- progression
+  // Chaque cadre garde une zone du programme : une suite de niveaux (8 questions, une faute permise) puis le combat.
+  // Le Major est le boss final : questions tirées de TOUT le programme, une seule vie.
+  const PER = 8;
+  const prog = () => store.get('carriere2', {});
+  const save = d => store.set('carriere2', d);
+  const testMode = () => !!store.get('carriere-test', false);
+  const myFace = (sz = 46) => { const av = store.get('lastAvatar', null), name = store.get('lastName', '?');
+    return av ? h('span.avatar', { style: { width: sz + 'px', height: sz + 'px' } }, h('img', { src: av, alt: '' })) : K.avatar(null, { name }, sz); };
   let loaded = 0, loadBox = null;
   const loading = window.Boar3D && window.Boar3D.preload && Promise.all(BOSSES.map(b => window.Boar3D.preload(b.id).then(() => { loaded++; if (loadBox) drawLoad(); }).catch(() => { loaded++; })));
-  function drawLoad() { if (!loadBox) return; loadBox.replaceChildren(loaded < BOSSES.length ? h('div', null, `🎬 Chargement des cadres en 3D… ${loaded}/${BOSSES.length}`, h('div.bar', null, h('i', { style: { width: loaded / BOSSES.length * 100 + '%' } }))) : h('div', null, '✅ Tous les cadres sont prêts')); }
-  function menu(from) {
-    const d = done(), cur = from !== undefined ? from : Math.min(BOSSES.length - 1, BOSSES.findIndex(b => !d[b.id]) === -1 ? BOSSES.length - 1 : BOSSES.findIndex(b => !d[b.id]));
-    const map = h('div.map');
-    const pts = POS.map(([x, y]) => `${x},${y}`).join(' ');
-    map.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke" style="stroke-width:6px"/></svg>`;
-    BOSSES.forEach((b, i) => map.append(h('button.node' + (d[b.id] ? '.done' : ''), { type: 'button', style: { left: POS[i][0] + '%', top: POS[i][1] + '%' }, onclick: () => go(i) },
-      h('span.n', { style: { background: b.col, position: 'relative' } }, i + 1), h('small', null, b.nom))));
-    const me = h('div.me', { style: { left: POS[cur][0] + '%', top: POS[cur][1] + '%' } }, myFace()); map.append(me);
+  function drawLoad() { if (!loadBox) return; loadBox.replaceChildren(loaded < BOSSES.length ? h('div', null, `🎬 Chargement des cadres en 3D… ${loaded}/${BOSSES.length}`, h('div.bar', null, h('i', { style: { width: loaded / BOSSES.length * 100 + '%' } }))) : ''); }
+  // questions : chargées une fois, mélangées toujours de la même façon pour que chaque niveau garde ses questions
+  const QZ = {};
+  const getQuiz = id => QZ[id] || (QZ[id] = K.api('/api/quizzes/' + id).then(q => q.questions.map((x, i) => ({ ...x, _q: id, _i: i }))).catch(() => []));
+  const rnd = seed => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const seeded = (arr, s) => { const r = rnd(s), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const zonePool = async b => seeded((await Promise.all(b.quizzes.map(getQuiz))).flat(), b.id.length * 7919 + b.hp);
+  // nombre de niveaux par zone (connu dès qu'on a les questions)
+  let NODES = null;
+  async function buildNodes() {
+    if (NODES) return NODES;
+    NODES = [];
+    for (const b of BOSSES) {
+      const pool = await zonePool(b), n = Math.max(1, Math.ceil(pool.length / PER));
+      for (let i = 0; i < n; i++) NODES.push({ id: b.id + '-' + (i + 1), boss: b, lvl: i, count: n, qs: pool.slice(i * PER, i * PER + PER) });
+      NODES.push({ id: b.id + '-boss', boss: b, isBoss: true });
+    }
+    return NODES;
+  }
+  const unlocked = (i, d) => testMode() || i === 0 || !!d[NODES[i - 1].id];
+
+  async function menu(focus) {
+    root.replaceChildren(h('p.cr-sub', null, 'Chargement de la carrière…'));
+    await buildNodes();
+    const d = prog(), first = NODES.findIndex((n, i) => !d[n.id]), cur = focus !== undefined ? focus : (first === -1 ? NODES.length - 1 : first);
+    const done = NODES.filter(n => d[n.id]).length;
+    const ROW = 84, W = 100, map = h('div.map', { style: { height: (NODES.length * ROW + 120) + 'px' } });
+    const posOf = i => { const y = NODES.length * ROW + 40 - i * ROW; const x = 50 + 30 * Math.sin(i * 0.9); return [x, y]; };
+    const pts = NODES.map((n, i) => posOf(i)).map(([x, y]) => `${x},${y}`).join(' ');
+    map.innerHTML = `<svg viewBox="0 0 ${W} ${NODES.length * ROW + 120}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="rgba(255,255,255,.5)" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke" style="stroke-width:5px"/></svg>`;
+    let lastZone = null;
+    NODES.forEach((n, i) => {
+      const [x, y] = posOf(i), ok = unlocked(i, d), b = n.boss;
+      if (b !== lastZone) { lastZone = b; map.append(h('div.zone', { style: { top: (y + 34) + 'px' } }, `Zone ${BOSSES.indexOf(b) + 1} · ${b.zone}`)); }
+      map.append(h('button.node' + (d[n.id] ? '.done' : '') + (ok ? '' : '.lock') + (n.isBoss ? '.boss' : ''), { type: 'button', style: { left: x + '%', top: y + 'px' }, onclick: () => ok ? go(i) : K.toast('Termine d’abord le niveau d’avant 🔒') },
+        h('span.n', { style: { background: ok ? b.col : '#6b7280' } }, n.isBoss ? (b.final ? '👑' : '💀') : n.lvl + 1),
+        n.isBoss ? h('small', null, (b.final ? 'BOSS FINAL · ' : '') + b.nom) : ''));
+    });
+    const [mx, my] = posOf(cur);
+    const me = h('div.me', { style: { left: mx + '%', top: my + 'px' } }, myFace()); me.dataset.at = cur; map.append(me);
     let busy = false;
     function go(i) {
       if (busy) return;
-      if (i === +me.dataset.at) return fight(BOSSES[i]);
-      // l'avatar marche de case en case jusqu'au niveau choisi, puis le combat commence
-      busy = true; const path = []; let k = +me.dataset.at; const step = i > k ? 1 : -1;
-      while (k !== i) { k += step; path.push(k); }
-      me.classList.add('walk');
-      const walk = () => { const n = path.shift(); if (n === undefined) { me.classList.remove('walk'); busy = false; setTimeout(() => fight(BOSSES[i]), 250); return; }
-        me.style.left = POS[n][0] + '%'; me.style.top = POS[n][1] + '%'; me.dataset.at = n; K.beep(520 + n * 60, .08, 'triangle', .04); setTimeout(walk, 1650); };
-      walk();
+      if (i === +me.dataset.at) return play(i);
+      busy = true; const [x, y] = posOf(i); me.classList.add('walk'); me.style.left = x + '%'; me.style.top = y + 'px'; me.dataset.at = i; K.beep(600, .08, 'triangle', .04);
+      setTimeout(() => { me.classList.remove('walk'); busy = false; play(i); }, 1300);
     }
-    me.dataset.at = cur;
     loadBox = h('div.load'); drawLoad();
     root.replaceChildren(
       h('a.btn.ghost.small', { href: '/', style: { alignSelf: 'flex-start' } }, '← Accueil'),
-      h('h1', null, '🎖️ Mode carrière'), h('p.cr-sub', null, 'Touche un niveau : ton avatar y marche, puis le combat commence. Le Major t’attend au sommet.'),
+      h('h1', null, '🎖️ Mode carrière'),
+      h('p.cr-sub', null, `${done} / ${NODES.length} niveaux · ${BOSSES.length} cadres à battre. Niveau : 8 questions, une seule faute permise. Le Major, au sommet : tout le programme, zéro faute.`),
+      h('div.bar', null, h('i', { style: { width: (done / NODES.length * 100) + '%' } })),
       loadBox, map,
-      Object.keys(d).length ? h('button.btn.ghost.small', { type: 'button', onclick: () => { if (confirm('Effacer les étoiles et recommencer ?')) { store.set('carriere', {}); menu(0); } } }, 'Recommencer la carrière') : '');
-    // après une victoire : l'avatar avance tout seul vers le niveau suivant
-    if (from !== undefined && from < BOSSES.length - 1 && d[BOSSES[from].id]) setTimeout(() => { busy = true; me.classList.add('walk'); me.style.left = POS[from + 1][0] + '%'; me.style.top = POS[from + 1][1] + '%'; me.dataset.at = from + 1; K.beep(700, .1, 'triangle', .05); setTimeout(() => { me.classList.remove('walk'); busy = false; }, 1650); }, 500);
+      h('label.cr-sub', { style: { fontSize: '.85rem' } }, h('input', { type: 'checkbox', checked: testMode(), onchange: e => { store.set('carriere-test', e.target.checked); menu(); } }), ' Mode test : tous les niveaux ouverts'),
+      done ? h('button.btn.ghost.small', { type: 'button', onclick: () => { if (confirm('Effacer toute la progression ?')) { save({}); menu(0); } } }, 'Recommencer la carrière') : '');
+    setTimeout(() => me.scrollIntoView({ block: 'center', behavior: 'smooth' }), 100);
+    // après une victoire : l'avatar avance tout seul vers la case suivante
+    if (focus !== undefined && d[NODES[focus].id] && focus < NODES.length - 1) setTimeout(() => { const [x, y] = posOf(focus + 1); busy = true; me.classList.add('walk'); me.style.left = x + '%'; me.style.top = y + 'px'; me.dataset.at = focus + 1; K.beep(700, .1, 'triangle', .05); setTimeout(() => { me.classList.remove('walk'); busy = false; me.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 1300); }, 500);
   }
-  async function fight(b) {
-    let quiz; try { quiz = await K.api('/api/quizzes/' + b.quiz); } catch (e) { return K.toast(e.message); }
-    const pool = quiz.questions.map((q, i) => ({ ...q, _i: i })).sort(() => Math.random() - .5);
+  const play = i => NODES[i].isBoss ? fight(i) : level(i);
+  const pick = a => a[Math.random() * a.length | 0];
+  const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+  // une question : boutons mélangés, vérification par le serveur
+  function ask(zone, q, cb) {
+    const order = shuffle(q.answers.map((a, i) => i));
+    const btns = order.map((oi, j) => h('button.c' + (j % 4), { type: 'button', onclick: async () => {
+      btns.forEach(x => x.disabled = true);
+      let r; try { r = await K.api(`/api/quizzes/${q._q}/check?i=${q._i}&c=${oi}`); } catch (e) { K.toast(e.message); btns.forEach(x => x.disabled = false); return; }
+      btns.forEach((x, jj) => x.classList.add(r.good.includes(order[jj]) ? 'ok' : 'ko'));
+      cb(r.correct);
+    } }, q.answers[oi].text));
+    zone.replaceChildren(h('div.qtext', null, q.text), h('div.ans', null, ...btns));
+  }
+  // niveau entre les boss
+  function level(i) {
+    const n = NODES[i], b = n.boss, qs = shuffle(n.qs); let k = 0, err = 0, good = 0;
+    const zone = h('div.fight'), info = h('div.row2'), bar = h('i', { style: { width: '0%' } });
+    root.replaceChildren(h('button.btn.ghost.small', { type: 'button', style: { alignSelf: 'flex-start' }, onclick: () => menu(i) }, '← Carte'),
+      h('h1', null, `Zone ${BOSSES.indexOf(b) + 1} · niveau ${n.lvl + 1}/${n.count}`), h('p.cr-sub', null, b.zone + ' · ' + b.nom + ' t’observe…'),
+      info, h('div.bar', null, bar), zone);
+    const upd = () => { info.replaceChildren(h('span', null, `Question ${Math.min(k + 1, qs.length)}/${qs.length}`), h('span', null, err ? '❌ 1 faute (plus aucune !)' : '✅ aucune faute')); bar.style.width = (k / qs.length * 100) + '%'; };
+    const next = () => {
+      upd();
+      if (err > 1) return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, '💀 Deux fautes : niveau raté'), h('p.cr-sub', null, pick(b.mock)), h('button.btn', { type: 'button', onclick: () => level(i) }, '🔁 Recommencer'), h('button.btn.ghost', { type: 'button', onclick: () => menu(i) }, 'Carte'));
+      if (k >= qs.length) { const d = prog(); d[n.id] = err ? 1 : 2; save(d); K.beep(784, .25, 'triangle', .06); if (!err) K.confetti && K.confetti(1500);
+        return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, err ? '✅ Niveau validé' : '🌟 Sans faute !'), h('button.btn.green', { type: 'button', onclick: () => menu(i) }, 'Continuer ▶')); }
+      ask(zone, qs[k], ok => { k++; if (ok) { good++; K.beep(880, .1, 'square', .04); } else { err++; K.beep(160, .25, 'sawtooth', .05); K.vibrate && K.vibrate(80); } setTimeout(next, 1200); });
+    };
+    next();
+  }
+  // combat contre un cadre
+  async function fight(i) {
+    const b = NODES[i].boss;
+    root.replaceChildren(h('p.cr-sub', null, 'Le cadre arrive…'));
+    let pool = b.final ? (await Promise.all(BOSSES.map(zonePool))).flat() : await zonePool(b);
+    pool = shuffle(pool);
+    if (!pool.length) { K.toast('Questions introuvables'); return menu(i); }
     let hp = b.hp, vies = b.vies, k = 0;
     const stage = h('div.boss3d'), hpBar = h('i', { style: { width: '100%' } }), lifeBar = h('i', { style: { width: '100%' } });
     const quote = h('div.quote', null, '« ' + b.intro + ' »'), zone = h('div.fight');
-    root.replaceChildren(h('button.btn.ghost.small', { type: 'button', style: { alignSelf: 'flex-start' }, onclick: () => menu(BOSSES.indexOf(b)) }, '← Carte'),
-      h('h1', null, b.nom), h('p.cr-sub', null, b.role), stage,
+    root.replaceChildren(h('button.btn.ghost.small', { type: 'button', style: { alignSelf: 'flex-start' }, onclick: () => menu(i) }, '← Carte'),
+      h('h1', null, b.nom), h('p.cr-sub', null, b.role + (b.final ? ' · tout le programme, zéro faute' : '')), stage,
       h('div.row2', null, h('span', null, '👊 ' + b.nom.split(' ').pop()), h('span#hpn', null, hp + ' PV')), h('div.bar', null, hpBar),
       h('div.row2', null, h('span', null, '🫡 Toi'), h('span#vn', null, '❤️'.repeat(vies))), h('div.bar.me-bar', null, lifeBar), quote, zone);
     let boss = { hit() {}, laugh() {}, ko() {} };
     try { boss = window.Boar3D.person(stage, b.id); } catch {}
     const upd = () => { hpBar.style.width = (hp / b.hp * 100) + '%'; lifeBar.style.width = (vies / b.vies * 100) + '%'; document.getElementById('hpn').textContent = hp + ' PV'; document.getElementById('vn').textContent = '❤️'.repeat(vies) || '💀'; };
     const next = () => {
-      if (hp <= 0) { boss.ko(); quote.textContent = '« ' + b.win + ' »'; const d = done(); d[b.id] = 1; store.set('carriere', d); K.confetti && K.confetti(3000); K.beep(784, .3, 'triangle', .07);
-        return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, '🏆 Niveau réussi !'), h('button.btn.green', { type: 'button', onclick: () => menu(BOSSES.indexOf(b)) }, 'Niveau suivant ▶')); }
+      if (hp <= 0) { boss.ko(); quote.textContent = '« ' + b.win + ' »'; const d = prog(); d[NODES[i].id] = 2; save(d); K.confetti && K.confetti(b.final ? 6000 : 3000); K.beep(784, .3, 'triangle', .07);
+        return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, b.final ? '👑 Carrière terminée ! Tu as battu le Major.' : '🏆 Cadre battu !'), h('button.btn.green', { type: 'button', onclick: () => menu(i) }, b.final ? 'Voir la carte' : 'Zone suivante ▶')); }
       if (vies <= 0) { boss.laugh(); quote.textContent = '« ' + b.lose + ' »';
-        return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, '💀 Perdu'), h('button.btn', { type: 'button', onclick: () => fight(b) }, '🔁 Retenter'), h('button.btn.ghost', { type: 'button', onclick: () => menu(BOSSES.indexOf(b)) }, 'Carte')); }
+        return zone.replaceChildren(h('h2', { style: { textAlign: 'center', margin: 0 } }, '💀 Perdu'), h('button.btn', { type: 'button', onclick: () => fight(i) }, '🔁 Retenter'), h('button.btn.ghost', { type: 'button', onclick: () => menu(i) }, 'Carte')); }
       const q = pool[k++ % pool.length];
-      const order = q.answers.map((a, i) => i).sort(() => Math.random() - .5);
-      const btns = order.map((oi, j) => h('button.c' + (j % 4), { type: 'button', onclick: async () => {
-        btns.forEach(x => x.disabled = true);
-        let r; try { r = await K.api(`/api/quizzes/${b.quiz}/check?i=${q._i}&c=${oi}`); } catch (e) { K.toast(e.message); btns.forEach(x => x.disabled = false); return; }
-        btns.forEach((x, jj) => x.classList.add(r.good.includes(order[jj]) ? 'ok' : 'ko'));
-        const pick = a => a[Math.random() * a.length | 0];
+      ask(zone, q, ok => {
         const pow = txt => { const e = h('div.pow', null, txt); stage.append(e); setTimeout(() => e.remove(), 950); };
-        if (r.correct) { hp--; boss.hit(); pow(pick(['PAF !', 'BIM !', 'SBAM !', 'POW !'])); quote.textContent = '« ' + pick(b.ouch) + ' »'; K.beep(660, .12, 'square', .05); setTimeout(() => K.beep(990, .1, 'square', .05), 90); }
+        if (ok) { hp--; boss.hit(); pow(pick(['PAF !', 'BIM !', 'SBAM !', 'POW !'])); quote.textContent = '« ' + pick(b.ouch) + ' »'; K.beep(660, .12, 'square', .05); setTimeout(() => K.beep(990, .1, 'square', .05), 90); }
         else { vies--; boss.laugh(); pow(b.pow); quote.textContent = '« ' + pick(b.mock) + ' »'; K.beep(160, .3, 'sawtooth', .05); K.vibrate && K.vibrate(120); }
         quote.style.animation = 'none'; void quote.offsetWidth; quote.style.animation = '';
         upd(); setTimeout(next, 1700);
-      } }, q.answers[oi].text));
-      zone.replaceChildren(h('div.qtext', null, q.text), h('div.ans', null, ...btns));
+      });
     };
     upd(); next();
   }
